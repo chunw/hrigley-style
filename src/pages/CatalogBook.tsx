@@ -788,6 +788,15 @@ const SPIRIT_BRIDGE_TEXT = {
   zh: "报道和数据会被新的信息冲走。这些画把它们固定下来，是这个时代留下自己的方式。",
 };
 
+/** The book's closing quote (her direction, 2026-11-30): one bilingual
+ *  sentence standing alone on the last interior page, after the reverse
+ *  index and before the back cover — the same quiet motto treatment as
+ *  the Spirit chapter's pages. Wording verbatim, hers. */
+const CLOSING_QUOTE_TEXT = {
+  en: "Art is how we give shape to what would otherwise stay invisible.",
+  zh: "我们用艺术，给那些看不见的东西一个形状。",
+};
+
 /** Exhibition lines are free text carrying their date at the end; pull the
  *  date's first year out to lead the line in bold, leaving the rest of the
  *  wording untouched. The trailing date is identified as a whole first:
@@ -2270,6 +2279,23 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   for (let chunk = 0; chunk < REVERSE_INDEX_CHUNKS.length; chunk++) {
     specs.push({ kind: "reverse-index", chunk });
   }
+
+  // The closing quote stands alone on the book's last interior page,
+  // after the reverse index, before the back cover (her direction,
+  // 2026-11-30) — a quiet motto page like the Spirit chapter's. It
+  // carries its own synthetic chapter key, so no chapter's first page,
+  // anchor or contents row can be found here by mistake.
+  const closingChapter: Chapter = {
+    key: "closing",
+    number: 0,
+    title: "Closing · 结语",
+    titleEn: "Closing",
+    titleZh: "结语",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  specs.push({ kind: "motto", chapter: closingChapter, text: CLOSING_QUOTE_TEXT, keySuffix: "closing" });
 
   // The book ends at its last content page: the closing imprint page and the
   // trailing signature padding are both deleted (her direction, 2026-11-09),
