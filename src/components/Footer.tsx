@@ -21,9 +21,9 @@ const Footer = () => {
   ];
 
   const headingClass =
-    "small-title lowercase leading-none text-[20px] lg:text-[28px]";
+    "small-title lowercase leading-none text-[20px] lg:text-[24px]";
   const linkClass =
-    "text-[14px] uppercase leading-[1.4] tracking-[0.14em] underline-offset-[3px] transition-opacity hover:underline lg:text-[13px]";
+    "text-[14px] uppercase leading-[1.4] tracking-[0.14em] underline-offset-[3px] transition-opacity hover:underline lg:text-[14px]";
 
   return (
     <footer className="site-footer">
@@ -77,7 +77,7 @@ const Footer = () => {
           </div>
 
           <div className="pt-5 lg:pt-0">
-            <p className="font-body max-w-[380px] text-[20px] italic leading-[1.15] tracking-[-0.03em] lg:text-[28px]">
+            <p className="font-body max-w-[380px] text-[20px] italic leading-[1.15] tracking-[-0.03em] lg:text-[24px]">
               {t.footer.locationShipping}
             </p>
           </div>
@@ -91,7 +91,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[13px]">
+      <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[14px]">
         © Chun Wang Studio 2026 · {t.footer.copyright}
       </div>
 
