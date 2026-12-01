@@ -13,45 +13,6 @@ const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 const Footer = () => {
   const { t } = useLanguage();
   const [showEmail, setShowEmail] = useState(false);
-  const [subscribeEmail, setSubscribeEmail] = useState("");
-  const [subscribeState, setSubscribeState] = useState<"idle" | "sending" | "done" | "error">("idle");
-
-  // Static site: subscriptions post to FormSubmit's AJAX endpoint, which
-  // forwards each signup to the studio inbox as an email. The address owner
-  // activates the endpoint once via a confirmation email from FormSubmit.
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const email = subscribeEmail.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setSubscribeState("error");
-      return;
-    }
-    setSubscribeState("sending");
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/chunwang.me@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email,
-          _subject: "New studio friend subscription",
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const data = await res.json().catch(() => null);
-      // FormSubmit delivered the signup to the inbox in testing even when its
-      // AJAX response did not come back as clean success JSON, so only an
-      // explicit success:"false" (or a network failure) counts as an error.
-      if (data && String(data.success) === "false") {
-        setSubscribeState("error");
-      } else {
-        setSubscribeState("done");
-      }
-    } catch {
-      setSubscribeState("error");
-    }
-  };
-
   const exploreLinks = [
     { href: "/#products", label: t.footer.navShop },
     { href: "/catalogs", label: t.footer.navCatalogs },
@@ -121,48 +82,6 @@ const Footer = () => {
               <Linkedin className="h-[26px] w-[26px]" />
             </a>
           </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-[1400px] px-5 pb-4 sm:px-10">
-        <div className="max-w-2xl pt-10 lg:pt-2">
-          <div className="gloria-title text-[20px] leading-none sm:text-6xl">
-            {t.footer.subscribeTitle}
-          </div>
-          <p className="mt-5 f-muted text-sm uppercase leading-relaxed tracking-[0.22em] lg:text-xs">
-            {t.footer.subscribeText}
-          </p>
-          {subscribeState === "done" ? (
-            <p className="mt-8 border-b f-border pb-3 text-sm lg:text-base">
-              {t.footer.subscribeSuccess}
-            </p>
-          ) : (
-            <form onSubmit={handleSubscribe} noValidate>
-              <div className="mt-8 flex items-baseline gap-4 border-b f-border pb-3">
-                <input
-                  type="email"
-                  value={subscribeEmail}
-                  onChange={(e) => {
-                    setSubscribeEmail(e.target.value);
-                    if (subscribeState === "error") setSubscribeState("idle");
-                  }}
-                  placeholder={t.footer.subscribePlaceholder}
-                  aria-label={t.footer.subscribePlaceholder}
-                  className="f-input min-w-0 flex-1 bg-transparent text-sm focus:outline-none lg:text-base"
-                />
-                <button
-                  type="submit"
-                  disabled={subscribeState === "sending"}
-                  className="shrink-0 text-sm normal-case italic tracking-normal text-primary transition-opacity hover:opacity-80 disabled:opacity-50 lg:text-lg"
-                >
-                  {t.footer.subscribeJoin}
-                </button>
-              </div>
-              {subscribeState === "error" && (
-                <p className="f-muted mt-3 text-sm">{t.footer.subscribeError}</p>
-              )}
-            </form>
-          )}
         </div>
       </div>
 
