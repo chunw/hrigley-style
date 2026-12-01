@@ -21,14 +21,14 @@ const Footer = () => {
   ];
 
   const headingClass =
-    "small-title lowercase leading-none text-[20px] lg:text-[38px]";
+    "small-title lowercase leading-none text-[20px] lg:text-[28px]";
   const linkClass =
-    "text-[14px] uppercase leading-[1.4] tracking-[0.14em] underline-offset-[3px] transition-opacity hover:underline lg:text-[11px]";
+    "text-[14px] uppercase leading-[1.4] tracking-[0.14em] underline-offset-[3px] transition-opacity hover:underline lg:text-[13px]";
 
   return (
     <footer className="site-footer">
       <div className="mx-auto max-w-[1400px] px-5 pb-[42px] pt-[52px] sm:px-10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr_1.4fr_0.7fr] lg:gap-8">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr_1.4fr] lg:gap-8">
           <nav
             aria-label="Footer"
             className="pt-5 lg:pt-0"
@@ -54,6 +54,26 @@ const Footer = () => {
                 </button>
               </li>
             </ul>
+          <div className="mt-6 flex items-start gap-4">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t.footer.instagramLabel}
+            className="transition-opacity hover:opacity-70"
+          >
+            <Instagram className="h-[26px] w-[26px]" />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t.footer.linkedinLabel}
+            className="transition-opacity hover:opacity-70"
+          >
+            <Linkedin className="h-[26px] w-[26px]" />
+          </a>
+        </div>
           </div>
 
           <div className="pt-5 lg:pt-0">
@@ -62,26 +82,6 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex items-start gap-4 pt-5 lg:justify-end lg:pt-1">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t.footer.instagramLabel}
-              className="transition-opacity hover:opacity-70"
-            >
-              <Instagram className="h-[26px] w-[26px]" />
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t.footer.linkedinLabel}
-              className="transition-opacity hover:opacity-70"
-            >
-              <Linkedin className="h-[26px] w-[26px]" />
-            </a>
-          </div>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[11px]">
+      <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[13px]">
         © Chun Wang Studio 2026 · {t.footer.copyright}
       </div>
 
