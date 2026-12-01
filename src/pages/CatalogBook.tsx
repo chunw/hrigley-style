@@ -794,7 +794,7 @@ const SPIRIT_BRIDGE_TEXT = {
  *  the Spirit chapter's pages. Wording verbatim, hers. */
 const CLOSING_QUOTE_TEXT = {
   en: "Art is how we give shape to what would otherwise stay invisible.",
-  zh: "我们用艺术，给那些看不见的东西一个形状。",
+  zh: "有些东西，不借助艺术，就一直不被看见。",
 };
 
 /** Exhibition lines are free text carrying their date at the end; pull the
