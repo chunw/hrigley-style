@@ -481,6 +481,15 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/feedscanner/installation.jpg",
     ),
   ],
+  unfinished: [
+    plate(
+      "Unfinished Archive: The Life of An Automatic Visual Artist", "2023", "2023",
+      "The poster that sums up the system: The Automatic Career of a Visual Artist, a visual artist's whole professional life, from making work to writing herself into art history, automated with AIGC tools.",
+      "概括这套系统的海报：《视觉艺术家的全自动职业生涯》，一位视觉艺术家的整个职业生涯，从创作到把自己写进艺术史，被 AIGC 工具全方位自动化。",
+      "/book/unfinished/poster.jpg",
+      "未完成的档案：一位自动视觉艺术家的一生",
+    ),
+  ],
   google: [
     plate(
       "Google Searches", "2019", "2019",
