@@ -100,14 +100,14 @@ const rawProducts = [
     name: "Remains Tote Bag",
     title_zh: "《遗迹》托特包",
     description_zh: "为日常通勤者和潮流引领者打造的企业超现实主义托特包。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。它诞生于一种淡淡的荒诞感：在研究那些古代陶俑时，我被它们那种亲切、笨拙又风趣的样子吸引。它们看起来不像什么伟大的纪念碑，倒像是一个个人在"无所事事"的瞬间被定格，很具有耐人寻味的想象空间，因此正合适放在当代无聊的办公室场景里。<br>这款双面设计tote包由耐磨的100%斜纹棉布制成，坚固的棉质提手确保了频繁使用时的舒适度。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款双面设计tote包由耐磨的100%斜纹棉布制成，坚固的棉质提手确保了频繁使用时的舒适度。</p>`,
     category_zh: "配件",
     edition_info_zh: "",
     price: 35,
     currency: "USD",
     description: "Corporate Surrealism for the daily commuter and the trendsetter alike.",
     detailed_description_html: `
-  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i>Remains</i> is a series made by collaging drawings on paper with digital drawings, born from a subtle sense of the absurd. While studying ancient terracotta figurines, I was captivated by their familiar, awkward, and caught mid-nothing expressions, making them perfect companions for the mundane modern office. <br>
+  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i>Remains</i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations. <br>
 This tote is crafted from durable 100% cotton twill. Its sturdy cotton handles ensure comfort and resilience for frequent use. <br>
 Dimension: 35 x 35 cm</p>
     `.trim(),
@@ -133,14 +133,14 @@ Dimension: 35 x 35 cm</p>
     name: "The Meeting has begun Tee (Unisex, Oversized)",
     title_zh: "《遗迹》中性宽松T恤",
     description_zh: "我们没什么可贡献的。",
-    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。它诞生于一种淡淡的荒诞感：在研究那些古代陶俑时，我被它们那种亲切、笨拙又风趣的样子吸引。它们看起来不像什么伟大的纪念碑，倒像是一个个人在"无所事事"的瞬间被定格，很具有耐人寻味的想象空间，因此正合适放在当代无聊的办公室场景里。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p>`,
+    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p>`,
     category_zh: "服饰",
     edition_info_zh: "",
     price: 35,
     currency: "USD",
     description: "We have nothing to contribute to",
     detailed_description_html: `
-  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> is a series made by collaging drawings on paper with digital drawings, born from a subtle sense of the absurd. While studying ancient terracotta figurines, I was captivated by their familiar, awkward, and caught mid-nothing expressions, making them perfect companions for the mundane modern office. <br>
+  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations. <br>
 This unisex oversized t-shirt is crafted from soft, premium cotton for everyday comfort. <br>
 One size.</p>
     `.trim(),
@@ -166,14 +166,14 @@ One size.</p>
     name: "Remains Sticker Packet",
     title_zh: "《遗迹》贴纸套装",
     description_zh: "为日常通勤者和潮流引领者打造的企业超现实主义贴纸套装。",
-    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。它诞生于一种淡淡的荒诞感：在研究那些古代陶俑时，我被它们那种亲切、笨拙又风趣的样子吸引。它们看起来不像什么伟大的纪念碑，倒像是一个个人在"无所事事"的瞬间被定格，很具有耐人寻味的想象空间，因此正合适放在当代无聊的办公室场景里。</p>`,
+    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p>`,
     category_zh: "文具",
     edition_info_zh: "",
     price: 5,
     currency: "USD",
     description: "Ancient office workers, now adhesive.",
     detailed_description_html: `
-  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> is a series made by collaging drawings on paper with digital drawings, born from a subtle sense of the absurd. While studying ancient terracotta figurines, I was captivated by their familiar, awkward, and caught mid-nothing expressions, making them perfect companions for the mundane modern office.</p>
+  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p>
     `.trim(),
     dimensions: ``,
     dimensions_zh: ``,
@@ -197,14 +197,14 @@ One size.</p>
     name: "Every flush is a new beginning Bath mat",
     title_zh: "每次冲水都是新的开始 浴室地垫",
     description_zh: "每次冲水都是新的开始。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。它诞生于一种淡淡的荒诞感：在研究那些古代陶俑时，我被它们那种亲切、笨拙又风趣的样子吸引。它们看起来不像什么伟大的纪念碑，倒像是一个个人在"无所事事"的瞬间被定格，很具有耐人寻味的想象空间，因此正合适放在当代无聊的办公室场景里。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p>`,
     category_zh: "家居",
     edition_info_zh: "",
     price: 30,
     currency: "USD",
     description: "Every flush is a new beginning.",
     detailed_description_html: `
-  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i>Remains</i> is a series made by collaging drawings on paper with digital drawings, born from a subtle sense of the absurd. While studying ancient terracotta figurines, I was captivated by their familiar, awkward, and caught mid-nothing expressions, making them perfect companions for the mundane modern office.</p>
+  <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i>Remains</i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p>
     `.trim(),
     dimensions: ``,
     dimensions_zh: ``,
@@ -597,15 +597,15 @@ Set of 2 original paintings.</p>`.trim(),
     name: "Remains Fine Art Print Packet",
     title_zh: "《遗迹》艺术微喷印刷套装",
     description_zh: "一套《遗迹》系列艺术微喷印刷品，陶俑与当代图像重组进同一时空。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC)艺术创作组别。系列灵感源自世界各地博物馆的藏品、展陈与物质痕迹，将不同文明中的陶俑形象与当代平面语言重组为同一画面，让过去不再是玻璃柜中的标本，而是参与当下意义生产的共作者。</p><p>本套装收录 6 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
-    context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆深沉的氛围里，我凝视这些古代器物，想点燃现代艺术与前哥伦布美学之间延续的火花，正如 Diego Rivera 所设想的那样。这些古代美洲文明的人像格外招人喜欢、带着稚气；造型精致、风格化，却简单而有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC)艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p><p>本套装收录 6 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
+    context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
     price: 20,
     currency: "USD",
     description: "A packet of fine art prints from Remains, ancient terracotta figures recombined into the present tense.",
-    detailed_description_html: `<p><i>Remains</i> was <a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Officially Selected</a> for the 2024 London International Creative Competition (LICC) in the Create/Art category. Drawing on museum collections and material traces from around the world, the series recombines terracotta figures from different civilizations with contemporary graphic language, the past reassembled as a co-author of the present, rather than a specimen behind glass.</p><p>This packet gathers six images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
-    context_html: `<p><img src="/products/remains-packet-figurines.jpg" alt="Pottery figurines, exhibits from the Anahuacalli Museum" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">Pottery figurines, exhibits from the Anahuacalli Museum.</p><p>In the profound atmosphere of the Anahuacalli Museum, I gaze at these ancient artifacts, seeking to ignite the spark of continuity between modern art and pre-Columbian aesthetics, as envisioned by Diego Rivera. The figures from these ancient American civilizations are particularly endearing and whimsical; although sculpted in a refined, stylized manner, they are simple yet powerful.</p><p>Rivera's museum is a model institution for the preservation of cultural heritage. With great enthusiasm, collectors unearth those symbolic fragments and proclaim their existence in terms that contemporary people can understand. As history continues to accelerate, the past itself becomes the most surreal subject, allowing us to discover new beauty in things that are vanishing.</p>`,
+    detailed_description_html: `<p><i>Remains</i> was <a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Officially Selected</a> for the 2024 London International Creative Competition (LICC) in the Create/Art category. Remains borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p><p>This packet gathers six images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
+    context_html: `<p><img src="/products/remains-packet-figurines.jpg" alt="Pottery figurines, exhibits from the Anahuacalli Museum" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">Pottery figurines, exhibits from the Anahuacalli Museum.</p><p>Remains borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p><p>Rivera's museum is a model institution for the preservation of cultural heritage. With great enthusiasm, collectors unearth those symbolic fragments and proclaim their existence in terms that contemporary people can understand. As history continues to accelerate, the past itself becomes the most surreal subject, allowing us to discover new beauty in things that are vanishing.</p>`,
     dimensions: `Set of 6 prints, 10 × 15 cm each`,
     dimensions_zh: "6 张 10 × 15 厘米印刷品",
     edition_info: null,
@@ -629,13 +629,13 @@ Set of 2 original paintings.</p>`.trim(),
     name: "In the Spirit of the 21st Century Fine Art Print Packet",
     title_zh: "《21世纪精神》艺术微喷印刷套装",
     description_zh: "一套《21世纪精神》系列艺术微喷印刷品，将时代议题转译为可被看见的图景。",
-    detailed_description_html_zh: `<p>《21世纪精神》曾入围2021年伦敦国际创意大赛（LICC）决赛，艺术创作类。系列将当代核心社会议题与研究数据转译为人物与场景，试图在快速流动的时代里，打捞一种可被观看、被共感的21世纪精神图景。</p><p>本套装收录 4 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
+    detailed_description_html_zh: `<p>《21世纪精神》曾入围2021年伦敦国际创意大赛（LICC）决赛，艺术创作类。《21世纪精神》将 21 世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的 当代人精神肖像。</p><p>本套装收录 4 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
     price: 16,
     currency: "USD",
     description: "A packet of fine art prints from In the Spirit of the 21st Century, the era's noise, translated into image.",
-    detailed_description_html: `<p><i>In the Spirit of the 21st Century</i> was a Finalist at the 2021 London International Creative Competition (LICC), Create/Art category. The series translates core contemporary social issues and research data into figures and scenes, an attempt to salvage, from an era of rapid flux, a portrait of the 21st-century spirit that can actually be seen and felt.</p><p>This packet gathers four images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
+    detailed_description_html: `<p><i>In the Spirit of the 21st Century</i> was a Finalist at the 2021 London International Creative Competition (LICC), Create/Art category. In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt.</p><p>This packet gathers four images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
     dimensions: "Set of 4 prints",
     dimensions_zh: "4 张印刷品套装",
     edition_info: null,
