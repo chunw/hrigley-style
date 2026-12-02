@@ -11,32 +11,40 @@ export const catalogMeta = {
 
 export interface WatercolorSeries {
   id: string;
+  slug: string;
   englishName: string;
   chineseName: string;
   subtitle?: string;
   subtitleZh?: string;
   description?: string;
   descriptionZh?: string;
+  /** Background text (Notes from the Road travel notes), shown on the detail page. */
+  background?: string;
+  backgroundZh?: string;
 }
 
 export const seriesList: WatercolorSeries[] = [
   {
     id: "IV",
+    slug: "notes-from-the-road",
     englishName: "Notes from the Road",
     chineseName: "行旅拾记",
   },
   {
     id: "I",
+    slug: "residuals",
     englishName: "Residuals",
     chineseName: "残留",
   },
   {
     id: "II",
+    slug: "still-things",
     englishName: "Still Things",
     chineseName: "静物",
   },
   {
     id: "III",
+    slug: "studio-cards",
     englishName: "Chun Wang Studio Cards",
     chineseName: "王淳工作室卡片",
   },
@@ -106,7 +114,25 @@ export const watercolors: Watercolor[] = [
 
   {
     id: "45",
-    title: "Notes from the Road #2",
+
+    background: `The Maya Indigenous Region of Chiapas, Mexico
+
+The exquisite textiles before us are the accumulation of more than ten years of labor by the women of the village; one piece takes a month to finish. When one is done, the next begins, one after another. The guide said these "family lives" are a plunder of women's personal freedom. A piece of cloth can sell for over 1,000 pesos, but the big companies come, copy the patterns outright, and machine-weave identical pieces that sell for 80 pesos. The "double violence" of Latin American theory takes visible form here.
+
+The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church — inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states — fresh water, hydropower, coffee, oil palm are all here — yet it is the poorest region in the country.
+
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers — Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam — who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace — the very things promised in the constitution but never delivered.
+
+(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+    backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
+
+眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
+
+殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
+
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
+
+（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #2",
     titleZh: "行旅拾记 其二",
     series: "IV",
     printInCatalog: true,
@@ -124,7 +150,25 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "46",
-    title: "Notes from the Road #3",
+
+    background: `The Maya Indigenous Region of Chiapas, Mexico
+
+The exquisite textiles before us are the accumulation of more than ten years of labor by the women of the village; one piece takes a month to finish. When one is done, the next begins, one after another. The guide said these "family lives" are a plunder of women's personal freedom. A piece of cloth can sell for over 1,000 pesos, but the big companies come, copy the patterns outright, and machine-weave identical pieces that sell for 80 pesos. The "double violence" of Latin American theory takes visible form here.
+
+The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church — inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states — fresh water, hydropower, coffee, oil palm are all here — yet it is the poorest region in the country.
+
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers — Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam — who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace — the very things promised in the constitution but never delivered.
+
+(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+    backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
+
+眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
+
+殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
+
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
+
+（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #3",
     titleZh: "行旅拾记 其三",
     series: "IV",
     printInCatalog: true,
@@ -142,7 +186,25 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "47",
-    title: "Notes from the Road #4",
+
+    background: `The Maya Indigenous Region of Chiapas, Mexico
+
+The exquisite textiles before us are the accumulation of more than ten years of labor by the women of the village; one piece takes a month to finish. When one is done, the next begins, one after another. The guide said these "family lives" are a plunder of women's personal freedom. A piece of cloth can sell for over 1,000 pesos, but the big companies come, copy the patterns outright, and machine-weave identical pieces that sell for 80 pesos. The "double violence" of Latin American theory takes visible form here.
+
+The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church — inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states — fresh water, hydropower, coffee, oil palm are all here — yet it is the poorest region in the country.
+
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers — Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam — who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace — the very things promised in the constitution but never delivered.
+
+(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+    backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
+
+眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
+
+殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
+
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
+
+（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #4",
     titleZh: "行旅拾记 其四",
     series: "IV",
     printInCatalog: true,
@@ -160,7 +222,29 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "49",
-    title: "Notes from the Road #5",
+
+    background: `Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.
+
+This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind — spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
+
+And yet the order of a visit decides the undertone of what you perceive. On the very first day we went to Comuna 13. As we squeezed into the lively crowds of commerce at its entrance, the guide said: no one used to be able to enter here, because the illegal guerrillas watched from the brick houses up high, and anyone who came in was shot dead. In 2002, in "Operation Orion," government forces entered the Comuna 13 slum en masse to fight the guerrillas. The houses here are mostly self-built on steep slopes, stacked layer upon layer, so the government helicopters fired directly onto the roofs; the roofs were extremely thin, the bullets passed through easily, and many civilians were killed or wounded in their sleep.
+
+This is the coldest and most dramatically charged side of Medellín's transformation; the records are full of suffocating detail. Only thirty years ago, in Medellín's street wars, drug lords hired large numbers of teenagers from the slums; they rode motorcycles in pairs, the passenger spraying targets with a submachine gun before vanishing into the mountain city's maze of alleys. These assassinations could happen anytime, anywhere — at traffic lights, at restaurant doors, even at school gates — and their unpredictability caused a social panic far beyond ordinary war. Today's much-praised innovation district, Perpetuo Socorro, was a car-repair quarter decades ago; because no one lived there at night, and it had ready tools and sealed, soundproof spaces, it sometimes became the gangs' hell for dealing with trouble.
+
+What can thirty years do, and what can it not do? Rebuilding civilization from ruins is by no means impossible. That is why, in Medellín, simply walking through a quiet neighborhood is a profound shock to the soul. The government planted escalators, cable cars and libraries with great force at the street corners where gunfire was once densest, performing urban surgery with enormous will. The murals all over the streets, weapons of memory, have long since turned history into narrative art, against the culture of silence that once was.
+
+I cannot help thinking of the Uber driver who picked us up from the airport a few days ago. Two years ago he tried to enter the United States through the scorching desert; of the group of twenty, only five survived to the end, and he was one of the five. In the dim twilight I looked out the window at the lovely silhouette of the mountain city and could not speak. The greatness of a city, in the end, comes down to how it shelters these children — tough as silk thread, fragile as paper — and returns to them the calm after the ordeal.`,
+    backgroundZh: `旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。
+
+这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
+
+然而，游览顺序决定了感知的底色。第一天我们就去了13区。当我们跻身13区入口处热闹非凡的商业人潮，导游却说，这里以前无人能进，因为非法游击队就在高处的砖房里盯着，一旦有人进来就将其开枪击毙。2002年"猎户座行动"，政府军大规模进入13区贫民窟对战游击队。这里的房屋大多是私搭乱建在陡峭的山坡上的，层叠错落，于是政府军的直升机直接向屋顶开火，屋顶极薄，子弹轻易穿透，造成大量平民在睡梦中伤亡。
+
+这是麦德林转型史中最冷酷、也最具戏剧张力的一个侧面，资料里全是令人窒息的细节。仅仅三十年前，麦德林的巷战中，毒枭雇佣大批来自贫民窟的青少年，两人一组骑摩托车，后座的枪手使用冲锋枪对目标进行扫射，然后迅速消失在错综复杂的山城小巷中。这种暗杀随时随地发生，红绿灯前、餐馆门口、甚至学校门口，不可预见性造成的社会恐慌远超常规战争。如今令人赞叹的创新特区(Perpetuo Socorro)，几十年前的汽修厂区，由于夜晚无人居住，且拥有现成的工具和密闭的隔音空间，有时会沦为黑帮处理麻烦的地狱。
+
+三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
+
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Notes from the Road #5",
     titleZh: "行旅拾记 其五",
     series: "IV",
     printInCatalog: true,
@@ -178,7 +262,9 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "50",
-    title: "Notes from the Road #6",
+
+    background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes — within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #6",
     titleZh: "行旅拾记 其六",
     series: "IV",
     printInCatalog: true,
@@ -196,7 +282,9 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "51",
-    title: "Notes from the Road #7",
+
+    background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes — within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #7",
     titleZh: "行旅拾记 其七",
     series: "IV",
     printInCatalog: true,
@@ -214,7 +302,29 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "52",
-    title: "Notes from the Road #8",
+
+    background: `Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.
+
+This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind — spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
+
+And yet the order of a visit decides the undertone of what you perceive. On the very first day we went to Comuna 13. As we squeezed into the lively crowds of commerce at its entrance, the guide said: no one used to be able to enter here, because the illegal guerrillas watched from the brick houses up high, and anyone who came in was shot dead. In 2002, in "Operation Orion," government forces entered the Comuna 13 slum en masse to fight the guerrillas. The houses here are mostly self-built on steep slopes, stacked layer upon layer, so the government helicopters fired directly onto the roofs; the roofs were extremely thin, the bullets passed through easily, and many civilians were killed or wounded in their sleep.
+
+This is the coldest and most dramatically charged side of Medellín's transformation; the records are full of suffocating detail. Only thirty years ago, in Medellín's street wars, drug lords hired large numbers of teenagers from the slums; they rode motorcycles in pairs, the passenger spraying targets with a submachine gun before vanishing into the mountain city's maze of alleys. These assassinations could happen anytime, anywhere — at traffic lights, at restaurant doors, even at school gates — and their unpredictability caused a social panic far beyond ordinary war. Today's much-praised innovation district, Perpetuo Socorro, was a car-repair quarter decades ago; because no one lived there at night, and it had ready tools and sealed, soundproof spaces, it sometimes became the gangs' hell for dealing with trouble.
+
+What can thirty years do, and what can it not do? Rebuilding civilization from ruins is by no means impossible. That is why, in Medellín, simply walking through a quiet neighborhood is a profound shock to the soul. The government planted escalators, cable cars and libraries with great force at the street corners where gunfire was once densest, performing urban surgery with enormous will. The murals all over the streets, weapons of memory, have long since turned history into narrative art, against the culture of silence that once was.
+
+I cannot help thinking of the Uber driver who picked us up from the airport a few days ago. Two years ago he tried to enter the United States through the scorching desert; of the group of twenty, only five survived to the end, and he was one of the five. In the dim twilight I looked out the window at the lovely silhouette of the mountain city and could not speak. The greatness of a city, in the end, comes down to how it shelters these children — tough as silk thread, fragile as paper — and returns to them the calm after the ordeal.`,
+    backgroundZh: `旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。
+
+这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
+
+然而，游览顺序决定了感知的底色。第一天我们就去了13区。当我们跻身13区入口处热闹非凡的商业人潮，导游却说，这里以前无人能进，因为非法游击队就在高处的砖房里盯着，一旦有人进来就将其开枪击毙。2002年"猎户座行动"，政府军大规模进入13区贫民窟对战游击队。这里的房屋大多是私搭乱建在陡峭的山坡上的，层叠错落，于是政府军的直升机直接向屋顶开火，屋顶极薄，子弹轻易穿透，造成大量平民在睡梦中伤亡。
+
+这是麦德林转型史中最冷酷、也最具戏剧张力的一个侧面，资料里全是令人窒息的细节。仅仅三十年前，麦德林的巷战中，毒枭雇佣大批来自贫民窟的青少年，两人一组骑摩托车，后座的枪手使用冲锋枪对目标进行扫射，然后迅速消失在错综复杂的山城小巷中。这种暗杀随时随地发生，红绿灯前、餐馆门口、甚至学校门口，不可预见性造成的社会恐慌远超常规战争。如今令人赞叹的创新特区(Perpetuo Socorro)，几十年前的汽修厂区，由于夜晚无人居住，且拥有现成的工具和密闭的隔音空间，有时会沦为黑帮处理麻烦的地狱。
+
+三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
+
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Notes from the Road #8",
     titleZh: "行旅拾记 其八",
     series: "IV",
     printInCatalog: true,
@@ -268,7 +378,17 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "56",
-    title: "Notes from the Road #11",
+
+    background: `Inside the Arctic Circle, Norway's Lofoten Islands. Living in the mountains and eating from the sea, it is easy to grow a spacious feeling. We stayed in a rorbu, a cabin in the style of the traditional fishermen's lodgings; opening the door, we faced Lofoten's most breathtaking fjord view: where the glaciers passed, pyramid-shaped peaks rise sheer from the sea, their black-grey bodies Precambrian gneiss, ochre-red fishermen's cabins clustered along the shore, gulls crying in the mix, wind, rain and fog beyond prediction day and night. Our unending wonder at the islands' landscape kept driving us back onto the road, all day, never tiring of it.
+
+Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly — that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing — roughly this: no need to reach some other shore; here is already a complete place to dwell.
+
+P.S. I also made a zine recording the best experiences of this Norway trip (Oslo, Bergen, the Lofoten Islands) with practical details; it works as a travel guide — friends who'd like one are welcome to take it from photo 9.`,
+    backgroundZh: `北极圈内，挪威罗弗敦群岛。山居海食，很容易生出一种辽阔的心情。我们住在传统渔民宿舍形制的"罗布"木屋，推门即见罗弗敦最摄人心魄的峡湾景象：冰川过处，金字塔形高山削立海中，黑灰山体为前寒武纪片麻岩，赭红渔屋沿海密集展开，鸥声杂沓其间，风雨雾日夜不可捉摸。对群岛景观的惊叹不置驱策我们不断上路，竟日不厌。
+
+总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。
+
+另：顺手做了份 zine，记下此次挪威旅途中（奥斯陆、卑尔根、罗弗敦群岛）最佳体验的具体信息，可做旅行指南用，有需要的朋友欢迎图9自取～`,    title: "Notes from the Road #11",
     titleZh: "行旅拾记 其十一",
     series: "IV",
     printInCatalog: true,
@@ -286,7 +406,9 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "57",
-    title: "Notes from the Road #12",
+
+    background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes — within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #12",
     titleZh: "行旅拾记 其十二",
     series: "IV",
     printInCatalog: true,
@@ -304,7 +426,23 @@ export const watercolors: Watercolor[] = [
   },
   {
     id: "58",
-    title: "Notes from the Road #13",
+
+    background: `Two leaden legs sprawled on the bed, birdsong in long and short phrases.
+
+Head bowed, watching: the trembling symbiosis of the forest, movement blind in the black, leaf-cutter ants precipitating out of the soil. Looking far, the real turns unreal: waterfalls hammering, mist stirring the dense, dense green; between the traveler's palms, a rimless pool is the fat rain weakening frame by frame.
+
+Pastoral is rainforest is the tropical gaze;
+form is emptiness, emptiness is form, pure life is
+I try with my exhale
+to blow up my inhale.`,
+    backgroundZh: `两条铅腿床上瘫，鸟鸣长短句。
+
+俯首观，战栗森林共生体系，黑里盲的动，土里析出剪叶蚁。望远实境虚，瀑布捶，雾搅匝匝密的绿，旅人蕉之间无边泳池是帧帧减弱的肥雨。
+
+田园即是 雨林即是 热带的凝视；
+色即是 空即是 纯粹生活是
+我试图用我的呼
+吹鼓我的吸。`,    title: "Notes from the Road #13",
     titleZh: "行旅拾记 其十三",
     series: "IV",
     printInCatalog: true,
@@ -634,23 +772,6 @@ export const watercolors: Watercolor[] = [
   // 静物
 
   {
-    id: "42",
-    title: "Still Things #14",
-    titleZh: "静物 其十四",
-    series: "II",
-    printInCatalog: false,
-    showInStorefront: false,
-    year: "2026",
-    medium: "Watercolor on paper",
-    mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
-    printInfo: "10 × 15 cm print",
-    printInfoZh: "10 × 15 厘米印刷品",
-    price: 4,
-  },{
     id: "43",
     title: "Still Things #14",
     titleZh: "静物 其十四",
