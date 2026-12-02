@@ -1003,6 +1003,17 @@ function partExhibitionChunks(part: number): ExhibitionGroupChunk[][] {
     }
   }
   flush();
+  // The part's website lines never stand alone on a page of their own:
+  // when the conservative estimates leave the __websites__ group as the
+  // only group on the last page, it joins the previous page instead
+  // (her direction, 2026-12-01: the lines fully fit the page before —
+  // the part 3 archives lines were marooned under their own head while
+  // the credits page before them still had room).
+  const lastPage = pages[pages.length - 1];
+  if (pages.length > 1 && lastPage.length === 1 && lastPage[0].key === "__websites__") {
+    pages.pop();
+    pages[pages.length - 1].push(lastPage[0]);
+  }
   return pages;
 }
 
