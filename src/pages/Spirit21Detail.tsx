@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import { catalogMeta } from "@/lib/21spirit";
+import { getSpiritEssay } from "@/lib/spiritEssays";
 import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
@@ -126,6 +127,7 @@ const Spirit21Detail = () => {
   });
 
   const title = lang === "zh" ? work.titleZh : work.title;
+  const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 · 限量版号" }];
 
@@ -198,6 +200,7 @@ const Spirit21Detail = () => {
               </p>
               <h1 className="shop-title product-title text-4xl leading-none">{title}</h1>
             </div>
+            {!work.catalogOnly && (
             <div className="flex flex-wrap gap-2 mt-3">
               {detailChips.map((chip) => (
                 <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
@@ -207,6 +210,7 @@ const Spirit21Detail = () => {
                 </Link>
               ))}
             </div>
+            )}
 
             {(lang === "zh" ? work.descriptionZh : work.description) && (
               <p
@@ -223,19 +227,68 @@ const Spirit21Detail = () => {
                 <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
+              {!work.catalogOnly && (
               <p>{withInches(work.paylink
                 ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)
                 : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
+              )}
             </div>
 
+            {!work.catalogOnly && (
             <ArtworkPurchase
               baseId={`spirit-${work.id}`}
               title={work.title}
               imageUrl={`/21spirit/${paddedId}/main.jpg`}
               options={purchaseOptions}
             />
+            )}
           </div>
         </div>
+
+        {essay && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Conceptual Background"}
+            </h2>
+            {(lang === "zh" ? essay.leadZh : essay.leadEn) && (
+              <p className="mt-4 text-sm italic text-muted-foreground">
+                {lang === "zh" ? essay.leadZh : essay.leadEn}
+              </p>
+            )}
+            {work.extraMedia?.map((m, i) =>
+              m.kind === "video" ? (
+                <div key={i} className="mt-6 aspect-video w-full">
+                  <iframe
+                    src={m.src}
+                    className="h-full w-full"
+                    allowFullScreen
+                    title={work.title}
+                  />
+                </div>
+              ) : (
+                <img key={i} src={m.src} alt={work.title} className="mt-6 w-full h-auto" />
+              )
+            )}
+            <div className="mt-6 space-y-4">
+              {(lang === "zh" ? essay.parasZh : essay.paras).map((para, i) =>
+                typeof para === "string" ? (
+                  <p key={i} className="text-sm leading-relaxed text-muted-foreground">
+                    {para}
+                  </p>
+                ) : (
+                  <h3 key={i} className="pt-2 text-sm font-semibold text-foreground">
+                    {para.head}
+                  </h3>
+                )
+              )}
+            </div>
+            {(lang === "zh" ? essay.creditZh : essay.creditEn) && (
+              <p className="mt-6 text-xs text-muted-foreground/70">
+                {lang === "zh" ? essay.creditZh : essay.creditEn}
+              </p>
+            )}
+          </section>
+        )}
       </main>
 
       <Footer />

@@ -102,7 +102,7 @@ function buildCatalogProducts(showAll: boolean) {
     };
   }),
   ...spiritWorks
-    .filter((w) => showAll || w.showInStorefront !== false)
+    .filter((w) => !w.catalogOnly && (showAll || w.showInStorefront !== false))
     .map((w) => {
     const paddedId = w.id.padStart(2, "0");
     return {
@@ -200,7 +200,6 @@ export const shopOrderNavigableItems = [
     .filter((w) => w.showInStorefront !== false)
     .map((w) => ({ type: "remains" as const, id: w.id, path: `/remains/${w.id}` })),
   ...spiritWorks
-    .filter((w) => w.showInStorefront !== false)
     .map((w) => ({ type: "spirit" as const, id: w.id, path: `/21spirit/${w.id}` })),
   // Watercolors: prints (I & II) immediately before cards (III)
   ...watercolors

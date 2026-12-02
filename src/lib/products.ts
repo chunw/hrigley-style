@@ -12,7 +12,7 @@ const _allProductImages = import.meta.glob(
 // item's own image as a detail image so buyers can see what's inside.
 const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
-  "spirit-21-fine-art-print-packet": spiritWorks.map((w) => `/21spirit/${w.id.padStart(2, "0")}/main.jpg`),
+  "spirit-21-fine-art-print-packet": spiritWorks.filter((w) => !w.catalogOnly).map((w) => `/21spirit/${w.id.padStart(2, "0")}/main.jpg`),
 }
 
 // Reference these when tagging a product as framed, to keep the name consistent.
