@@ -914,27 +914,27 @@ export const SUO_INTRO_ZH =
   "这里的一切，都始于日常里小而怪的东西。不经意看见，然后忍不住一直想。动手做，是换一种方式继续想。每件只有一件：一个念头一旦成形，就不会再一模一样地重复。它们有一点点用处。可以拿来用，也可以就放在手边，偶尔看看，想一想这样的东西为什么会存在。";
 
 /**
- * Closing plate of the Slightly Useful Objects chapter (her direction,
- * 2026-12-01): Mundane Details of Life, 2018, stands last in the
- * chapter, after the shop catalog plates (see the append in
- * CatalogBook.tsx). The image is the white-background studio version
- * she approved the same day. Her records give the work no dimensions,
- * so the caption prints the title and the medium with the year only.
- * The Chinese title and medium are Beignet's faithful renderings,
- * pending her review.
+ * Lead plate of the Slightly Useful Objects chapter: Mundane Details
+ * of Life, 2018. It first stood last in the chapter, after the shop
+ * catalog plates (her direction, 2026-12-01); later the same day she
+ * moved it to the head of the chapter — 「放在章首」 — ahead of her
+ * introduction, the plate on the verso facing the introduction's
+ * recto (see Chapter.leadPlate in CatalogBook.tsx). The image is the
+ * white-background studio version she approved the same day. Her
+ * records give the work no dimensions, so the caption prints the
+ * title and the medium with the year only. The Chinese title and
+ * medium are Beignet's faithful renderings, pending her review.
  */
-export const SUO_CLOSING_PLATES: CatalogItem[] = [
-  {
-    title: "Mundane Details of Life",
-    titleZh: "生活的日常细节",
-    metaLine: "Video, found objects, 2018",
-    medium: "Video, found objects",
-    mediumZh: "视频、现成品",
-    year: "2018",
-    description:
-      "<p>A wooden box holding a glowing screen: two hands typing on a laptop, in blue light.<br />一个木盒子，里面是一块发光的屏幕：一双手在笔记本电脑上打字，蓝光。</p>",
-    category: "Slightly Useful Objects",
-    image_url: "/book/suo/mundane-details.jpg",
-    fallback_image_url: "/book/suo/mundane-details.jpg",
-  },
-];
+export const SUO_LEAD_PLATE: CatalogItem = {
+  title: "Mundane Details of Life",
+  titleZh: "生活的日常细节",
+  metaLine: "Video, found objects, 2018",
+  medium: "Video, found objects",
+  mediumZh: "视频、现成品",
+  year: "2018",
+  description:
+    "<p>A wooden box holding a glowing screen: two hands typing on a laptop, in blue light.<br />一个木盒子，里面是一块发光的屏幕：一双手在笔记本电脑上打字，蓝光。</p>",
+  category: "Slightly Useful Objects",
+  image_url: "/book/suo/mundane-details.jpg",
+  fallback_image_url: "/book/suo/mundane-details.jpg",
+};

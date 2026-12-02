@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_CLOSING_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -56,6 +56,11 @@ interface Chapter {
    * with the chapter's leading essays. Set where the chapter's essay chunks
    * are built (shop chapter only: the ceramics method note). */
   essayAfterPlate?: { imageUrl: string; trailingChunks: number };
+  /** A single plate that opens the chapter, ahead of its leading
+   * essays: paginate() emits it right behind the opener spread, so it
+   * lands on the verso facing the first essay page (shop chapter
+   * only: Mundane Details of Life ahead of her introduction). */
+  leadPlate?: CatalogItem;
   /** Illustrated long-text chapters (her direction, 2026-11-05): the essay
    * runs in English/Chinese paragraph pairs and specific plates belong at
    * specific points inside that flow. Maps a plate's image_url to the
@@ -1896,6 +1901,11 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
       const leadCount = chapter.key === "residuals" ? 0 : holdBack ? Math.max(0, essayCount - holdBack.trailingChunks) : essayCount;
+      // A lead plate (see Chapter.leadPlate) opens the chapter ahead
+      // of its leading essays: emitted here, right behind the
+      // chapter's opener spread, it lands on the verso and the first
+      // essay page faces it on the recto.
+      if (chapter.leadPlate) specs.push({ kind: "plate", chapter, item: chapter.leadPlate, plate: 0 });
       for (let i = 0; i < leadCount; i++) pushEssay(chapter, i);
       // The Thailand watercolor full-bleed spread stands inside Notes
       // from the Road AFTER the chapter's essay pages and before its
@@ -5488,13 +5498,13 @@ function useBookModel(args: {
         ...(SERIES_PLATES.shop ?? []).map((item) => ({ item, plate: 0 })),
         ...suoChapter.items,
       ];
-      // Her direction (2026-12-01): Mundane Details of Life (2018)
-      // closes the chapter, standing after the shop catalog plates
-      // (see SUO_CLOSING_PLATES in seriesPlates.ts).
-      suoChapter.items = [
-        ...suoChapter.items,
-        ...SUO_CLOSING_PLATES.map((item) => ({ item, plate: 0 })),
-      ];
+      // Her direction (2026-12-01, later the same day): Mundane
+      // Details of Life (2018) opens the chapter — 「放在章首」 —
+      // standing ahead of her introduction as the chapter's lead
+      // plate, the plate on the verso facing the introduction's
+      // recto (see SUO_LEAD_PLATE in seriesPlates.ts and the
+      // leadPlate emission in paginate()).
+      suoChapter.leadPlate = SUO_LEAD_PLATE;
     }
     // Her direction (2026-11-14): the two exhibition photographs she
     // sent that day close the In the Spirit of the 21st Century
