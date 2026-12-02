@@ -1514,6 +1514,14 @@ const SPIRIT_SERIES_INTRO = {
   en: "In the Spirit of the 21st Century is an ongoing series of figurative interpretation of contemporary sociopolitical and cultural issues, drawing inspiration from current news and sociology research.",
   zh: "《21世纪精神》是一个持续进行的系列，以具象方式诠释当代社会政治与文化议题，灵感来自时事新闻与社会学研究。",
 };
+/** Her second Spirit line (given 2026-12-02, verbatim; the same
+ * sentence she set for the shop's 21spirit-catalog page): it stands
+ * in the chapter introduction right behind the series introduction
+ * above. The Chinese is Beignet's translation, pending her review. */
+const SPIRIT_SERIES_INTRO_2 = {
+  en: "In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt.",
+  zh: "《21世纪精神》把21世纪初的标志性危机转化成人物与场景，试图在一个快速变动的时代里，打捞出一幅看得见、感受得到的21世纪精神肖像。",
+};
 /** Her Remains series introduction (given 2026-12-02): her wording,
  * with one change at her direction the same day — the series is
  * drawing and digital collage on paper, not a mixed-media series,
@@ -6680,6 +6688,8 @@ function useBookModel(args: {
         // the head of the essay, ahead of the catalog overview.
         enStream.push({ html: `<p>${SPIRIT_SERIES_INTRO.en}</p>`, edit: "spirit:intro" });
         zhStream.push({ html: `<p>${SPIRIT_SERIES_INTRO.zh}</p>`, edit: "spirit:intro" });
+        enStream.push({ html: `<p>${SPIRIT_SERIES_INTRO_2.en}</p>`, edit: "spirit:intro2" });
+        zhStream.push({ html: `<p>${SPIRIT_SERIES_INTRO_2.zh}</p>`, edit: "spirit:intro2" });
         const ovEn = fieldItems("spirit", "en");
         const ovZh = fieldItems("spirit", "zh");
         ovEn.forEach((it, i) => pushBoth(it, ovZh[i]));
