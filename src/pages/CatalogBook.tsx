@@ -1941,19 +1941,25 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   // contents. It began as a spread over folios 6–7 in the bilingual
   // and English views; after seeing the Chinese view's single-page
   // form she asked for that form in every view (2026-12-02), so the
-  // timeline now takes folio 6 alone and folio 7 goes back to a
-  // guard blank in the bilingual and English views — the preface
-  // spread (8–9), About the Artist (10) and every later folio keep
-  // their numbers and the totals are unchanged (343 / 299 / 279).
-  // The Chinese view always had the single page (its preface
-  // opens at 7).
+  // timeline takes folio 6 alone in every view. The Chinese view's
+  // preface always opened at 7, facing it.
   specs.push({ kind: "timeline", half: "single" });
-  if (lang !== "zh") specs.push({ kind: "blank" });
   for (let i = 0; i < prefaceChunkCount; i++) if (chunkVisible(prefaceChunkLangs[i])) specs.push({ kind: "preface", chunk: i });
   // About the Artist stands at the front of the book, right after the preface
   // (her direction, 2026-10-18).
   specs.push({ kind: "about", chunk: 0 });
   specs.push({ kind: "about", chunk: 1 });
+  // The preface opens on folio 7, facing the timeline (her
+  // direction, 2026-12-02, later): in the bilingual view the
+  // English preface stands on 7 and the Chinese on 8 — consecutive
+  // pages, no longer one spread (8–9) — and About the Artist moves
+  // up one with them; the English view's preface likewise opens
+  // at 7. The guard blank that used to land the preface spread on
+  // its verso now stands behind About the Artist instead, so
+  // every folio from the aphorism on keeps its number and the
+  // totals are unchanged (343 / 299 / 279). The Chinese view
+  // needed no blank in either place.
+  if (lang !== "zh") specs.push({ kind: "blank" });
 
   let firstChapter = true;
   for (let chapterIdx = 0; chapterIdx < chapters.length; chapterIdx++) {
@@ -3988,8 +3994,8 @@ export function SpineFace({ ctx, width }: { ctx: BookContext; width: number }) {
 // Chinese view's compact single page (2026-12-02), so every view now
 // carries the one-page form on folio 6 — the bilingual page sets
 // each series name on one line, English and Chinese together, and
-// folio 7 behind it is a guard blank again. Like the contents rows,
-// a series name opens its chapter.
+// the preface opens on folio 7 behind it, facing it. Like the
+// contents rows, a series name opens its chapter.
 function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"; lang: CapLang; pages: InteriorPage[] }) {
   const first = TIMELINE_YEARS.first;
   const span = TIMELINE_YEARS.last - first + 1;
@@ -6960,12 +6966,15 @@ function useBookModel(args: {
     const byKey = (key: CatalogSectionKey) => chapters.find((c) => c.key === key)?.items.map((i) => i.item) ?? [];
     const prefaceParas = txParas("prefaceBody");
     const paintingParas = txParas("paintingIntroBody");
-    // The preface as one spread (her direction, 2026-12-02): the
-    // English preface stands on a single page — its paragraphs ride
-    // in one chunk, set in a widened measure (see .bk-preface-wide
-    // in catalog-book.css; the type size and leading do not move) —
-    // facing the Chinese preface's single page. paginate adds the
-    // guard blank that lands the English page on the spread's verso.
+    // The preface (her direction, 2026-12-02): the English preface
+    // stands on a single page — its paragraphs ride in one chunk,
+    // set in a widened measure (see .bk-preface-wide in
+    // catalog-book.css; the type size and leading do not move) —
+    // and the Chinese preface on its own single page right behind
+    // it. The two first stood as one spread (8–9); later the same
+    // day she moved the opening to folio 7, facing the timeline,
+    // so in the bilingual view they now stand as consecutive
+    // pages 7–8 (see paginate).
     const prefaceEnParas = prefaceParas.filter((p) => !hasCjk(p.text));
     const prefaceChunksBuilt = [
       ...(prefaceEnParas.length ? [{ paras: prefaceEnParas }] : []),
