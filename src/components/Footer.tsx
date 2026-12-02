@@ -6,7 +6,7 @@ import { INSTAGRAM_URL } from "@/lib/constants";
 const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 
 // Footer styled after doublestandard.nyc (her call, 2026-11-24): always a
-// pure-black block with white type — big italic serif lowercase group
+// pure-black block with white type, big italic serif lowercase group
 // headings, small uppercase wide-tracked links, social icons top-right, a
 // centered copyright line, and a giant lowercase wordmark filling the full
 // width at the very bottom. Content is unchanged from the previous footer.

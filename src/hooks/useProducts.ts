@@ -27,7 +27,7 @@ const sizeFromText = (text: string | undefined | null): string[] => {
 export const getPrintSizes = (product: { printSizes?: string[]; dimensions?: string }): string[] =>
   product.printSizes ?? sizeFromText(product.dimensions);
 // Grid cards for multi-option works (her rule, 2026-11-20): state the
-// options plainly — original first, then the print — with no prices and
+// options plainly, original first, then the print, with no prices and
 // no dimensions in the card description.
 const MULTI_FRAMED_EN = "Framed original available; also available as a fine art print.";
 const MULTI_FRAMED_ZH = "原作（已装裱）可购买；亦提供艺术微喷印刷品";

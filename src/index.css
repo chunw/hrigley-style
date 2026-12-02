@@ -159,7 +159,7 @@ All colors MUST be HSL.
   }
 
   /* Buttons render in the body font like all other body text (her call,
-     2026-11-24: body text uses the footer copyright line's font — the Aileron
+     2026-11-24: body text uses the footer copyright line's font, the Aileron
      stack; the old Fangsong-first button rule made the header language toggle
      render in a different font from the other nav items). */
   button,
@@ -209,7 +209,7 @@ All colors MUST be HSL.
     text-transform: uppercase;
   }
 
-  /* Site navigation bar links — Aileron in the same extra-bold weight as the
+  /* Site navigation bar links, Aileron in the same extra-bold weight as the
      footer wordmark she pointed at (her call, 2026-11-24). */
   .fangsong-nav {
     font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -246,7 +246,7 @@ All colors MUST be HSL.
   }
 
   /* Product titles (cards, cart line items, detail-page headings): the "Explore"
-     heading font — Gloria Hallelujah (her call, 2026-11-24, final word in an
+     heading font, Gloria Hallelujah (her call, 2026-11-24, final word in an
      evening of font passes: the English shop uses only Gloria + Aileron).
      Chinese falls through to Zhuque Fangsong. Book captions are unaffected:
      catalog-book.css overrides .product-title inside .bk-root. */
@@ -261,14 +261,14 @@ All colors MUST be HSL.
 
   /* Two-font rule, shop side (her call, 2026-11-24): big .shop-title headings
      outside the book render in Aileron instead of Zhuque Fangsong's Latin.
-     Book titles keep the original stack — every book usage sits inside
+     Book titles keep the original stack, every book usage sits inside
      .bk-root, and elements that also carry .gloria-title keep Gloria. */
   .shop-title:not(.bk-root .shop-title):not(.gloria-title) {
     font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
 
   /* Small titles: the footer's "Become a studio friend" hand font (her call,
-     2026-11-24) — Gloria Hallelujah for Latin, Zhuque Fangsong for Chinese. */
+     2026-11-24), Gloria Hallelujah for Latin, Zhuque Fangsong for Chinese. */
   .small-title {
     font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
   }
