@@ -116,6 +116,19 @@ const RemainsCatalog = () => {
           </div>
         </header>
 
+        {/* Background notes */}
+        {(lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Background"}
+            </h2>
+            <div
+              className="description-html mt-6 text-sm leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) ?? "" }}
+            />
+          </section>
+        )}
+
         {/* Print packet */}
         {printPacket && (
           <section className="mt-12 max-w-xs">
