@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -725,6 +725,34 @@ const COSTA_RICA_NOTE = {
     "两条铅腿床上瘫，鸟鸣长短句。",
     "俯首观，战栗森林共生体系，黑里盲的动，土里析出剪叶蚁。望远实境虚，瀑布捶，雾搅匝匝密的绿，旅人蕉之间无边泳池是帧帧减弱的肥雨。",
     "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
+  ],
+};
+
+/**
+ * Her Iceland text (April 12, 2023), posted from Iceland with the
+ * location tag Sandgerði. She directed it into the book on
+ * 2026-12-01, as a new Iceland entry in Notes from the Road: two
+ * photographs (see ICELAND_PLATES in seriesPlates.ts) standing
+ * immediately in front of the Norway plate, and this text in the
+ * archive form right after the glacier photograph — held back from
+ * the chapter's leading essay and paginated inside the plate run,
+ * like the Colombia diary and the Costa Rica note. Until this
+ * direction the text stood aside as notes only. The Chinese is her
+ * text, verbatim, exactly as posted; no source-platform label is
+ * printed, per the book's rule for her posts. The record heading
+ * follows the dated entries' house form. The English is Beignet's
+ * translation, pending her review.
+ */
+const ICELAND_NOTE = {
+  labelEn: "April 12, 2023, Iceland · Sandgerði",
+  labelZh: "2023 年 4 月 12 日，冰岛 · Sandgerði",
+  parasEn: [
+    "Iceland is a truly cold wonderland: a slow book of poems, a flame of light full of shadow, frighteningly beautiful and mad.",
+    "The purest blue in the world. I cried out and ran over to see it, and my nose stung with it. On the way to rest at the lagoon, there was road before me and road behind, mountains going past with waterfalls lifted like floating gauze, mountains to the left and mountains to the right. Just when you begin to find it ordinary, find it plain, a sight that wakes wonder comes all at once, more beautiful than grandeur. It is like living a road movie: a person can face nature and the self with a bare face. As the imagined camera keeps pulling away, all the distances, between your greatness and my smallness, between joy and sorrow, shrink quickly away.",
+  ],
+  parasZh: [
+    "冰岛是真正的冷酷仙境，一本缓慢的，充满翳影的光焰，骇丽的疯狂的诗集。",
+    "世界上最纯净的蓝，惊呼着跑过去看，鼻头一起发酸。赶路去泻湖里休闲，路的前后还是路，路过扬着飘纱般瀑布的群山，山的左右还是山；你觉得平庸了、平淡了，让人产生惊奇念头的景象就突如其来了，比壮丽更丽。写照一场公路电影般，一个人可以和自然、和自我素面相对，当假想的镜头不断拉远，你和我的伟大和渺小的快乐和忧愁的一切距离都迅速衰减。",
   ],
 };
 
@@ -2237,6 +2265,22 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             // the side it had.
             roadPairGuard = !nextIsVerso();
             if (roadPairGuard) specs.push({ kind: "blank" });
+          }
+          if (chapter.key === "road" && item.title === "Notes from the Road #11") {
+            // Her direction (2026-12-01): the new Iceland entry stands
+            // immediately in front of this plate — the two Iceland
+            // photographs (ICELAND_PLATES in seriesPlates.ts, book-only)
+            // and, right after the glacier photograph, her Iceland
+            // text in the archive form (the held-back segment marked
+            // by that plate, emitted here because the plate is
+            // interleaved, not in the catalog run). Iceland and
+            // Norway are the chapter's North Atlantic neighbours, so
+            // the entry stands beside Lofoten; the Lofoten / Beijing
+            // pair guard below then aligns the pair as usual, so the
+            // named pair keeps facing whatever parity the entry
+            // leaves behind.
+            for (const extra of ICELAND_PLATES) specs.push({ kind: "plate", chapter, item: extra, plate: 0 });
+            emitHeldBackAfter("/book/road/iceland-glacier.jpg");
           }
           if (chapter.key === "road" && item.title === "Notes from the Road #11") {
             // Her direction (2026-11-14): the Lofoten plate and the
@@ -5981,10 +6025,20 @@ function useBookModel(args: {
             diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
             diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks];
+          // Her Iceland text (April 12, 2023; see ICELAND_NOTE above)
+          // is held back the same way, right after the Iceland glacier
+          // plate (/book/road/iceland-glacier.jpg), which stands inside
+          // the plate run immediately in front of the Norway plate —
+          // the chapter's third held-back segment, in plate-run order.
+          const icelandChunks = langChunks(
+            diaryItems(ICELAND_NOTE.labelEn, ICELAND_NOTE.parasEn),
+            diaryItems(ICELAND_NOTE.labelZh, ICELAND_NOTE.parasZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks, ...icelandChunks];
           chapter.essayAfterPlates = [
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
+            { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
           ];
         } else if (chapter.key === "theater") {
           // Her Paris post (October 20, 2021) stands beside the

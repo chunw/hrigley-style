@@ -955,6 +955,51 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The Iceland entry for Notes from the Road (her direction,
+ * 2026-12-01): two photographs from her Iceland trip of April 2023 —
+ * a waterfall close-up (portrait) and a glacier lagoon (landscape) —
+ * standing as their own country group in the chapter, immediately in
+ * front of the Norway plate (Notes from the Road #11, Lofoten), so
+ * the two North Atlantic neighbours stand together and the named
+ * Lofoten / Beijing facing pair behind them is untouched. Her
+ * Iceland text of April 12, 2023 stands in the archive form right
+ * after the glacier plate (see ICELAND_NOTE in CatalogBook.tsx).
+ * Book-only, like the Hawaii plate: no catalog records, so nothing
+ * surfaces in the shop. The captions follow the chapter's rule: no
+ * work title, the place line and the medium line only; the year is
+ * the trip's own, the only date her record gives them.
+ *
+ * The glacier photograph arrived as a video frame with large
+ * pure-black bars above and below. On the book's standing precedent
+ * (the Spirit chapter's exhibition close view, below), only those
+ * pure-black bars are trimmed; the photograph itself is untouched.
+ */
+export const ICELAND_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2023 · Photography",
+    mediumZh: "摄影作品",
+    year: "2023",
+    description: "Iceland.<br />冰岛。",
+    category: "Notes from the Road",
+    image_url: "/book/road/iceland-waterfall.jpg",
+    fallback_image_url: "/book/road/iceland-waterfall.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2023 · Photography",
+    mediumZh: "摄影作品",
+    year: "2023",
+    description: "Iceland.<br />冰岛。",
+    category: "Notes from the Road",
+    image_url: "/book/road/iceland-glacier.jpg",
+    fallback_image_url: "/book/road/iceland-glacier.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the In the Spirit of the 21st
  * Century chapter (her direction, 2026-11-14: the two photographs she
  * sent that day go into the book, in the Spirit chapter's exhibition
