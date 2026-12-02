@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -61,6 +61,12 @@ interface Chapter {
    * lands on the verso facing the first essay page (shop chapter
    * only: Mundane Details of Life ahead of her introduction). */
   leadPlate?: CatalogItem;
+  /** The multi-passage form of essayAfterPlate: several held-back trailing
+   * essay segments, in plate-run order, each emitted right after its own
+   * marked plate (road chapter: the Colombia diary after the Medellín
+   * plate, the Costa Rica note after the Costa Rica plate). When set, it
+   * supersedes essayAfterPlate for the chapter. */
+  essayAfterPlates?: { imageUrl: string; trailingChunks: number }[];
   /** Illustrated long-text chapters (her direction, 2026-11-05): the essay
    * runs in English/Chinese paragraph pairs and specific plates belong at
    * specific points inside that flow. Maps a plate's image_url to the
@@ -638,6 +644,39 @@ const COLOMBIA_DIARY = {
   ],
 };
 
+/**
+ * Her Costa Rica note (April 9, 2024), posted from Costa Rica with a
+ * location tag that reads only "哥斯达黎加 · Punta…" in her screenshot
+ * — the tag is cut off there; Puntarenas is the reading adopted for the
+ * heading, pending her confirmation. She directed the full text into
+ * the book on 2026-12-01, to stand beside the Costa Rica plate in Notes
+ * from the Road (Notes from the Road #13, the capuchin monkeys of
+ * Manuel Antonio, /watercolors/58/): like the Colombia diary, the
+ * passage is held back from the chapter's leading essay and paginated
+ * inside the plate run, right after that plate. The screenshot shows
+ * the whole post, first line to last, so the text is complete as
+ * posted. The Chinese is her text, verbatim, exactly as posted — the
+ * spaces inside "无边泳 池" are her line wrap, printed closed up as in
+ * the post's own text flow; the third passage keeps its four posted
+ * lines. No source-platform label is printed, per the book's rule for
+ * her posts. The record heading follows the dated entries' house form.
+ * The English is Beignet's translation, pending her review.
+ */
+const COSTA_RICA_NOTE = {
+  labelEn: "April 9, 2024, Costa Rica · Puntarenas",
+  labelZh: "2024 年 4 月 9 日，哥斯达黎加 · 蓬塔雷纳斯",
+  parasEn: [
+    "Two leaden legs sprawled on the bed, birdsong in long and short phrases.",
+    "Head bowed, I look: the forest's trembling web of symbiosis, movement blind in the dark, leafcutter ants seeping out of the soil. Gazing far, the real scene turns unreal; a waterfall pounds; mist stirs the dense green, ring upon ring; among the traveler's palms, the boundless pool is fat rain weakening frame by frame.",
+    "Pasture is rainforest is the tropics' gaze;<br />Form is, emptiness is, pure life is<br />I try to use my exhale<br />to blow up my inhale.",
+  ],
+  parasZh: [
+    "两条铅腿床上瘫，鸟鸣长短句。",
+    "俯首观，战栗森林共生体系，黑里盲的动，土里析出剪叶蚁。望远实境虚，瀑布捶，雾搅匝匝密的绿，旅人蕉之间无边泳池是帧帧减弱的肥雨。",
+    "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
+  ],
+};
+
 /** Chapter opener spreads are uniformly black with white type
  *  (her direction, 2026-10-18); each chapter's epigraph sits in the
  *  spread's upper field (CHAPTER_EPIGRAPH below). */
@@ -969,6 +1008,17 @@ function partExhibitionChunks(part: number): ExhibitionGroupChunk[][] {
     }
   }
   flush();
+  // The part's website lines never stand alone on a page of their own:
+  // when the conservative estimates leave the __websites__ group as the
+  // only group on the last page, it joins the previous page instead
+  // (her direction, 2026-12-01: the lines fully fit the page before —
+  // the part 3 archives lines were marooned under their own head while
+  // the credits page before them still had room).
+  const lastPage = pages[pages.length - 1];
+  if (pages.length > 1 && lastPage.length === 1 && lastPage[0].key === "__websites__") {
+    pages.pop();
+    pages[pages.length - 1].push(lastPage[0]);
+  }
   return pages;
 }
 
@@ -1890,6 +1940,13 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // emitted right after their marked plate; if that plate is absent they
       // close the plate sequence instead, so no text is ever dropped.
       const holdBack = chapter.essayAfterPlate;
+      // The held-back segments, in plate-run order: the multi-passage
+      // form (essayAfterPlates) when the chapter sets it, else the
+      // single essayAfterPlate segment, else none.
+      const holdSegs: { imageUrl: string; trailingChunks: number }[] =
+        chapter.essayAfterPlates ??
+        (holdBack ? [{ imageUrl: holdBack.imageUrl, trailingChunks: holdBack.trailingChunks }] : []);
+      const heldTotal = holdSegs.reduce((n, s) => n + s.trailingChunks, 0);
       // Residuals (her direction, 2026-11-10; placement revised
       // 2026-11-11, twice): the section's review (the chapter essay)
       // no longer stands as pages of its own at all — it is set on
@@ -1900,7 +1957,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // open the plate run as a facing pair, the catalog plates
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
-      const leadCount = chapter.key === "residuals" ? 0 : holdBack ? Math.max(0, essayCount - holdBack.trailingChunks) : essayCount;
+      const leadCount = chapter.key === "residuals" ? 0 : Math.max(0, essayCount - heldTotal);
       // A lead plate (see Chapter.leadPlate) opens the chapter ahead
       // of its leading essays: emitted here, right behind the
       // chapter's opener spread, it lands on the verso and the first
@@ -1926,7 +1983,10 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // it moved to just before this chapter's opener spread, as the
       // last spread of Part 4 (her direction, 2026-11-10; see the
       // bleed push ahead of the opener in this loop).
-      let heldBackEmitted = false;
+      // Held-back emission state: the index of the next segment to emit
+      // and the essay-chunk cursor where that segment starts.
+      let heldSegIdx = 0;
+      let heldCursor = leadCount;
       // Set by the road chapter's New York / Hawaii pair guard in the
       // plate loop below: true when a blank had to step in ahead of
       // the New York plate to keep the pair facing, in which case a
@@ -1942,10 +2002,16 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // New York pair, it is NOT paired with a compensating blank
       // behind Beijing — see the guard itself for why.
       const emitHeldBack = () => {
-        if (holdBack && !heldBackEmitted) {
-          for (let i = leadCount; i < essayCount; i++) pushEssay(chapter, i);
-          heldBackEmitted = true;
-        }
+        const seg = holdSegs[heldSegIdx];
+        if (!seg) return;
+        for (let i = heldCursor; i < heldCursor + seg.trailingChunks; i++) pushEssay(chapter, i);
+        heldCursor += seg.trailingChunks;
+        heldSegIdx++;
+      };
+      // Emit the next held-back segment when the plate just emitted is
+      // its marked plate.
+      const emitHeldBackAfter = (imageUrl: string) => {
+        if (holdSegs[heldSegIdx] && holdSegs[heldSegIdx].imageUrl === imageUrl) emitHeldBack();
       };
       if (chapter.key === "shop") {
         // Objects chapter only: small works share a page, up to four to
@@ -1966,7 +2032,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             flushGroup();
             specs.push({ kind: "plate", chapter, item, plate });
           }
-          if (holdBack && item.image_url === holdBack.imageUrl) {
+          if (holdSegs[heldSegIdx] && item.image_url === holdSegs[heldSegIdx].imageUrl) {
             flushGroup();
             emitHeldBack();
           }
@@ -2219,12 +2285,12 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
               roadPairComp = comp;
             }
           }
-          if (holdBack && item.image_url === holdBack.imageUrl) emitHeldBack();
+          emitHeldBackAfter(item.image_url);
         }
       }
-      if (holdBack && !heldBackEmitted) {
-        for (let i = leadCount; i < essayCount; i++) pushEssay(chapter, i);
-      }
+      // Any segment whose marked plate never stood in the run closes
+      // the plate sequence instead, so no text is ever dropped.
+      while (heldSegIdx < holdSegs.length) emitHeldBack();
     }
     // Facsimile chapters close their own sections (see the placement
     // note at the facsimile block above): the printed book's Still
@@ -5519,6 +5585,21 @@ function useBookModel(args: {
         ...SPIRIT_EXHIBITION_PLATES.map((item) => ({ item, plate: 0 })),
       ];
     }
+    // Her direction (2026-12-01): the Anahuacalli Museum photograph
+    // from the shop Remains packet page's Provenance section joins
+    // the book, leading the Remains chapter's plates — it stands
+    // immediately after the chapter's essay, ahead of No. 1, the
+    // way the Marrakech photograph leads the Sahara plates (see
+    // REMAINS_PROVENANCE_PLATES in seriesPlates.ts). No. 1's bleed
+    // spread keeps its own verso guard, so the spread alignment
+    // behind this plate is unchanged.
+    const remainsChapter = chapters.find((ch) => ch.key === "remains");
+    if (remainsChapter) {
+      remainsChapter.items = [
+        ...REMAINS_PROVENANCE_PLATES.map((item) => ({ item, plate: 0 })),
+        ...remainsChapter.items,
+      ];
+    }
     // Plates are numbered in book order across the whole volume.
     let plateSeq = 0;
     for (const ch of chapters) ch.items = ch.items.map(({ item }) => ({ item, plate: ++plateSeq }));
@@ -5802,6 +5883,11 @@ function useBookModel(args: {
           // held back by paginate(), which emits them inside the
           // plate run right after the Medellín plate (Notes from the
           // Road #8, /watercolors/52/) that closes the Colombia pair.
+          // Her Costa Rica note (April 9, 2024; see COSTA_RICA_NOTE
+          // above) is held back the same way, right after the Costa
+          // Rica plate (Notes from the Road #13, /watercolors/58/);
+          // the two passages are the chapter's two held-back segments,
+          // in plate-run order (see Chapter.essayAfterPlates).
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
@@ -5810,8 +5896,15 @@ function useBookModel(args: {
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks];
-          chapter.essayAfterPlate = { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length };
+          const costaRicaChunks = langChunks(
+            diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
+            diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks];
+          chapter.essayAfterPlates = [
+            { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
+            { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
+          ];
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT

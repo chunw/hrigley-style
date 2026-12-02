@@ -481,6 +481,15 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/feedscanner/installation.jpg",
     ),
   ],
+  unfinished: [
+    plate(
+      "Unfinished Archive: The Life of An Automatic Visual Artist", "2023", "2023",
+      "The poster that sums up the system: The Automatic Career of a Visual Artist, a visual artist's whole professional life, from making work to writing herself into art history, automated with AIGC tools.",
+      "概括这套系统的海报：《视觉艺术家的全自动职业生涯》，一位视觉艺术家的整个职业生涯，从创作到把自己写进艺术史，被 AIGC 工具全方位自动化。",
+      "/book/unfinished/poster.jpg",
+      "未完成的档案：一位自动视觉艺术家的一生",
+    ),
+  ],
   google: [
     plate(
       "Google Searches", "2019", "2019",
@@ -590,7 +599,10 @@ export const DEATH_VALLEY_PLATES: CatalogItem[] = [1, 2, 3].map((n) => ({
  * SAHARA_NOTE in CatalogBook.tsx); this is its photograph. The
  * photograph is untitled, so the caption follows the chapter's own
  * plate: the medium line with the year, and the place line in the
- * description, as the Sahara plate prints "Sahara, 2021."
+ * description, as the Sahara plate prints "Sahara, 2021." The place
+ * line names country and city in both languages (her direction,
+ * 2026-12-01: the caption must print the place); the year stands in
+ * the meta line alone and is not repeated in the place line.
  */
 export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
   {
@@ -599,7 +611,7 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
     metaLine: "2022 · Photography",
     mediumZh: "摄影作品",
     year: "2022",
-    description: "Marrakech, 2022.",
+    description: "Marrakech, Morocco.<br />摩洛哥马拉喀什。",
     category: "Inner Wilderness",
     image_url: "/book/sahara/marrakech-madrasa.jpg",
     fallback_image_url: "/book/sahara/marrakech-madrasa.jpg",
@@ -641,6 +653,26 @@ export const EL_OTRO_EXTRA_PLATES: CatalogItem[] = [
     image_url: "/book/elotro/red-ropes.jpg",
     fallback_image_url: "/book/elotro/red-ropes.jpg",
   },
+];
+
+/**
+ * The Anahuacalli Museum photograph that stands with the Remains
+ * essay (her direction, 2026-12-01): the pottery figurines at Diego
+ * Rivera's museum, the series' source. It leads the chapter's
+ * plates, ahead of No. 1, the way the Marrakech photograph leads
+ * the Sahara plates. The picture already stands on the shop's
+ * Remains packet page, in its Provenance section, and keeps that
+ * page's caption verbatim in both languages. It is not a work, so
+ * it carries no title, year or medium line — the caption prints
+ * the museum line only.
+ */
+export const REMAINS_PROVENANCE_PLATES: CatalogItem[] = [
+  plate(
+    "", "", "",
+    "Pottery figurines, exhibits from the Anahuacalli Museum.",
+    "陶俑，Anahuacalli 博物馆展品。",
+    "/products/remains-packet-figurines.jpg",
+  ),
 ];
 
 /**
