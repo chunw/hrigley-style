@@ -49,7 +49,7 @@ const WatercolorSeriesCatalog = () => {
           </p>
           {series.description && (
             <p
-              className="description-html text-sm text-muted-foreground mt-3 max-w-prose"
+              className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose"
               dangerouslySetInnerHTML={{ __html: lang === "zh" ? (series.descriptionZh ?? series.description) : series.description }}
             />
           )}

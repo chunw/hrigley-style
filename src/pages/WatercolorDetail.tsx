@@ -283,7 +283,7 @@ const WatercolorDetail = () => {
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
                 .split("\n\n")
                 .map((para, i) => (
-                  <p key={i} className="text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
+                  <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
                     {para}
                   </p>
                 ))}

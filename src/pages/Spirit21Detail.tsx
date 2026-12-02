@@ -251,7 +251,7 @@ const Spirit21Detail = () => {
               {lang === "zh" ? "作品背景" : "Conceptual Background"}
             </h2>
             {(lang === "zh" ? essay.leadZh : essay.leadEn) && (
-              <p className="mt-4 text-sm italic text-muted-foreground">
+              <p className="mt-4 text-base italic leading-relaxed text-muted-foreground">
                 {lang === "zh" ? essay.leadZh : essay.leadEn}
               </p>
             )}
@@ -272,7 +272,7 @@ const Spirit21Detail = () => {
             <div className="mt-6 space-y-4">
               {(lang === "zh" ? essay.parasZh : essay.paras).map((para, i) =>
                 typeof para === "string" ? (
-                  <p key={i} className="text-sm leading-relaxed text-muted-foreground">
+                  <p key={i} className="text-base leading-relaxed text-muted-foreground">
                     {para}
                   </p>
                 ) : (
