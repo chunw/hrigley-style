@@ -760,9 +760,9 @@ const PARIS_THEATER_NOTE = {
  * essay and paginated inside the plate run, right after the
  * Theater #1 plate (see Chapter.essayAfterPlates, set where the
  * theater essay chunks are built). The Chinese is her text,
- * verbatim, exactly as posted — one long paragraph and its two
- * footnotes, the Spanish words (cafés y bars notable, corpus
- * poeticum) and the halfwidth parentheses of the second footnote
+ * verbatim, exactly as posted — one long paragraph and its
+ * footnote, the Spanish words (cafés y bars notable, corpus
+ * poeticum) and the halfwidth parentheses of the footnote
  * kept as posted; no source-platform label is printed, per the
  * book's rule for her posts. The record heading follows the dated
  * entries' house form. The English is Beignet's translation,
@@ -772,14 +772,12 @@ const BUENOS_AIRES_THEATER_NOTE = {
   labelEn: "August 20, 2023, Argentina · Buenos Aires",
   labelZh: "2023 年 8 月 20 日，阿根廷 · 布宜诺斯艾利斯",
   parasEn: [
-    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1][2]",
-    "[1] No other city is like Buenos Aires, with more than 70 cafés y bars notable listed by the government as cultural heritage.",
-    "[2] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
+    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1]",
+    "[1] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
   ],
   parasZh: [
-    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1][2]",
-    "[1] 再没有哪个城市像布宜诺斯艾利斯这样，有超过 70 间被政府列为文化遗产的 cafés y bars notable。",
-    "[2] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
+    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1]",
+    "[1] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
   ],
 };
 
