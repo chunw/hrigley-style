@@ -17,6 +17,7 @@ import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritB
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
 import { watercolors } from "@/lib/watercolors";
+import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
 
 // ── Book geometry ─────────────────────────────────────────────────────────────
 // US Letter trim so the PDF prints 1:1 on a home/office printer, and matches the standard
@@ -107,6 +108,7 @@ type PageSpec =
   | { kind: "closing"; half: "left" | "right" }
   | { kind: "reverse-index"; chunk: number }
   | { kind: "canva"; page: number }
+  | { kind: "timeline"; half: "left" | "right" | "single" }
   | { kind: "blank" };
 
 export interface InteriorPage {
@@ -1933,19 +1935,19 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   // same recto as before and no later folio moves.
   const tocPages = 2;
   for (let i = 0; i < tocPages; i++) specs.push({ kind: "contents", chunk: i });
-  specs.push({ kind: "blank" });
-  // Preface spread guard (her direction, 2026-12-02): with the
-  // English preface merged onto one page, one guard blank steps in
-  // ahead of it in the bilingual and English views, so the English
-  // page opens its spread on a verso (folio 8), the Chinese page
-  // faces it on the recto (folio 9), About the Artist still starts
-  // at folio 10, and the contents follows automatically (Preface
-  // 08). The page the merge freed is the page this blank spends:
-  // the preface spread occupies the same three folios (7–9) that
-  // the two English chunks and the Chinese chunk held before, so
-  // About the Artist and every later page keep their folios and
-  // the totals are unchanged. The Chinese view
-  // takes no blank: its pagination is untouched.
+  // Works Timeline (her direction, 2026-12-02): a full-bleed
+  // timeline of the 18 series, drawn in the contents map's visual
+  // language, stands where the guard blanks stood behind the
+  // contents. It began as a spread over folios 6–7 in the bilingual
+  // and English views; after seeing the Chinese view's single-page
+  // form she asked for that form in every view (2026-12-02), so the
+  // timeline now takes folio 6 alone and folio 7 goes back to a
+  // guard blank in the bilingual and English views — the preface
+  // spread (8–9), About the Artist (10) and every later folio keep
+  // their numbers and the totals are unchanged (343 / 299 / 279).
+  // The Chinese view always had the single page (its preface
+  // opens at 7).
+  specs.push({ kind: "timeline", half: "single" });
   if (lang !== "zh") specs.push({ kind: "blank" });
   for (let i = 0; i < prefaceChunkCount; i++) if (chunkVisible(prefaceChunkLangs[i])) specs.push({ kind: "preface", chunk: i });
   // About the Artist stands at the front of the book, right after the preface
@@ -3337,6 +3339,8 @@ function pageKeyOf(spec: PageSpec): string | null {
       return `reverse-index:${spec.chunk}`;
     case "canva":
       return `canva:${spec.page}`;
+    case "timeline":
+      return `timeline:${spec.half}`;
     default:
       return spec.kind;
   }
@@ -3974,6 +3978,110 @@ export function SpineFace({ ctx, width }: { ctx: BookContext; width: number }) {
 }
 
 // ── Interior pages ────────────────────────────────────────────────────────────
+// ── Works Timeline (front matter, folio 6) ───────────────────────────
+// A full-bleed map of the 18 series over 2017–2026 (data:
+// lib/bookTimeline.ts), drawn in the contents map's visual language —
+// the five parts as clusters, each series a dotted route between
+// station dots on a shared year grid, rust numerals, the dotted
+// route running on from each part head. It began as a spread over
+// folios 6–7 in the bilingual and English views; she preferred the
+// Chinese view's compact single page (2026-12-02), so every view now
+// carries the one-page form on folio 6 — the bilingual page sets
+// each series name on one line, English and Chinese together, and
+// folio 7 behind it is a guard blank again. Like the contents rows,
+// a series name opens its chapter.
+function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"; lang: CapLang; pages: InteriorPage[] }) {
+  const first = TIMELINE_YEARS.first;
+  const span = TIMELINE_YEARS.last - first + 1;
+  const years = Array.from({ length: span }, (_, i) => first + i);
+  const startOf = (key: string) => pages.find((p) => "chapter" in p.spec && p.spec.chapter.key === key)?.number;
+  const go = (key: string) => {
+    const n = startOf(key);
+    if (n) document.getElementById(`bk-page-${n}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const partNums = half === "left" ? [1, 2] : half === "right" ? [3, 4, 5] : [1, 2, 3, 4, 5];
+  // The single-page bilingual form sets each series name on one
+  // line — English and Chinese together, the book's bilingual
+  // caption convention — where the spread stacked them.
+  const oneLine = half === "single" && lang === "both";
+  const rangeText = (s: TimelineSeries) =>
+    s.start === s.end ? `${s.start}` : `${s.start} – ${s.end}${s.ongoing ? (lang === "zh" ? " · 进行中" : " · ongoing") : ""}`;
+  const row = (s: TimelineSeries) => (
+    <div className="bk-tl-row" key={s.en}>
+      <button type="button" className="bk-tl-name" onClick={() => go(s.chapterKey)}>
+        {oneLine ? (
+          <span className="bk-tl-name-line">
+            <span className="bk-tl-en-inline">{s.en}</span>
+            {s.zh && s.zh !== s.en && <span className="bk-tl-zh-inline">{s.zh}</span>}
+          </span>
+        ) : (
+          <>
+            {lang !== "zh" && <span className="bk-tl-en">{s.en}</span>}
+            {lang === "zh" ? (
+              <span className="bk-tl-zh bk-tl-zh-main">{s.zh ?? s.en}</span>
+            ) : (
+              lang === "both" && s.zh && <span className="bk-tl-zh">{s.zh}</span>
+            )}
+          </>
+        )}
+        <span className="bk-tl-years">{rangeText(s)}</span>
+      </button>
+      <div className="bk-tl-plot">
+        <div
+          className="bk-tl-bar"
+          style={{ left: `${((s.start - first) / span) * 100}%`, width: `${((s.end - s.start + 1) / span) * 100}%` }}
+        >
+          <span className="bk-tl-dot bk-tl-dot-a" />
+          {!s.ongoing && <span className="bk-tl-dot bk-tl-dot-b" />}
+        </div>
+      </div>
+    </div>
+  );
+  return (
+    <div className={`bk-tl-panel bk-tl-${half} bk-tl-lang-${lang}`}>
+      {half === "right" ? (
+        <div className="bk-tl-kicker bk-tl-kicker-blank" aria-hidden="true">&nbsp;</div>
+      ) : (
+        <div className="bk-tl-kicker">
+          {lang === "en" ? "Works Timeline" : lang === "zh" ? "作品时间线" : "Works Timeline · 作品时间线"}
+        </div>
+      )}
+      <div className="bk-tl-axis" aria-hidden="true">
+        <div className="bk-tl-axis-spacer" />
+        <div className="bk-tl-axis-years">
+          {years.map((y) => (
+            <span key={y}>{y}</span>
+          ))}
+        </div>
+      </div>
+      <div className="bk-tl-field">
+        <div className="bk-tl-grid" aria-hidden="true">
+          {years.map((y, i) => (
+            <span className="bk-tl-line" key={y} style={{ left: `${(i / span) * 100}%` }} />
+          ))}
+          <span className="bk-tl-line" style={{ left: "100%" }} />
+        </div>
+        {partNums.map((pn) => {
+          const part = TIMELINE_PARTS[pn - 1];
+          return (
+            <div className="bk-tl-cluster" key={pn}>
+              <div className="bk-tl-head">
+                <span className="bk-tl-num">{pn}</span>
+                <span className="bk-tl-ptitles">
+                  {lang !== "zh" && <span className="bk-tl-pen">{part.en}</span>}
+                  {lang !== "en" && <span className="bk-tl-pzh">{part.zh}</span>}
+                </span>
+                <span className="bk-tl-route" aria-hidden="true" />
+              </div>
+              {TIMELINE_SERIES.filter((s) => s.part === pn).map(row)}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx: BookContext; pages: InteriorPage[] }) {
   const { spec, number } = page;
   const { t, chapters, years } = ctx;
@@ -5673,6 +5781,15 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
         </Page>
       );
     }
+
+    case "timeline":
+      // Front matter: like the title, colophon and contents pages,
+      // the timeline prints no folio.
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={`bk-timeline-page${bgImgCls}`}>{bgImgLayer}
+          <TimelineView half={spec.half} lang={ctx.capLang} pages={pages} />
+        </Page>
+      );
 
     case "blank":
       return <Page id={pageId} side={side} bg={bg} ctl={ctlAll} />;

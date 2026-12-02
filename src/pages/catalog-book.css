@@ -3155,6 +3155,154 @@
 .bk-tocmap-p5 { margin-left: 1.5in; }
 .bk-tocmap-tail { margin-left: 0.3in; margin-top: auto; }
 
+/* ── Works Timeline (front matter, folio 6) ──────────────────────────
+   A full-bleed panel (the statement pages' construction: absolute,
+   inset 0, square corners) carrying the contents map's language onto
+   a year grid: part clusters with rust numerals, each series a
+   dotted route between station dots, rust years. It began as a
+   spread over folios 6–7 (the .bk-tl-left/.bk-tl-right forms, kept
+   below); she preferred the Chinese view's compact single page, so
+   every view now uses the single-page form on folio 6, the
+   bilingual page setting each series name on one line. */
+.bk-tl-panel {
+  --tl-name-w: 2.1in;
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--bleed) + .58in) calc(var(--bleed) + .6in) calc(var(--bleed) + .7in);
+}
+.bk-tl-left { padding-right: calc(var(--bleed) + .34in); }
+.bk-tl-right { padding-left: calc(var(--bleed) + .34in); }
+.bk-tl-single {
+  --tl-name-w: 1.95in;
+  padding: calc(var(--bleed) + .5in) calc(var(--bleed) + .55in) calc(var(--bleed) + .55in);
+}
+.bk-tl-kicker {
+  font-size: 8.5pt;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .18in;
+}
+.bk-tl-kicker-blank { visibility: hidden; }
+.bk-tl-axis { display: flex; margin-bottom: .12in; }
+.bk-tl-axis-spacer { width: var(--tl-name-w); flex: none; }
+.bk-tl-axis-years { flex: 1; display: flex; }
+.bk-tl-axis-years span {
+  flex: 1;
+  text-align: center;
+  font-size: 8.5pt;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.bk-tl-field { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.bk-tl-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tl-name-w);
+  right: 0;
+}
+.bk-tl-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -.5px;
+  background-image: linear-gradient(to bottom, #b49b6a 55%, transparent 45%);
+  background-size: 1px 7px;
+  background-repeat: repeat-y;
+  opacity: .45;
+}
+.bk-tl-cluster { position: relative; }
+.bk-tl-cluster + .bk-tl-cluster { margin-top: .1in; }
+.bk-tl-head { display: flex; align-items: center; gap: .16in; margin-bottom: .05in; }
+.bk-tl-num { font-size: 30pt; line-height: 1; color: #8A3C00; }
+.bk-tl-ptitles { display: block; }
+.bk-tl-pen { display: block; font-size: 13pt; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; }
+.bk-tl-pzh { display: block; font-size: 12.5pt; line-height: 1.25; }
+.bk-tl-route {
+  flex: 1;
+  height: 1px;
+  background-image: linear-gradient(to right, #b49b6a 55%, transparent 45%);
+  background-size: 7px 1px;
+  background-repeat: repeat-x;
+  opacity: .7;
+}
+.bk-tl-row { display: flex; min-height: .56in; }
+.bk-tl-name {
+  width: var(--tl-name-w);
+  flex: none;
+  padding: 0 .18in 0 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+.bk-tl-en { display: block; font-size: 10.5pt; line-height: 1.18; }
+.bk-tl-zh { display: block; font-size: 9.5pt; line-height: 1.25; color: var(--muted); }
+.bk-tl-zh-main { font-size: 10.5pt; color: var(--text); }
+.bk-tl-years { display: block; font-size: 8.5pt; letter-spacing: .06em; color: #8A3C00; margin-top: 1px; }
+.bk-tl-plot { flex: 1; position: relative; }
+.bk-tl-bar {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background-image: linear-gradient(to right, #8A3C00 62%, transparent 38%);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+}
+.bk-tl-dot {
+  position: absolute;
+  top: 50%;
+  width: .075in;
+  height: .075in;
+  margin-top: -.0375in;
+  border-radius: 50%;
+  background: #8A3C00;
+}
+.bk-tl-dot-a { left: -.0375in; }
+.bk-tl-dot-b { right: -.0375in; }
+.bk-tl-single .bk-tl-kicker { margin-bottom: .12in; }
+.bk-tl-single .bk-tl-axis { margin-bottom: .08in; }
+.bk-tl-single .bk-tl-cluster + .bk-tl-cluster { margin-top: .04in; }
+.bk-tl-single .bk-tl-head { margin-bottom: .02in; }
+.bk-tl-single .bk-tl-num { font-size: 20pt; }
+.bk-tl-single .bk-tl-pen { font-size: 11pt; }
+.bk-tl-single .bk-tl-pzh { font-size: 11pt; }
+.bk-tl-single .bk-tl-row { min-height: .335in; }
+/* The single-page bilingual form: part titles and series names set
+   on one line, English and Chinese together (the book's bilingual
+   caption convention), in a wider name measure so the longest
+   bilingual names wrap less; the whole drawing is tightened a
+   step — names 9pt EN / 8.5pt ZH, years 7.5pt — so all five parts
+   stand on the one page. */
+.bk-tl-single.bk-tl-lang-both { --tl-name-w: 2.3in; padding-bottom: calc(var(--bleed) + .42in); }
+.bk-tl-single.bk-tl-lang-both .bk-tl-ptitles { display: flex; align-items: baseline; gap: .14in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-pen { display: inline; font-size: 10.5pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-pzh { display: inline; font-size: 10.5pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-kicker { margin-bottom: .08in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-axis { margin-bottom: .05in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-cluster + .bk-tl-cluster { margin-top: .01in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-head { margin-bottom: .01in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-num { font-size: 18pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-row { min-height: .29in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-years { font-size: 7.5pt; line-height: 1.1; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-name { gap: 0; }
+.bk-tl-name-line { display: block; }
+.bk-tl-en-inline { font-size: 9pt; line-height: 1.15; }
+.bk-tl-zh-inline { font-size: 8.5pt; line-height: 1.18; color: var(--muted); margin-left: .55em; }
+
 /* ── Dated passages (design E, 2026-11-06) ─────────────────────────
    Her own writings that carry a date are set in a narrower measure:
    the paragraph's text is wrapped in a block span padded on both
