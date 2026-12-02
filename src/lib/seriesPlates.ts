@@ -955,6 +955,93 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The five photographs from her January 2024 Yucatán post (her
+ * direction, 2026-12-01: the post's text and these photographs go
+ * into the book's Notes from the Road chapter, in its Mexico run —
+ * see MEXICO_NOTE in CatalogBook.tsx). They stand immediately
+ * behind the chapter's last Mexico painting (Notes from the Road
+ * #14, Mexico City), and her note follows the last of them.
+ *
+ * The first is the Cenote Dos Ojos photograph: the split-level
+ * shot, half above and half below the cave water. She sent it as
+ * the upper half of a two-panel composite whose lower half is her
+ * watercolor of the giant head; she directed that only the upper
+ * photograph stands here ("只要上面那张"), so the file is that
+ * upper panel alone, cropped clean at the composite's black
+ * divider, the watercolor not included.
+ *
+ * The other four are the Tulum photographs she sent as one tall
+ * collage (the ruins' stone house among palms; a traveller's-palm
+ * leaf; the beach with its boats, driftwood in the foreground;
+ * the ruins' stone columns). She directed the collage into the
+ * book as its four photographs, in the collage's own order, so
+ * the file set is the collage divided at its white gaps, the
+ * white margins and rounded corners trimmed away.
+ *
+ * The photographs are untitled, like the chapter's other
+ * book-only plate (Hawaii): the captions print the medium line
+ * and the place line only, the year in the meta line, per the
+ * chapter's caption rule.
+ */
+export const ROAD_MEXICO_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Cenote Dos Ojos, Mexico.<br />玛雅洞穴，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
+    fallback_image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-1.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-1.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-2.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-2.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-3.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-3.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-4.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-4.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the In the Spirit of the 21st
  * Century chapter (her direction, 2026-11-14: the two photographs she
  * sent that day go into the book, in the Spirit chapter's exhibition

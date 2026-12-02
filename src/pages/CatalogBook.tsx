@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -727,6 +727,55 @@ const COSTA_RICA_NOTE = {
     "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
   ],
 };
+
+/**
+ * Her Yucatán post (January 2024). The post carries no date line
+ * in her screenshots — the earliest comment under it is dated
+ * January 26, 2024 and speaks of Tulum — so the record heading
+ * gives the month only; the exact posting day is pending her
+ * confirmation. She directed the full text and its photographs
+ * into the book on 2026-12-01, to stand in the Notes from the
+ * Road chapter's Mexico run: like the Colombia diary, the passage
+ * is held back from the chapter's leading essay and paginated
+ * inside the plate run, right after the last of the five
+ * photographs she sent with the post (see ROAD_MEXICO_PLATES in
+ * seriesPlates.ts), which themselves stand behind the chapter's
+ * last Mexico painting. The text's ground is Yucatán — Chichén
+ * Itzá, the cenotes, Tulum — while the chapter's Mexico paintings
+ * are from San Cristóbal, Oaxaca and Mexico City: the pairing is
+ * by country, at her direction, not by locality.
+ * The Chinese is her text, verbatim, exactly as posted, stitched
+ * from her three screenshots: two carry the text, overlapping at
+ * the limestone passage (the repeated stretch is printed once),
+ * and the third carries the comments only. The post's column
+ * label is not printed, per the book's rule for her posts; the
+ * text opens at the temptation of distant travel. Her figure
+ * list stands as the passage's last block, numbered as posted —
+ * its numbers run [1] to [9] with no [8], as in the post — and
+ * the in-text reference to figure [4] points at the post's own
+ * figures, as it did there. The record heading follows the dated
+ * entries' house form. The English is Beignet's translation,
+ * pending her review.
+ */
+const MEXICO_NOTE = {
+  labelEn: "January 2024, Mexico · Tulum",
+  labelZh: "2024 年 1 月，墨西哥 · 图卢姆",
+  parasEn: [
+    "The temptation of distant travel sometimes rests on no more than a few words set side by side: a Maya civilization, once thronged with people and dazzling, vanished into the jungle.",
+    "At the ruins of Chichén Itzá the city walls stand out clear and the pyramid looms in sight, stripped of jungle and of bloodstains; only one dense, massive edifice remains, and the visitor who does not know of the sacrificial blood once shed upon it feels only stillness and distance as he looks across. Crawling and diving in a cave, I came on the strangest sight I have ever seen. The Maya cave is a grand gesture unlike any other: dip your head a little below an ordinary surface of water and you find, all at once, a reef palace whose bottom cannot be seen, stalagmites and stone pillars standing in solemn array, stalactites great and small closing in on every side, a vast opening toward the centre of the earth keeping watch within and without. The cave's water is thin, moist and translucent, rising and falling; daylight comes down faintly from the high cave mouth; grand as the Pantheon in Rome, the palace takes a long time to give up the shapes of its dim, splendid structures and wall ornaments. It is a secret place to come to once in a lifetime.",
+    "All of this stands today; the “jungle no man could penetrate” has become a well-kept garden, and the romantic mystery of the great explorations cannot be brought back. To see feeling within the ruins' indifference takes Stephens and Catherwood's Incidents of Travel in Central America, Chiapas and Yucatan, completing the clues scattered through the rank jungle and the poor soil. Limestone seems to be one pillar of Maya material civilization: with it, corn dough and complex buildings can be made at once; mixed with tree sap it yields an extremely durable pale-cream plaster, used to lay a smooth surface over the stone temples or to sculpt the images of gods that adorn their fronts. Plainly the Maya had ties with Teotihuacán, the strongest power in Central America; the frenzied worship of the warrior that came from there, its military symbols and gods, were taken up here in a mingled succession, and all art and building seemed to serve to make royal rule legitimate. The king sang and danced on the high platform, the world was born again, disasters began to overlap, authority vanished, and by the end of the 9th century only usurpers were left, keeping themselves barely alive among the gaunt ruins of the cities. The Maya left history enough behind them, carved in stone, for the rise and fall of their city-states to be traced from it.",
+    "The moment that shook my heart I leave to a turn taken while snorkelling under the cave's water: a giant (the proportions matter! see the sketch in figure [4], below) skull / human head lay suddenly across my sight. It was, clearly, only my imagining of a great reef, yet when an image so concrete starts up among abstract shapes of rock, one is easily seized by that imagining. The giant head lay on its side against a dark stretch of water, its stern look unusually clear in the light spilled inside the cave; face to face with it, my heart chilled in an instant. To sink into groundwater above one's head is already enclosure, a stripping of the senses, endless mystery, immersion; in that moment it felt more perilous still. On the way back I had to pass it again, and to master my fear I could only hold my body still before it and face it directly, feeling the tremor that comes from the depths of the soul.",
+    "[1] A hand-drawn impression of the Yucatán Peninsula<br />[2][7] The ruins of Tulum<br />[3][4] The Maya cave, cenote dos ojos<br />[5] An illustration from the Central America Chronicle, 1839<br />[6] The ruins of Chichén Itzá<br />[9] A few sketches made on travels in Italy, Spain, Mexico and elsewhere, up to now",
+  ],
+  parasZh: [
+    "远游的诱惑，有时仅凭摆在一起的几个字眼：一度人烟辏集、光彩夺目的玛雅文明消失于丛林中。",
+    "奇琴伊察遗迹区城郭历然，金字塔巍然在望，剥离了丛林和血迹，只剩一间致密的豪厦，游客若不知其上祭祀的血腥，观望过去只觉宁静致远。在洞穴中匍匐潜水时遭遇了我所见过最陌生的景象。玛雅洞穴迥然独异的大手笔，是稍稍将头探入平凡水面之下就会赫然发现一座深不见底的礁石宫殿，石笋石柱森然标举，大小钟乳石俨然包围，通向地心的豁然大洞环伺内外，洞穴之水薄润透亮，上下浮动，天光从高高的洞口，透下微明，宏大有如罗马万神殿，很久才看清礁石宫殿暗沉沉辉煌的种种结构与壁饰，是“一生要来一次”的秘境。",
+    "一切是在今天；“人不可能穿透的密林”已变身良好维护的花园，无法还原那些伟大探险的浪漫神秘。若要从遗迹的无情之中看出有情，要靠斯蒂芬斯和卡瑟伍德的《中美洲、恰帕斯和尤卡坦旅行纪事》把莽莽丛林与贫土之中那些散落的线索补充完整。石灰石似乎是玛雅物质文明的一根支柱：用它可同时制取玉米面团与复杂建筑；与树液混合则能得到一种极为耐久的浅奶油色灰泥，用来在石头神庙上粉出平滑表面，或雕塑装饰门面的神祇形象。显然，玛雅与中美洲最强大的Teotihuacán建立了联系，这里含混相沿了来自那里对武士的狂热崇拜、与军事有关的符号和神祇，一切艺术建筑似是为赋予王室治国合法性。国王在高台歌舞，世界重生了，灾难开始重叠，权威消失了，9世纪末，只剩下窃踞者在形销骨立的城市遗迹中勉强维生。玛雅人留下了足够多的历史，刻在石头上，城邦的兴衰可据此考究。",
+    "下面我要将心神动摇的一刻，留给在洞穴水下浮潜时的一个转身——一个巨型（事关比例！如图[4](下）示意）骷髅/人头猛然横亘眼前。它分明只是我对一座巨礁的想象，但在一片抽象形状的岩石之间奋然出现如此具体的形象，便容易被这想象力攫住。只见这尊巨型人头横卧，背靠一片幽暗水域，其神态严厉之状在洞穴内部的光洒之下异常清晰，当下照面，一瞬间不由心惊。潜入没顶的地下水本就是幽闭、卸除感官、无穷神秘、沉浸体验，此刻更觉险奇。折返路上不得不经过它，为了克服内心的恐惧，只能将身体停在它前方直面，感受那来自灵魂深处的战栗。",
+    "[1] 尤卡坦半岛印象手绘<br />[2][7] 图卢姆遗址<br />[3][4] 玛雅洞穴 cenote dos ojos<br />[5]《中美洲纪事》插图，1839年<br />[6] 奇琴伊察遗址<br />[9] 迄今在意大利、西班牙、墨西哥等地旅行时的一些随手绘",
+  ],
+};
+
 
 /**
  * Her Paris post (October 20, 2021), the archive text for the Paris
@@ -5454,6 +5503,21 @@ function useBookModel(args: {
         const [three] = roadChapter.items.splice(threeIdx, 1);
         roadChapter.items.splice(1, 0, three);
       }
+      // Her direction (2026-12-01): the five photographs from her
+      // January 2024 Yucatán post (ROAD_MEXICO_PLATES in
+      // seriesPlates.ts — the Cenote Dos Ojos photograph, then the
+      // four Tulum photographs in the order of the collage she sent)
+      // stand in the chapter's Mexico run, immediately behind its
+      // last painting (Notes from the Road #14, Mexico City), and
+      // her Yucatán note stands behind the last of them (see
+      // Chapter.essayAfterPlates, set where the road essay chunks
+      // are built). The post's ground is Yucatán, the paintings'
+      // Mexico is San Cristóbal, Oaxaca and Mexico City — the
+      // pairing is by country, at her direction.
+      const mxIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #14");
+      if (mxIdx >= 0) {
+        roadChapter.items.splice(mxIdx + 1, 0, ...ROAD_MEXICO_PLATES.map((item) => ({ item, plate: 0 })));
+      }
       // Her direction (2026-11-11): the castle-and-cake watercolor
       // (a castle keep and grey tiled roofs under a blue sky, a pink
       // strawberry drink and a pink layered cake in the foreground)
@@ -5969,10 +6033,19 @@ function useBookModel(args: {
           // Rica plate (Notes from the Road #13, /watercolors/58/);
           // the two passages are the chapter's two held-back segments,
           // in plate-run order (see Chapter.essayAfterPlates).
+          // Her Yucatán post (January 2024; see MEXICO_NOTE above)
+          // is the third held-back passage and the first in plate-run
+          // order: it stands right after the last of the post's five
+          // photographs (ROAD_MEXICO_PLATES), which the chapter
+          // assembly sets behind the Mexico paintings.
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
           ];
+          const mexicoChunks = langChunks(
+            diaryItems(MEXICO_NOTE.labelEn, MEXICO_NOTE.parasEn),
+            diaryItems(MEXICO_NOTE.labelZh, MEXICO_NOTE.parasZh),
+          );
           const diaryChunks = langChunks(
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
@@ -5981,8 +6054,9 @@ function useBookModel(args: {
             diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
             diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks];
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...costaRicaChunks];
           chapter.essayAfterPlates = [
+            { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
           ];
