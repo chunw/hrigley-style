@@ -64,7 +64,8 @@ interface Chapter {
   /** The multi-passage form of essayAfterPlate: several held-back trailing
    * essay segments, in plate-run order, each emitted right after its own
    * marked plate (road chapter: the Colombia diary after the Medellín
-   * plate, the Costa Rica note after the Costa Rica plate). When set, it
+   * plate, the Thailand note after the last Thailand plate, the Costa
+   * Rica note after the Costa Rica plate). When set, it
    * supersedes essayAfterPlate for the chapter. */
   essayAfterPlates?: { imageUrl: string; trailingChunks: number }[];
   /** Illustrated long-text chapters (her direction, 2026-11-05): the essay
@@ -715,6 +716,50 @@ const COLOMBIA_DIARY = {
     "这是麦德林转型史中最冷酷、也最具戏剧张力的一个侧面，资料里全是令人窒息的细节。仅仅三十年前，麦德林的巷战中，毒枭雇佣大批来自贫民窟的青少年，两人一组骑摩托车，后座的枪手使用冲锋枪对目标进行扫射，然后迅速消失在错综复杂的山城小巷中。这种暗杀随时随地发生，红绿灯前、餐馆门口、甚至学校门口，不可预见性造成的社会恐慌远超常规战争。如今令人赞叹的创新特区(Perpetuo Socorro)，几十年前的汽修厂区，由于夜晚无人居住，且拥有现成的工具和密闭的隔音空间，有时会沦为黑帮处理麻烦的地狱。",
     "三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。",
     "不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。",
+  ],
+};
+
+/**
+ * Her Thailand note (November 16, 2024), a post on Bangkok's temples
+ * and Thai food, carrying the location tag Thailand · Sathon (Sathon
+ * is a district of Bangkok, and the text is all Bangkok, so the
+ * record heading follows the dated entries' house form with the
+ * city: Thailand · Bangkok). She directed the full text into the
+ * book on 2026-12-01, into the road chapter's Thailand run: held
+ * back from the chapter's leading essay like the Colombia diary
+ * (see Chapter.essayAfterPlates) and paginated inside the plate run
+ * right after the last Thailand plate — Notes from the Road #7, the
+ * Chiang Mai night market (/watercolors/51/) — so the Thailand
+ * paintings stand together first. (The chapter's Thailand full-bleed
+ * spread stands at the head of the chapter, ahead of the plate run;
+ * the note belongs with the single plates, on the Colombia pattern.)
+ * The Chinese is her text, verbatim, exactly as posted, stitched
+ * from her two screenshots of the post: the body screenshot carries
+ * the whole text from its first line, and the tail screenshot
+ * repeats the closing food paragraph above the photo grid and the
+ * date line — the repeated paragraph is printed once. The short
+ * verse passage keeps its line breaks, and the divider line stands
+ * as posted. No source-platform label is printed, per the book's
+ * rule for her posts. The English is Beignet's translation, pending
+ * her review; the divider line is reproduced as it stands in her
+ * text, as a divider, not as sentence punctuation.
+ */
+const THAILAND_NOTE = {
+  labelEn: "November 16, 2024, Thailand · Bangkok",
+  labelZh: "2024 年 11 月 16 日，泰国 · 曼谷",
+  parasEn: [
+    "The flying eaves are peaks racing the moon, forever setting off, striking at the void. Wandering from tower to temple, I study the sculptures spread over the skins of the buildings. The yakshas look solemn; the monkey gods hold all seven emotions and six desires. My feelings about religion keep turning back on themselves, yet the murmured chanting from a roadside Hindu temple still takes hold of me: the immersion that multimedia art works so hard to seek turns out to be no more than this, four syllables, forever and ever. The temples of Bangkok are like fruit trees in lush growth; the more you pick, the more there are. Their forms and colours are all clear and keen, and they carry the air of having risen above the dust of the world.",
+    "Walking through the heated air of the Bangkok streets, I find a thick nostalgia and an unfamiliar prosperity fitting together as one. I hear the city holds a reclining Buddha tens of metres long, and giant Buddhas of astonishing bulk between the buildings. I long to see them, yet I am in no hurry to seek them out. Before I pay my respects one by one, I let the feeling of this city of pagodas and drifting smoke, strange and dreamlike at once, steep in my chest. Perhaps this is a place for awakening to the truth of suffering. Perhaps it is only a place that, when a person needs rest, takes him in without reserve, and lets him receive the gift of forgetting amid the smoke and fire of daily life, watched over by kind brows and gentle eyes.",
+    "Some things will still happen,<br />only, in what place, what thing,<br />at what time, what person,<br />in how many forms, with what intent.<br />If he could choose,<br />perhaps he would not become his own enemy.",
+    "——",
+    "Thai dishes look pure and innocent, but take care. Shreds of green papaya bury a few plump pieces of drunken crab. One chopstickful, and the heat arrives fast: mouth and tongue swell, and the whole body runs clear. A street stall sells tender sticky rice with skewers sweet from their meat juices; breakfast is settled for a few dozen cents. Egg fried rice with fish sauce folds softly over big prawns, especially good. Braised rice noodles, the broth fresh and the strands silky, are a fine taste of their moment.",
+  ],
+  parasZh: [
+    "飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。我对宗教的情感反反复复，但路边印度教寺庙中诵咒呢喃之声仍将我宰制 —— 原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颖悟，表彰出尘之象。",
+    "在曼谷街头热力的气氛里走着，浓浓的怀旧情绪与陌生的兴旺气象浑然相契。听闻城中有数十米长卧佛，或楼厦间体量惊人之巨佛，不免向往，但也不急于求见，在逐一拜谒之前，任这佛塔烟云之城亦奇亦幻之感在胸中酝酿。这里也许是证悟苦谛的所在，也许只是在一个人需要休息时，宽容地接纳他，使其在慈眉善目的烟火气中领受遗忘的天赋。",
+    "一些事情仍会发生，<br />只是在何地，是何事，<br />在何时，是何人，<br />以多少种形式，带着什么意图。<br />如果可以选择，<br />或许他不会成为自己的敌人。",
+    "——",
+    "泰菜长相清纯，却要留神。青木瓜丝掩着几块肥美的醉蟹，一筷子下去，辣意迅速袭来，口舌肿胀，浑体通透。街边摊卖嫩糯米搭配肉汁甜润的烤串，解决早饭不过几十美分。鱼露蛋炒饭松软地扣住大虾，尤美。卤味米线，汤鲜丝柔，乃一时佳味也。",
   ],
 };
 
@@ -6103,14 +6148,16 @@ function useBookModel(args: {
           // Road #8, /watercolors/52/) that closes the Colombia pair.
           // Her Costa Rica note (April 9, 2024; see COSTA_RICA_NOTE
           // above) is held back the same way, right after the Costa
-          // Rica plate (Notes from the Road #13, /watercolors/58/);
-          // the two passages are the chapter's two held-back segments,
-          // in plate-run order (see Chapter.essayAfterPlates).
+          // Rica plate (Notes from the Road #13, /watercolors/58/).
+          // Her Thailand note (November 16, 2024; see THAILAND_NOTE
+          // above) is held back the same way, right after the last
+          // Thailand plate (Notes from the Road #7, /watercolors/51/).
           // Her Yucatán post (January 2024; see MEXICO_NOTE above)
-          // is the third held-back passage and the first in plate-run
-          // order: it stands right after the last of the post's five
-          // photographs (ROAD_MEXICO_PLATES), which the chapter
-          // assembly sets behind the Mexico paintings.
+          // is held back the same way, right after the last of the
+          // post's five photographs (ROAD_MEXICO_PLATES), which the
+          // chapter assembly sets behind the Mexico paintings.
+          // The four passages are the chapter's four held-back
+          // segments, in plate-run order (see Chapter.essayAfterPlates).
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
@@ -6123,14 +6170,19 @@ function useBookModel(args: {
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
           );
+          const thailandChunks = langChunks(
+            diaryItems(THAILAND_NOTE.labelEn, THAILAND_NOTE.parasEn),
+            diaryItems(THAILAND_NOTE.labelZh, THAILAND_NOTE.parasZh),
+          );
           const costaRicaChunks = langChunks(
             diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
             diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...costaRicaChunks];
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...thailandChunks, ...costaRicaChunks];
           chapter.essayAfterPlates = [
             { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
+            { imageUrl: "/watercolors/51/main.jpg", trailingChunks: thailandChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
           ];
         } else if (chapter.key === "theater") {
