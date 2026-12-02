@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -56,6 +56,11 @@ interface Chapter {
    * with the chapter's leading essays. Set where the chapter's essay chunks
    * are built (shop chapter only: the ceramics method note). */
   essayAfterPlate?: { imageUrl: string; trailingChunks: number };
+  /** A single plate that opens the chapter, ahead of its leading
+   * essays: paginate() emits it right behind the opener spread, so it
+   * lands on the verso facing the first essay page (shop chapter
+   * only: Mundane Details of Life ahead of her introduction). */
+  leadPlate?: CatalogItem;
   /** The multi-passage form of essayAfterPlate: several held-back trailing
    * essay segments, in plate-run order, each emitted right after its own
    * marked plate (road chapter: the Colombia diary after the Medellín
@@ -2135,6 +2140,11 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
       const leadCount = chapter.key === "residuals" ? 0 : Math.max(0, essayCount - heldTotal);
+      // A lead plate (see Chapter.leadPlate) opens the chapter ahead
+      // of its leading essays: emitted here, right behind the
+      // chapter's opener spread, it lands on the verso and the first
+      // essay page faces it on the recto.
+      if (chapter.leadPlate) specs.push({ kind: "plate", chapter, item: chapter.leadPlate, plate: 0 });
       for (let i = 0; i < leadCount; i++) pushEssay(chapter, i);
       // The Thailand watercolor full-bleed spread stands inside Notes
       // from the Road AFTER the chapter's essay pages and before its
@@ -5751,6 +5761,13 @@ function useBookModel(args: {
         ...(SERIES_PLATES.shop ?? []).map((item) => ({ item, plate: 0 })),
         ...suoChapter.items,
       ];
+      // Her direction (2026-12-01, later the same day): Mundane
+      // Details of Life (2018) opens the chapter — 「放在章首」 —
+      // standing ahead of her introduction as the chapter's lead
+      // plate, the plate on the verso facing the introduction's
+      // recto (see SUO_LEAD_PLATE in seriesPlates.ts and the
+      // leadPlate emission in paginate()).
+      suoChapter.leadPlate = SUO_LEAD_PLATE;
     }
     // Her direction (2026-11-14): the two exhibition photographs she
     // sent that day close the In the Spirit of the 21st Century
@@ -6238,8 +6255,12 @@ function useBookModel(args: {
           { lang: "zh", items: [{ html: `<p>${fieldTexts["tx:watercolorNote:zh"]}</p>`, edit: "tx:watercolorNote:zh" }] },
         ];
       } else if (chapter.key === "shop") {
-        // Slightly Useful Objects: the Visions in Ceramics texts are this same series,
-        // so they lead the chapter, ahead of the shop's own description.
+        // Slightly Useful Objects: the chapter opens with her own
+        // introduction (SUO_INTRO_EN / SUO_INTRO_ZH in seriesPlates.ts,
+        // hers verbatim, approved 2026-12-01), which replaced the
+        // Visions in Ceramics essay paragraphs and the shop's hero
+        // description that used to lead the chapter. The ceramics text
+        // is still read here, for the method note below.
         const cer = BOOK_SERIES.find((x) => x.id === "ceramics");
         const cerEn = (cer && (textEdits["series:ceramics:en"] ?? cer.textEn)) || "";
         const cerZh = (cer && (textEdits["series:ceramics:zh"] ?? cer.textZh)) || "";
@@ -6247,10 +6268,8 @@ function useBookModel(args: {
           fieldTexts["series:ceramics:en"] = cerEn;
           fieldTexts["series:ceramics:zh"] = cerZh;
         }
-        // Paginated exactly like every other series text: paragraphs are
-        // split into <p> blocks and chunked by length, English pages first,
-        // then Chinese pages (see langChunks). The series text now carries a
-        // full essay, which no longer fits the old single page per language.
+        // The introduction paginates like every other chapter text:
+        // English pages first, then Chinese pages (see langChunks).
         //
         // One exception, at the artist's direction (2026-10-24): the first
         // paragraph of the ceramics text is the method note ("My ceramics
@@ -6265,16 +6284,12 @@ function useBookModel(args: {
         const cerZhBlocks = cerZh ? pBlocks(asParas(cerZh)) : [];
         const methodEn = cerEnBlocks[0];
         const methodZh = cerZhBlocks[0];
+        fieldTexts["suoIntro:en"] = textEdits["suoIntro:en"] ?? SUO_INTRO_EN;
+        fieldTexts["suoIntro:zh"] = textEdits["suoIntro:zh"] ?? SUO_INTRO_ZH;
         essayChunks[chapter.key] = [
           ...langChunks(
-            [
-              ...cerEnBlocks.slice(1).map((html) => ({ html, edit: "series:ceramics:en" })),
-              { html: `<p>${fieldTexts["tx:heroDesc:en"]}</p>`, edit: "tx:heroDesc:en" },
-            ],
-            [
-              ...cerZhBlocks.slice(1).map((html) => ({ html, edit: "series:ceramics:zh" })),
-              { html: `<p>${fieldTexts["tx:heroDesc:zh"]}</p>`, edit: "tx:heroDesc:zh" },
-            ],
+            [{ html: `<p>${fieldTexts["suoIntro:en"]}</p>`, edit: "suoIntro:en" }],
+            [{ html: `<p>${fieldTexts["suoIntro:zh"]}</p>`, edit: "suoIntro:zh" }],
           ),
           ...(methodEn && methodZh
             ? [
