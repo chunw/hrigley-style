@@ -590,7 +590,10 @@ export const DEATH_VALLEY_PLATES: CatalogItem[] = [1, 2, 3].map((n) => ({
  * SAHARA_NOTE in CatalogBook.tsx); this is its photograph. The
  * photograph is untitled, so the caption follows the chapter's own
  * plate: the medium line with the year, and the place line in the
- * description, as the Sahara plate prints "Sahara, 2021."
+ * description, as the Sahara plate prints "Sahara, 2021." The place
+ * line names country and city in both languages (her direction,
+ * 2026-12-01: the caption must print the place); the year stands in
+ * the meta line alone and is not repeated in the place line.
  */
 export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
   {
@@ -599,7 +602,7 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
     metaLine: "2022 · Photography",
     mediumZh: "摄影作品",
     year: "2022",
-    description: "Marrakech, 2022.",
+    description: "Marrakech, Morocco.<br />摩洛哥马拉喀什。",
     category: "Inner Wilderness",
     image_url: "/book/sahara/marrakech-madrasa.jpg",
     fallback_image_url: "/book/sahara/marrakech-madrasa.jpg",
