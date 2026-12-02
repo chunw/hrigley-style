@@ -24,9 +24,18 @@ export const artistBioSegments = {
   },
 } as const;
 
-export function artistBioHTML(lang: "en" | "zh"): string {
+export function artistBioHTML(lang: "en" | "zh", opts?: { birthYear?: boolean }): string {
   const s = artistBioSegments[lang];
   const p1 = artistBioProjects.negotiatedIntelligence.name;
   const p2 = artistBioProjects.immemory.name;
-  return `${s.intro}<em>${p1}</em>${s.mid}<em>${p2}</em>${s.outro}`;
+  // The book's About the Author page carries her birth year (her
+  // direction, 2026-12-02: "About the Author 写上生于哪年"). The other
+  // surfaces that share this bio — the shop print catalogs — keep the
+  // year-less official text, so the year is opt-in per call site.
+  const intro = opts?.birthYear
+    ? lang === "en"
+      ? s.intro.replace(/^Chun Wang/, "Chun Wang (b. 1991)")
+      : s.intro.replace(/^王淳/, "王淳（1991年生）")
+    : s.intro;
+  return `${intro}<em>${p1}</em>${s.mid}<em>${p2}</em>${s.outro}`;
 }
