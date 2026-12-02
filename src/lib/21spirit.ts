@@ -4,7 +4,7 @@ export const catalogMeta = {
   medium: "Mixed Media",
   mediumZh: "综合媒材",
   description: `In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt. <a href="https://www.licc.uk/winners/winner.php?id=122553" target="_blank">2021 London International Creative Competition (LICC) Finalist · Create/Art</a>.`,
-  descriptionZh: `《21世纪精神》把21世纪初的标志性危机转化成人物与场景，试图在一个快速变动的时代里，打捞出一幅看得见、感受得到的21世纪精神肖像。<a href="https://www.licc.uk/winners/winner.php?id=122553" target="_blank">2021年伦敦国际创意大赛（LICC）决赛入围 · 艺术创作类</a>。`,
+  descriptionZh: `《21世纪精神》将 21 世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的 当代人精神肖像。<a href="https://www.licc.uk/winners/winner.php?id=122553" target="_blank">2021年伦敦国际创意大赛（LICC）决赛入围 · 艺术创作类</a>。`,
 };
 
 export interface SpiritWork {
