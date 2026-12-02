@@ -608,6 +608,24 @@ const SAHARA_NOTE = {
 };
 
 /**
+ * One sentence from her post of December 29, 2024, written while
+ * painting the Remains watercolors. She directed this sentence alone
+ * into the book on 2026-12-01, as a dated archive entry standing
+ * right after the Remains series statement; the rest of the post
+ * stays out, at her word. The post carried no location tag, so the
+ * record heading is the date alone, in the dated entries' house
+ * form. The Chinese is her text, verbatim, punctuation included; no
+ * source-platform label is printed, per the book's rule for her
+ * posts. The English is Beignet's translation, pending her review.
+ */
+const REMAINS_FIGURINE_NOTE = {
+  labelEn: "December 29, 2024",
+  labelZh: "2024 年 12 月 29 日",
+  textEn: "The terracotta figurines are more memorable than the fleeting activities they represent, and painting is singing a one-sided elegy amid a disordered scene.",
+  textZh: "陶俑比它所代表的流逝的活动更可记忆，绘画是在无序的场面中唱一首片面的挽歌。",
+};
+
+/**
  * Her Colombia diary (March 21, 2026), a travel note on Medellín
  * posted with the location tag Colombia · Medellín — the trip the
  * road chapter's two Colombia watercolors come from (Notes from the
@@ -5844,7 +5862,16 @@ function useBookModel(args: {
         const stmtEn2: EssayItem = { html: "<p>The series borrows its visual grammar from these figurines from different civilizations and historical periods, and drops them into the theater of contemporary daily life.</p>" };
         const stmtZh1: EssayItem = { html: "<p>《遗迹》是纸上绘画与数字绘图拼贴而成的系列，源于一种微妙的荒诞感。研究古代陶俑时，我被它们的表情吸引：亲切，笨拙，像是什么都没有做，就停在那一刻。</p>" };
         const stmtZh2: EssayItem = { html: "<p>这个系列的视觉语法就借自这些陶俑。它们来自不同的文明、不同的历史时期，我把它们放进当代日常生活的剧场。</p>" };
-        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2]);
+        // Her December 29, 2024 sentence on the figurines (see
+        // REMAINS_FIGURINE_NOTE) closes the chapter's text as a dated
+        // archive entry, right after the series statement: record
+        // heading first, then the sentence, in the Marrakech note's
+        // form.
+        const figLabelEn: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelEn}</span></p>` };
+        const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
+        const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
+        const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
+        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, indentItem(figLabelEn), indentItem(figTextEn, true)], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
