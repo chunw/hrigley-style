@@ -400,13 +400,19 @@ const CAP_DESC_JOIN_EXCLUDE = new Set<string>([
   "/book/feedscanner/poster.jpg",
   "/book/feedscanner/installation.jpg",
   "/book/artempath/printer.jpg",
+  "/book/artempath/printer-front.jpg",
   "/book/artempath/sfmoma-bench.jpg",
   "/book/artempath/interface-sf.jpg",
+  "/book/artempath/sfmoma-visitor.jpg",
   "/book/artempath/responses-rothko.jpg",
   "/book/artempath/anderson-wide.jpg",
+  "/book/artempath/anderson-gallery.jpg",
   "/book/artempath/interface-and.jpg",
+  "/book/artempath/anderson-system.jpg",
+  "/book/artempath/mitchell-bench.jpg",
   "/book/artempath/responses-mitchell.jpg",
   "/book/artempath/visualization.jpg",
+  "/book/artempath/anderson-printout.jpg",
   "/book/artempath/sfmoma-grid.jpg",
   "/book/artempath/anderson-grid.jpg",
   "/book/immemory/webby-nominees.jpg",
@@ -1337,13 +1343,19 @@ const SERIES_PLATE_ANCHORS: Record<string, { image: string; afterPair: number }[
     { image: "/book/artempath/dark-red-painting.jpg", afterPair: 1 },
     { image: "/book/artempath/orange-blue-detail.jpg", afterPair: 1 },
     { image: "/book/artempath/printer.jpg", afterPair: 13 }, // after the system description
+    { image: "/book/artempath/printer-front.jpg", afterPair: 13 }, // the printer from the front, same passage
     { image: "/book/artempath/sfmoma-bench.jpg", afterPair: 15 }, // with the SFMOMA bench photo paragraph
     { image: "/book/artempath/interface-sf.jpg", afterPair: 15 },
+    { image: "/book/artempath/sfmoma-visitor.jpg", afterPair: 15 }, // another visitor at the bench
     { image: "/book/artempath/responses-rothko.jpg", afterPair: 17 }, // under the Responses figure caption
     { image: "/book/artempath/anderson-wide.jpg", afterPair: 19 }, // with the Anderson Collection paragraph
+    { image: "/book/artempath/anderson-gallery.jpg", afterPair: 19 }, // the gallery wide view, same passage
     { image: "/book/artempath/interface-and.jpg", afterPair: 19 },
+    { image: "/book/artempath/anderson-system.jpg", afterPair: 19 }, // the terminal from the front
+    { image: "/book/artempath/mitchell-bench.jpg", afterPair: 19 }, // the painting, the bench and the system
     { image: "/book/artempath/responses-mitchell.jpg", afterPair: 25 }, // under the Visualization caption
     { image: "/book/artempath/visualization.jpg", afterPair: 27 }, // end of the visualization account
+    { image: "/book/artempath/anderson-printout.jpg", afterPair: 27 }, // collecting the printout, same passage
     { image: "/book/artempath/sfmoma-grid.jpg", afterPair: 28 }, // the closing works paragraph
     { image: "/book/artempath/anderson-grid.jpg", afterPair: 28 },
   ],

@@ -121,10 +121,22 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/printer.jpg",
     ),
     plate(
+      "The printer, from the front", "2018 · SFMOMA, San Francisco", "2018",
+      "Close-up of the thermal printer; a printed response is coming out.",
+      "热敏打印机正面特写，一张打印出的回应正从机器里出来。",
+      "/book/artempath/printer-front.jpg",
+    ),
+    plate(
       "Interacting at SFMOMA", "2018 · SFMOMA, San Francisco", "2018",
       "Installation view, in front of Rothko's No.14.",
       "展览现场，罗斯科《No.14》前。",
       "/book/artempath/interface-sf.jpg",
+    ),
+    plate(
+      "A visitor at the bench", "2018 · SFMOMA, San Francisco", "2018",
+      "Installation view; a visitor seated at the system, in front of Rothko's No.14.",
+      "展览现场，一位观众坐在系统前，身后是罗斯科的《No.14》。",
+      "/book/artempath/sfmoma-visitor.jpg",
     ),
     plate(
       "Field documentation, SFMOMA", "2018 · SFMOMA, San Francisco", "2018",
@@ -145,10 +157,28 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/anderson-wide.jpg",
     ),
     plate(
+      "The gallery, Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "Wide installation view; the system standing in the gallery, May 11, 2018.",
+      "展览现场全景，系统立在展厅里，2018 年 5 月 11 日。",
+      "/book/artempath/anderson-gallery.jpg",
+    ),
+    plate(
       "Interacting at the Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
       "Installation view, in front of Mitchell's painting.",
       "展览现场，米切尔的画前。",
       "/book/artempath/interface-and.jpg",
+    ),
+    plate(
+      "The system at the Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "The terminal from the front: screen, keyboard, printer and the project label beside it.",
+      "终端正面：屏幕、键盘、打印机，旁边是项目说明牌。",
+      "/book/artempath/anderson-system.jpg",
+    ),
+    plate(
+      "Begin, Again IV, the bench and the system", "2018 · Anderson Collection, Stanford University", "2018",
+      "Installation view; the painting, the bench and the system in one frame.",
+      "展览现场，画、长椅与系统同框。",
+      "/book/artempath/mitchell-bench.jpg",
     ),
     plate(
       "Artist statement and response database", "2018 · Anderson Collection, Stanford University", "2018",
@@ -161,6 +191,12 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "Installation view; a visitor collects the printed response.",
       "展览现场，一位观众取走打印出的回应。",
       "/book/artempath/visualization.jpg",
+    ),
+    plate(
+      "Collecting the printout", "2018 · Anderson Collection, Stanford University", "2018",
+      "A visitor collects the printed response at the Anderson Collection.",
+      "一位观众在安德森收藏馆取走打印出的回应。",
+      "/book/artempath/anderson-printout.jpg",
     ),
     plate(
       "Field documentation, Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
