@@ -46,6 +46,10 @@ export interface CatalogItem {
   title: string;
   /** Chinese title from the artist's own records, shown beside the title in the book's bilingual captions. */
   titleZh?: string | null;
+  /** Book only: the caption's title line carries a quotation (the
+   * words inside the work itself), not a name — it prints plain,
+   * with no italics and no 《》 (the Remains plates, 2026-12-02). */
+  titlePlain?: boolean | null;
   metaLine?: string | null;
   /** Full Chinese meta line, rendered under metaLine where a caption carries both (e.g. the Pre-iPhone Era bleed spread). */
   metaZh?: string | null;

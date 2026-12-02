@@ -1882,6 +1882,26 @@
   line-height: 1.95;
 }
 
+/* The English preface's single page (her direction, 2026-12-02):
+   the whole English preface stands on one page facing the Chinese
+   page, so its measure widens into the page's full text width; the
+   type size and leading keep the essay setting above. */
+.bk-essay-text.bk-preface-wide {
+  max-width: 6.3in;
+}
+
+/* A caption standing at the head of a plate page for the plate
+   before it (the Remains No. 1 caption on the No. 2 page, her
+   direction 2026-12-02): the ordinary caption setting, but it
+   opens the page, so it takes no image-to-caption air above it, no
+   caption lift, and a step of air below before the frame. */
+.bk-caption.bk-caption-lead {
+  margin-top: 0;
+  padding-top: 0;
+  margin-bottom: 0.18in;
+  transform: none;
+}
+
 /* ── Plates ────────────────────────────────────────────────────────────────── */
 .bk-plate-frame {
   position: relative;
@@ -2200,6 +2220,17 @@
 
 .bk-overlay-caption-right .bk-caption-body {
   text-align: right;
+}
+
+/* The Hawaii plate's overlay caption (her direction, 2026-12-02):
+   when the plate's picture stands full-bleed — as in her editor,
+   where she flagged the caption sitting dark on the picture — its
+   caption prints on the picture in white, with no shadow, the
+   book's standing treatment for captions on pictures. The
+   caption's content and its under-frame form on paper are
+   untouched. */
+.bk-overlay-caption-white {
+  --cap: #ffffff;
 }
 
 /* Bottom-right framed caption (her direction, 2026-11-16): the

@@ -810,15 +810,19 @@ export const EL_OTRO_EXTRA_PLATES: CatalogItem[] = [
  * plates, ahead of No. 1, the way the Marrakech photograph leads
  * the Sahara plates. The picture already stands on the shop's
  * Remains packet page, in its Provenance section, and keeps that
- * page's caption verbatim in both languages. It is not a work, so
- * it carries no title, year or medium line — the caption prints
- * the museum line only.
+ * page's caption in both languages, extended at her direction
+ * (2026-12-02) with the city and the year the photograph was taken:
+ * the museum is in Mexico City, and the year is 2023 — the image
+ * file carries no EXIF date, so the year follows the book's own
+ * archive text for the same visit (July 12, 2023, Mexico ·
+ * Azcapotzalco). It is not a work, so it carries no title, year or
+ * medium line — the caption prints the museum line only.
  */
 export const REMAINS_PROVENANCE_PLATES: CatalogItem[] = [
   plate(
     "", "", "",
-    "Pottery figurines, exhibits from the Anahuacalli Museum.",
-    "陶俑，Anahuacalli 博物馆展品。",
+    "Pottery figurines, exhibits from the Anahuacalli Museum, Mexico City, photographed in 2023.",
+    "陶俑，Anahuacalli 博物馆展品，墨西哥城，摄于 2023 年。",
     "/products/remains-packet-figurines.jpg",
   ),
 ];

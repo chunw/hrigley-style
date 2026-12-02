@@ -94,7 +94,7 @@ type PageSpec =
   | { kind: "stillsStack"; chapter: Chapter; first: CatalogItem; second: CatalogItem }
   | { kind: "exhibitions"; chapter: Chapter }
   | { kind: "part-exhibitions"; part: number; chunk: number }
-  | { kind: "plate"; chapter: Chapter; item: CatalogItem; plate: number }
+  | { kind: "plate"; chapter: Chapter; item: CatalogItem; plate: number; leadCaptionItem?: CatalogItem }
   | { kind: "plateGrid"; chapter: Chapter; entries: { item: CatalogItem; plate: number }[] }
   | { kind: "plateSpread"; half: "left" | "right"; chapter: Chapter; entries: { item: CatalogItem; plate: number }[] }
   | { kind: "bleed"; half: "left" | "right"; chapter: Chapter; item: CatalogItem }
@@ -267,7 +267,7 @@ const capZhMetaOf = (item: CatalogItem): string | undefined => {
     are not the caption body and keep the language filtering of
     capParts/capDesc. The optional titles override serves the road
     chapter, whose captions name a place instead of a work. */
-type WorkCapBlock = { lang: "en" | "zh"; title?: string; dim?: string; meta?: string; metaBoth?: string };
+type WorkCapBlock = { lang: "en" | "zh"; title?: string; dim?: string; meta?: string; metaBoth?: string; plain?: boolean };
 const workCapBlocks = (item: CatalogItem, titles?: { en?: string; zh?: string }): WorkCapBlock[] => {
   const year = capYearOf(item);
   const enMeta = item.medium ? (year ? `${item.medium}, ${year}` : item.medium) : (item.metaLine ?? undefined);
@@ -280,8 +280,8 @@ const workCapBlocks = (item: CatalogItem, titles?: { en?: string; zh?: string })
   // in 《》 (see workCapVisible).
   if (!titles && !zhTitle && enTitle && hasCjk(enTitle) && !/[A-Za-z]/.test(enTitle)) zhTitle = enTitle;
   return [
-    { lang: "en", title: enTitle, dim: compactDimOf(item), meta: enMeta, metaBoth: item.metaBoth ?? undefined },
-    { lang: "zh", title: zhTitle, dim: compactDimOf(item), meta: capZhMetaOf(item) },
+    { lang: "en", title: enTitle, dim: compactDimOf(item), meta: enMeta, metaBoth: item.metaBoth ?? undefined, plain: item.titlePlain || undefined },
+    { lang: "zh", title: zhTitle, dim: compactDimOf(item), meta: capZhMetaOf(item), plain: item.titlePlain || undefined },
   ];
 };
 /** The work-caption blocks visible in the selected caption
@@ -473,12 +473,16 @@ const JoinedCapLines = ({ blocks }: { blocks: WorkCapBlock[] }) => {
       {(enTitle || zhTitle) && (
         <div className="bk-caption-title product-title bk-cap-line">
           {dedupTitle ? (
-            <span className="bk-cap-zh">{`《${zhTitle}》`}</span>
+            en?.plain || zh?.plain ? (
+              <span className="bk-cap-zh">{zhTitle}</span>
+            ) : (
+              <span className="bk-cap-zh">{`《${zhTitle}》`}</span>
+            )
           ) : (
             <>
-              {enTitle && <span className="bk-cap-en"><em>{enTitle}</em></span>}
+              {enTitle && <span className="bk-cap-en">{en?.plain ? enTitle : <em>{enTitle}</em>}</span>}
               {enTitle && zhTitle && " "}
-              {zhTitle && <span className="bk-cap-zh">{`《${zhTitle}》`}</span>}
+              {zhTitle && <span className="bk-cap-zh">{zh?.plain ? zhTitle : `《${zhTitle}》`}</span>}
             </>
           )}
         </div>
@@ -518,7 +522,7 @@ const WorkCapLines = ({ blocks, capLang, joinKey }: { blocks: WorkCapBlock[]; ca
       {workCapVisible(blocks, capLang).map((blk) => (
         <div className="bk-caption-work" key={blk.lang}>
           {blk.title && (
-            <div className="bk-caption-title product-title">{blk.lang === "en" ? <em>{blk.title}</em> : `《${blk.title}》`}</div>
+            <div className="bk-caption-title product-title">{blk.plain ? blk.title : blk.lang === "en" ? <em>{blk.title}</em> : `《${blk.title}》`}</div>
           )}
           {blk.dim && <div className="bk-caption-meta">{blk.dim}</div>}
           {blk.meta && <div className="bk-caption-meta">{blk.meta}</div>}
@@ -953,11 +957,12 @@ const CHAPTER_EPIGRAPH: Record<string, { en: string; zh: string }> = {
   // the section had none because it carried no epigraph. She then
   // supplied the section's own line and directed it onto this title
   // spread (her direction, 2026-11-10, correcting its brief stand as
-  // the section's intro text): her Chinese verbatim; the EN is a
-  // faithful translation of it, pending her review.
+  // the section's intro text). The line was replaced on 2026-12-02
+  // with her new sentence, verbatim; the EN is a faithful
+  // re-translation of it, pending her review.
   stillthings: {
-    en: "Picking up the scattered bits and pieces of a strange world.",
-    zh: "捡起怪奇世界的零零散散",
+    en: "This world is sometimes just a little strange, I guess.",
+    zh: "这个世界，有时候就是有点奇怪吧。",
   },
   remains: {
     en: "The figurines have outlasted an empire. They will probably outlast the video call.",
@@ -1475,14 +1480,16 @@ const COLLAGE_ELAB = {
   en: "Most of the images in this book were not made in one pass. They first existed as fragments: a figurine in a museum, a photograph in an archive, a search record, a photograph taken while traveling. I take them apart, move them around, and put them back together. In Chapter 9 of the Poetics, Aristotle says that poetry is more philosophical and more serious than history, because poetry speaks of the universal and history of the particular. A single record can only tell me how one thing once happened. It cannot answer why such things happen again and again. Collage takes exactly this step. The figurines queue in an ancient market and sit in a meeting in a present-day office. The two scenes are thousands of years apart. Placed together, a situation that keeps recurring becomes visible. This does not turn history into something false. It makes visible, through juxtaposition, what cannot be seen inside a single event. So there are two kinds of truth in this book. One is sources and dates: where each fragment came from, which I mark one by one. The other is the assembled scene. It never really happened, but what it speaks of has been happening all along. I usually do not hide the seams of a collage. The reader can see where things were joined, and knows this is not a record. It is a question I am asking with fragments.",
   zh: "这本书里的大多数图像，都不是一次画成的。它们先以碎片的样子存在：一件博物馆里的陶俑、一张档案照片、一段搜索记录、一张旅行途中拍下的照片。我把它们拆开，换位置，再拼到一起。亚里士多德在《诗学》第九章里说，诗比历史更哲学、更严肃，因为诗讲普遍的东西，历史讲个别的东西。一件史料只能告诉我一件事曾经怎样发生，它回答不了：这样的事为什么一再发生。拼贴做的正是这一步。陶俑在古代的市集里排队，也在今天的会议室里开会；两个画面本来相隔上千年，放到一起之后，一种重复出现的处境显出来了。这不是把历史改成假的，而是把单个事件里看不见的东西，用并置的方式看清楚。所以这本书里的真实有两种：一种是出处和日期，碎片从哪里来，我一条条标明；另一种是拼出来的场景，它没有真实地发生过，但它说的事情一直在发生。拼贴的接缝我一般不藏。读者看得见哪里是接上的，也就知道，这不是一份记录，是我用碎片做的一次提问。",
 };
-/** The Remains elaboration (the author's reviewed text: drafted by
- * Beignet, read and approved by her on 2026-12-01 — 「可以很好 写在书里」):
- * the full Camus passage standing in the Remains introduction right
- * after the draft short note above, before her dated figurine entry.
- * Text verbatim from her Remains manuscript notes. */
+/** The Remains elaboration: the Camus passage standing in the
+ * Remains introduction after the series statement and her series
+ * note, before her dated figurine entry. The Chinese is her own rewrite
+ * (2026-12-02, her settled text, verbatim — including 他们 in the
+ * second sentence and the spaced hyphen in 日子 - 就像), replacing
+ * the draft she had approved on 2026-12-01. The English is
+ * Beignet's fresh translation of her rewrite, pending her review. */
 const REMAINS_ELAB = {
-  en: "The figurines in Remains come from different museums. They have stood in display cases for a long time. Most of them look calm, neither sad nor happy. I put them back into life: meetings, queues, journeys, going home. What Camus calls the absurd is a relation that does not meet: a person asks the world for an answer, and the world does not reply. Sisyphus pushes the stone up the mountain. It rolls back down, and the next day he pushes it again. The figurines live the same way, except that no one has sentenced them. The repetition grows on its own: work has to be done, queues have to be stood in, days have to be lived. They do not rebel, and they do not collapse. They seem long used to it. It is this being used to it that interests me. In daily life, the absurd is no longer a loud proposition. It is a quiet continuation: knowing there is no end point, and still getting through today. The figurines themselves survived in the same way. They were broken, buried, dug up, and placed in museums. Thousands of years later, they are still living their days.",
-  zh: "Remains 里的陶俑来自各个博物馆。它们在展柜里站了很久，表情大多平静，看不出悲喜。我把它们放回生活里：开会，排队，赶路，回家。加缪说的荒诞，是一种对不上的关系：人向世界要一个说法，世界不回答。西西弗把石头推上山，石头滚下来，第二天再推。陶俑的日子也是这样，只是没有人给它们判刑。重复是自己长出来的：班要上，队要排，日子要过。它们不反抗，也不崩溃，好像早就习惯了。我感兴趣的正是这种习惯。荒诞到了日常里，不再是一个响亮的命题，而是一种安静的持续：明知道没有终点，还是把今天过完。这些陶俑本身也是这样留下来的：碎过，埋过，被挖出来，摆进博物馆。过了几千年，它们过的还是日子。",
+  en: "The figurines in Remains come from different museums. They were broken, buried, dug up, and placed in display cases. They have stood in the cases for a long time. Most of them look calm, neither sad nor happy. I put them back into life: meetings, queues, journeys, going home, living the days that people today live again and again, like Sisyphus pushing the stone up the mountain. The stone rolls back down, and the next day he pushes it again. Work has to be done, queues have to be stood in, days have to be lived. They do not rebel, and they do not collapse. They seem long used to it. It is this being used to it that interests me. What Camus calls the absurd is a relation that does not meet: a person asks the world for an answer, and the world does not reply. In daily life, the absurd is no longer a loud proposition. It is a quiet continuation: knowing there is no end point, and still getting through today.",
+  zh: "Remains 里的陶俑来自各个博物馆，碎过，埋过，被挖出来，摆进展柜。他们在展柜里站了许久，表情大多平静，看不出悲喜。我把它们放回生活里：开会，排队，赶路，回家，过当代人重复过的日子 - 就像西西弗把石头推上山，石头滚下来，第二天再推。班要上，队要排，日子要过。它们不反抗，也不崩溃，好像早就习惯了。我感兴趣的正是这种习惯。加缪说的荒诞，是一种对不上的关系：人向世界要一个说法，世界不回答。荒诞到了日常里，不再是一个响亮的命题，而是一种安静的持续：明知道没有终点，还是把今天过完。",
 };
 /** The Negotiated Intelligence elaboration (draft, 2026-12-01,
  * pending the author's review — not her wording): an independent
@@ -1497,6 +1504,64 @@ const REMAINS_ELAB = {
 const NI_ELAB = {
   en: "The name Negotiated Intelligence points at something uncomfortable: making work with AI is never a negotiation between equals. The artist sets the conditions and the model returns results, and it looks as if the choices belong to the artist. But what the model can return is decided in advance by its training data, and which results get seen is decided by the platform. The door to generation has opened, and anyone can step in. Yet the power to decide what is easy to generate has become more concentrated, in the hands of models and platforms. There can be endless choices, but the options themselves have been shaped beforehand. What the artists in this pavilion do is bring this negotiation into the open. Some follow the model's probabilities. Some work precisely where the model fails to generate. Some keep the whole process of prompting, selecting, and revising, and leave it there for people to see. Because here, creating is no longer only a matter of making a thing by hand. Setting conditions, selecting results, and organising versions are also acts of creation. And behind every act of selection stands the same question: at this step, who is actually deciding? The audience is not outside this either. Every click, pause, and share leaves data for the platform. What I ask the audience to look at is not how much the finished work resembles art, but how this unequal negotiation leaves its traces in every piece.",
   zh: "协商智能这个名字，说的是一件不太舒服的事：和 AI 一起做作品，从来不是双方平等地商量。艺术家提出条件，模型给出结果，看上去选择权在艺术家手里。但模型能给出什么，先被训练数据决定；什么结果能被看见，又被平台决定。生成的入口是打开了，普通人都能上手，可决定“什么容易被生成”的权力，反而更集中地到了模型和平台手里。选择可以有无数个，选项本身却是先被塑造好的。这个展馆里的艺术家，做的正是把这场协商摆到台面上：有人顺着模型的概率走，有人专挑它生成不出来的地方下手，有人把提示、筛选和修改的过程全部留下来，给人看。因为创作在这里早就不只是亲手做出一个东西。提出条件、筛选结果、组织版本，同样是创作。而每一次筛选背后，都站着同一个问题：这一步，到底是谁在决定。观众也不在局外。每一次点击、停留和转发，都在替平台留下数据。我请观众看的，不是成品有多像艺术，而是这场不平等的协商，怎样在每一件作品里留下痕迹。",
+};
+/** Her Spirit series introduction (her wording, given 2026-12-02,
+ * verbatim): it stands at the head of the chapter's essay, ahead of
+ * the catalog overview, as its own paragraph; the overview below it
+ * stands untouched. The Chinese is Beignet's translation, pending
+ * her review. */
+const SPIRIT_SERIES_INTRO = {
+  en: "In the Spirit of the 21st Century is an ongoing series of figurative interpretation of contemporary sociopolitical and cultural issues, drawing inspiration from current news and sociology research.",
+  zh: "《21世纪精神》是一个持续进行的系列，以具象方式诠释当代社会政治与文化议题，灵感来自时事新闻与社会学研究。",
+};
+/** Her Remains series introduction (given 2026-12-02): her wording,
+ * with one change at her direction the same day — the series is
+ * drawing and digital collage on paper, not a mixed-media series,
+ * so "mixed media illustrations" is replaced by "drawings and
+ * digital collages on paper" and nothing else is touched. It stands
+ * at the head of the chapter's introduction, ahead of her
+ * Anahuacalli text, as its own paragraph. The Chinese is Beignet's
+ * translation, pending her review; the medium there follows her
+ * settled wording, 纸上绘画与数字绘图拼贴. */
+const REMAINS_SERIES_INTRO = {
+  en: "Remains is a series of drawings and digital collages on paper, drawing inspiration from museums around the world. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.",
+  zh: "《遗迹》是一个纸上绘画与数字绘图拼贴的系列，灵感来自世界各地的博物馆。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。",
+};
+/** Her line for the Remains introduction (given 2026-12-02, the
+ * short version she settled the same day — it ends at "daily
+ * life."; the longer draft's colon tail and the LICC honour line
+ * she mentioned alongside it are NOT included, at her direction).
+ * It stands in the chapter's introduction right behind the series
+ * introduction above. The Chinese is Beignet's translation,
+ * pending her review. */
+const REMAINS_GRAMMAR_LINE = {
+  en: "Remains series borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life.",
+  zh: "《遗迹》系列的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。",
+};
+/** The Remains works' own words (her direction, 2026-12-02): the
+ * generic numbered titles (Remains No. 1–6 / 《遗迹 其一》–《遗迹
+ * 其六》) no longer stand as work titles anywhere in the book.
+ * Each plate's caption opens instead with the lettering inside the
+ * painting itself, transcribed verbatim from the picture, in the
+ * title line's place, set plain (no italics, no 《》 — the lines
+ * are quotations, not names), and the medium-and-year line follows.
+ * The Chinese lines are faithful translations of the lettering,
+ * pending her review. Nos. 1 and 4 keep the lines their captions
+ * already carried (until now they stood as the caption's
+ * description; they move up into the title line); Nos. 2, 3, 5 and
+ * 6 gain theirs here from their paintings. Book only: the shop
+ * keeps the numbered names. Keyed by the work's position in the
+ * chapter (the assembly order of remainsWorks). */
+const REMAINS_IMAGE_LINES: Record<number, { en: string; zh: string }> = {
+  0: { en: "EVERY FLUSH IS A NEW BEGINNING", zh: "每一次冲水都是新的开始" },
+  1: { en: "I ASKED THE LIGHTBULB A QUESTION / IT SAID NOTHING / NOW WE'RE MARRIED", zh: "我问灯泡一个问题 / 它什么也没说 / 现在我们结婚了" },
+  2: { en: "I AM VERY IMPORTANT / THAT IS WHY I YELL INTO THIS PHONE / THE LIMO AGREES", zh: "我很重要 / 这就是我对着电话大喊的原因 / 豪车同意" },
+  3: { en: "THE MEETING HAS BEGUN / WE HAVE NOTHING TO CONTRIBUTE", zh: "会议已经开始 / 我们无可奉告" },
+  4: { en: "YES MAXIMUM CONTENT PLEASE", zh: "好的，请给我最多的内容" },
+  5: {
+    en: "HI ROADMAP / 1. ALIGN YOUR CORE VALUES WITH THE EVER-EXPANDING VOID / 2. DRIVE BOTTOM-LINE RESULTS IN NIHILISTIC ENGAGEMENT / 3. PIVOT YOUR AGONY TOWARDS GLOBAL SCALABILITY",
+    zh: "嗨，路线图 / 1. 让你的核心价值观与不断膨胀的虚空对齐 / 2. 以虚无主义的投入驱动底线结果 / 3. 把你的痛苦转向全球可扩展性",
+  },
 };
 /** The closing spread's left page: the Chinese is the primary text; the
  * English is a faithful translation of it, nothing added, no em dashes. */
@@ -1858,6 +1923,19 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   const tocPages = 2;
   for (let i = 0; i < tocPages; i++) specs.push({ kind: "contents", chunk: i });
   specs.push({ kind: "blank" });
+  // Preface spread guard (her direction, 2026-12-02): with the
+  // English preface merged onto one page, one guard blank steps in
+  // ahead of it in the bilingual and English views, so the English
+  // page opens its spread on a verso (folio 8), the Chinese page
+  // faces it on the recto (folio 9), About the Artist still starts
+  // at folio 10, and the contents follows automatically (Preface
+  // 08). The page the merge freed is the page this blank spends:
+  // the preface spread occupies the same three folios (7–9) that
+  // the two English chunks and the Chinese chunk held before, so
+  // About the Artist and every later page keep their folios and
+  // the totals are unchanged. The Chinese view
+  // takes no blank: its pagination is untouched.
+  if (lang !== "zh") specs.push({ kind: "blank" });
   for (let i = 0; i < prefaceChunkCount; i++) if (chunkVisible(prefaceChunkLangs[i])) specs.push({ kind: "preface", chunk: i });
   // About the Artist stands at the front of the book, right after the preface
   // (her direction, 2026-10-18).
@@ -2613,7 +2691,17 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             ii--;
             pushJournalRun(chapter, run);
           } else {
-            specs.push({ kind: "plate", chapter, item, plate });
+            // Her direction (2026-12-02): the Remains No. 1 bleed
+            // spread prints no caption on the picture; its caption
+            // stands at the head of the next page — the No. 2 plate
+            // page — in the book's ordinary caption setting. The
+            // No. 2 spec therefore carries the No. 1 record as its
+            // lead caption item (see the plate render).
+            const leadCaptionItem =
+              chapter.key === "remains" && item.image_url === "/remains/02/main.jpg"
+                ? plateSeq.find((p) => p.item.image_url === "/remains/01/main.jpg")?.item
+                : undefined;
+            specs.push({ kind: "plate", chapter, item, plate, ...(leadCaptionItem ? { leadCaptionItem } : {}) });
           }
           if (chapter.key === "residuals" && item.title === "Residuals #26") {
             // Her direction (2026-11-11, later the same evening —
@@ -4153,6 +4241,11 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
     case "preface": {
       const paras = ctx.prefaceChunks[spec.chunk]?.paras ?? [];
       const long = paras.map((p) => p.text).join("").length > 1400;
+      // The single English preface page sets in the widened measure
+      // (her direction, 2026-12-02: the whole English preface on one
+      // page, type size and leading unchanged). The chunk is the
+      // English one exactly when none of its paragraphs is Chinese.
+      const widePreface = paras.length > 0 && paras.every((p) => !hasCjk(p.text));
       // The head stands on the view's first preface page: chunk 0 in
       // the bilingual view, the first chunk of the selected language
       // in a single-language view.
@@ -4165,7 +4258,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 <h2 className="bk-section-title shop-title gloria-title">{stackedPair(translations.en.catalogBook.preface, translations.zh.catalogBook.preface, ctx.capLang)}</h2>
               </div>
             )}
-            <div className={`bk-essay-text description-html ${long ? "bk-essay-long" : ""}`}>
+            <div className={`bk-essay-text description-html ${long ? "bk-essay-long" : ""} ${widePreface ? "bk-preface-wide" : ""}`}>
               {paras.map((p, i) => (
                 <p
                   key={i}
@@ -4647,7 +4740,9 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       // frame. No other plate's caption moves.
       const overlayCaptionCls = item.image_url.includes("/watercolors/14/main.jpg")
         ? "bk-plate-overlay-caption bk-overlay-caption-right"
-        : "bk-plate-overlay-caption";
+        : item.image_url.includes("/book/road/road-hawaii-2022.jpg")
+          ? "bk-plate-overlay-caption bk-overlay-caption-white"
+          : "bk-plate-overlay-caption";
       const frameCaptionCls = item.image_url.includes("/watercolors/61/main.jpg")
         ? "bk-caption bk-caption-right"
         : "bk-caption";
@@ -4717,6 +4812,18 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-quiet bk-quiet-plate">
               <div className="bk-quiet-rule" />
               <div className="bk-quiet-html" dangerouslySetInnerHTML={{ __html: htmlParasByLang(item.plateTextAbove, ctx.capLang) }} />
+            </div>
+          )}
+          {/* A plate page may open with the previous plate's caption
+              (her direction, 2026-12-02: the Remains No. 1 bleed
+              spread prints no caption on the picture, so its caption
+              — the work's own words, then the medium line — stands
+              here, at the head of the No. 2 plate page, in the book's
+              ordinary caption setting; No. 2's own caption stands
+              under its picture as usual). */}
+          {spec.leadCaptionItem && (
+            <div className="bk-caption bk-caption-lead">
+              {captionBody(spec.leadCaptionItem, false)}
             </div>
           )}
           <div className="bk-plate-frame">
@@ -4842,14 +4949,13 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       const carSpread = item.image_url.includes("/watercolors/47/");
       // Her direction (2026-11-11): the Remains No. 1 spread prints
       // its picture whole — fit, flush with the spread's left edge —
-      // where every other bleed spread covers, and keeps the work's
-      // full caption on the right page. See .bk-bleed-flush and
-      // .bk-bleed-caption-flush in catalog-book.css.
+      // where every other bleed spread covers. It printed its full
+      // caption on the right page until 2026-12-02, when she moved
+      // the caption off the picture onto the next page (see
+      // .bk-bleed-flush in catalog-book.css and the leadCaptionItem
+      // mechanism).
       const flushSpread = item.image_url === "/remains/01/main.jpg";
       const spreadMeta = capParts(capMetaParts(item, { zhInBoth: true, dimInBoth: true }), ctx.capLang).join(" · ");
-      const spreadDesc = item.description ? capDesc(item.description, ctx.capLang) : "";
-      const spreadDescPaired =
-        ctx.capLang === "both" && !CAP_DESC_JOIN_EXCLUDE.has(item.image_url) ? pairDescHtml(spreadDesc) : spreadDesc;
       // Road spreads (her direction, 2026-11-15, third pass): the
       // place is the title, so it leads the corner caption under
       // the title rules and the meta line follows. In the Chinese
@@ -4933,12 +5039,10 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 {roadCapInner}
               </div>
             )}
-            {flushSpread && spec.half === "right" && (
-              <div className="bk-bleed-caption bk-bleed-caption-flush">
-                <WorkCapLines blocks={workCapBlocks(item)} capLang={ctx.capLang} joinKey={item.image_url} />
-                {spreadDescPaired && <div className="bk-caption-desc description-html" dangerouslySetInnerHTML={{ __html: spreadDescPaired }} />}
-              </div>
-            )}
+            {/* The flush spread prints no caption on the picture
+                (her direction, 2026-12-02): its caption stands at
+                the head of the next page — see the leadCaptionItem
+                mechanism in paginate and the plate render. */}
             {!thailand && !roadSpread && !flushSpread && spec.half === "right" && (
               <div className="bk-bleed-caption">
                 <WorkCapLines blocks={workCapBlocks(item)} capLang={ctx.capLang} joinKey={item.image_url} />
@@ -5664,13 +5768,12 @@ function useBookModel(args: {
                     ? `<p>${translations.en.hero.description}</p><p>${translations.zh.hero.description}</p>`
                     : ""),
         items: s.items.map((item, ii) => {
-          // Bilingual plate titles from the sample chapter draft; only No.1 and No.4 have titles so far.
-          const caption =
-            s.key === "remains" && ii === 0
-              ? "<p>EVERY FLUSH IS A NEW BEGINNING<br />每一次冲水都是新的开始</p>"
-              : s.key === "remains" && ii === 3
-                ? "<p>THE MEETING HAS BEGUN / WE HAVE NOTHING TO CONTRIBUTE<br />会议已经开始 / 我们无可奉告</p>"
-                : undefined;
+          // The Remains plates' book titles (her direction,
+          // 2026-12-02): the work's own words, transcribed from the
+          // lettering inside the painting, stand in the title
+          // line's place — see REMAINS_IMAGE_LINES. The numbered
+          // names survive only in the shop's records.
+          const imageLine = s.key === "remains" ? REMAINS_IMAGE_LINES[ii] : undefined;
           // No "Untitled" fallback (her rule, 2026-11-10: the book never
           // prints "Untitled" as a work name) — a work without a title
           // keeps its empty title, and the plate renderer opens its
@@ -5685,7 +5788,7 @@ function useBookModel(args: {
           return {
             item: {
               ...item,
-              ...(caption ? { description: caption } : {}),
+              ...(imageLine ? { title: imageLine.en, titleZh: imageLine.zh, titlePlain: true } : {}),
               ...(plateBelow ? { plateBelowText: plateBelow } : {}),
             },
             plate: ++plate,
@@ -5856,10 +5959,11 @@ function useBookModel(args: {
       // seriesPlates.ts — the Cenote Dos Ojos photograph, then the
       // four Tulum photographs in the order of the collage she sent)
       // stand in the chapter's Mexico run, immediately behind its
-      // last painting (Notes from the Road #14, Mexico City), and
-      // her Yucatán note stands behind the last of them (see
-      // Chapter.essayAfterPlates, set where the road essay chunks
-      // are built). The post's ground is Yucatán, the paintings'
+      // last painting (Notes from the Road #14, Mexico City) in the
+      // item list; her Yucatán note is emitted by paginate right
+      // behind that painting, ahead of the photographs (her
+      // direction, 2026-12-02 — see Chapter.essayAfterPlates, set
+      // where the road essay chunks are built). The post's ground is Yucatán, the paintings'
       // Mexico is San Cristóbal, Oaxaca and Mexico City — the
       // pairing is by country, at her direction.
       const mxIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #14");
@@ -5875,7 +5979,7 @@ function useBookModel(args: {
       // watercolor with watercolor （摄影是摄影，水彩是水彩）. The
       // plates join the run right behind the last Mexico photograph;
       // her Yucatán note is emitted behind that photograph first, so
-      // the Mexico group — painting, photographs, note — stays
+      // the Mexico group — painting, note, photographs — stays
       // whole, and the Iceland entry follows it: waterfall, glacier,
       // then her text, held back behind the glacier plate (see
       // Chapter.essayAfterPlates, set where the road essay chunks
@@ -6395,15 +6499,7 @@ function useBookModel(args: {
         const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
         const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
         const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
-        // A short closing note after the series statement (draft,
-        // 2026-12-01, pending her review — not her wording). No
-        // per-plate provenance lines are added for the Remains plates:
-        // the repository records no source for them plate by plate (the
-        // Anahuacalli plate in the Provenance section already carries
-        // its own source line in its caption).
-        const remainsNoteEn: EssayItem = { html: "<p>A thousand years on, the figurines still live ordinary days: meetings, queues, going home. The stone rolls back down, and the next day it is pushed again. They seem long used to it.</p>", edit: "remains:note:en" };
-        const remainsNoteZh: EssayItem = { html: "<p>陶俑过了上千年，过的还是日子：开会，排队，回家。石头推上山还会滚下来，第二天还是要推。它们好像早就习惯了。</p>", edit: "remains:note:zh" };
-        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, remainsNoteEn, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, remainsNoteZh, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
+        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_SERIES_INTRO.en}</p>`, edit: "remains:intro:en" }, { html: `<p>${REMAINS_GRAMMAR_LINE.en}</p>`, edit: "remains:grammar:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_SERIES_INTRO.zh}</p>`, edit: "remains:intro:zh" }, { html: `<p>${REMAINS_GRAMMAR_LINE.zh}</p>`, edit: "remains:grammar:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
@@ -6480,9 +6576,12 @@ function useBookModel(args: {
           // in plate-run order (see Chapter.essayAfterPlates).
           // Her Yucatán post (January 2024; see MEXICO_NOTE above)
           // is the third held-back passage and the first in plate-run
-          // order: it stands right after the last of the post's five
-          // photographs (ROAD_MEXICO_PLATES), which the chapter
-          // assembly sets behind the Mexico paintings.
+          // order: it stands right after the Mexico City painting
+          // (Notes from the Road #14, /watercolors/59/), opening on
+          // the painting's facing page, and the post's five
+          // photographs (ROAD_MEXICO_PLATES) follow behind it (her
+          // direction, 2026-12-02: the Tulum text faces the
+          // watercolor; the photographs move back).
           // Her Thailand note (November 16, 2024; see THAILAND_NOTE
           // above) is held back the same way, right after the last
           // Thailand plate (Notes from the Road #7, /watercolors/51/),
@@ -6517,7 +6616,7 @@ function useBookModel(args: {
           );
           essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...icelandChunks, ...diaryChunks, ...thailandChunks, ...costaRicaChunks];
           chapter.essayAfterPlates = [
-            { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
+            { imageUrl: "/watercolors/59/main.jpg", trailingChunks: mexicoChunks.length },
             { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/51/main.jpg", trailingChunks: thailandChunks.length },
@@ -6577,6 +6676,10 @@ function useBookModel(args: {
           enStream.push(en);
           if (zh) zhStream.push(zh);
         };
+        // Her series introduction (see SPIRIT_SERIES_INTRO) stands at
+        // the head of the essay, ahead of the catalog overview.
+        enStream.push({ html: `<p>${SPIRIT_SERIES_INTRO.en}</p>`, edit: "spirit:intro" });
+        zhStream.push({ html: `<p>${SPIRIT_SERIES_INTRO.zh}</p>`, edit: "spirit:intro" });
         const ovEn = fieldItems("spirit", "en");
         const ovZh = fieldItems("spirit", "zh");
         ovEn.forEach((it, i) => pushBoth(it, ovZh[i]));
@@ -6700,9 +6803,10 @@ function useBookModel(args: {
     // and no plate position changes. Chapters that already carry an
     // anchor text get no second line (Part 4's introduction has its
     // archive echo above; Feed Scanner its spectacle note), and
-    // plate-only sections get none.
+    // plate-only sections get none. Remains carried one until
+    // 2026-12-02, when she had it removed; the chapter's text now
+    // closes with her dated figurine entry.
     const ECHO_LINES: Record<string, { en: string; zh: string }> = {
-      remains: { en: "The figurines are remains.", zh: "陶俑是遗存。" },
       road: { en: "The scattered journey leaves only traces.", zh: "走散的旅程，只留下痕迹。" },
       spirit: { en: "Spirit is what an age leaves behind.", zh: "精神是时代的遗存。" },
       innerwilderness: { en: "Landscape is what the inner world leaves behind.", zh: "风景是内心的遗存。" },
@@ -6726,8 +6830,15 @@ function useBookModel(args: {
     const byKey = (key: CatalogSectionKey) => chapters.find((c) => c.key === key)?.items.map((i) => i.item) ?? [];
     const prefaceParas = txParas("prefaceBody");
     const paintingParas = txParas("paintingIntroBody");
+    // The preface as one spread (her direction, 2026-12-02): the
+    // English preface stands on a single page — its paragraphs ride
+    // in one chunk, set in a widened measure (see .bk-preface-wide
+    // in catalog-book.css; the type size and leading do not move) —
+    // facing the Chinese preface's single page. paginate adds the
+    // guard blank that lands the English page on the spread's verso.
+    const prefaceEnParas = prefaceParas.filter((p) => !hasCjk(p.text));
     const prefaceChunksBuilt = [
-      ...chunkParas(prefaceParas.filter((p) => !hasCjk(p.text)), 1500, 20),
+      ...(prefaceEnParas.length ? [{ paras: prefaceEnParas }] : []),
       ...chunkParas(prefaceParas.filter((p) => hasCjk(p.text)), 880, 22),
     ];
     // Per-chunk languages for paginate's single-language emission:
