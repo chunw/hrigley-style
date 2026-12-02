@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -658,6 +658,24 @@ const ANGKOR_NOTE = {
 };
 
 /**
+ * One sentence from her post of December 29, 2024, written while
+ * painting the Remains watercolors. She directed this sentence alone
+ * into the book on 2026-12-01, as a dated archive entry standing
+ * right after the Remains series statement; the rest of the post
+ * stays out, at her word. The post carried no location tag, so the
+ * record heading is the date alone, in the dated entries' house
+ * form. The Chinese is her text, verbatim, punctuation included; no
+ * source-platform label is printed, per the book's rule for her
+ * posts. The English is Beignet's translation, pending her review.
+ */
+const REMAINS_FIGURINE_NOTE = {
+  labelEn: "December 29, 2024",
+  labelZh: "2024 年 12 月 29 日",
+  textEn: "The terracotta figurines are more memorable than the fleeting activities they represent, and painting is singing a one-sided elegy amid a disordered scene.",
+  textZh: "陶俑比它所代表的流逝的活动更可记忆，绘画是在无序的场面中唱一首片面的挽歌。",
+};
+
+/**
  * Her Colombia diary (March 21, 2026), a travel note on Medellín
  * posted with the location tag Colombia · Medellín — the trip the
  * road chapter's two Colombia watercolors come from (Notes from the
@@ -756,6 +774,52 @@ const ICELAND_NOTE = {
   ],
 };
 
+
+/**
+ * Her Yucatán post (January 2024). The post carries no date line
+ * in her screenshots — the earliest comment under it is dated
+ * January 26, 2024 and speaks of Tulum — so the record heading
+ * gives the month only; the exact posting day is pending her
+ * confirmation. She directed the full text and its photographs
+ * into the book on 2026-12-01, to stand in the Notes from the
+ * Road chapter's Mexico run: like the Colombia diary, the passage
+ * is held back from the chapter's leading essay and paginated
+ * inside the plate run, right after the last of the five
+ * photographs she sent with the post (see ROAD_MEXICO_PLATES in
+ * seriesPlates.ts), which themselves stand behind the chapter's
+ * last Mexico painting. The text's ground is Yucatán — Chichén
+ * Itzá, the cenotes, Tulum — while the chapter's Mexico paintings
+ * are from San Cristóbal, Oaxaca and Mexico City: the pairing is
+ * by country, at her direction, not by locality.
+ * The Chinese is her text, verbatim, exactly as posted, stitched
+ * from her three screenshots: two carry the text, overlapping at
+ * the limestone passage (the repeated stretch is printed once),
+ * and the third carries the comments only. The post's column
+ * label is not printed, per the book's rule for her posts; the
+ * text opens at the temptation of distant travel. Her figure
+ * list stands as the passage's last block, numbered as posted —
+ * its numbers run [1] to [9] with no [8], as in the post — and
+ * the in-text reference to figure [4] points at the post's own
+ * figures, as it did there. The record heading follows the dated
+ * entries' house form. The English is Beignet's translation,
+ * pending her review.
+ */
+const MEXICO_NOTE = {
+  labelEn: "January 2024, Mexico · Tulum",
+  labelZh: "2024 年 1 月，墨西哥 · 图卢姆",
+  parasEn: [
+    "The temptation of distant travel sometimes rests on no more than a few words set side by side: a Maya civilization, once thronged with people and dazzling, vanished into the jungle.",
+    "At the ruins of Chichén Itzá the city walls stand out clear and the pyramid looms in sight, stripped of jungle and of bloodstains; only one dense, massive edifice remains, and the visitor who does not know of the sacrificial blood once shed upon it feels only stillness and distance as he looks across. Crawling and diving in a cave, I came on the strangest sight I have ever seen. The Maya cave is a grand gesture unlike any other: dip your head a little below an ordinary surface of water and you find, all at once, a reef palace whose bottom cannot be seen, stalagmites and stone pillars standing in solemn array, stalactites great and small closing in on every side, a vast opening toward the centre of the earth keeping watch within and without. The cave's water is thin, moist and translucent, rising and falling; daylight comes down faintly from the high cave mouth; grand as the Pantheon in Rome, the palace takes a long time to give up the shapes of its dim, splendid structures and wall ornaments. It is a secret place to come to once in a lifetime.",
+    "All of this stands today; the “jungle no man could penetrate” has become a well-kept garden, and the romantic mystery of the great explorations cannot be brought back. To see feeling within the ruins' indifference takes Stephens and Catherwood's Incidents of Travel in Central America, Chiapas and Yucatan, completing the clues scattered through the rank jungle and the poor soil. Limestone seems to be one pillar of Maya material civilization: with it, corn dough and complex buildings can be made at once; mixed with tree sap it yields an extremely durable pale-cream plaster, used to lay a smooth surface over the stone temples or to sculpt the images of gods that adorn their fronts. Plainly the Maya had ties with Teotihuacán, the strongest power in Central America; the frenzied worship of the warrior that came from there, its military symbols and gods, were taken up here in a mingled succession, and all art and building seemed to serve to make royal rule legitimate. The king sang and danced on the high platform, the world was born again, disasters began to overlap, authority vanished, and by the end of the 9th century only usurpers were left, keeping themselves barely alive among the gaunt ruins of the cities. The Maya left history enough behind them, carved in stone, for the rise and fall of their city-states to be traced from it.",
+    "The moment that shook my heart I leave to a turn taken while snorkelling under the cave's water: a giant (the proportions matter! see the sketch in figure [4], below) skull / human head lay suddenly across my sight. It was, clearly, only my imagining of a great reef, yet when an image so concrete starts up among abstract shapes of rock, one is easily seized by that imagining. The giant head lay on its side against a dark stretch of water, its stern look unusually clear in the light spilled inside the cave; face to face with it, my heart chilled in an instant. To sink into groundwater above one's head is already enclosure, a stripping of the senses, endless mystery, immersion; in that moment it felt more perilous still. On the way back I had to pass it again, and to master my fear I could only hold my body still before it and face it directly, feeling the tremor that comes from the depths of the soul.",
+  ],
+  parasZh: [
+    "远游的诱惑，有时仅凭摆在一起的几个字眼：一度人烟辏集、光彩夺目的玛雅文明消失于丛林中。",
+    "奇琴伊察遗迹区城郭历然，金字塔巍然在望，剥离了丛林和血迹，只剩一间致密的豪厦，游客若不知其上祭祀的血腥，观望过去只觉宁静致远。在洞穴中匍匐潜水时遭遇了我所见过最陌生的景象。玛雅洞穴迥然独异的大手笔，是稍稍将头探入平凡水面之下就会赫然发现一座深不见底的礁石宫殿，石笋石柱森然标举，大小钟乳石俨然包围，通向地心的豁然大洞环伺内外，洞穴之水薄润透亮，上下浮动，天光从高高的洞口，透下微明，宏大有如罗马万神殿，很久才看清礁石宫殿暗沉沉辉煌的种种结构与壁饰，是“一生要来一次”的秘境。",
+    "一切是在今天；“人不可能穿透的密林”已变身良好维护的花园，无法还原那些伟大探险的浪漫神秘。若要从遗迹的无情之中看出有情，要靠斯蒂芬斯和卡瑟伍德的《中美洲、恰帕斯和尤卡坦旅行纪事》把莽莽丛林与贫土之中那些散落的线索补充完整。石灰石似乎是玛雅物质文明的一根支柱：用它可同时制取玉米面团与复杂建筑；与树液混合则能得到一种极为耐久的浅奶油色灰泥，用来在石头神庙上粉出平滑表面，或雕塑装饰门面的神祇形象。显然，玛雅与中美洲最强大的Teotihuacán建立了联系，这里含混相沿了来自那里对武士的狂热崇拜、与军事有关的符号和神祇，一切艺术建筑似是为赋予王室治国合法性。国王在高台歌舞，世界重生了，灾难开始重叠，权威消失了，9世纪末，只剩下窃踞者在形销骨立的城市遗迹中勉强维生。玛雅人留下了足够多的历史，刻在石头上，城邦的兴衰可据此考究。",
+    "下面我要将心神动摇的一刻，留给在洞穴水下浮潜时的一个转身——一个巨型（事关比例！如图[4](下）示意）骷髅/人头猛然横亘眼前。它分明只是我对一座巨礁的想象，但在一片抽象形状的岩石之间奋然出现如此具体的形象，便容易被这想象力攫住。只见这尊巨型人头横卧，背靠一片幽暗水域，其神态严厉之状在洞穴内部的光洒之下异常清晰，当下照面，一瞬间不由心惊。潜入没顶的地下水本就是幽闭、卸除感官、无穷神秘、沉浸体验，此刻更觉险奇。折返路上不得不经过它，为了克服内心的恐惧，只能将身体停在它前方直面，感受那来自灵魂深处的战栗。",
+  ],
+};
 /**
  * Her Paris post (October 20, 2021), the archive text for the Paris
  * photograph in the Theater series — Theater #3 (photography id 11,
@@ -776,6 +840,39 @@ const PARIS_THEATER_NOTE = {
   labelZh: "2021 年 10 月 20 日，法国 · 巴黎",
   textEn: "In Paris, the places you mean to check in at are usually only the lure; wherever you turn, there is always another chance encounter. The splendour of the “moveable feast” shows itself in its rich contingency: you do not know that the church you are passing happens to be holding a string quintet concert and you must hurry to buy a ticket; you do not know that the Pompidou can make up for the O'Keeffe and Stieglitz exhibition you never saw even in New Mexico, and that what is on show is so rich and so complete; you do not know that beneath the window at the café corner, with its white lace curtain drawn and its fine, delicate stone frame, a small plaque is nailed, and that it reads, simply: Voltaire died here on May 30, 1778. Broad avenues spreading wide, everything sheathed in marble, grey drapery, velvet and gold leaf, an art-soaked aesthetic experience seeps into every meal, gesture upon gesture, vivid and fragrant; it is too easy to delight in what you encounter, too easy to stray deep into the lotus flowers. Before such a city, the singer cannot but sing, the thinker cannot but think, the fighter cannot but fight.",
   textZh: "在巴黎，要去打卡的地方通常只是诱因，每旋转至一处，总有别的巧遇。“流动宴席”之盛表现在丰沛的偶然性上，你不知道路过的教堂恰逢一场弦乐五重奏演出必须赶快买票；不知道蓬皮杜能补上在新墨西哥都没看到的 O'Keeffe 和 Stieglitz 的展，且展品那么丰富那么完整；不知道咖啡馆转角那个拉着白色抽花窗帘、有着细细的精美石框的窗子下还钉着块小小铭牌，且上面简单地写着：伏尔泰，1778 年 5 月 30 日在这里去世。宽宽展展的大道，大理石、灰幔、丝绒和金箔饰物所包覆的一切，泛艺术的审美体验渗入每一盘餐饭，姿态复姿态，活色生香，于是太容易欣于所遇，太容易误入藕花深处。面对这样一座城市，歌颂者必然要歌颂，思想者必然要思想，斗争者必然要斗争。",
+};
+
+/**
+ * Her Buenos Aires post (August 20, 2023), the archive text for the
+ * Buenos Aires photograph in the Theater series — Theater #1
+ * (photography id 9, whose record reads "Buenos Aires, 2023.").
+ * She directed the text into the book on 2026-12-01, to stand
+ * beside the Buenos Aires plate in the Theater chapter: like the
+ * Paris note, the passage is held back from the chapter's leading
+ * essay and paginated inside the plate run, right after the
+ * Theater #1 plate (see Chapter.essayAfterPlates, set where the
+ * theater essay chunks are built). The Chinese is her text,
+ * verbatim, exactly as posted — one long paragraph and its two
+ * footnotes, the Spanish words (cafés y bars notable, corpus
+ * poeticum) and the halfwidth parentheses of the second footnote
+ * kept as posted; no source-platform label is printed, per the
+ * book's rule for her posts. The record heading follows the dated
+ * entries' house form. The English is Beignet's translation,
+ * pending her review.
+ */
+const BUENOS_AIRES_THEATER_NOTE = {
+  labelEn: "August 20, 2023, Argentina · Buenos Aires",
+  labelZh: "2023 年 8 月 20 日，阿根廷 · 布宜诺斯艾利斯",
+  parasEn: [
+    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1][2]",
+    "[1] No other city is like Buenos Aires, with more than 70 cafés y bars notable listed by the government as cultural heritage.",
+    "[2] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
+  ],
+  parasZh: [
+    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1][2]",
+    "[1] 再没有哪个城市像布宜诺斯艾利斯这样，有超过 70 间被政府列为文化遗产的 cafés y bars notable。",
+    "[2] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
+  ],
 };
 
 /** Chapter opener spreads are uniformly black with white type
@@ -5498,6 +5595,21 @@ function useBookModel(args: {
         const [three] = roadChapter.items.splice(threeIdx, 1);
         roadChapter.items.splice(1, 0, three);
       }
+      // Her direction (2026-12-01): the five photographs from her
+      // January 2024 Yucatán post (ROAD_MEXICO_PLATES in
+      // seriesPlates.ts — the Cenote Dos Ojos photograph, then the
+      // four Tulum photographs in the order of the collage she sent)
+      // stand in the chapter's Mexico run, immediately behind its
+      // last painting (Notes from the Road #14, Mexico City), and
+      // her Yucatán note stands behind the last of them (see
+      // Chapter.essayAfterPlates, set where the road essay chunks
+      // are built). The post's ground is Yucatán, the paintings'
+      // Mexico is San Cristóbal, Oaxaca and Mexico City — the
+      // pairing is by country, at her direction.
+      const mxIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #14");
+      if (mxIdx >= 0) {
+        roadChapter.items.splice(mxIdx + 1, 0, ...ROAD_MEXICO_PLATES.map((item) => ({ item, plate: 0 })));
+      }
       // Her direction (2026-11-11): the castle-and-cake watercolor
       // (a castle keep and grey tiled roofs under a blue sky, a pink
       // strawberry drink and a pink layered cake in the foreground)
@@ -5938,7 +6050,16 @@ function useBookModel(args: {
         const stmtEn2: EssayItem = { html: "<p>The series borrows its visual grammar from these figurines from different civilizations and historical periods, and drops them into the theater of contemporary daily life.</p>" };
         const stmtZh1: EssayItem = { html: "<p>《遗迹》是纸上绘画与数字绘图拼贴而成的系列，源于一种微妙的荒诞感。研究古代陶俑时，我被它们的表情吸引：亲切，笨拙，像是什么都没有做，就停在那一刻。</p>" };
         const stmtZh2: EssayItem = { html: "<p>这个系列的视觉语法就借自这些陶俑。它们来自不同的文明、不同的历史时期，我把它们放进当代日常生活的剧场。</p>" };
-        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2]);
+        // Her December 29, 2024 sentence on the figurines (see
+        // REMAINS_FIGURINE_NOTE) closes the chapter's text as a dated
+        // archive entry, right after the series statement: record
+        // heading first, then the sentence, in the Marrakech note's
+        // form.
+        const figLabelEn: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelEn}</span></p>` };
+        const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
+        const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
+        const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
+        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, indentItem(figLabelEn), indentItem(figTextEn, true)], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
@@ -6013,10 +6134,19 @@ function useBookModel(args: {
           // Rica plate (Notes from the Road #13, /watercolors/58/);
           // the two passages are the chapter's two held-back segments,
           // in plate-run order (see Chapter.essayAfterPlates).
+          // Her Yucatán post (January 2024; see MEXICO_NOTE above)
+          // is the third held-back passage and the first in plate-run
+          // order: it stands right after the last of the post's five
+          // photographs (ROAD_MEXICO_PLATES), which the chapter
+          // assembly sets behind the Mexico paintings.
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
           ];
+          const mexicoChunks = langChunks(
+            diaryItems(MEXICO_NOTE.labelEn, MEXICO_NOTE.parasEn),
+            diaryItems(MEXICO_NOTE.labelZh, MEXICO_NOTE.parasZh),
+          );
           const diaryChunks = langChunks(
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
@@ -6029,34 +6159,50 @@ function useBookModel(args: {
           // is held back the same way, right after the Iceland glacier
           // plate (/book/road/iceland-glacier.jpg), which stands inside
           // the plate run immediately in front of the Norway plate —
-          // the chapter's third held-back segment, in plate-run order.
+          // the chapter's last held-back segment, in plate-run order.
           const icelandChunks = langChunks(
             diaryItems(ICELAND_NOTE.labelEn, ICELAND_NOTE.parasEn),
             diaryItems(ICELAND_NOTE.labelZh, ICELAND_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks, ...icelandChunks];
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...costaRicaChunks, ...icelandChunks];
           chapter.essayAfterPlates = [
+            { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
             { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
           ];
         } else if (chapter.key === "theater") {
-          // Her Paris post (October 20, 2021) stands beside the
-          // chapter's Paris plate (see PARIS_THEATER_NOTE above): its
-          // chunks are appended after the chapter essay's chunks and
-          // held back by paginate(), which emits them inside the
-          // plate run right after the Theater #3 plate
-          // (/photography/11/), the Paris photograph.
+          // Her Buenos Aires post (August 20, 2023) and her Paris
+          // post (October 20, 2021) stand beside the chapter's
+          // Buenos Aires and Paris plates (see
+          // BUENOS_AIRES_THEATER_NOTE and PARIS_THEATER_NOTE above):
+          // their chunks are appended after the chapter essay's
+          // chunks, in plate-run order, and held back by paginate(),
+          // which emits each inside the plate run right after its
+          // plate — the Buenos Aires passage after the Theater #1
+          // plate (/photography/09/), the Paris passage after the
+          // Theater #3 plate (/photography/11/).
           const noteItems = (label: string, text: string): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             indentItem({ html: `<p>${text}</p>` }, true),
           ];
+          const noteParasItems = (label: string, paras: string[]): EssayItem[] => [
+            indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
+            ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
+          ];
+          const baChunks = langChunks(
+            noteParasItems(BUENOS_AIRES_THEATER_NOTE.labelEn, BUENOS_AIRES_THEATER_NOTE.parasEn),
+            noteParasItems(BUENOS_AIRES_THEATER_NOTE.labelZh, BUENOS_AIRES_THEATER_NOTE.parasZh),
+          );
           const noteChunks = langChunks(
             noteItems(PARIS_THEATER_NOTE.labelEn, PARIS_THEATER_NOTE.textEn),
             noteItems(PARIS_THEATER_NOTE.labelZh, PARIS_THEATER_NOTE.textZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...noteChunks];
-          chapter.essayAfterPlate = { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length };
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...baChunks, ...noteChunks];
+          chapter.essayAfterPlates = [
+            { imageUrl: "/photography/09/main.jpg", trailingChunks: baChunks.length },
+            { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length },
+          ];
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT
