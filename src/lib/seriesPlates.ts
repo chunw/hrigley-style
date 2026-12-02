@@ -1067,6 +1067,93 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The five photographs from her January 2024 Yucatán post (her
+ * direction, 2026-12-01: the post's text and these photographs go
+ * into the book's Notes from the Road chapter, in its Mexico run —
+ * see MEXICO_NOTE in CatalogBook.tsx). They stand immediately
+ * behind the chapter's last Mexico painting (Notes from the Road
+ * #14, Mexico City), and her note follows the last of them.
+ *
+ * The first is the Cenote Dos Ojos photograph: the split-level
+ * shot, half above and half below the cave water. She sent it as
+ * the upper half of a two-panel composite whose lower half is her
+ * watercolor of the giant head; she directed that only the upper
+ * photograph stands here ("只要上面那张"), so the file is that
+ * upper panel alone, cropped clean at the composite's black
+ * divider, the watercolor not included.
+ *
+ * The other four are the Tulum photographs she sent as one tall
+ * collage (the ruins' stone house among palms; a traveller's-palm
+ * leaf; the beach with its boats, driftwood in the foreground;
+ * the ruins' stone columns). She directed the collage into the
+ * book as its four photographs, in the collage's own order, so
+ * the file set is the collage divided at its white gaps, the
+ * white margins and rounded corners trimmed away.
+ *
+ * The photographs are untitled, like the chapter's other
+ * book-only plate (Hawaii): the captions print the medium line
+ * and the place line only, the year in the meta line, per the
+ * chapter's caption rule.
+ */
+export const ROAD_MEXICO_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Cenote Dos Ojos, Mexico.<br />玛雅洞穴，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
+    fallback_image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-1.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-1.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-2.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-2.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-3.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-3.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
+    category: "Notes from the Road",
+    image_url: "/book/road/mexico-tulum-4.jpg",
+    fallback_image_url: "/book/road/mexico-tulum-4.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the In the Spirit of the 21st
  * Century chapter (her direction, 2026-11-14: the two photographs she
  * sent that day go into the book, in the Spirit chapter's exhibition
@@ -1107,3 +1194,42 @@ export const SPIRIT_EXHIBITION_PLATES: CatalogItem[] = [
     fallback_image_url: "/book/spirit/exhibition-close.jpg",
   },
 ];
+
+/**
+ * Her introduction for the Slightly Useful Objects chapter (given and
+ * approved 2026-12-01, hers verbatim in both languages). It leads the
+ * chapter in CatalogBook.tsx, replacing the ceramics essay paragraphs
+ * and the shop hero description that opened the chapter before. The
+ * ceramics method note is separate and untouched: it stands after the
+ * After Hours Altar plate, as she directed on 2026-10-24.
+ */
+export const SUO_INTRO_EN =
+  "Everything here began as a small, weird, everyday thing, the kind I notice without meaning to and then cannot stop thinking about. The making is the thinking, continued by hand. Each piece exists only once: a thought, once it has taken shape, does not repeat itself exactly. These objects stay slightly useful. They can be used. They can also just be kept nearby, looked at now and then, a small question about why such a thing exists at all.";
+export const SUO_INTRO_ZH =
+  "这里的一切，都始于日常里小而怪的东西。不经意看见，然后忍不住一直想。动手做，是换一种方式继续想。每件只有一件：一个念头一旦成形，就不会再一模一样地重复。它们有一点点用处。可以拿来用，也可以就放在手边，偶尔看看，想一想这样的东西为什么会存在。";
+
+/**
+ * Lead plate of the Slightly Useful Objects chapter: Mundane Details
+ * of Life, 2018. It first stood last in the chapter, after the shop
+ * catalog plates (her direction, 2026-12-01); later the same day she
+ * moved it to the head of the chapter — 「放在章首」 — ahead of her
+ * introduction, the plate on the verso facing the introduction's
+ * recto (see Chapter.leadPlate in CatalogBook.tsx). The image is the
+ * white-background studio version she approved the same day. Her
+ * records give the work no dimensions, so the caption prints the
+ * title and the medium with the year only. The Chinese title and
+ * medium are Beignet's faithful renderings, pending her review.
+ */
+export const SUO_LEAD_PLATE: CatalogItem = {
+  title: "Mundane Details of Life",
+  titleZh: "生活的日常细节",
+  metaLine: "Video, found objects, 2018",
+  medium: "Video, found objects",
+  mediumZh: "视频、现成品",
+  year: "2018",
+  description:
+    "<p>A wooden box holding a glowing screen: two hands typing on a laptop, in blue light.<br />一个木盒子，里面是一块发光的屏幕：一双手在笔记本电脑上打字，蓝光。</p>",
+  category: "Slightly Useful Objects",
+  image_url: "/book/suo/mundane-details.jpg",
+  fallback_image_url: "/book/suo/mundane-details.jpg",
+};
