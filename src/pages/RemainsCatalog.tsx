@@ -123,7 +123,7 @@ const RemainsCatalog = () => {
               {lang === "zh" ? "作品背景" : "Background"}
             </h2>
             <div
-              className="description-html mt-6 text-sm leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
+              className="description-html mt-6 text-base leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
               dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) ?? "" }}
             />
           </section>
