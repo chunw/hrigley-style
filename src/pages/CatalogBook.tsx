@@ -961,7 +961,7 @@ const CHAPTER_EPIGRAPH: Record<string, { en: string; zh: string }> = {
   },
   remains: {
     en: "The figurines have outlasted an empire. They will probably outlast the video call.",
-    zh: "陶俑熬过了一个帝国。它们大概也将熬过视频会议。",
+    zh: "陶俑熬过了一个帝国。他们大概也能熬过视频会议吧。",
   },
   residuals: {
     en: "These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time.",
@@ -1833,11 +1833,9 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   // contents, as the book's opening statement. (This executes the
   // move-before-Contents order first given on 2026-11-10 and held
   // since; see the note at the Spirit chapter's slot below.) It lands
-  // on a recto; a blank verso follows it, so the contents spread and
-  // everything behind it shift by an even two pages and every later
-  // alignment — the held spreads included — keeps its side. The page
-  // prints no folio: the front-matter pages around it (title,
-  // colophon, contents) print none either (see the motto render).
+  // on a recto. The page prints no folio: the front-matter pages
+  // around it (title, colophon, contents) print none either (see the
+  // motto render).
   const spiritChapter = chapters.find((c) => c.key === "spirit");
   if (spiritChapter) {
     // The page carries its own chapter key, not the Spirit chapter's:
@@ -1846,12 +1844,20 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     // opener, not here. The motto render recognises the page by its
     // keySuffix instead.
     specs.push({ kind: "motto", chapter: { ...spiritChapter, key: "front:spirit" }, text: SPIRIT_QUIET_TEXT, keySuffix: "front" });
-    specs.push({ kind: "blank" });
   }
   // The contents is one designed spread (a map, not a list — see the
-  // contents render in renderPage): always exactly two pages.
+  // contents render in renderPage): always exactly two pages. The two
+  // chunks must FACE each other (her direction, 2026-12-02: the
+  // contents belongs on one spread), so they follow the motto
+  // directly and open on a verso: folios 4–5. The guard blank that
+  // used to stand between the motto and the contents — leaving the
+  // contents' first chunk alone on a recto, facing the blank, and its
+  // second chunk on the next verso, facing the preface — now stands
+  // behind the contents instead, so the preface still opens on the
+  // same recto as before and no later folio moves.
   const tocPages = 2;
   for (let i = 0; i < tocPages; i++) specs.push({ kind: "contents", chunk: i });
+  specs.push({ kind: "blank" });
   for (let i = 0; i < prefaceChunkCount; i++) if (chunkVisible(prefaceChunkLangs[i])) specs.push({ kind: "preface", chunk: i });
   // About the Artist stands at the front of the book, right after the preface
   // (her direction, 2026-10-18).
@@ -4997,7 +5003,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 single-language view the other language's page stands
                 blank. */}
             {(spec.chunk === 0 ? ctx.capLang !== "zh" : ctx.capLang !== "en") && (
-              <div className="bk-essay-text bk-about-text description-html" dangerouslySetInnerHTML={{ __html: spec.chunk === 0 ? artistBioHTML("en") : artistBioHTML("zh") }} />
+              <div className="bk-essay-text bk-about-text description-html" dangerouslySetInnerHTML={{ __html: spec.chunk === 0 ? artistBioHTML("en", { birthYear: true }) : artistBioHTML("zh", { birthYear: true }) }} />
             )}
           </div>
           <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.aboutArtist} · ${translations.zh.catalogBook.aboutArtist}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.aboutArtist} tagZh={translations.zh.catalogBook.aboutArtist} />
