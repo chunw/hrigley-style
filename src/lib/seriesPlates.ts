@@ -655,6 +655,118 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The nine contact sheets of the Sahara series, printed whole, one
+ * sheet per plate, immediately after the series' title card. The
+ * artist directed (2026-12-01) that each sheet stands as a single
+ * plate exactly as she made it — the collage is the work — with the
+ * black ground reversed to white; the photographs themselves and the
+ * archive labels (file names and timestamps) are untouched. The order
+ * follows the sheets' time spans: evening, then night, then morning.
+ * Captions carry the place line only, as the chapter's plates do.
+ */
+export const SAHARA_SHEET_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-01.jpg",
+    fallback_image_url: "/book/sahara/sheet-01.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-02.jpg",
+    fallback_image_url: "/book/sahara/sheet-02.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-03.jpg",
+    fallback_image_url: "/book/sahara/sheet-03.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-04.jpg",
+    fallback_image_url: "/book/sahara/sheet-04.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-05.jpg",
+    fallback_image_url: "/book/sahara/sheet-05.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-06.jpg",
+    fallback_image_url: "/book/sahara/sheet-06.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-07.jpg",
+    fallback_image_url: "/book/sahara/sheet-07.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-08.jpg",
+    fallback_image_url: "/book/sahara/sheet-08.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-09.jpg",
+    fallback_image_url: "/book/sahara/sheet-09.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the El Otro, El Mismo chapter:
  * photographs from the series' puppetry portraits — first a black-and-white
  * one, a figure in a white doll dress slumped over a striped box, strings
@@ -951,93 +1063,6 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
     category: "Notes from the Road",
     image_url: "/book/road/road-hawaii-2022.jpg",
     fallback_image_url: "/book/road/road-hawaii-2022.jpg",
-  },
-];
-
-/**
- * The five photographs from her January 2024 Yucatán post (her
- * direction, 2026-12-01: the post's text and these photographs go
- * into the book's Notes from the Road chapter, in its Mexico run —
- * see MEXICO_NOTE in CatalogBook.tsx). They stand immediately
- * behind the chapter's last Mexico painting (Notes from the Road
- * #14, Mexico City), and her note follows the last of them.
- *
- * The first is the Cenote Dos Ojos photograph: the split-level
- * shot, half above and half below the cave water. She sent it as
- * the upper half of a two-panel composite whose lower half is her
- * watercolor of the giant head; she directed that only the upper
- * photograph stands here ("只要上面那张"), so the file is that
- * upper panel alone, cropped clean at the composite's black
- * divider, the watercolor not included.
- *
- * The other four are the Tulum photographs she sent as one tall
- * collage (the ruins' stone house among palms; a traveller's-palm
- * leaf; the beach with its boats, driftwood in the foreground;
- * the ruins' stone columns). She directed the collage into the
- * book as its four photographs, in the collage's own order, so
- * the file set is the collage divided at its white gaps, the
- * white margins and rounded corners trimmed away.
- *
- * The photographs are untitled, like the chapter's other
- * book-only plate (Hawaii): the captions print the medium line
- * and the place line only, the year in the meta line, per the
- * chapter's caption rule.
- */
-export const ROAD_MEXICO_PLATES: CatalogItem[] = [
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "2024 · Photography",
-    mediumZh: "摄影作品",
-    year: "2024",
-    description: "Cenote Dos Ojos, Mexico.<br />玛雅洞穴，墨西哥。",
-    category: "Notes from the Road",
-    image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
-    fallback_image_url: "/book/road/mexico-cenote-dos-ojos.jpg",
-  },
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "2024 · Photography",
-    mediumZh: "摄影作品",
-    year: "2024",
-    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
-    category: "Notes from the Road",
-    image_url: "/book/road/mexico-tulum-1.jpg",
-    fallback_image_url: "/book/road/mexico-tulum-1.jpg",
-  },
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "2024 · Photography",
-    mediumZh: "摄影作品",
-    year: "2024",
-    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
-    category: "Notes from the Road",
-    image_url: "/book/road/mexico-tulum-2.jpg",
-    fallback_image_url: "/book/road/mexico-tulum-2.jpg",
-  },
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "2024 · Photography",
-    mediumZh: "摄影作品",
-    year: "2024",
-    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
-    category: "Notes from the Road",
-    image_url: "/book/road/mexico-tulum-3.jpg",
-    fallback_image_url: "/book/road/mexico-tulum-3.jpg",
-  },
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "2024 · Photography",
-    mediumZh: "摄影作品",
-    year: "2024",
-    description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
-    category: "Notes from the Road",
-    image_url: "/book/road/mexico-tulum-4.jpg",
-    fallback_image_url: "/book/road/mexico-tulum-4.jpg",
   },
 ];
 
