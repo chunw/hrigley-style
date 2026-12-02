@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -405,13 +405,19 @@ const CAP_DESC_JOIN_EXCLUDE = new Set<string>([
   "/book/feedscanner/poster.jpg",
   "/book/feedscanner/installation.jpg",
   "/book/artempath/printer.jpg",
+  "/book/artempath/printer-front.jpg",
   "/book/artempath/sfmoma-bench.jpg",
   "/book/artempath/interface-sf.jpg",
+  "/book/artempath/sfmoma-visitor.jpg",
   "/book/artempath/responses-rothko.jpg",
   "/book/artempath/anderson-wide.jpg",
+  "/book/artempath/anderson-gallery.jpg",
   "/book/artempath/interface-and.jpg",
+  "/book/artempath/anderson-system.jpg",
+  "/book/artempath/mitchell-bench.jpg",
   "/book/artempath/responses-mitchell.jpg",
   "/book/artempath/visualization.jpg",
+  "/book/artempath/anderson-printout.jpg",
   "/book/artempath/sfmoma-grid.jpg",
   "/book/artempath/anderson-grid.jpg",
   "/book/immemory/webby-nominees.jpg",
@@ -606,6 +612,56 @@ const SAHARA_NOTE = {
   textZh: "在摩洛哥马拉喀什老城，一种叙事主体是货物盈盈的店铺和兜揽生意的游商，街头巷尾围绕电视观看世界杯的人们，相对驰过的摩托不断搅乱人的神经，就在这充满机油气味的街旁，大快朵颐 Amazigh 民族所发明的那种尖顶陶锅炖羊肉的鲜嫩，石榴汁的酸度中和了金黄肉汤的油腻。另一个亚叙事的分支里，清凉的院落和薄荷茶让人即刻入定，清真寺的宣礼塔呼唤礼拜的喇叭一天五次进行如仪，神学院门楣纹饰的每处凹凸被阳光切割为阴阳向背的美丽局部，一切不言自威。粉红色泥砖砌成的曲折小巷不知通往何种叙事分支，这个迷宫般地方的入口就是吉玛广场，那里魔笛缭绕不舍昼夜，挤进围坐的人群随一整排乐师的鼓点子高低起伏组成临时部落 —— 世界音乐作曲课上非洲音乐部分活的 demo。",
 };
 
+
+/**
+ * Her Angkor travel note (December 3, 2024), posted with a grid of
+ * photographs from the temples — among them the Bayon photograph
+ * that now leads the Theater chapter's plates (see
+ * THEATER_ANGKOR_PLATE in seriesPlates.ts). She directed the note
+ * and the photograph into the book's Theater section on 2026-12-01.
+ * The post reached the book as three overlapping screenshots; they
+ * were aligned on their overlapping paragraphs (the second screen
+ * repeats the end of the Ta Keo paragraph and all of the Preah Khan
+ * and Bayon paragraphs; the third repeats the Bayon ending and
+ * everything after it) and the duplicates dropped, leaving seven
+ * paragraphs, her dash line and her footnote [1]. Head and tail are
+ * complete: the post opens with the Indochina Peninsula sentence
+ * and closes with the footnote, the photograph grid and the
+ * December 3, 2024 date line. The Chinese is her text, verbatim,
+ * exactly as posted; no source-platform label is printed, per the
+ * book's rule for her posts. The record heading follows the dated
+ * entries' house form (the Marrakech note's line: date, country ·
+ * place), and the passage is set in that same archive form:
+ * bk-credit heading first, her text after it, no separate title.
+ * The English is Beignet's translation, pending her review.
+ */
+const ANGKOR_NOTE = {
+  labelEn: "December 3, 2024, Cambodia · Angkor",
+  labelZh: "2024 年 12 月 3 日，柬埔寨 · 吴哥",
+  parasEn: [
+    "At the end of my trip through the Indochina Peninsula, the ruins of Angkor completed their aesthetic ambush on me. They are not monotonous the way any other ruin I have seen is; rather than call the complex of buildings beautiful, I would say each of its places is unforgettable in its own way.",
+    "Ta Prohm: heaps of pagodas, covered by dark green moss and the mold colors of countless rainy seasons, the intricate carving all over them worn round, thick and heavy like bronze ware. As the eye traces forward, time is suddenly strangled to a stop; the huge, fierce tree roots, as if they were a liquid still flowing, wind silently around the temple rooms and freeze into a permanent hijacking. That instant cannot be described.",
+    "Ta Keo: visitors have to climb like goats up exceptionally steep steps. By a laborious, hurried means, these steps climb toward the place of a hidden god. The god is stern and silent; once you climb the steps, you are not allowed to let your mind wander; step by step you shed your frivolity, and crawl upward on your knees in worship.",
+    "Preah Khan: I move with hesitant steps. In the layered temple rooms, every change at every angle is uneven, within reason and beyond expectation, better looking than the glance of a second before, so good-looking it unsettles the mind. Even standing in one place and looking around, there are compositions everywhere: heaps of stone leaning low, door frames overlapping, corridors without end.",
+    "That evening, the whole temple mountain of Bayon suddenly took on an eeriness it does not have under the white-hot light of noon. At the tops of the high towers carved with the king's face on four sides, bats screamed madly without cease. Weathered by wind and rain, these temples, when first seen, often look like nothing but a heap of shapeless things; only when you come close do the carvers' works emerge from the uneven stone: the god of death under the royal umbrella, the cruel life of the jungle empire, the dancing girls released by the churning of the sea of milk, their postures like monks, their movements like ritual. They have not changed in a thousand years.",
+    "Zhou Daguan of the Yuan dynasty describes the royal city of Angkor in detail in his Customs of Cambodia [1]: \"The houses of royal relatives and great officials are broadly built, entirely different from the homes of common people; thatch is used for roofing all around them, and only the family temple and the main sleeping quarters are allowed tiles. Below them, the homes of common people use only thatch; tiles do not dare go onto their roofs.\" The residences of the king, and of the gods and buddhas, stun the world; the housing of the common people is in fact utterly shabby.",
+    "In its flourishing age, golden towers and golden buddhas stood all over the city of Angkor, \"which is why merchants who came by ship have always praised Zhenla for its wealth.\" This great king, Jayavarman VII, while imagining incredible, gigantic monuments, emptied the state treasury with his extravagant building works; the Siamese came and killed, the money and goods were seized completely, and only an empty city remained.",
+    "—",
+    "[1] This book records life in the Angkor period in every aspect and in great detail; its strange customs are hard to read without laughing."
+  ],
+  parasZh: [
+    "中南半岛旅程尾声，吴哥窟遗址对我完成了美学上的阻击。它不像我见过的其他任何遗迹那样单一，建筑群与其说美，不如说各有各的难忘之处。",
+    "塔布隆寺，宝塔累累，为暗绿苔藓和无数雨季的霉色遮盖，周身繁杂雕饰被磨圆，浑厚如青铜器。当目光向前追索，时间忽然绞杀而止，甚巨而狞的树根仿若正在流动的液体，静默盘绕寺房，凝固为永久的劫持。那一瞬无法描述。",
+    "茶胶寺，需要游客山羊般爬上异常陡峭的台阶。这些台阶以一种艰难匆忙的手段，用来攀升至一位隐秘之神的所在。神祇严厉得无声，爬上台阶便不容你胡思乱想，唯一步步剥去轻佻，匍匐向上跪拜。",
+    "圣剑寺，移步踟蹰，重重寺房每一角度的每一变换参差，情理之中而意料之外，比前一秒的注视更其好看，好看得心烦意乱；即便站定一处放眼巡视，也处处构图：石堆倾伏，门框交叠，回廊无尽。",
+    "当晚，巴戎寺的整座庙山陡然变化出正午白热光线下所没有的悚诧。在那些雕着四面国王像的高塔顶部，蝙蝠疯吼不已。这些寺庙由于饱经风雨，初次见到，往往只看到一堆不成样子的东西，惟有凑近，雕匠作品才会从凹凸不平的石头中隐现：罗伞下的死神，残酷的丛林帝国生活，搅动乳海释出的舞姬姿态如僧侣，动作如典仪。它们千年不变。",
+    "元朝周达观《真腊风土记》[1] 详述吴哥王城：\"国戚大臣等屋，制度广袤，与常人家迥别；周围皆用草盖，独家庙及正寝二处许用瓦。其下如百姓之家，止用草盖，瓦片不敢上屋。\" 国主、神佛居所举世惊艳，百姓住房实则简陋无比。",
+    "盛时吴哥城金塔金佛林立，\"所以舶商自来有富贵真腊之褒者\"。这位伟大的阇耶跋摩七世国王在想象出难以置信的巨型纪念碑的同时，他挥霍无度的建筑作品耗空国库，暹罗人杀来，钱财夺尽，唯余空城。",
+    "—",
+    "[1] 此书记录吴哥时期生活方方面面甚细，风俗怪异处读来忍俊不禁。"
+  ],
+};
+
 /**
  * Her Colombia diary (March 21, 2026), a travel note on Medellín
  * posted with the location tag Colombia · Medellín — the trip the
@@ -675,6 +731,28 @@ const COSTA_RICA_NOTE = {
     "俯首观，战栗森林共生体系，黑里盲的动，土里析出剪叶蚁。望远实境虚，瀑布捶，雾搅匝匝密的绿，旅人蕉之间无边泳池是帧帧减弱的肥雨。",
     "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
   ],
+};
+
+/**
+ * Her Paris post (October 20, 2021), the archive text for the Paris
+ * photograph in the Theater series — Theater #3 (photography id 11,
+ * whose record reads "Paris, 2019."; Theater #1 is Buenos Aires,
+ * #2 New Orleans). She directed the text into the book on
+ * 2026-12-01, to stand beside the Paris plate in the Theater
+ * chapter: like the Colombia diary, the passage is held back from
+ * the chapter's leading essay and paginated inside the plate run,
+ * right after the Theater #3 plate (see Chapter.essayAfterPlate,
+ * set where the theater essay chunks are built). The Chinese is her
+ * text, verbatim, exactly as posted; no source-platform label is
+ * printed, per the book's rule for her posts. The record heading
+ * follows the dated entries' house form. The English is Beignet's
+ * translation, pending her review.
+ */
+const PARIS_THEATER_NOTE = {
+  labelEn: "October 20, 2021, France · Paris",
+  labelZh: "2021 年 10 月 20 日，法国 · 巴黎",
+  textEn: "In Paris, the places you mean to check in at are usually only the lure; wherever you turn, there is always another chance encounter. The splendour of the “moveable feast” shows itself in its rich contingency: you do not know that the church you are passing happens to be holding a string quintet concert and you must hurry to buy a ticket; you do not know that the Pompidou can make up for the O'Keeffe and Stieglitz exhibition you never saw even in New Mexico, and that what is on show is so rich and so complete; you do not know that beneath the window at the café corner, with its white lace curtain drawn and its fine, delicate stone frame, a small plaque is nailed, and that it reads, simply: Voltaire died here on May 30, 1778. Broad avenues spreading wide, everything sheathed in marble, grey drapery, velvet and gold leaf, an art-soaked aesthetic experience seeps into every meal, gesture upon gesture, vivid and fragrant; it is too easy to delight in what you encounter, too easy to stray deep into the lotus flowers. Before such a city, the singer cannot but sing, the thinker cannot but think, the fighter cannot but fight.",
+  textZh: "在巴黎，要去打卡的地方通常只是诱因，每旋转至一处，总有别的巧遇。“流动宴席”之盛表现在丰沛的偶然性上，你不知道路过的教堂恰逢一场弦乐五重奏演出必须赶快买票；不知道蓬皮杜能补上在新墨西哥都没看到的 O'Keeffe 和 Stieglitz 的展，且展品那么丰富那么完整；不知道咖啡馆转角那个拉着白色抽花窗帘、有着细细的精美石框的窗子下还钉着块小小铭牌，且上面简单地写着：伏尔泰，1778 年 5 月 30 日在这里去世。宽宽展展的大道，大理石、灰幔、丝绒和金箔饰物所包覆的一切，泛艺术的审美体验渗入每一盘餐饭，姿态复姿态，活色生香，于是太容易欣于所遇，太容易误入藕花深处。面对这样一座城市，歌颂者必然要歌颂，思想者必然要思想，斗争者必然要斗争。",
 };
 
 /** Chapter opener spreads are uniformly black with white type
@@ -1320,13 +1398,19 @@ const SERIES_PLATE_ANCHORS: Record<string, { image: string; afterPair: number }[
     { image: "/book/artempath/dark-red-painting.jpg", afterPair: 1 },
     { image: "/book/artempath/orange-blue-detail.jpg", afterPair: 1 },
     { image: "/book/artempath/printer.jpg", afterPair: 13 }, // after the system description
+    { image: "/book/artempath/printer-front.jpg", afterPair: 13 }, // the printer from the front, same passage
     { image: "/book/artempath/sfmoma-bench.jpg", afterPair: 15 }, // with the SFMOMA bench photo paragraph
     { image: "/book/artempath/interface-sf.jpg", afterPair: 15 },
+    { image: "/book/artempath/sfmoma-visitor.jpg", afterPair: 15 }, // another visitor at the bench
     { image: "/book/artempath/responses-rothko.jpg", afterPair: 17 }, // under the Responses figure caption
     { image: "/book/artempath/anderson-wide.jpg", afterPair: 19 }, // with the Anderson Collection paragraph
+    { image: "/book/artempath/anderson-gallery.jpg", afterPair: 19 }, // the gallery wide view, same passage
     { image: "/book/artempath/interface-and.jpg", afterPair: 19 },
+    { image: "/book/artempath/anderson-system.jpg", afterPair: 19 }, // the terminal from the front
+    { image: "/book/artempath/mitchell-bench.jpg", afterPair: 19 }, // the painting, the bench and the system
     { image: "/book/artempath/responses-mitchell.jpg", afterPair: 25 }, // under the Visualization caption
     { image: "/book/artempath/visualization.jpg", afterPair: 27 }, // end of the visualization account
+    { image: "/book/artempath/anderson-printout.jpg", afterPair: 27 }, // collecting the printout, same passage
     { image: "/book/artempath/sfmoma-grid.jpg", afterPair: 28 }, // the closing works paragraph
     { image: "/book/artempath/anderson-grid.jpg", afterPair: 28 },
   ],
@@ -5507,7 +5591,7 @@ function useBookModel(args: {
     // Her direction (2026-11-10): two theatre balcony photographs and
     // one PLACEHOLDER festival photograph close the Theater chapter
     // (see THEATER_EXTRA_PLATES — the placeholder is its last entry).
-    const thItems = [...thKnown, ...["10", "11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 })), ...THEATER_EXTRA_PLATES.map((item) => ({ item, plate: 0 }))];
+    const thItems = [...THEATER_ANGKOR_PLATE.map((item) => ({ item, plate: 0 })), ...thKnown, ...["10", "11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 })), ...THEATER_EXTRA_PLATES.map((item) => ({ item, plate: 0 }))];
     const saharaItem = mkPhotoItem("7");
     const usedPhoto = new Set([...dvItems, ...hgItems, ...thKnown]);
     // Her direction (2026-11-10): the puppetry photograph she sent
@@ -5876,6 +5960,20 @@ function useBookModel(args: {
             indentItem({ html: `<p>${SAHARA_NOTE.textZh}</p>` }, true),
           );
         }
+        if (chapter.key === "theater") {
+          // Her Angkor travel note (December 3, 2024) follows the
+          // section's own statement in both streams, set as a dated
+          // passage in the archive form (bk-credit record heading
+          // first, her text verbatim after it, the Marrakech note's
+          // form); its photograph leads the chapter's plates
+          // (THEATER_ANGKOR_PLATE).
+          const angkorItems = (label: string, paras: string[]): EssayItem[] => [
+            indentItem({ html: `<p><span class="bk-credit">${label}</span></p>`, edit: "theater:angkor" }),
+            ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>`, edit: "theater:angkor" }, i === paras.length - 1)),
+          ];
+          enStream.push(...angkorItems(ANGKOR_NOTE.labelEn, ANGKOR_NOTE.parasEn));
+          zhStream.push(...angkorItems(ANGKOR_NOTE.labelZh, ANGKOR_NOTE.parasZh));
+        }
         if (chapter.key === "road") {
           // Her Colombia diary (March 21, 2026) stands beside the
           // chapter's Colombia plates (see COLOMBIA_DIARY above): its
@@ -5905,6 +6003,23 @@ function useBookModel(args: {
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
           ];
+        } else if (chapter.key === "theater") {
+          // Her Paris post (October 20, 2021) stands beside the
+          // chapter's Paris plate (see PARIS_THEATER_NOTE above): its
+          // chunks are appended after the chapter essay's chunks and
+          // held back by paginate(), which emits them inside the
+          // plate run right after the Theater #3 plate
+          // (/photography/11/), the Paris photograph.
+          const noteItems = (label: string, text: string): EssayItem[] => [
+            indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
+            indentItem({ html: `<p>${text}</p>` }, true),
+          ];
+          const noteChunks = langChunks(
+            noteItems(PARIS_THEATER_NOTE.labelEn, PARIS_THEATER_NOTE.textEn),
+            noteItems(PARIS_THEATER_NOTE.labelZh, PARIS_THEATER_NOTE.textZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...noteChunks];
+          chapter.essayAfterPlate = { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length };
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT
