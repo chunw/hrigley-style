@@ -273,6 +273,23 @@ const WatercolorDetail = () => {
             />
           </div>
         </div>
+
+        {(lang === "zh" ? work.backgroundZh : work.background) && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Background"}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
+                .split("\n\n")
+                .map((para, i) => (
+                  <p key={i} className="text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
+                    {para}
+                  </p>
+                ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

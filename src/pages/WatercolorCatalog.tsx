@@ -9,7 +9,7 @@ import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
 const HIGHLIGHTED = new Set(["1", "9"]);
 
-const WorkCard = ({ work }: { work: Watercolor }) => {
+export const WorkCard = ({ work }: { work: Watercolor }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
   const highlighted = HIGHLIGHTED.has(work.id);
@@ -138,36 +138,43 @@ const WatercolorCatalog = () => {
           </div>
         </header>
 
-        {/* Series list */}
-        <section className="mt-10 border-y border-border">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-            {seriesList.map((s) => {
-              const count = watercolors.filter((w) => w.series === s.id).length;
+        {/* Series tiles */}
+        <section className="mt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+            {seriesList.map((srs) => {
+              const works = watercolors.filter((w) => w.series === srs.id);
+              const cover = works[0];
               return (
-              <div key={s.id} className="py-6 px-1 md:px-6">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-2xl leading-none">{lang === "zh" ? s.chineseName : s.englishName}</span>
-                  <span className="text-lg leading-none text-muted-foreground">{lang === "zh" ? s.englishName : s.chineseName}</span>
-                </div>
-                <p className="text-xs mt-2 text-muted-foreground">{count} {t.watercolorCatalog.works}</p>
-                {s.description && (
-                  <p
-                    className="description-html text-sm text-muted-foreground mt-2"
-                    dangerouslySetInnerHTML={{ __html: lang === "zh" ? (s.descriptionZh ?? s.description) : s.description }}
-                  />
-                )}
-              </div>
+                <article key={srs.id}>
+                  <Link
+                    to={`/watercolor-catalog/${srs.slug}`}
+                    className="block relative overflow-hidden border border-border"
+                    style={{ aspectRatio: "8.5/11", backgroundColor: "#111" }}
+                  >
+                    {cover && (
+                      <img
+                        src={`/watercolors/${cover.id.padStart(2, "0")}/main.jpg`}
+                        alt={lang === "zh" ? srs.chineseName : srs.englishName}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = "none";
+                        }}
+                      />
+                    )}
+                  </Link>
+                  <div className="mt-3">
+                    <Link to={`/watercolor-catalog/${srs.slug}`} className="hover:opacity-70 transition-opacity">
+                      <h3 className="text-xl leading-snug product-title">
+                        {lang === "zh" ? srs.chineseName : srs.englishName}
+                      </h3>
+                    </Link>
+                    <p className="text-xs mt-1 text-muted-foreground">
+                      {works.length} {t.watercolorCatalog.works}
+                    </p>
+                  </div>
+                </article>
               );
             })}
-          </div>
-        </section>
-
-        {/* Works grid */}
-        <section className="mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-            {watercolors.map((work) => (
-              <WorkCard key={work.id} work={work} />
-            ))}
           </div>
         </section>
 

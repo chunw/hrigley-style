@@ -16,6 +16,7 @@ import Delivery from "./pages/Delivery";
 import About from "./pages/About";
 import WatercolorDetail from "./pages/WatercolorDetail";
 import WatercolorCatalog from "./pages/WatercolorCatalog";
+import WatercolorSeriesCatalog from "./pages/WatercolorSeriesCatalog";
 import RemainsCatalog from "./pages/RemainsCatalog";
 import RemainsDetail from "./pages/RemainsDetail";
 import Spirit21Catalog from "./pages/Spirit21Catalog";
@@ -48,6 +49,7 @@ const App = () => (
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/watercolors/:id" element={<WatercolorDetail />} />
             <Route path="/watercolor-catalog" element={<WatercolorCatalog />} />
+            <Route path="/watercolor-catalog/:seriesSlug" element={<WatercolorSeriesCatalog />} />
             <Route path="/remains-catalog" element={<RemainsCatalog />} />
             <Route path="/remains/:id" element={<RemainsDetail />} />
             <Route path="/21spirit-catalog" element={<Spirit21Catalog />} />
