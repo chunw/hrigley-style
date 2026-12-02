@@ -1937,20 +1937,18 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   for (let i = 0; i < tocPages; i++) specs.push({ kind: "contents", chunk: i });
   // Works Timeline (her direction, 2026-12-02): a full-bleed
   // timeline of the 18 series, drawn in the contents map's visual
-  // language, stands where the two guard blanks stood behind the
-  // contents — folios 6–7 in the bilingual and English views, so
-  // the preface spread (8–9), About the Artist (10) and every later
-  // folio keep their numbers and the totals are unchanged. The
-  // Chinese view has only the one guard blank (folio 6; its
-  // preface opens at 7), so there the timeline takes a single-page
-  // form on folio 6 and the Chinese pagination is likewise
-  // untouched.
-  if (lang === "zh") {
-    specs.push({ kind: "timeline", half: "single" });
-  } else {
-    specs.push({ kind: "timeline", half: "left" });
-    specs.push({ kind: "timeline", half: "right" });
-  }
+  // language, stands where the guard blanks stood behind the
+  // contents. It began as a spread over folios 6–7 in the bilingual
+  // and English views; after seeing the Chinese view's single-page
+  // form she asked for that form in every view (2026-12-02), so the
+  // timeline now takes folio 6 alone and folio 7 goes back to a
+  // guard blank in the bilingual and English views — the preface
+  // spread (8–9), About the Artist (10) and every later folio keep
+  // their numbers and the totals are unchanged (343 / 299 / 279).
+  // The Chinese view always had the single page (its preface
+  // opens at 7).
+  specs.push({ kind: "timeline", half: "single" });
+  if (lang !== "zh") specs.push({ kind: "blank" });
   for (let i = 0; i < prefaceChunkCount; i++) if (chunkVisible(prefaceChunkLangs[i])) specs.push({ kind: "preface", chunk: i });
   // About the Artist stands at the front of the book, right after the preface
   // (her direction, 2026-10-18).
@@ -3980,17 +3978,18 @@ export function SpineFace({ ctx, width }: { ctx: BookContext; width: number }) {
 }
 
 // ── Interior pages ────────────────────────────────────────────────────────────
-// ── Works Timeline (front matter, folios 6–7) ────────────────────────
+// ── Works Timeline (front matter, folio 6) ───────────────────────────
 // A full-bleed map of the 18 series over 2017–2026 (data:
 // lib/bookTimeline.ts), drawn in the contents map's visual language —
 // the five parts as clusters, each series a dotted route between
-// station dots on a shared year grid, rust numerals, stacked EN/ZH
-// names, the dotted route running on from each part head. In the
-// bilingual and English views it is a spread (parts 1–2 on the
-// verso, parts 3–5 on the recto, the year grid aligned across the
-// gutter); the Chinese view has only folio 6 free ahead of its
-// preface, so there it stands as one compact page with all five
-// parts. Like the contents rows, a series name opens its chapter.
+// station dots on a shared year grid, rust numerals, the dotted
+// route running on from each part head. It began as a spread over
+// folios 6–7 in the bilingual and English views; she preferred the
+// Chinese view's compact single page (2026-12-02), so every view now
+// carries the one-page form on folio 6 — the bilingual page sets
+// each series name on one line, English and Chinese together, and
+// folio 7 behind it is a guard blank again. Like the contents rows,
+// a series name opens its chapter.
 function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"; lang: CapLang; pages: InteriorPage[] }) {
   const first = TIMELINE_YEARS.first;
   const span = TIMELINE_YEARS.last - first + 1;
@@ -4001,16 +4000,29 @@ function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"
     if (n) document.getElementById(`bk-page-${n}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const partNums = half === "left" ? [1, 2] : half === "right" ? [3, 4, 5] : [1, 2, 3, 4, 5];
+  // The single-page bilingual form sets each series name on one
+  // line — English and Chinese together, the book's bilingual
+  // caption convention — where the spread stacked them.
+  const oneLine = half === "single" && lang === "both";
   const rangeText = (s: TimelineSeries) =>
     s.start === s.end ? `${s.start}` : `${s.start} – ${s.end}${s.ongoing ? (lang === "zh" ? " · 进行中" : " · ongoing") : ""}`;
   const row = (s: TimelineSeries) => (
     <div className="bk-tl-row" key={s.en}>
       <button type="button" className="bk-tl-name" onClick={() => go(s.chapterKey)}>
-        {lang !== "zh" && <span className="bk-tl-en">{s.en}</span>}
-        {lang === "zh" ? (
-          <span className="bk-tl-zh bk-tl-zh-main">{s.zh ?? s.en}</span>
+        {oneLine ? (
+          <span className="bk-tl-name-line">
+            <span className="bk-tl-en-inline">{s.en}</span>
+            {s.zh && s.zh !== s.en && <span className="bk-tl-zh-inline">{s.zh}</span>}
+          </span>
         ) : (
-          lang === "both" && s.zh && <span className="bk-tl-zh">{s.zh}</span>
+          <>
+            {lang !== "zh" && <span className="bk-tl-en">{s.en}</span>}
+            {lang === "zh" ? (
+              <span className="bk-tl-zh bk-tl-zh-main">{s.zh ?? s.en}</span>
+            ) : (
+              lang === "both" && s.zh && <span className="bk-tl-zh">{s.zh}</span>
+            )}
+          </>
         )}
         <span className="bk-tl-years">{rangeText(s)}</span>
       </button>
@@ -4026,7 +4038,7 @@ function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"
     </div>
   );
   return (
-    <div className={`bk-tl-panel bk-tl-${half}`}>
+    <div className={`bk-tl-panel bk-tl-${half} bk-tl-lang-${lang}`}>
       {half === "right" ? (
         <div className="bk-tl-kicker bk-tl-kicker-blank" aria-hidden="true">&nbsp;</div>
       ) : (

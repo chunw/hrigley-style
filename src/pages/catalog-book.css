@@ -3155,15 +3155,15 @@
 .bk-tocmap-p5 { margin-left: 1.5in; }
 .bk-tocmap-tail { margin-left: 0.3in; margin-top: auto; }
 
-/* ── Works Timeline (front matter, folios 6–7) ────────────────────────
+/* ── Works Timeline (front matter, folio 6) ──────────────────────────
    A full-bleed panel (the statement pages' construction: absolute,
    inset 0, square corners) carrying the contents map's language onto
    a year grid: part clusters with rust numerals, each series a
-   dotted route between station dots, stacked EN/ZH names, rust
-   years. The spread's two pages share one year scale, aligned
-   across the gutter (the right page keeps a blank kicker row so its
-   axis sits at the left page's height). The single-page form (the
-   Chinese view's folio 6) tightens the same drawing to one page. */
+   dotted route between station dots, rust years. It began as a
+   spread over folios 6–7 (the .bk-tl-left/.bk-tl-right forms, kept
+   below); she preferred the Chinese view's compact single page, so
+   every view now uses the single-page form on folio 6, the
+   bilingual page setting each series name on one line. */
 .bk-tl-panel {
   --tl-name-w: 2.1in;
   position: absolute;
@@ -3281,6 +3281,27 @@
 .bk-tl-single .bk-tl-pen { font-size: 11pt; }
 .bk-tl-single .bk-tl-pzh { font-size: 11pt; }
 .bk-tl-single .bk-tl-row { min-height: .335in; }
+/* The single-page bilingual form: part titles and series names set
+   on one line, English and Chinese together (the book's bilingual
+   caption convention), in a wider name measure so the longest
+   bilingual names wrap less; the whole drawing is tightened a
+   step — names 9pt EN / 8.5pt ZH, years 7.5pt — so all five parts
+   stand on the one page. */
+.bk-tl-single.bk-tl-lang-both { --tl-name-w: 2.3in; padding-bottom: calc(var(--bleed) + .42in); }
+.bk-tl-single.bk-tl-lang-both .bk-tl-ptitles { display: flex; align-items: baseline; gap: .14in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-pen { display: inline; font-size: 10.5pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-pzh { display: inline; font-size: 10.5pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-kicker { margin-bottom: .08in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-axis { margin-bottom: .05in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-cluster + .bk-tl-cluster { margin-top: .01in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-head { margin-bottom: .01in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-num { font-size: 18pt; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-row { min-height: .29in; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-years { font-size: 7.5pt; line-height: 1.1; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-name { gap: 0; }
+.bk-tl-name-line { display: block; }
+.bk-tl-en-inline { font-size: 9pt; line-height: 1.15; }
+.bk-tl-zh-inline { font-size: 8.5pt; line-height: 1.18; color: var(--muted); margin-left: .55em; }
 
 /* ── Dated passages (design E, 2026-11-06) ─────────────────────────
    Her own writings that carry a date are set in a narrower measure:
