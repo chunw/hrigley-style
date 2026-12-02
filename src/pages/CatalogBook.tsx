@@ -802,16 +802,18 @@ const COSTA_RICA_NOTE = {
  * Her Iceland text (April 12, 2023), posted from Iceland with the
  * location tag Sandgerði. She directed it into the book on
  * 2026-12-01, as a new Iceland entry in Notes from the Road: two
- * photographs (see ICELAND_PLATES in seriesPlates.ts) standing
- * immediately in front of the Norway plate, and this text in the
- * archive form right after the glacier photograph — held back from
- * the chapter's leading essay and paginated inside the plate run,
- * like the Colombia diary and the Costa Rica note. Until this
- * direction the text stood aside as notes only. The Chinese is her
- * text, verbatim, exactly as posted; no source-platform label is
- * printed, per the book's rule for her posts. The record heading
- * follows the dated entries' house form. The English is Beignet's
- * translation, pending her review.
+ * photographs (see ICELAND_PLATES in seriesPlates.ts) and this
+ * text in the archive form right after the glacier photograph —
+ * held back from the chapter's leading essay and paginated inside
+ * the plate run, like the Colombia diary and the Costa Rica note.
+ * The entry first stood in front of the Norway plate; later the
+ * same day she moved it behind the chapter's Mexico photographs,
+ * so the chapter's photographs stand together （摄影是摄影，水彩
+ * 是水彩）. Until this direction the text stood aside as notes
+ * only. The Chinese is her text, verbatim, exactly as posted; no
+ * source-platform label is printed, per the book's rule for her
+ * posts. The record heading follows the dated entries' house form.
+ * The English is Beignet's translation, pending her review.
  */
 const ICELAND_NOTE = {
   labelEn: "April 12, 2023, Iceland · Sandgerði",
@@ -2517,22 +2519,6 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             // the side it had.
             roadPairGuard = !nextIsVerso();
             if (roadPairGuard) specs.push({ kind: "blank" });
-          }
-          if (chapter.key === "road" && item.title === "Notes from the Road #11") {
-            // Her direction (2026-12-01): the new Iceland entry stands
-            // immediately in front of this plate — the two Iceland
-            // photographs (ICELAND_PLATES in seriesPlates.ts, book-only)
-            // and, right after the glacier photograph, her Iceland
-            // text in the archive form (the held-back segment marked
-            // by that plate, emitted here because the plate is
-            // interleaved, not in the catalog run). Iceland and
-            // Norway are the chapter's North Atlantic neighbours, so
-            // the entry stands beside Lofoten; the Lofoten / Beijing
-            // pair guard below then aligns the pair as usual, so the
-            // named pair keeps facing whatever parity the entry
-            // leaves behind.
-            for (const extra of ICELAND_PLATES) specs.push({ kind: "plate", chapter, item: extra, plate: 0 });
-            emitHeldBackAfter("/book/road/iceland-glacier.jpg");
           }
           if (chapter.key === "road" && item.title === "Notes from the Road #11") {
             // Her direction (2026-11-14): the Lofoten plate and the
@@ -5874,6 +5860,23 @@ function useBookModel(args: {
       if (mxIdx >= 0) {
         roadChapter.items.splice(mxIdx + 1, 0, ...ROAD_MEXICO_PLATES.map((item) => ({ item, plate: 0 })));
       }
+      // Her direction (2026-12-01, later the same day): the Iceland
+      // entry — the two photographs (ICELAND_PLATES in
+      // seriesPlates.ts) and her Iceland text — leaves its first
+      // position in front of the Norway plate, in the middle of the
+      // chapter's watercolors, and stands here instead, immediately
+      // behind the Mexico photographs: photography with photography,
+      // watercolor with watercolor （摄影是摄影，水彩是水彩）. The
+      // plates join the run right behind the last Mexico photograph;
+      // her Yucatán note is emitted behind that photograph first, so
+      // the Mexico group — painting, photographs, note — stays
+      // whole, and the Iceland entry follows it: waterfall, glacier,
+      // then her text, held back behind the glacier plate (see
+      // Chapter.essayAfterPlates, set where the road essay chunks
+      // are built).
+      if (mxIdx >= 0) {
+        roadChapter.items.splice(mxIdx + 1 + ROAD_MEXICO_PLATES.length, 0, ...ICELAND_PLATES.map((item) => ({ item, plate: 0 })));
+      }
       // Her direction (2026-11-11): the castle-and-cake watercolor
       // (a castle keep and grey tiled roofs under a blue sky, a pink
       // strawberry drink and a pink layered cake in the foreground)
@@ -6479,8 +6482,9 @@ function useBookModel(args: {
           // Thailand plate (Notes from the Road #7, /watercolors/51/),
           // and her Iceland text (April 12, 2023; see ICELAND_NOTE
           // above) after the Iceland glacier plate, which stands
-          // inside the plate run immediately in front of the Norway
-          // plate — the chapter's last held-back segment.
+          // inside the plate run immediately behind the Mexico
+          // photographs and her Yucatán note — the chapter's second
+          // held-back segment, right after the Mexico segment.
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
@@ -6505,13 +6509,13 @@ function useBookModel(args: {
             diaryItems(ICELAND_NOTE.labelEn, ICELAND_NOTE.parasEn),
             diaryItems(ICELAND_NOTE.labelZh, ICELAND_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...thailandChunks, ...costaRicaChunks, ...icelandChunks];
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...icelandChunks, ...diaryChunks, ...thailandChunks, ...costaRicaChunks];
           chapter.essayAfterPlates = [
             { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
+            { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/51/main.jpg", trailingChunks: thailandChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
-            { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
           ];
         } else if (chapter.key === "theater") {
           // Her Buenos Aires post (August 20, 2023) and her Paris

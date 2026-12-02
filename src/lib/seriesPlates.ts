@@ -1018,12 +1018,15 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
  * The Iceland entry for Notes from the Road (her direction,
  * 2026-12-01): two photographs from her Iceland trip of April 2023 —
  * a waterfall close-up (portrait) and a glacier lagoon (landscape) —
- * standing as their own country group in the chapter, immediately in
- * front of the Norway plate (Notes from the Road #11, Lofoten), so
- * the two North Atlantic neighbours stand together and the named
- * Lofoten / Beijing facing pair behind them is untouched. Her
- * Iceland text of April 12, 2023 stands in the archive form right
- * after the glacier plate (see ICELAND_NOTE in CatalogBook.tsx).
+ * standing as their own country group in the chapter, immediately
+ * behind the chapter's Mexico photographs and her Yucatán note, so
+ * the chapter's photographs stand together: photography with
+ * photography, watercolor with watercolor （摄影是摄影，水彩是水
+ * 彩）. The entry first stood in front of the Norway plate (Notes
+ * from the Road #11, Lofoten); she moved it the same day, out of
+ * the watercolor run. Her Iceland text of April 12, 2023 stands in
+ * the archive form right after the glacier plate (see ICELAND_NOTE
+ * in CatalogBook.tsx).
  * Book-only, like the Hawaii plate: no catalog records, so nothing
  * surfaces in the shop. The captions follow the chapter's rule: no
  * work title, the place line and the medium line only; the year is
