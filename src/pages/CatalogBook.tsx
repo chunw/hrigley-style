@@ -672,6 +672,28 @@ const COSTA_RICA_NOTE = {
   ],
 };
 
+/**
+ * Her Paris post (October 20, 2021), the archive text for the Paris
+ * photograph in the Theater series — Theater #3 (photography id 11,
+ * whose record reads "Paris, 2019."; Theater #1 is Buenos Aires,
+ * #2 New Orleans). She directed the text into the book on
+ * 2026-12-01, to stand beside the Paris plate in the Theater
+ * chapter: like the Colombia diary, the passage is held back from
+ * the chapter's leading essay and paginated inside the plate run,
+ * right after the Theater #3 plate (see Chapter.essayAfterPlate,
+ * set where the theater essay chunks are built). The Chinese is her
+ * text, verbatim, exactly as posted; no source-platform label is
+ * printed, per the book's rule for her posts. The record heading
+ * follows the dated entries' house form. The English is Beignet's
+ * translation, pending her review.
+ */
+const PARIS_THEATER_NOTE = {
+  labelEn: "October 20, 2021, France · Paris",
+  labelZh: "2021 年 10 月 20 日，法国 · 巴黎",
+  textEn: "In Paris, the places you mean to check in at are usually only the lure; wherever you turn, there is always another chance encounter. The splendour of the “moveable feast” shows itself in its rich contingency: you do not know that the church you are passing happens to be holding a string quintet concert and you must hurry to buy a ticket; you do not know that the Pompidou can make up for the O'Keeffe and Stieglitz exhibition you never saw even in New Mexico, and that what is on show is so rich and so complete; you do not know that beneath the window at the café corner, with its white lace curtain drawn and its fine, delicate stone frame, a small plaque is nailed, and that it reads, simply: Voltaire died here on May 30, 1778. Broad avenues spreading wide, everything sheathed in marble, grey drapery, velvet and gold leaf, an art-soaked aesthetic experience seeps into every meal, gesture upon gesture, vivid and fragrant; it is too easy to delight in what you encounter, too easy to stray deep into the lotus flowers. Before such a city, the singer cannot but sing, the thinker cannot but think, the fighter cannot but fight.",
+  textZh: "在巴黎，要去打卡的地方通常只是诱因，每旋转至一处，总有别的巧遇。“流动宴席”之盛表现在丰沛的偶然性上，你不知道路过的教堂恰逢一场弦乐五重奏演出必须赶快买票；不知道蓬皮杜能补上在新墨西哥都没看到的 O'Keeffe 和 Stieglitz 的展，且展品那么丰富那么完整；不知道咖啡馆转角那个拉着白色抽花窗帘、有着细细的精美石框的窗子下还钉着块小小铭牌，且上面简单地写着：伏尔泰，1778 年 5 月 30 日在这里去世。宽宽展展的大道，大理石、灰幔、丝绒和金箔饰物所包覆的一切，泛艺术的审美体验渗入每一盘餐饭，姿态复姿态，活色生香，于是太容易欣于所遇，太容易误入藕花深处。面对这样一座城市，歌颂者必然要歌颂，思想者必然要思想，斗争者必然要斗争。",
+};
+
 /** Chapter opener spreads are uniformly black with white type
  *  (her direction, 2026-10-18); each chapter's epigraph sits in the
  *  spread's upper field (CHAPTER_EPIGRAPH below). */
@@ -5888,6 +5910,23 @@ function useBookModel(args: {
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
           ];
+        } else if (chapter.key === "theater") {
+          // Her Paris post (October 20, 2021) stands beside the
+          // chapter's Paris plate (see PARIS_THEATER_NOTE above): its
+          // chunks are appended after the chapter essay's chunks and
+          // held back by paginate(), which emits them inside the
+          // plate run right after the Theater #3 plate
+          // (/photography/11/), the Paris photograph.
+          const noteItems = (label: string, text: string): EssayItem[] => [
+            indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
+            indentItem({ html: `<p>${text}</p>` }, true),
+          ];
+          const noteChunks = langChunks(
+            noteItems(PARIS_THEATER_NOTE.labelEn, PARIS_THEATER_NOTE.textEn),
+            noteItems(PARIS_THEATER_NOTE.labelZh, PARIS_THEATER_NOTE.textZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...noteChunks];
+          chapter.essayAfterPlate = { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length };
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT
