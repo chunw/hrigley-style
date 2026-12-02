@@ -12,8 +12,8 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
-import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, SAHARA_SHEET_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
+import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
 import { watercolors } from "@/lib/watercolors";
@@ -64,7 +64,8 @@ interface Chapter {
   /** The multi-passage form of essayAfterPlate: several held-back trailing
    * essay segments, in plate-run order, each emitted right after its own
    * marked plate (road chapter: the Colombia diary after the Medellín
-   * plate, the Costa Rica note after the Costa Rica plate). When set, it
+   * plate, the Thailand note after the last Thailand plate, the Costa
+   * Rica note after the Costa Rica plate). When set, it
    * supersedes essayAfterPlate for the chapter. */
   essayAfterPlates?: { imageUrl: string; trailingChunks: number }[];
   /** Illustrated long-text chapters (her direction, 2026-11-05): the essay
@@ -102,6 +103,8 @@ type PageSpec =
   | { kind: "motto"; chapter: Chapter; text: { en: string; zh: string }; keySuffix?: string }
   | { kind: "about"; chunk: number }
   | { kind: "collage"; chunk: number }
+  | { kind: "spirit-sources"; chapter: Chapter }
+  | { kind: "closing"; half: "left" | "right" }
   | { kind: "reverse-index"; chunk: number }
   | { kind: "canva"; page: number }
   | { kind: "blank" };
@@ -719,6 +722,50 @@ const COLOMBIA_DIARY = {
 };
 
 /**
+ * Her Thailand note (November 16, 2024), a post on Bangkok's temples
+ * and Thai food, carrying the location tag Thailand · Sathon (Sathon
+ * is a district of Bangkok, and the text is all Bangkok, so the
+ * record heading follows the dated entries' house form with the
+ * city: Thailand · Bangkok). She directed the full text into the
+ * book on 2026-12-01, into the road chapter's Thailand run: held
+ * back from the chapter's leading essay like the Colombia diary
+ * (see Chapter.essayAfterPlates) and paginated inside the plate run
+ * right after the last Thailand plate — Notes from the Road #7, the
+ * Chiang Mai night market (/watercolors/51/) — so the Thailand
+ * paintings stand together first. (The chapter's Thailand full-bleed
+ * spread stands at the head of the chapter, ahead of the plate run;
+ * the note belongs with the single plates, on the Colombia pattern.)
+ * The Chinese is her text, verbatim, exactly as posted, stitched
+ * from her two screenshots of the post: the body screenshot carries
+ * the whole text from its first line, and the tail screenshot
+ * repeats the closing food paragraph above the photo grid and the
+ * date line — the repeated paragraph is printed once. The short
+ * verse passage keeps its line breaks, and the divider line stands
+ * as posted. No source-platform label is printed, per the book's
+ * rule for her posts. The English is Beignet's translation, pending
+ * her review; the divider line is reproduced as it stands in her
+ * text, as a divider, not as sentence punctuation.
+ */
+const THAILAND_NOTE = {
+  labelEn: "November 16, 2024, Thailand · Bangkok",
+  labelZh: "2024 年 11 月 16 日，泰国 · 曼谷",
+  parasEn: [
+    "The flying eaves are peaks racing the moon, forever setting off, striking at the void. Wandering from tower to temple, I study the sculptures spread over the skins of the buildings. The yakshas look solemn; the monkey gods hold all seven emotions and six desires. My feelings about religion keep turning back on themselves, yet the murmured chanting from a roadside Hindu temple still takes hold of me: the immersion that multimedia art works so hard to seek turns out to be no more than this, four syllables, forever and ever. The temples of Bangkok are like fruit trees in lush growth; the more you pick, the more there are. Their forms and colours are all clear and keen, and they carry the air of having risen above the dust of the world.",
+    "Walking through the heated air of the Bangkok streets, I find a thick nostalgia and an unfamiliar prosperity fitting together as one. I hear the city holds a reclining Buddha tens of metres long, and giant Buddhas of astonishing bulk between the buildings. I long to see them, yet I am in no hurry to seek them out. Before I pay my respects one by one, I let the feeling of this city of pagodas and drifting smoke, strange and dreamlike at once, steep in my chest. Perhaps this is a place for awakening to the truth of suffering. Perhaps it is only a place that, when a person needs rest, takes him in without reserve, and lets him receive the gift of forgetting amid the smoke and fire of daily life, watched over by kind brows and gentle eyes.",
+    "Some things will still happen,<br />only, in what place, what thing,<br />at what time, what person,<br />in how many forms, with what intent.<br />If he could choose,<br />perhaps he would not become his own enemy.",
+    "——",
+    "Thai dishes look pure and innocent, but take care. Shreds of green papaya bury a few plump pieces of drunken crab. One chopstickful, and the heat arrives fast: mouth and tongue swell, and the whole body runs clear. A street stall sells tender sticky rice with skewers sweet from their meat juices; breakfast is settled for a few dozen cents. Egg fried rice with fish sauce folds softly over big prawns, especially good. Braised rice noodles, the broth fresh and the strands silky, are a fine taste of their moment.",
+  ],
+  parasZh: [
+    "飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。我对宗教的情感反反复复，但路边印度教寺庙中诵咒呢喃之声仍将我宰制 —— 原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颖悟，表彰出尘之象。",
+    "在曼谷街头热力的气氛里走着，浓浓的怀旧情绪与陌生的兴旺气象浑然相契。听闻城中有数十米长卧佛，或楼厦间体量惊人之巨佛，不免向往，但也不急于求见，在逐一拜谒之前，任这佛塔烟云之城亦奇亦幻之感在胸中酝酿。这里也许是证悟苦谛的所在，也许只是在一个人需要休息时，宽容地接纳他，使其在慈眉善目的烟火气中领受遗忘的天赋。",
+    "一些事情仍会发生，<br />只是在何地，是何事，<br />在何时，是何人，<br />以多少种形式，带着什么意图。<br />如果可以选择，<br />或许他不会成为自己的敌人。",
+    "——",
+    "泰菜长相清纯，却要留神。青木瓜丝掩着几块肥美的醉蟹，一筷子下去，辣意迅速袭来，口舌肿胀，浑体通透。街边摊卖嫩糯米搭配肉汁甜润的烤串，解决早饭不过几十美分。鱼露蛋炒饭松软地扣住大虾，尤美。卤味米线，汤鲜丝柔，乃一时佳味也。",
+  ],
+};
+
+/**
  * Her Costa Rica note (April 9, 2024), posted from Costa Rica with a
  * location tag that reads only "哥斯达黎加 · Punta…" in her screenshot
  * — the tag is cut off there; Puntarenas is the reading adopted for the
@@ -750,6 +797,35 @@ const COSTA_RICA_NOTE = {
     "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
   ],
 };
+
+/**
+ * Her Iceland text (April 12, 2023), posted from Iceland with the
+ * location tag Sandgerði. She directed it into the book on
+ * 2026-12-01, as a new Iceland entry in Notes from the Road: two
+ * photographs (see ICELAND_PLATES in seriesPlates.ts) standing
+ * immediately in front of the Norway plate, and this text in the
+ * archive form right after the glacier photograph — held back from
+ * the chapter's leading essay and paginated inside the plate run,
+ * like the Colombia diary and the Costa Rica note. Until this
+ * direction the text stood aside as notes only. The Chinese is her
+ * text, verbatim, exactly as posted; no source-platform label is
+ * printed, per the book's rule for her posts. The record heading
+ * follows the dated entries' house form. The English is Beignet's
+ * translation, pending her review.
+ */
+const ICELAND_NOTE = {
+  labelEn: "April 12, 2023, Iceland · Sandgerði",
+  labelZh: "2023 年 4 月 12 日，冰岛 · Sandgerði",
+  parasEn: [
+    "Iceland is a truly cold wonderland: a slow book of poems, a flame of light full of shadow, frighteningly beautiful and mad.",
+    "The purest blue in the world. I cried out and ran over to see it, and my nose stung with it. On the way to rest at the lagoon, there was road before me and road behind, mountains going past with waterfalls lifted like floating gauze, mountains to the left and mountains to the right. Just when you begin to find it ordinary, find it plain, a sight that wakes wonder comes all at once, more beautiful than grandeur. It is like living a road movie: a person can face nature and the self with a bare face. As the imagined camera keeps pulling away, all the distances, between your greatness and my smallness, between joy and sorrow, shrink quickly away.",
+  ],
+  parasZh: [
+    "冰岛是真正的冷酷仙境，一本缓慢的，充满翳影的光焰，骇丽的疯狂的诗集。",
+    "世界上最纯净的蓝，惊呼着跑过去看，鼻头一起发酸。赶路去泻湖里休闲，路的前后还是路，路过扬着飘纱般瀑布的群山，山的左右还是山；你觉得平庸了、平淡了，让人产生惊奇念头的景象就突如其来了，比壮丽更丽。写照一场公路电影般，一个人可以和自然、和自我素面相对，当假想的镜头不断拉远，你和我的伟大和渺小的快乐和忧愁的一切距离都迅速衰减。",
+  ],
+};
+
 
 /**
  * Her Yucatán post (January 2024). The post carries no date line
@@ -1351,6 +1427,104 @@ const COLLAGE_METHOD = {
   en: "Collage is how I think. A pottery figurine made to accompany the dead stands in a museum case; I cut it loose and set it down in a video meeting, next to a toilet, beside a limousine, and the two thousand years between them collapse into one flat, funny surface. A search history, that small pile of electronic waste, is cut out of the browser and pasted next to a stranger's testimony from the other side of a pandemic. Portraits of others and self-portraits take turns on the same page, lending each other a self. Nothing keeps its original context. Everything keeps its edges. I do not blend the fragments into one smooth voice. I let them stand side by side, seam showing, until the spark of continuity jumps across the gap. That is what an archive is, the way I make one: not a box where the past is stored, but a table where what is about to disappear is laid out next to what has already survived, so they can keep each other company.",
   zh: "拼贴是我思考的方式。一个为陪伴逝者而做的陶俑，站在博物馆的玻璃柜里；我把它剪下来，放进一场视频会议，放在一只马桶旁边，一辆豪车旁边，它们之间的两千年，就塌成了一个扁平的、好笑的表面。搜索记录，那一小堆电子垃圾，从浏览器里剪出来，贴在一份来自疫情另一端的陌生人证言旁边。他人的肖像与自画像在同一页上轮流出现，互相借出一个自我。没有什么还留在原来的语境里。每一块都留着自己的边缘。我不把这些碎片融成一个光滑的声音。我让它们并排站着，接缝露在外面，直到连续性的火花从缝隙里跳过去。这就是档案，按我的做法：不是一只收纳过去的箱子，而是一张桌子，即将消失的东西被摆在已经幸存下来的东西旁边，让它们彼此做伴。",
 };
+
+/** Doctoral-framework additions (drafts, 2026-12-01, pending the author's
+ * review — none of the texts in this block is her wording): an epigraph
+ * and a research-question paragraph for "Collage as Method", the archive
+ * echo closing Part 4's introduction, a short note opening Feed Scanner,
+ * and the closing spread after the reverse index. The Chinese epigraph
+ * translation's edition is undecided; no translator or publisher is
+ * named anywhere. */
+const COLLAGE_EPIGRAPH = {
+  en: "Poetry is more philosophical and more serious than history; poetry speaks of the universal, history of the particular. — Aristotle, Poetics, Chapter 9",
+  zh: "诗比历史更哲学、更严肃；诗讲普遍的东西，历史讲个别的东西。——亚里士多德，《诗学》第九章",
+};
+const COLLAGE_RESEARCH_QUESTION = {
+  en: "Few images in this book were made from nothing. They come from figurines, archives, research, and fragments on screens — taken apart and put back together. What I want to know is this: when the real survives only in fragments, can collage assemble a truth the records themselves cannot give — not what happened, but why things are the way they are.",
+  zh: "这本书里的图像很少是凭空来的。它们从陶俑、档案、研究和屏幕上的碎片里来，被拆开，再重新拼在一起。我想知道的是：当真实只剩下碎片，拼贴能不能拼出一种史料本身给不出的真实——不是发生过什么，而是事情为什么是这个样子。",
+};
+const TRIPTYCH_ECHO = {
+  en: "What an archive leaves behind is fragments. Fragments do not speak on their own. Put them back together, and the past begins to answer the questions of the present.",
+  zh: "档案留下的是碎片。碎片不会自己说话。把它们重新放在一起，过去才开始回答现在的问题。",
+};
+const FEEDSCANNER_NOTE = {
+  en: "The spectacle no longer hangs on walls, and it is not only on television. It is a feed that never ends. An algorithm decides what is seen, and for how long. People watch, and at the same time put their own lives up to be watched.",
+  zh: "景观不再挂在墙上，也不只在电视里。它是一条刷不完的信息流，算法决定什么被看见，看见多久。人们一边看，一边把自己的生活放上去，给人看。",
+};
+/** The Feed Scanner elaboration (draft, 2026-12-01, pending the
+ * author's review — not her wording): the full Debord passage that
+ * stands in the work's introduction alongside the short note above —
+ * the two layers coexist, neither replaces the other. Her own
+ * introduction text stands untouched; this passage is added beside
+ * it as an independent discussion. Version 3 (her direction,
+ * 2026-12-01: the points of her first spoken account restored;
+ * versions 1 and 2 are void). Text taken verbatim from the draft
+ * page in her Remains manuscript notes. */
+const FEEDSCANNER_ELAB = {
+  en: "In The Society of the Spectacle, Debord says the spectacle is not a collection of images. It is a social relation between people, mediated by images. Put into today's terms, the feed is the most ordinary form of the spectacle. I open Facebook to see how friends and family are doing, but what the screen gives me first is advertising, recommendations, and content picked by an algorithm. I think I am looking freely. In fact, what I see, in what order, and for how long have all been arranged in advance. What is arranged is not only the content, but also my attention. The spectacle Debord faced was one-way: television and advertising were broadcast for people to watch, and people sat on the other side. Today's spectacle has one more layer. I watch other people's lives, and at the same time I process my own life into a form that can be watched, and post it. The watcher is also an exhibit. The person producing content has also become content. The algorithm stands in the middle and decides what is seen and what is buried. On the surface, Feed Scanner is only a browser extension that filters advertising. What it really asks is this: once life has been rearranged by the feed, how much capacity does a person have left to watch and read for herself? It scrolls through the feed automatically while scanning it. It filters out the advertisements and recommended posts the platform has inserted, and moves posts from people I actually care about and sources I trust into a clean reading interface. The platform has already filtered once for me, except that I cannot see it. This work brings that filtering into view, filters once more by my own standards, and takes back a little of the decision over what to watch and how to watch it. Debord raised an old question. What this work does is carry that question into the age of the algorithmic feed. Less being pushed along by the feed, and more reading for myself. Less scrolling, more reading.",
+  zh: "德波在《景观社会》里说，景观不是图像的集合，而是人与人之间由图像中介的社会关系。这句话放到今天，信息流就是景观最日常的样子。我打开 Facebook，本来是想看看朋友和家人的近况，但屏幕先给我的，是广告、推荐和算法挑出来的内容。我以为我在自由地看，其实看什么、按什么顺序看、看多久，都已经被安排过一遍。被安排的不只是内容，还有我的注意力。德波面对的景观是单向的：电视和广告播给人看，人坐在对面。今天的景观多了一层：我一边看别人的生活，一边把自己的生活加工成能给人看的样子，发上去。观看的人同时是展品，生产内容的人也成了内容本身。算法站在中间，决定什么被看见，什么被淹没。表面上看，《Feed Scanner》只是一个过滤广告的浏览器插件。它真正要问的是：当生活被信息流重新排版以后，人还剩下多少自己看、自己读的能力。它一边自动滚动信息流，一边扫描，把平台塞进来的广告和推荐帖滤掉，把我真正关心的人和可信来源的内容，移到一个干净的阅读界面。平台已经替我筛选过一次，只是我看不见；这件作品把那次筛选显露出来，再用我自己的标准筛一次，把看什么、怎样看的决定拿回来一点。德波提出的是一个老问题，这件作品做的，是把这个问题推进到算法信息流的时代。少一点被推着刷，多一点自己读。Less scrolling, more reading.",
+};
+/** The collage elaboration (the author's reviewed text: drafted by
+ * Beignet, read and approved by her on 2026-12-01 — 「可以很好 写在书里」):
+ * the full Aristotle passage standing in the Collage as Method essay
+ * between the method text and the research question, alongside the
+ * epigraph. Text verbatim from her Remains manuscript notes. */
+const COLLAGE_ELAB = {
+  en: "Most of the images in this book were not made in one pass. They first existed as fragments: a figurine in a museum, a photograph in an archive, a search record, a photograph taken while traveling. I take them apart, move them around, and put them back together. In Chapter 9 of the Poetics, Aristotle says that poetry is more philosophical and more serious than history, because poetry speaks of the universal and history of the particular. A single record can only tell me how one thing once happened. It cannot answer why such things happen again and again. Collage takes exactly this step. The figurines queue in an ancient market and sit in a meeting in a present-day office. The two scenes are thousands of years apart. Placed together, a situation that keeps recurring becomes visible. This does not turn history into something false. It makes visible, through juxtaposition, what cannot be seen inside a single event. So there are two kinds of truth in this book. One is sources and dates: where each fragment came from, which I mark one by one. The other is the assembled scene. It never really happened, but what it speaks of has been happening all along. I usually do not hide the seams of a collage. The reader can see where things were joined, and knows this is not a record. It is a question I am asking with fragments.",
+  zh: "这本书里的大多数图像，都不是一次画成的。它们先以碎片的样子存在：一件博物馆里的陶俑、一张档案照片、一段搜索记录、一张旅行途中拍下的照片。我把它们拆开，换位置，再拼到一起。亚里士多德在《诗学》第九章里说，诗比历史更哲学、更严肃，因为诗讲普遍的东西，历史讲个别的东西。一件史料只能告诉我一件事曾经怎样发生，它回答不了：这样的事为什么一再发生。拼贴做的正是这一步。陶俑在古代的市集里排队，也在今天的会议室里开会；两个画面本来相隔上千年，放到一起之后，一种重复出现的处境显出来了。这不是把历史改成假的，而是把单个事件里看不见的东西，用并置的方式看清楚。所以这本书里的真实有两种：一种是出处和日期，碎片从哪里来，我一条条标明；另一种是拼出来的场景，它没有真实地发生过，但它说的事情一直在发生。拼贴的接缝我一般不藏。读者看得见哪里是接上的，也就知道，这不是一份记录，是我用碎片做的一次提问。",
+};
+/** The Remains elaboration (the author's reviewed text: drafted by
+ * Beignet, read and approved by her on 2026-12-01 — 「可以很好 写在书里」):
+ * the full Camus passage standing in the Remains introduction right
+ * after the draft short note above, before her dated figurine entry.
+ * Text verbatim from her Remains manuscript notes. */
+const REMAINS_ELAB = {
+  en: "The figurines in Remains come from different museums. They have stood in display cases for a long time. Most of them look calm, neither sad nor happy. I put them back into life: meetings, queues, journeys, going home. What Camus calls the absurd is a relation that does not meet: a person asks the world for an answer, and the world does not reply. Sisyphus pushes the stone up the mountain. It rolls back down, and the next day he pushes it again. The figurines live the same way, except that no one has sentenced them. The repetition grows on its own: work has to be done, queues have to be stood in, days have to be lived. They do not rebel, and they do not collapse. They seem long used to it. It is this being used to it that interests me. In daily life, the absurd is no longer a loud proposition. It is a quiet continuation: knowing there is no end point, and still getting through today. The figurines themselves survived in the same way. They were broken, buried, dug up, and placed in museums. Thousands of years later, they are still living their days.",
+  zh: "Remains 里的陶俑来自各个博物馆。它们在展柜里站了很久，表情大多平静，看不出悲喜。我把它们放回生活里：开会，排队，赶路，回家。加缪说的荒诞，是一种对不上的关系：人向世界要一个说法，世界不回答。西西弗把石头推上山，石头滚下来，第二天再推。陶俑的日子也是这样，只是没有人给它们判刑。重复是自己长出来的：班要上，队要排，日子要过。它们不反抗，也不崩溃，好像早就习惯了。我感兴趣的正是这种习惯。荒诞到了日常里，不再是一个响亮的命题，而是一种安静的持续：明知道没有终点，还是把今天过完。这些陶俑本身也是这样留下来的：碎过，埋过，被挖出来，摆进博物馆。过了几千年，它们过的还是日子。",
+};
+/** The Negotiated Intelligence elaboration (draft, 2026-12-01,
+ * pending the author's review — not her wording): an independent
+ * discussion added to the work's introduction, standing beside her
+ * own text, which is untouched. It draws together the arguments of
+ * the WeChat essay she keeps in her manuscript notes (the opening of
+ * the generation door is not an equal sharing of cultural power;
+ * wider access to expression and more concentrated decision power
+ * arrive together; Terranova's "free labour"; cultural subjectivity
+ * as the questioning of the model's high-probability answers). Text
+ * verbatim from her Remains manuscript notes. */
+const NI_ELAB = {
+  en: "The name Negotiated Intelligence points at something uncomfortable: making work with AI is never a negotiation between equals. The artist sets the conditions and the model returns results, and it looks as if the choices belong to the artist. But what the model can return is decided in advance by its training data, and which results get seen is decided by the platform. The door to generation has opened, and anyone can step in. Yet the power to decide what is easy to generate has become more concentrated, in the hands of models and platforms. There can be endless choices, but the options themselves have been shaped beforehand. What the artists in this pavilion do is bring this negotiation into the open. Some follow the model's probabilities. Some work precisely where the model fails to generate. Some keep the whole process of prompting, selecting, and revising, and leave it there for people to see. Because here, creating is no longer only a matter of making a thing by hand. Setting conditions, selecting results, and organising versions are also acts of creation. And behind every act of selection stands the same question: at this step, who is actually deciding? The audience is not outside this either. Every click, pause, and share leaves data for the platform. What I ask the audience to look at is not how much the finished work resembles art, but how this unequal negotiation leaves its traces in every piece.",
+  zh: "协商智能这个名字，说的是一件不太舒服的事：和 AI 一起做作品，从来不是双方平等地商量。艺术家提出条件，模型给出结果，看上去选择权在艺术家手里。但模型能给出什么，先被训练数据决定；什么结果能被看见，又被平台决定。生成的入口是打开了，普通人都能上手，可决定“什么容易被生成”的权力，反而更集中地到了模型和平台手里。选择可以有无数个，选项本身却是先被塑造好的。这个展馆里的艺术家，做的正是把这场协商摆到台面上：有人顺着模型的概率走，有人专挑它生成不出来的地方下手，有人把提示、筛选和修改的过程全部留下来，给人看。因为创作在这里早就不只是亲手做出一个东西。提出条件、筛选结果、组织版本，同样是创作。而每一次筛选背后，都站着同一个问题：这一步，到底是谁在决定。观众也不在局外。每一次点击、停留和转发，都在替平台留下数据。我请观众看的，不是成品有多像艺术，而是这场不平等的协商，怎样在每一件作品里留下痕迹。",
+};
+/** The closing spread's left page: the Chinese is the primary text; the
+ * English is a faithful translation of it, nothing added, no em dashes. */
+const CLOSING_QUESTION = {
+  en: "When the real survives only in fragments, can collage produce a truth that the historical record itself cannot give, and how?",
+  zh: "当真实只剩下碎片，拼贴能不能、以及怎样生产出史料本身给不出的真实？",
+};
+const CLOSING_DIALOGUE: { en: string; zh: string }[] = [
+  {
+    en: "Aristotle, Poetics: collage. The collage in this book is not decoration. A single fragment is only something that happened. Putting the fragments together again is a way to say the universal situation that a single historical record cannot say.",
+    zh: "亚里士多德《诗学》——拼贴：这本书的拼贴不是装饰。单个碎片只是一件发生过的事；把碎片重新组合，是为了说出单个史料说不出的普遍处境。",
+  },
+  {
+    en: "Debord, The Society of the Spectacle: spectacle. Debord's spectacle came from television and advertising. The spectacle this book faces is an algorithmic feed, and the power to decide what is seen has changed hands.",
+    zh: "德波《景观社会》——景观：德波的景观来自电视和广告；这本书面对的景观是一条算法信息流，决定什么被看见的权力换了主人。",
+  },
+  {
+    en: "Camus, The Myth of Sisyphus: the absurd. The figurines repeat, and so do we; it is the same repetition. Things have no end. This book gives no consolation. It only records going on.",
+    zh: "加缪《西西弗神话》——荒诞：陶俑的重复和我们的重复是同一种。事情没有终点，这本书不给安慰，只记录继续。",
+  },
+];
+const CLOSING_REFS: { en: string; zh: string }[] = [
+  { en: "Aristotle, Poetics [translation to be decided]", zh: "亚里士多德《诗学》［译本待定］" },
+  { en: "Guy Debord, The Society of the Spectacle, 1967 [translation to be decided]", zh: "居伊·德波《景观社会》1967［译本待定］" },
+  { en: "Albert Camus, The Myth of Sisyphus, 1942 [translation to be decided]", zh: "阿尔贝·加缪《西西弗神话》1942［译本待定］" },
+  {
+    en: "For the research sources of the works in this book, see the end of the chapter In the Spirit of the 21st Century.",
+    zh: "本书各作品的研究来源，见《21世纪精神》章末。",
+  },
+];
 
 /** Negotiated Intelligence's own preface page (her direction and her
  * words, verbatim, 2026-11-18): a single page standing inside the
@@ -2345,6 +2519,22 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             if (roadPairGuard) specs.push({ kind: "blank" });
           }
           if (chapter.key === "road" && item.title === "Notes from the Road #11") {
+            // Her direction (2026-12-01): the new Iceland entry stands
+            // immediately in front of this plate — the two Iceland
+            // photographs (ICELAND_PLATES in seriesPlates.ts, book-only)
+            // and, right after the glacier photograph, her Iceland
+            // text in the archive form (the held-back segment marked
+            // by that plate, emitted here because the plate is
+            // interleaved, not in the catalog run). Iceland and
+            // Norway are the chapter's North Atlantic neighbours, so
+            // the entry stands beside Lofoten; the Lofoten / Beijing
+            // pair guard below then aligns the pair as usual, so the
+            // named pair keeps facing whatever parity the entry
+            // leaves behind.
+            for (const extra of ICELAND_PLATES) specs.push({ kind: "plate", chapter, item: extra, plate: 0 });
+            emitHeldBackAfter("/book/road/iceland-glacier.jpg");
+          }
+          if (chapter.key === "road" && item.title === "Notes from the Road #11") {
             // Her direction (2026-11-14): the Lofoten plate and the
             // Beijing plate behind it are a named pair under the
             // same standing rule — Lofoten on the verso, Beijing on
@@ -2492,6 +2682,10 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     // text is SPIRIT_BRIDGE_TEXT).
     if (chapter.key === "spirit") {
       specs.push({ kind: "motto", chapter, text: SPIRIT_BRIDGE_TEXT, keySuffix: "bridge" });
+      // The chapter's research sources close it (draft page, 2026-12-01):
+      // one line per background text, transcribed from the credit lines
+      // in spiritBackgrounds.ts — see SPIRIT_SOURCES.
+      specs.push({ kind: "spirit-sources", chapter });
     }
     // Exhibition & award credits close the part, not the section (her
     // direction, 2026-11-08): when the next chapter belongs to another
@@ -2510,6 +2704,13 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
           const collageChapter: Chapter = { key: "collage", number: 0, title: "Collage as Method · 作为方法的拼贴", titleEn: "Collage as Method", titleZh: "作为方法的拼贴", descriptionHtml: "", items: [], years: "2018" };
           specs.push({ kind: "plate", chapter: collageChapter, item: REMAINS_ORIGIN_PLATES[0], plate: 0 });
           specs.push({ kind: "collage", chunk: 0 });
+          // The Aristotle elaboration (approved by her, 2026-12-01)
+          // stands on its own page inside the essay, after the method
+          // text and before the research question.
+          specs.push({ kind: "collage", chunk: 1 });
+          // The method essay's research question stands on its own page
+          // right after it (draft, 2026-12-01).
+          specs.push({ kind: "collage", chunk: 2 });
         }
         const chunks = partExhibitionChunks(sectionPart);
         for (let i = 0; i < chunks.length; i++) specs.push({ kind: "part-exhibitions", part: sectionPart, chunk: i });
@@ -2526,6 +2727,14 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   for (let chunk = 0; chunk < REVERSE_INDEX_CHUNKS.length; chunk++) {
     specs.push({ kind: "reverse-index", chunk });
   }
+
+  // The closing spread (draft, 2026-12-01): after the reverse index,
+  // before the back cover — the research question and its three
+  // dialogues on the verso, the references on the recto. A blank guard
+  // keeps the pair on one spread when the index ends on a recto.
+  if ((specs.length + 1) % 2 !== 0) specs.push({ kind: "blank" });
+  specs.push({ kind: "closing", half: "left" });
+  specs.push({ kind: "closing", half: "right" });
 
   // The book ends at its last content page: the closing imprint page and the
   // trailing signature padding are both deleted (her direction, 2026-11-09),
@@ -3029,6 +3238,10 @@ function pageKeyOf(spec: PageSpec): string | null {
       return `about:${spec.chunk}`;
     case "collage":
       return `collage:${spec.chunk}`;
+    case "spirit-sources":
+      return `spirit-sources:${spec.chapter.key}`;
+    case "closing":
+      return `closing:${spec.half}`;
     case "reverse-index":
       return `reverse-index:${spec.chunk}`;
     case "canva":
@@ -4817,10 +5030,33 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 <h2 className="bk-section-title bk-collage-method-title shop-title gloria-title">{stackedPair("Collage as Method", "作为方法的拼贴", ctx.capLang)}</h2>
               </div>
             )}
-            <div className="bk-essay-text description-html">
-              {ctx.capLang !== "zh" && <p>{COLLAGE_METHOD.en}</p>}
-              {ctx.capLang !== "en" && <p>{COLLAGE_METHOD.zh}</p>}
-            </div>
+            {spec.chunk === 0 ? (
+              <div className="bk-essay-text description-html">
+                {/* Draft epigraph (2026-12-01, pending her review): the
+                    Aristotle line opens the essay; its Chinese
+                    translation's edition is undecided. */}
+                <div className="bk-collage-epigraph">
+                  {ctx.capLang !== "zh" && <p>{COLLAGE_EPIGRAPH.en}</p>}
+                  {ctx.capLang !== "en" && <p>{COLLAGE_EPIGRAPH.zh}</p>}
+                </div>
+                {ctx.capLang !== "zh" && <p>{COLLAGE_METHOD.en}</p>}
+                {ctx.capLang !== "en" && <p>{COLLAGE_METHOD.zh}</p>}
+              </div>
+            ) : spec.chunk === 1 ? (
+              <div className="bk-essay-text description-html">
+                {/* The Aristotle elaboration (approved by her,
+                    2026-12-01): the essay's middle page. */}
+                {ctx.capLang !== "zh" && <p>{COLLAGE_ELAB.en}</p>}
+                {ctx.capLang !== "en" && <p>{COLLAGE_ELAB.zh}</p>}
+              </div>
+            ) : (
+              <div className="bk-essay-text description-html">
+                {/* Draft research question (2026-12-01, pending her
+                    review): the essay's closing page. */}
+                {ctx.capLang !== "zh" && <p>{COLLAGE_RESEARCH_QUESTION.en}</p>}
+                {ctx.capLang !== "en" && <p>{COLLAGE_RESEARCH_QUESTION.zh}</p>}
+              </div>
+            )}
           </div>
           <Folio number={number} tag={`${b.title} | Collage as Method · 作为方法的拼贴`} lang={ctx.capLang} tagEn="Collage as Method" tagZh="作为方法的拼贴" />
         </Page>
@@ -5192,6 +5428,69 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             ))}
           </div>
           <Folio number={number} tag={`${b.title} | An Index of What Remains · 反向索引`} lang={ctx.capLang} tagEn="An Index of What Remains" tagZh="反向索引" />
+        </Page>
+      );
+    }
+
+    case "spirit-sources": {
+      // The Spirit chapter's research sources (draft page, 2026-12-01,
+      // pending her review): one line per background text, transcribed
+      // from the credit lines in spiritBackgrounds.ts. Set as a quiet
+      // essay page under a small head; each view shows its own language.
+      const { chapter } = spec;
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={bgImgCls}>{bgImgLayer}
+          <div className="bk-essay">
+            <div className="bk-essay-head">
+              <div className="bk-essay-meta sans-label">
+                {ctx.capLang === "en" ? "In the Spirit of the 21st Century" : ctx.capLang === "zh" ? "21世纪精神" : "In the Spirit of the 21st Century · 21世纪精神"}
+              </div>
+              <h2 className="bk-section-title shop-title">{stackedPair("Research Sources", "研究来源", ctx.capLang)}</h2>
+            </div>
+            <div className="bk-essay-text description-html">
+              {SPIRIT_SOURCES.map((s, i) => (
+                <p key={i} className="bk-source-line">{ctx.capLang === "zh" ? s.zh : ctx.capLang === "en" ? s.en : <>{s.en}<br />{s.zh}</>}</p>
+              ))}
+            </div>
+          </div>
+          <Folio number={number} tag={`${b.title} | ${chapter.title}`} lang={ctx.capLang} tagEn={chapter.titleEn ?? chapter.title} tagZh={chapter.titleZh} />
+        </Page>
+      );
+    }
+
+    case "closing": {
+      // The closing spread (draft, 2026-12-01, pending her review):
+      // verso — the research question and its three dialogues, Chinese
+      // primary with the English a faithful translation below it;
+      // recto — the references. Each single-language view shows only
+      // its own language.
+      const left = spec.half === "left";
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={bgImgCls}>{bgImgLayer}
+          <div className="bk-essay">
+            <div className="bk-essay-head">
+              <div className="bk-essay-meta sans-label">
+                {left
+                  ? ctx.capLang === "en" ? "The Research Question" : ctx.capLang === "zh" ? "研究问题" : "The Research Question · 研究问题"
+                  : ctx.capLang === "en" ? "References" : ctx.capLang === "zh" ? "参考文献" : "References · 参考文献"}
+              </div>
+              <h2 className="bk-section-title shop-title">{left ? stackedPair("The Research Question", "研究问题", ctx.capLang) : stackedPair("References", "参考文献", ctx.capLang)}</h2>
+            </div>
+            {left ? (
+              <div className="bk-essay-text description-html">
+                {ctx.capLang !== "en" && <p className="bk-closing-question">{CLOSING_QUESTION.zh}</p>}
+                {ctx.capLang !== "en" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>· {d.zh}</p>)}
+                {ctx.capLang !== "zh" && <p className="bk-closing-question">{CLOSING_QUESTION.en}</p>}
+                {ctx.capLang !== "zh" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>· {d.en}</p>)}
+              </div>
+            ) : (
+              <div className="bk-essay-text description-html">
+                {ctx.capLang !== "en" && CLOSING_REFS.map((r, i) => <p key={i} className="bk-source-line">{r.zh}</p>)}
+                {ctx.capLang !== "zh" && CLOSING_REFS.map((r, i) => <p key={i} className="bk-source-line">{r.en}</p>)}
+              </div>
+            )}
+          </div>
+          <Folio number={number} tag={`${b.title} | ${left ? "The Research Question · 研究问题" : "References · 参考文献"}`} lang={ctx.capLang} tagEn={left ? "The Research Question" : "References"} tagZh={left ? "研究问题" : "参考文献"} />
         </Page>
       );
     }
@@ -5699,10 +5998,13 @@ function useBookModel(args: {
     const dvItems = photoItems.filter((p) => titleHas(p, "Death Valley", "死亡谷"));
     const hgItems = photoItems.filter((p) => titleHas(p, "Highland", "高地"));
     const thKnown = photoItems.filter((p) => titleHas(p, "Theater", "死亡的戏剧"));
-    // Her direction (2026-11-10): two theatre balcony photographs and
-    // one PLACEHOLDER festival photograph close the Theater chapter
-    // (see THEATER_EXTRA_PLATES — the placeholder is its last entry).
-    const thItems = [...THEATER_ANGKOR_PLATE.map((item) => ({ item, plate: 0 })), ...thKnown, ...["10", "11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 })), ...THEATER_EXTRA_PLATES.map((item) => ({ item, plate: 0 }))];
+    // Her direction (2026-12-01): the chapter's last four plates are
+    // removed — Theater #2 (photography id 10, the New Orleans
+    // drummer) and the three extra plates that closed the chapter
+    // (the two balcony photographs and the placeholder festival
+    // photograph). The Angkor plate, the known Theater photographs
+    // and Theater #3 (id 11) stand.
+    const thItems = [...THEATER_ANGKOR_PLATE.map((item) => ({ item, plate: 0 })), ...thKnown, ...["11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 }))];
     const saharaItem = mkPhotoItem("7");
     const usedPhoto = new Set([...dvItems, ...hgItems, ...thKnown]);
     // Her direction (2026-11-10): the puppetry photograph she sent
@@ -5720,7 +6022,7 @@ function useBookModel(args: {
           // plate leads the chapter's plates, the title plate follows.
           // Captions and page backgrounds key on the image path, so
           // both travel with their plate.
-          { key: "sahara", number: 0, title: "Sahara from 6 to 10: An Archive 撒哈拉晚六时至早十时", titleEn: "Sahara from 6 to 10: An Archive", titleZh: "撒哈拉晚六时至早十时", descriptionHtml: "", years: saharaItem?.year ?? "", items: [...SAHARA_EXTRA_PLATES.map((item) => ({ item, plate: 0 })), ...(saharaItem ? [{ item: saharaItem, plate: 0 }] : [])], seriesTextId: "sahara" },
+          { key: "sahara", number: 0, title: "Sahara from 6 to 10: An Archive 撒哈拉晚六时至早十时", titleEn: "Sahara from 6 to 10: An Archive", titleZh: "撒哈拉晚六时至早十时", descriptionHtml: "", years: saharaItem?.year ?? "", items: [...SAHARA_EXTRA_PLATES.map((item) => ({ item, plate: 0 })), ...(saharaItem ? [{ item: saharaItem, plate: 0 }] : []), ...SAHARA_SHEET_PLATES.map((item) => ({ item, plate: 0 }))], seriesTextId: "sahara" },
           { key: "highlands", number: 0, title: "Scottish Highlands - Heroism of the Vista 苏格兰高地：视域的英雄主义", titleEn: "Scottish Highlands - Heroism of the Vista", titleZh: "苏格兰高地：视域的英雄主义", descriptionHtml: "", years: yrOf(hgItems), items: hgItems, seriesTextId: "highlands" },
           { key: "theater", number: 0, title: "Theater 登场", titleEn: "Theater", titleZh: "登场", descriptionHtml: "", years: yrOf(thItems), items: thItems, seriesTextId: "theater" },
           { ...photoParent, title: "El Otro, El Mismo 另一个，同一个", titleEn: "El Otro, El Mismo", titleZh: "另一个，同一个", descriptionHtml: "", years: yrOf(elOtroItems), items: elOtroItems },
@@ -6001,6 +6303,59 @@ function useBookModel(args: {
                   zhT ? pBlocks(asParas(zhT)).map((html) => ({ html, edit: `series:${s?.id}:zh` })) : [],
                 );
         }
+        // Doctoral-framework additions (drafts, 2026-12-01, pending the
+        // author's review — not her wording): Part 4's introduction
+        // closes with the archive echo line, appended to its last chunk
+        // of each language; Feed Scanner opens with a short note on the
+        // spectacle, standing as a new first chunk of each language —
+        // its anchored plates shift by the same one chunk, so no plate
+        // moves against the text.
+        if (chapter.key === "series:triptych") {
+          const chunks = essayChunks[chapter.key] ?? [];
+          const lastEn = [...chunks].reverse().find((c) => c.lang === "en");
+          const lastZh = [...chunks].reverse().find((c) => c.lang === "zh");
+          lastEn?.items.push({ html: `<p>${TRIPTYCH_ECHO.en}</p>`, edit: "triptych:echo:en" });
+          lastZh?.items.push({ html: `<p>${TRIPTYCH_ECHO.zh}</p>`, edit: "triptych:echo:zh" });
+        }
+        if (chapter.key === "series:feedscanner") {
+          const chunks = essayChunks[chapter.key] ?? [];
+          const enIdx = chunks.findIndex((c) => c.lang === "en");
+          if (enIdx >= 0) chunks.splice(enIdx, 0, { lang: "en", items: [{ html: `<p>${FEEDSCANNER_NOTE.en}</p>`, edit: "feedscanner:note:en" }] });
+          const zhIdx = chunks.findIndex((c) => c.lang === "zh");
+          if (zhIdx >= 0) chunks.splice(zhIdx, 0, { lang: "zh", items: [{ html: `<p>${FEEDSCANNER_NOTE.zh}</p>`, edit: "feedscanner:note:zh" }] });
+          if (chapter.plateBreaks) {
+            for (const k of Object.keys(chapter.plateBreaks)) chapter.plateBreaks[k] += 1;
+          }
+          // The full Debord elaboration (draft, 2026-12-01, pending her
+          // review) closes each language's introduction, after the
+          // series text — the short note at the head and this passage
+          // coexist. A plate anchored after the whole English text
+          // keeps that place: its break moves past the new chunk.
+          const fsEnCount = chunks.filter((c) => c.lang === "en").length;
+          chunks.splice(fsEnCount, 0, { lang: "en", items: [{ html: `<p>${FEEDSCANNER_ELAB.en}</p>`, edit: "feedscanner:elab:en" }] });
+          chunks.push({ lang: "zh", items: [{ html: `<p>${FEEDSCANNER_ELAB.zh}</p>`, edit: "feedscanner:elab:zh" }] });
+          if (chapter.plateBreaks) {
+            for (const k of Object.keys(chapter.plateBreaks)) {
+              if (chapter.plateBreaks[k] >= fsEnCount) chapter.plateBreaks[k] += 1;
+            }
+          }
+        }
+        // Negotiated Intelligence: the elaboration (draft, 2026-12-01,
+        // pending her review) closes each language's introduction as
+        // an independent discussion; her own text above it is
+        // untouched. A plate anchored after the whole English text
+        // keeps that place, as with Feed Scanner.
+        if (chapter.key === "series:negotiated") {
+          const chunks = essayChunks[chapter.key] ?? [];
+          const niEnCount = chunks.filter((c) => c.lang === "en").length;
+          chunks.splice(niEnCount, 0, { lang: "en", items: [{ html: `<p>${NI_ELAB.en}</p>`, edit: "negotiated:elab:en" }] });
+          chunks.push({ lang: "zh", items: [{ html: `<p>${NI_ELAB.zh}</p>`, edit: "negotiated:elab:zh" }] });
+          if (chapter.plateBreaks) {
+            for (const k of Object.keys(chapter.plateBreaks)) {
+              if (chapter.plateBreaks[k] >= niEnCount) chapter.plateBreaks[k] += 1;
+            }
+          }
+        }
       } else if (chapter.key === "remains") {
         const paras = txParas("remainsEssayBody");
         const leadEn: EssayItem = { html: "<p>In the profound atmosphere of the Anahuacalli Museum, I gaze at these ancient handmade works, following Diego Rivera's vision as I look for a spark of continuity between modern art and pre-Columbian aesthetics. The figures in these works of the ancient civilizations of the Americas are strikingly artless and strange. Though carved in a refined, stylized manner, they are simple and powerful.</p>" };
@@ -6031,7 +6386,15 @@ function useBookModel(args: {
         const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
         const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
         const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
-        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, indentItem(figLabelEn), indentItem(figTextEn, true)], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, indentItem(figLabelZh), indentItem(figTextZh, true)]);
+        // A short closing note after the series statement (draft,
+        // 2026-12-01, pending her review — not her wording). No
+        // per-plate provenance lines are added for the Remains plates:
+        // the repository records no source for them plate by plate (the
+        // Anahuacalli plate in the Provenance section already carries
+        // its own source line in its caption).
+        const remainsNoteEn: EssayItem = { html: "<p>A thousand years on, the figurines still live ordinary days: meetings, queues, going home. The stone rolls back down, and the next day it is pushed again. They seem long used to it.</p>", edit: "remains:note:en" };
+        const remainsNoteZh: EssayItem = { html: "<p>陶俑过了上千年，过的还是日子：开会，排队，回家。石头推上山还会滚下来，第二天还是要推。它们好像早就习惯了。</p>", edit: "remains:note:zh" };
+        essayChunks[chapter.key] = langChunks([indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, remainsNoteEn, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, remainsNoteZh, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
@@ -6111,6 +6474,13 @@ function useBookModel(args: {
           // order: it stands right after the last of the post's five
           // photographs (ROAD_MEXICO_PLATES), which the chapter
           // assembly sets behind the Mexico paintings.
+          // Her Thailand note (November 16, 2024; see THAILAND_NOTE
+          // above) is held back the same way, right after the last
+          // Thailand plate (Notes from the Road #7, /watercolors/51/),
+          // and her Iceland text (April 12, 2023; see ICELAND_NOTE
+          // above) after the Iceland glacier plate, which stands
+          // inside the plate run immediately in front of the Norway
+          // plate — the chapter's last held-back segment.
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
@@ -6123,15 +6493,25 @@ function useBookModel(args: {
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
           );
+          const thailandChunks = langChunks(
+            diaryItems(THAILAND_NOTE.labelEn, THAILAND_NOTE.parasEn),
+            diaryItems(THAILAND_NOTE.labelZh, THAILAND_NOTE.parasZh),
+          );
           const costaRicaChunks = langChunks(
             diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
             diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...costaRicaChunks];
+          const icelandChunks = langChunks(
+            diaryItems(ICELAND_NOTE.labelEn, ICELAND_NOTE.parasEn),
+            diaryItems(ICELAND_NOTE.labelZh, ICELAND_NOTE.parasZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...mexicoChunks, ...diaryChunks, ...thailandChunks, ...costaRicaChunks, ...icelandChunks];
           chapter.essayAfterPlates = [
             { imageUrl: "/book/road/mexico-tulum-4.jpg", trailingChunks: mexicoChunks.length },
             { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
+            { imageUrl: "/watercolors/51/main.jpg", trailingChunks: thailandChunks.length },
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
+            { imageUrl: "/book/road/iceland-glacier.jpg", trailingChunks: icelandChunks.length },
           ];
         } else if (chapter.key === "theater") {
           // Her Buenos Aires post (August 20, 2023) and her Paris
@@ -6302,6 +6682,35 @@ function useBookModel(args: {
       } else {
         essayChunks[chapter.key] = [{ lang: "en", items: [] }];
       }
+    }
+    // Echo lines (drafts, 2026-12-01, pending the author's review —
+    // not her wording): one short line at the end of each main
+    // chapter's text, rotating three words only — 遗存 / 痕迹 / 重拼.
+    // Appended to the last chunk of each language, so no chunk count
+    // and no plate position changes. Chapters that already carry an
+    // anchor text get no second line (Part 4's introduction has its
+    // archive echo above; Feed Scanner its spectacle note), and
+    // plate-only sections get none.
+    const ECHO_LINES: Record<string, { en: string; zh: string }> = {
+      remains: { en: "The figurines are remains.", zh: "陶俑是遗存。" },
+      road: { en: "The scattered journey leaves only traces.", zh: "走散的旅程，只留下痕迹。" },
+      spirit: { en: "Spirit is what an age leaves behind.", zh: "精神是时代的遗存。" },
+      innerwilderness: { en: "Landscape is what the inner world leaves behind.", zh: "风景是内心的遗存。" },
+      sahara: { en: "The desert leaves its traces by the hour.", zh: "沙漠按钟点留下痕迹。" },
+      "series:unfinished": { en: "Records are traces.", zh: "记录是痕迹。" },
+      "series:google": { en: "Searches are traces too.", zh: "搜索也是痕迹。" },
+      "series:immemory": { en: "Testimony is what remains.", zh: "证言是遗存。" },
+      "series:cavedance": { en: "This dance is pieced back together.", zh: "这支舞，是重拼回来的。" },
+      "series:negotiated": { en: "Decisions are traces.", zh: "决定是痕迹。" },
+      shop: { en: "Small things are remains too.", zh: "小东西也是遗存。" },
+    };
+    for (const [key, echo] of Object.entries(ECHO_LINES)) {
+      const chunks = essayChunks[key];
+      if (!chunks?.length) continue;
+      const lastEn = [...chunks].reverse().find((c) => c.lang === "en");
+      const lastZh = [...chunks].reverse().find((c) => c.lang === "zh");
+      lastEn?.items.push({ html: `<p>${echo.en}</p>`, edit: `echo:${key}:en` });
+      lastZh?.items.push({ html: `<p>${echo.zh}</p>`, edit: `echo:${key}:zh` });
     }
     // (No online-lookup lines are appended: print rule, 2026-11-06.)
     const byKey = (key: CatalogSectionKey) => chapters.find((c) => c.key === key)?.items.map((i) => i.item) ?? [];

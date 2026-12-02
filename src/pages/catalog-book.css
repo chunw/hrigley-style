@@ -1833,6 +1833,27 @@
   margin-bottom: 0;
 }
 
+/* Doctoral-framework additions (drafts, 2026-12-01): the epigraph
+   standing at the head of Collage as Method, set quieter than the body
+   it opens; the research-source lines of the Spirit chapter's closing
+   page and the closing spread's reference lines; and the closing
+   spread's research question, given a little air above the dialogues. */
+.bk-collage-epigraph {
+  margin: 0 0 1.6em;
+  color: var(--muted);
+}
+.bk-collage-epigraph p {
+  margin: 0 0 0.5em;
+}
+.bk-source-line {
+  font-size: 10pt;
+  line-height: 1.5;
+}
+.bk-closing-question {
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
 /* One page pinned left (her direction, 2026-11-18): the road chapter's
    Chinese intro page reached her right-aligned, so its essay text sets
    text-align: left outright instead of relying on the default

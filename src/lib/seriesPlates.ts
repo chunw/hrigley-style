@@ -655,6 +655,118 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The nine contact sheets of the Sahara series, printed whole, one
+ * sheet per plate, immediately after the series' title card. The
+ * artist directed (2026-12-01) that each sheet stands as a single
+ * plate exactly as she made it — the collage is the work — with the
+ * black ground reversed to white; the photographs themselves and the
+ * archive labels (file names and timestamps) are untouched. The order
+ * follows the sheets' time spans: evening, then night, then morning.
+ * Captions carry the place line only, as the chapter's plates do.
+ */
+export const SAHARA_SHEET_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-01.jpg",
+    fallback_image_url: "/book/sahara/sheet-01.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-02.jpg",
+    fallback_image_url: "/book/sahara/sheet-02.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-03.jpg",
+    fallback_image_url: "/book/sahara/sheet-03.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-04.jpg",
+    fallback_image_url: "/book/sahara/sheet-04.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-05.jpg",
+    fallback_image_url: "/book/sahara/sheet-05.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-06.jpg",
+    fallback_image_url: "/book/sahara/sheet-06.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-07.jpg",
+    fallback_image_url: "/book/sahara/sheet-07.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-08.jpg",
+    fallback_image_url: "/book/sahara/sheet-08.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/sheet-09.jpg",
+    fallback_image_url: "/book/sahara/sheet-09.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the El Otro, El Mismo chapter:
  * photographs from the series' puppetry portraits — first a black-and-white
  * one, a figure in a white doll dress slumped over a striped box, strings
@@ -794,58 +906,6 @@ export const THEATER_ANGKOR_PLATE: CatalogItem[] = [
 ];
 
 /**
- * Extra plates appended at the end of the Theater chapter (her
- * direction, 2026-11-10). The first two are final plates: theatre
- * balcony photographs from the same world as the chapter's Buenos
- * Aires / Paris plates — a white-haired man leaning on a gilded
- * balcony rail (colour), and a balcony with its audience behind a
- * blurred foreground profile (black and white). Her records give
- * them no title, year or location, so, like the untitled El Otro
- * plate, their captions print the medium line only.
- *
- * The LAST entry is a PLACEHOLDER: a night-festival photograph (a
- * dancer balancing a basket headdress with a crescent of flowers
- * under sparking fireworks) that the artist sent on 2026-11-10
- * expressly as a placeholder （占位图） — she will supply a
- * replacement file later. Swap the file at
- * public/book/theater/placeholder-festival.jpg (or repoint the URL)
- * when the replacement arrives; it is not a final plate.
- */
-export const THEATER_EXTRA_PLATES: CatalogItem[] = [
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "Photography",
-    mediumZh: "摄影作品",
-    year: "",
-    category: "Inner Wilderness",
-    image_url: "/book/theater/balcony-man.jpg",
-    fallback_image_url: "/book/theater/balcony-man.jpg",
-  },
-  {
-    title: "",
-    titleZh: null,
-    metaLine: "Photography",
-    mediumZh: "摄影作品",
-    year: "",
-    category: "Inner Wilderness",
-    image_url: "/book/theater/balcony-bw.jpg",
-    fallback_image_url: "/book/theater/balcony-bw.jpg",
-  },
-  {
-    // PLACEHOLDER （占位图） — artist will supply a replacement file (2026-11-10).
-    title: "",
-    titleZh: null,
-    metaLine: "Photography",
-    mediumZh: "摄影作品",
-    year: "",
-    category: "Inner Wilderness",
-    image_url: "/book/theater/placeholder-festival.jpg",
-    fallback_image_url: "/book/theater/placeholder-festival.jpg",
-  },
-];
-
-/**
  * Extra plate for the Residuals chapter: a black-and-white watercolor
  * still life — a teapot seen from above, cups and a fork on a breakfast
  * table, in grey washes. The artist sent it on 2026-11-10 and directed
@@ -951,6 +1011,51 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
     category: "Notes from the Road",
     image_url: "/book/road/road-hawaii-2022.jpg",
     fallback_image_url: "/book/road/road-hawaii-2022.jpg",
+  },
+];
+
+/**
+ * The Iceland entry for Notes from the Road (her direction,
+ * 2026-12-01): two photographs from her Iceland trip of April 2023 —
+ * a waterfall close-up (portrait) and a glacier lagoon (landscape) —
+ * standing as their own country group in the chapter, immediately in
+ * front of the Norway plate (Notes from the Road #11, Lofoten), so
+ * the two North Atlantic neighbours stand together and the named
+ * Lofoten / Beijing facing pair behind them is untouched. Her
+ * Iceland text of April 12, 2023 stands in the archive form right
+ * after the glacier plate (see ICELAND_NOTE in CatalogBook.tsx).
+ * Book-only, like the Hawaii plate: no catalog records, so nothing
+ * surfaces in the shop. The captions follow the chapter's rule: no
+ * work title, the place line and the medium line only; the year is
+ * the trip's own, the only date her record gives them.
+ *
+ * The glacier photograph arrived as a video frame with large
+ * pure-black bars above and below. On the book's standing precedent
+ * (the Spirit chapter's exhibition close view, below), only those
+ * pure-black bars are trimmed; the photograph itself is untouched.
+ */
+export const ICELAND_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2023 · Photography",
+    mediumZh: "摄影作品",
+    year: "2023",
+    description: "Iceland.<br />冰岛。",
+    category: "Notes from the Road",
+    image_url: "/book/road/iceland-waterfall.jpg",
+    fallback_image_url: "/book/road/iceland-waterfall.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2023 · Photography",
+    mediumZh: "摄影作品",
+    year: "2023",
+    description: "Iceland.<br />冰岛。",
+    category: "Notes from the Road",
+    image_url: "/book/road/iceland-glacier.jpg",
+    fallback_image_url: "/book/road/iceland-glacier.jpg",
   },
 ];
 

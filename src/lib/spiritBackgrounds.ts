@@ -170,3 +170,52 @@ export const SPIRIT_MOMENT = {
   textEn: "Inundated (mixed media). Homo Deus, which I read today, makes this point: in the 21st century, the way to block thought and speech is to drown people in irrelevant information. We have already been inundated by vast amounts of data, ideas, promises and threats, and we do not know what to pay attention to, so we often waste time debating issues that do not matter. Because we cannot process that much data, we are gradually handing the power in our hands over to the free market and to external algorithms. In the end, this will make us as fragile as a fetus in the womb, and the news that has broken in recent days seems to be providing evidence for it.",
   textZh: "Inundated (mixed media). 今日读Homo Deus当中提到：到了21世纪，想阻挡思想言论，靠的是用不相关的信息把人淹没，我们已被海量的数据、想法、承诺和威胁淹没，不知道该注意什么，常常浪费时间辩论无关紧要的议题。因为无法处理大量的数据，我们正逐渐将手中的权力移交给自由市场和外部算法。这终会使得我们像胞衣中的胎儿一样脆弱不堪，近日爆出的新闻似乎也在为此提供论据。",
 };
+
+/**
+ * Research sources for this chapter (draft page, 2026-12-01, pending the
+ * author's review): one line per background text above, transcribed from
+ * the credit lines recorded in this file — nothing added from outside.
+ * Two gaps stand as recorded: the Nielsen Norman Group excerpt and the
+ * Zuboff book review carry no year (and the review no reviewer) in the
+ * credit lines, so their lines print without one. The GenAI group's text
+ * is the artist's own statement, and the Inundated note is her own diary
+ * text; both are marked as such.
+ */
+export const SPIRIT_SOURCES: { en: string; zh: string }[] = [
+  {
+    en: "Climate Collapse & The War Against Powered Interests — Source: The Guardian, Felicity Lawrence, David Pegg and Rob Evans, 2019",
+    zh: "《气候崩塌与强势利益之战》——来源：《卫报》（The Guardian），Felicity Lawrence、David Pegg、Rob Evans，2019",
+  },
+  {
+    en: "Consumerism — Source: National Geographic, Hillary Mayell, 2004",
+    zh: "《消费主义》——来源：《国家地理》（National Geographic），Hillary Mayell，2004",
+  },
+  {
+    en: "The Attention Economy — Source: Nielsen Norman Group",
+    zh: "《注意力经济》——来源：Nielsen Norman Group",
+  },
+  {
+    en: "Digital Life & Being Alone Together — Source: Alone Together by Sherry Turkle, book description; PsycINFO Database Record, American Psychological Association, 2016",
+    zh: "《数字生活与相伴独处》——来源：《相伴独处》（Alone Together），Sherry Turkle；PsycINFO 数据库记录，美国心理学会，2016",
+  },
+  {
+    en: "Black Mirror — Source: Pew Research Center, Janna Anderson, 2018",
+    zh: "《黑镜》——来源：皮尤研究中心（Pew Research Center），Janna Anderson，2018",
+  },
+  {
+    en: "Information Overload & Surveillance Capitalism — Source: The Age of Surveillance Capitalism by Shoshana Zuboff, book review",
+    zh: "《信息过载与监控资本主义》——来源：《监控资本主义时代》（The Age of Surveillance Capitalism），Shoshana Zuboff，书评",
+  },
+  {
+    en: "From COVID-19 To The End of Neoliberalism — Source: Critical Sociology, Alfred Saad-Filho, 2020",
+    zh: "《从新冠疫情到新自由主义的终结》——来源：《批判社会学》（Critical Sociology），Alfred Saad-Filho，2020",
+  },
+  {
+    en: "Dying of Human artist in AI Era — Source: the artist's own statement",
+    zh: "《Dying of Human artist in AI Era》——来源：艺术家自述",
+  },
+  {
+    en: "Inundated — Source: the artist's note, written while reading Homo Deus, March 28, 2018",
+    zh: "《Inundated》——来源：艺术家手记，读《未来简史》（Homo Deus）时记下，2018 年 3 月 28 日",
+  },
+];
