@@ -730,6 +730,34 @@ export const ROAD_THAILAND_SPREAD_PLATE: CatalogItem = plate(
 );
 
 /**
+ * Lead plate for the Theater chapter: her photograph of the Bayon
+ * temple at Angkor — the face tower head-on, a monk in yellow
+ * sitting in the doorway at its foot. She sent the photograph on
+ * 2026-12-01 and directed it into the book's Theater section
+ * together with her Angkor travel note of December 3, 2024, which
+ * stands in the section's text stream in the archive form (see
+ * ANGKOR_NOTE in CatalogBook.tsx); the plate leads the chapter's
+ * plate run so it stands next to that text, the way the Marrakech
+ * plate leads the Sahara chapter. The photograph is untitled, like
+ * the chapter's other extra plates, so the caption prints the
+ * place line and the medium line only. The year is the post's own
+ * date (December 3, 2024), the only date her record gives it.
+ */
+export const THEATER_ANGKOR_PLATE: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2024 · Photography",
+    mediumZh: "摄影作品",
+    year: "2024",
+    description: "Angkor, 2024.",
+    category: "Inner Wilderness",
+    image_url: "/book/theater/angkor-bayon.jpg",
+    fallback_image_url: "/book/theater/angkor-bayon.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the Theater chapter (her
  * direction, 2026-11-10). The first two are final plates: theatre
  * balcony photographs from the same world as the chapter's Buenos
