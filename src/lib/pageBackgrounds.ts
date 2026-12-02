@@ -222,4 +222,15 @@ export const PAGE_BACKGROUNDS: Record<string, PageBgValue> = {
   // blends into it without a visible edge.
   "opener:stillthings:left": "#06050A",
   "opener:stillthings:right": "#06050A",
+  // Export book-edits-b91bc14b (2026-12-02): the full table was
+  // compared key by key against this record — 49 of its 51 keys
+  // already stood here verbatim, and its three pageBgImages entries
+  // matched PAGE_BACKGROUND_IMAGES exactly. The two effective
+  // entries are these: the Breakfast Residuals opener spread takes
+  // the sampled near-black #171717 (the canva:3/4 ground). The
+  // export carries no "plate:/remains/06/main.jpg" key; per the
+  // standing no-blind-apply rule the landed white ground for that
+  // plate stands untouched.
+  "opener:residuals:left": "#171717",
+  "opener:residuals:right": "#171717",
 };

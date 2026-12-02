@@ -120,4 +120,10 @@ export const IMAGE_EDITS: Record<string, LandedImgEdit> = {
   // 0.8 of its frame (about 5.6 in wide, ≈229 DPI), never
   // full-bleed and never stretched to the full frame.
   "/book/residuals/residuals-tofu-diptych.jpg": { scale: 0.8 },
+  // Export book-edits-b91bc14b (2026-12-02): the watercolors/08
+  // plate picture takes a scale-1 shift in its frame (right and
+  // up) — her editor values, verbatim. The same export's other
+  // fields are accounted for in pageBackgrounds.ts (two new
+  // opener grounds; everything else already in effect).
+  "/watercolors/08/main.jpg": { full: false, scale: 1, dx: 2.448662149946775, dy: -6.255774151670043 },
 };
