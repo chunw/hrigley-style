@@ -124,14 +124,14 @@ const WatercolorCatalog = () => {
             </p>
             {(lang === "zh" ? catalogMeta.descriptionHtmlZh : catalogMeta.descriptionHtml) ? (
               <div
-                className="description-html text-sm text-muted-foreground mt-3 max-w-prose space-y-3 [&_em]:italic"
+                className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose space-y-3 [&_em]:italic"
                 dangerouslySetInnerHTML={{
                   __html: (lang === "zh" ? catalogMeta.descriptionHtmlZh : catalogMeta.descriptionHtml) ?? "",
                 }}
               />
             ) : (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ? (
               <p
-                className="description-html text-sm text-muted-foreground mt-3 max-w-prose"
+                className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose"
                 dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ?? "" }}
               />
             ) : null}
