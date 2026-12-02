@@ -42,8 +42,8 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   // Filters are deeplinkable: the active category/collection lives in the
   // ?category= URL param (the same param product detail pages already link to),
   // so a filtered view can be copied, shared and landed on directly. Build the
-  // next URL from location manually — useSearchParams' setter drops the hash,
-  // which would break deep links like /#products — mirroring LanguageContext.
+  // next URL from location manually, useSearchParams' setter drops the hash,
+  // which would break deep links like /#products, mirroring LanguageContext.
   const setCategoryParam = (value: string, replace = false) => {
     const params = new URLSearchParams(location.search);
     if (value === "ALL") params.delete("category");

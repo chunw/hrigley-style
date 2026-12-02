@@ -162,7 +162,7 @@ export const translations = {
       ],
       remainsEssayBody: [
         "Rivera's museum can be called a model institution for the continuation of cultural heritage. The collector, in his enthusiasm, excavated those fragments so rich in symbolism, and proclaimed their existence in a language people today can understand. As the transformation of history continues to accelerate, the past itself has become the most surreal of subjects. It makes it possible for us to find new beauty in things that are disappearing.",
-        "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材——使我们有可能在消失的事物中发现新的美。",
+        "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材，使我们有可能在消失的事物中发现新的美。",
       ],
       elOtroEssayBody: [
         "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series of portraits, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",
@@ -383,7 +383,7 @@ export const translations = {
       ],
       remainsEssayBody: [
         "Rivera's museum can be called a model institution for the continuation of cultural heritage. The collector, in his enthusiasm, excavated those fragments so rich in symbolism, and proclaimed their existence in a language people today can understand. As the transformation of history continues to accelerate, the past itself has become the most surreal of subjects. It makes it possible for us to find new beauty in things that are disappearing.",
-        "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材——使我们有可能在消失的事物中发现新的美。",
+        "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材，使我们有可能在消失的事物中发现新的美。",
       ],
       elOtroEssayBody: [
         "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series of portraits, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",

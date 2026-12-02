@@ -8,7 +8,7 @@ const _allProductImages = import.meta.glob(
   { eager: true, query: '?url', import: 'default' }
 ) as Record<string, string>
 
-// Print packets bundle a selection of images from a series — surface each
+// Print packets bundle a selection of images from a series, surface each
 // item's own image as a detail image so buyers can see what's inside.
 const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
@@ -23,7 +23,7 @@ export const ORIGINAL_ART_CATEGORY_ZH = "原作";
 
 // A product's category is `category` by default. To put a product in more than
 // one category (e.g. an original painting that's also framed), set `categories`
-// (and `categories_zh`) to the full list instead — these two helpers read
+// (and `categories_zh`) to the full list instead, these two helpers read
 // whichever is present so callers never need to know which field was set.
 export function getProductCategories(product: { category?: string | null; categories?: string[] }): string[] {
   if (product.categories && product.categories.length > 0) return product.categories;
@@ -38,7 +38,7 @@ export function getProductCategoriesZh(product: { category_zh?: string | null; c
 // A collection tags a product as part of a named creative series (e.g. "21 Spirit",
 // "Slightly Useful Object") rather than a functional category (e.g. "Accessories").
 // Products can belong to zero, one, or several collections. `id` is required (though
-// unused) purely so TS doesn't treat this as an all-optional "weak type" — most product
+// unused) purely so TS doesn't treat this as an all-optional "weak type", most product
 // sources don't have a `collections` field at all, which a weak type would reject outright.
 export function getProductCollections(product: { id: unknown; collections?: string[] }): string[] {
   return product.collections ?? [];
@@ -49,7 +49,7 @@ export function getProductCollectionsZh(product: { id: unknown; collections_zh?:
 }
 
 // Finds a file named "main" (any extension) inside a product's imageFolder,
-// so a folder's main.* file always wins as the cover — regardless of what
+// so a folder's main.* file always wins as the cover, regardless of what
 // image_url happens to be set to below.
 function findMainImageUrl(imageFolder?: string): string | undefined {
   if (!imageFolder) return undefined
@@ -920,7 +920,7 @@ Set of 2 original paintings.</p>`.trim(),
 ];
 
 // A folder's main.* file always wins as the cover image, overriding whatever
-// image_url is set above — keeps product data correct even if a main.* file
+// image_url is set above, keeps product data correct even if a main.* file
 // is added, renamed, or swapped later without editing this file.
 export const products = rawProducts.map((product) => {
   const mainUrl = findMainImageUrl((product as { imageFolder?: string }).imageFolder)
@@ -928,7 +928,7 @@ export const products = rawProducts.map((product) => {
 })
 
 // Photos that stay in the repo but are hidden from the store: the files
-// remain in their imageFolder untouched — they are only left out of the
+// remain in their imageFolder untouched, they are only left out of the
 // store's image list below (product page gallery, grid hover image, and
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
@@ -947,10 +947,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
 }
 
-// Auto-generated from each product's imageFolder — no manual entries needed.
+// Auto-generated from each product's imageFolder, no manual entries needed.
 // To add images, drop files into src/assets/products/<imageFolder>/.
 // The cover image (image_url) is always sorted first, and the rest of the
-// thumbnail row is sorted alphabetically ascending by filename — unless the
+// thumbnail row is sorted alphabetically ascending by filename, unless the
 // product has an explicit order in PRODUCT_IMAGE_ORDER above, which wins.
 export const productImages = products.flatMap((product) => {
   const folder = (product as { imageFolder?: string }).imageFolder
@@ -988,7 +988,7 @@ export const productImages = products.flatMap((product) => {
   const seriesImages = PRINT_PACKET_SERIES_IMAGES[product.id] ?? []
   let images = [...folderImages, ...seriesImages]
   // The cover can also live outside the imageFolder (e.g. a print-packet
-  // product whose cover is a specific watercolor's series image) — if so,
+  // product whose cover is a specific watercolor's series image), if so,
   // pull it to the front by exact URL match instead of relying on array order.
   if (!coverInFolder && product.image_url) {
     const coverIndex = images.indexOf(product.image_url)
@@ -998,7 +998,7 @@ export const productImages = products.flatMap((product) => {
       // A print packet's cover can point at a series image that has since
       // been removed from the series list (e.g. the Notes from the Road
       // postcard packet's cover, watercolor #44, after that work was taken
-      // out of the catalog) — the cover still belongs at the front of the
+      // out of the catalog), the cover still belongs at the front of the
       // gallery instead of disappearing from the product page.
       images = [product.image_url, ...images]
     }
@@ -1012,7 +1012,7 @@ export const productImages = products.flatMap((product) => {
 })
 
 // The product grid flips a card's image on hover to its second photo, if one
-// exists — this attaches that second photo's URL onto each product so grid
+// exists, this attaches that second photo's URL onto each product so grid
 // cards don't need to know about `productImages` at all.
 const secondImageByProductId = new Map<string, string>()
 for (const img of productImages) {

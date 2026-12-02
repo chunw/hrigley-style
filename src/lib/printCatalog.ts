@@ -47,7 +47,7 @@ export interface CatalogItem {
   /** Chinese title from the artist's own records, shown beside the title in the book's bilingual captions. */
   titleZh?: string | null;
   /** Book only: the caption's title line carries a quotation (the
-   * words inside the work itself), not a name — it prints plain,
+   * words inside the work itself), not a name, it prints plain,
    * with no italics and no 《》 (the Remains plates, 2026-12-02). */
   titlePlain?: boolean | null;
   metaLine?: string | null;
@@ -69,7 +69,7 @@ export interface CatalogItem {
   /** Body text printed below the caption on this item's book plate page (HTML, book only). */
   plateTextBelow?: string | null;
   /** Bilingual body text printed below the caption in the exhibition
-   * text setting — English paragraphs, then Chinese ones, split per
+   * text setting, English paragraphs, then Chinese ones, split per
    * view by paragraph language (HTML, book only). */
   plateBelowText?: string | null;
   dimensions?: string | null;
