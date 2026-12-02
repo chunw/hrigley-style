@@ -750,6 +750,39 @@ const PARIS_THEATER_NOTE = {
   textZh: "在巴黎，要去打卡的地方通常只是诱因，每旋转至一处，总有别的巧遇。“流动宴席”之盛表现在丰沛的偶然性上，你不知道路过的教堂恰逢一场弦乐五重奏演出必须赶快买票；不知道蓬皮杜能补上在新墨西哥都没看到的 O'Keeffe 和 Stieglitz 的展，且展品那么丰富那么完整；不知道咖啡馆转角那个拉着白色抽花窗帘、有着细细的精美石框的窗子下还钉着块小小铭牌，且上面简单地写着：伏尔泰，1778 年 5 月 30 日在这里去世。宽宽展展的大道，大理石、灰幔、丝绒和金箔饰物所包覆的一切，泛艺术的审美体验渗入每一盘餐饭，姿态复姿态，活色生香，于是太容易欣于所遇，太容易误入藕花深处。面对这样一座城市，歌颂者必然要歌颂，思想者必然要思想，斗争者必然要斗争。",
 };
 
+/**
+ * Her Buenos Aires post (August 20, 2023), the archive text for the
+ * Buenos Aires photograph in the Theater series — Theater #1
+ * (photography id 9, whose record reads "Buenos Aires, 2023.").
+ * She directed the text into the book on 2026-12-01, to stand
+ * beside the Buenos Aires plate in the Theater chapter: like the
+ * Paris note, the passage is held back from the chapter's leading
+ * essay and paginated inside the plate run, right after the
+ * Theater #1 plate (see Chapter.essayAfterPlates, set where the
+ * theater essay chunks are built). The Chinese is her text,
+ * verbatim, exactly as posted — one long paragraph and its two
+ * footnotes, the Spanish words (cafés y bars notable, corpus
+ * poeticum) and the halfwidth parentheses of the second footnote
+ * kept as posted; no source-platform label is printed, per the
+ * book's rule for her posts. The record heading follows the dated
+ * entries' house form. The English is Beignet's translation,
+ * pending her review.
+ */
+const BUENOS_AIRES_THEATER_NOTE = {
+  labelEn: "August 20, 2023, Argentina · Buenos Aires",
+  labelZh: "2023 年 8 月 20 日，阿根廷 · 布宜诺斯艾利斯",
+  parasEn: [
+    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1][2]",
+    "[1] No other city is like Buenos Aires, with more than 70 cafés y bars notable listed by the government as cultural heritage.",
+    "[2] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
+  ],
+  parasZh: [
+    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1][2]",
+    "[1] 再没有哪个城市像布宜诺斯艾利斯这样，有超过 70 间被政府列为文化遗产的 cafés y bars notable。",
+    "[2] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
+  ],
+};
+
 /** Chapter opener spreads are uniformly black with white type
  *  (her direction, 2026-10-18); each chapter's epigraph sits in the
  *  spread's upper field (CHAPTER_EPIGRAPH below). */
@@ -5987,22 +6020,37 @@ function useBookModel(args: {
             { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
           ];
         } else if (chapter.key === "theater") {
-          // Her Paris post (October 20, 2021) stands beside the
-          // chapter's Paris plate (see PARIS_THEATER_NOTE above): its
-          // chunks are appended after the chapter essay's chunks and
-          // held back by paginate(), which emits them inside the
-          // plate run right after the Theater #3 plate
-          // (/photography/11/), the Paris photograph.
+          // Her Buenos Aires post (August 20, 2023) and her Paris
+          // post (October 20, 2021) stand beside the chapter's
+          // Buenos Aires and Paris plates (see
+          // BUENOS_AIRES_THEATER_NOTE and PARIS_THEATER_NOTE above):
+          // their chunks are appended after the chapter essay's
+          // chunks, in plate-run order, and held back by paginate(),
+          // which emits each inside the plate run right after its
+          // plate — the Buenos Aires passage after the Theater #1
+          // plate (/photography/09/), the Paris passage after the
+          // Theater #3 plate (/photography/11/).
           const noteItems = (label: string, text: string): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             indentItem({ html: `<p>${text}</p>` }, true),
           ];
+          const noteParasItems = (label: string, paras: string[]): EssayItem[] => [
+            indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
+            ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
+          ];
+          const baChunks = langChunks(
+            noteParasItems(BUENOS_AIRES_THEATER_NOTE.labelEn, BUENOS_AIRES_THEATER_NOTE.parasEn),
+            noteParasItems(BUENOS_AIRES_THEATER_NOTE.labelZh, BUENOS_AIRES_THEATER_NOTE.parasZh),
+          );
           const noteChunks = langChunks(
             noteItems(PARIS_THEATER_NOTE.labelEn, PARIS_THEATER_NOTE.textEn),
             noteItems(PARIS_THEATER_NOTE.labelZh, PARIS_THEATER_NOTE.textZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...noteChunks];
-          chapter.essayAfterPlate = { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length };
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...baChunks, ...noteChunks];
+          chapter.essayAfterPlates = [
+            { imageUrl: "/photography/09/main.jpg", trailingChunks: baChunks.length },
+            { imageUrl: "/photography/11/main.jpg", trailingChunks: noteChunks.length },
+          ];
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT
