@@ -56,6 +56,12 @@ interface Chapter {
    * with the chapter's leading essays. Set where the chapter's essay chunks
    * are built (shop chapter only: the ceramics method note). */
   essayAfterPlate?: { imageUrl: string; trailingChunks: number };
+  /** The multi-passage form of essayAfterPlate: several held-back trailing
+   * essay segments, in plate-run order, each emitted right after its own
+   * marked plate (road chapter: the Colombia diary after the Medellín
+   * plate, the Costa Rica note after the Costa Rica plate). When set, it
+   * supersedes essayAfterPlate for the chapter. */
+  essayAfterPlates?: { imageUrl: string; trailingChunks: number }[];
   /** Illustrated long-text chapters (her direction, 2026-11-05): the essay
    * runs in English/Chinese paragraph pairs and specific plates belong at
    * specific points inside that flow. Maps a plate's image_url to the
@@ -630,6 +636,39 @@ const COLOMBIA_DIARY = {
     "这是麦德林转型史中最冷酷、也最具戏剧张力的一个侧面，资料里全是令人窒息的细节。仅仅三十年前，麦德林的巷战中，毒枭雇佣大批来自贫民窟的青少年，两人一组骑摩托车，后座的枪手使用冲锋枪对目标进行扫射，然后迅速消失在错综复杂的山城小巷中。这种暗杀随时随地发生，红绿灯前、餐馆门口、甚至学校门口，不可预见性造成的社会恐慌远超常规战争。如今令人赞叹的创新特区(Perpetuo Socorro)，几十年前的汽修厂区，由于夜晚无人居住，且拥有现成的工具和密闭的隔音空间，有时会沦为黑帮处理麻烦的地狱。",
     "三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。",
     "不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。",
+  ],
+};
+
+/**
+ * Her Costa Rica note (April 9, 2024), posted from Costa Rica with a
+ * location tag that reads only "哥斯达黎加 · Punta…" in her screenshot
+ * — the tag is cut off there; Puntarenas is the reading adopted for the
+ * heading, pending her confirmation. She directed the full text into
+ * the book on 2026-12-01, to stand beside the Costa Rica plate in Notes
+ * from the Road (Notes from the Road #13, the capuchin monkeys of
+ * Manuel Antonio, /watercolors/58/): like the Colombia diary, the
+ * passage is held back from the chapter's leading essay and paginated
+ * inside the plate run, right after that plate. The screenshot shows
+ * the whole post, first line to last, so the text is complete as
+ * posted. The Chinese is her text, verbatim, exactly as posted — the
+ * spaces inside "无边泳 池" are her line wrap, printed closed up as in
+ * the post's own text flow; the third passage keeps its four posted
+ * lines. No source-platform label is printed, per the book's rule for
+ * her posts. The record heading follows the dated entries' house form.
+ * The English is Beignet's translation, pending her review.
+ */
+const COSTA_RICA_NOTE = {
+  labelEn: "April 9, 2024, Costa Rica · Puntarenas",
+  labelZh: "2024 年 4 月 9 日，哥斯达黎加 · 蓬塔雷纳斯",
+  parasEn: [
+    "Two leaden legs sprawled on the bed, birdsong in long and short phrases.",
+    "Head bowed, I look: the forest's trembling web of symbiosis, movement blind in the dark, leafcutter ants seeping out of the soil. Gazing far, the real scene turns unreal; a waterfall pounds; mist stirs the dense green, ring upon ring; among the traveler's palms, the boundless pool is fat rain weakening frame by frame.",
+    "Pasture is rainforest is the tropics' gaze;<br />Form is, emptiness is, pure life is<br />I try to use my exhale<br />to blow up my inhale.",
+  ],
+  parasZh: [
+    "两条铅腿床上瘫，鸟鸣长短句。",
+    "俯首观，战栗森林共生体系，黑里盲的动，土里析出剪叶蚁。望远实境虚，瀑布捶，雾搅匝匝密的绿，旅人蕉之间无边泳池是帧帧减弱的肥雨。",
+    "田园即是 雨林即是 热带的凝视；<br />色即是 空即是 纯粹生活是<br />我试图用我的呼<br />吹鼓我的吸。",
   ],
 };
 
@@ -1885,6 +1924,13 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // emitted right after their marked plate; if that plate is absent they
       // close the plate sequence instead, so no text is ever dropped.
       const holdBack = chapter.essayAfterPlate;
+      // The held-back segments, in plate-run order: the multi-passage
+      // form (essayAfterPlates) when the chapter sets it, else the
+      // single essayAfterPlate segment, else none.
+      const holdSegs: { imageUrl: string; trailingChunks: number }[] =
+        chapter.essayAfterPlates ??
+        (holdBack ? [{ imageUrl: holdBack.imageUrl, trailingChunks: holdBack.trailingChunks }] : []);
+      const heldTotal = holdSegs.reduce((n, s) => n + s.trailingChunks, 0);
       // Residuals (her direction, 2026-11-10; placement revised
       // 2026-11-11, twice): the section's review (the chapter essay)
       // no longer stands as pages of its own at all — it is set on
@@ -1895,7 +1941,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // open the plate run as a facing pair, the catalog plates
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
-      const leadCount = chapter.key === "residuals" ? 0 : holdBack ? Math.max(0, essayCount - holdBack.trailingChunks) : essayCount;
+      const leadCount = chapter.key === "residuals" ? 0 : Math.max(0, essayCount - heldTotal);
       for (let i = 0; i < leadCount; i++) pushEssay(chapter, i);
       // The Thailand watercolor full-bleed spread stands inside Notes
       // from the Road AFTER the chapter's essay pages and before its
@@ -1916,7 +1962,10 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // it moved to just before this chapter's opener spread, as the
       // last spread of Part 4 (her direction, 2026-11-10; see the
       // bleed push ahead of the opener in this loop).
-      let heldBackEmitted = false;
+      // Held-back emission state: the index of the next segment to emit
+      // and the essay-chunk cursor where that segment starts.
+      let heldSegIdx = 0;
+      let heldCursor = leadCount;
       // Set by the road chapter's New York / Hawaii pair guard in the
       // plate loop below: true when a blank had to step in ahead of
       // the New York plate to keep the pair facing, in which case a
@@ -1932,10 +1981,16 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // New York pair, it is NOT paired with a compensating blank
       // behind Beijing — see the guard itself for why.
       const emitHeldBack = () => {
-        if (holdBack && !heldBackEmitted) {
-          for (let i = leadCount; i < essayCount; i++) pushEssay(chapter, i);
-          heldBackEmitted = true;
-        }
+        const seg = holdSegs[heldSegIdx];
+        if (!seg) return;
+        for (let i = heldCursor; i < heldCursor + seg.trailingChunks; i++) pushEssay(chapter, i);
+        heldCursor += seg.trailingChunks;
+        heldSegIdx++;
+      };
+      // Emit the next held-back segment when the plate just emitted is
+      // its marked plate.
+      const emitHeldBackAfter = (imageUrl: string) => {
+        if (holdSegs[heldSegIdx] && holdSegs[heldSegIdx].imageUrl === imageUrl) emitHeldBack();
       };
       if (chapter.key === "shop") {
         // Objects chapter only: small works share a page, up to four to
@@ -1956,7 +2011,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             flushGroup();
             specs.push({ kind: "plate", chapter, item, plate });
           }
-          if (holdBack && item.image_url === holdBack.imageUrl) {
+          if (holdSegs[heldSegIdx] && item.image_url === holdSegs[heldSegIdx].imageUrl) {
             flushGroup();
             emitHeldBack();
           }
@@ -2209,12 +2264,12 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
               roadPairComp = comp;
             }
           }
-          if (holdBack && item.image_url === holdBack.imageUrl) emitHeldBack();
+          emitHeldBackAfter(item.image_url);
         }
       }
-      if (holdBack && !heldBackEmitted) {
-        for (let i = leadCount; i < essayCount; i++) pushEssay(chapter, i);
-      }
+      // Any segment whose marked plate never stood in the run closes
+      // the plate sequence instead, so no text is ever dropped.
+      while (heldSegIdx < holdSegs.length) emitHeldBack();
     }
     // Facsimile chapters close their own sections (see the placement
     // note at the facsimile block above): the printed book's Still
@@ -5785,6 +5840,11 @@ function useBookModel(args: {
           // held back by paginate(), which emits them inside the
           // plate run right after the Medellín plate (Notes from the
           // Road #8, /watercolors/52/) that closes the Colombia pair.
+          // Her Costa Rica note (April 9, 2024; see COSTA_RICA_NOTE
+          // above) is held back the same way, right after the Costa
+          // Rica plate (Notes from the Road #13, /watercolors/58/);
+          // the two passages are the chapter's two held-back segments,
+          // in plate-run order (see Chapter.essayAfterPlates).
           const diaryItems = (label: string, paras: string[]): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             ...paras.map((t, i) => indentItem({ html: `<p>${t}</p>` }, i === paras.length - 1)),
@@ -5793,8 +5853,15 @@ function useBookModel(args: {
             diaryItems(COLOMBIA_DIARY.labelEn, COLOMBIA_DIARY.parasEn),
             diaryItems(COLOMBIA_DIARY.labelZh, COLOMBIA_DIARY.parasZh),
           );
-          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks];
-          chapter.essayAfterPlate = { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length };
+          const costaRicaChunks = langChunks(
+            diaryItems(COSTA_RICA_NOTE.labelEn, COSTA_RICA_NOTE.parasEn),
+            diaryItems(COSTA_RICA_NOTE.labelZh, COSTA_RICA_NOTE.parasZh),
+          );
+          essayChunks[chapter.key] = [...langChunks(enStream, zhStream), ...diaryChunks, ...costaRicaChunks];
+          chapter.essayAfterPlates = [
+            { imageUrl: "/watercolors/52/main.jpg", trailingChunks: diaryChunks.length },
+            { imageUrl: "/watercolors/58/main.jpg", trailingChunks: costaRicaChunks.length },
+          ];
         } else {
           essayChunks[chapter.key] =
             chapter.key === "stillthings" && !enT && !zhT
