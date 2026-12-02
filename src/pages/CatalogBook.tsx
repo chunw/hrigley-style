@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -56,6 +56,11 @@ interface Chapter {
    * with the chapter's leading essays. Set where the chapter's essay chunks
    * are built (shop chapter only: the ceramics method note). */
   essayAfterPlate?: { imageUrl: string; trailingChunks: number };
+  /** A single plate that opens the chapter, ahead of its leading
+   * essays: paginate() emits it right behind the opener spread, so it
+   * lands on the verso facing the first essay page (shop chapter
+   * only: Mundane Details of Life ahead of her introduction). */
+  leadPlate?: CatalogItem;
   /** The multi-passage form of essayAfterPlate: several held-back trailing
    * essay segments, in plate-run order, each emitted right after its own
    * marked plate (road chapter: the Colombia diary after the Medellín
@@ -852,9 +857,9 @@ const PARIS_THEATER_NOTE = {
  * essay and paginated inside the plate run, right after the
  * Theater #1 plate (see Chapter.essayAfterPlates, set where the
  * theater essay chunks are built). The Chinese is her text,
- * verbatim, exactly as posted — one long paragraph and its two
- * footnotes, the Spanish words (cafés y bars notable, corpus
- * poeticum) and the halfwidth parentheses of the second footnote
+ * verbatim, exactly as posted — one long paragraph and its
+ * footnote, the Spanish words (cafés y bars notable, corpus
+ * poeticum) and the halfwidth parentheses of the footnote
  * kept as posted; no source-platform label is printed, per the
  * book's rule for her posts. The record heading follows the dated
  * entries' house form. The English is Beignet's translation,
@@ -864,14 +869,12 @@ const BUENOS_AIRES_THEATER_NOTE = {
   labelEn: "August 20, 2023, Argentina · Buenos Aires",
   labelZh: "2023 年 8 月 20 日，阿根廷 · 布宜诺斯艾利斯",
   parasEn: [
-    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1][2]",
-    "[1] No other city is like Buenos Aires, with more than 70 cafés y bars notable listed by the government as cultural heritage.",
-    "[2] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
+    "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1]",
+    "[1] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
   ],
   parasZh: [
-    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1][2]",
-    "[1] 再没有哪个城市像布宜诺斯艾利斯这样，有超过 70 间被政府列为文化遗产的 cafés y bars notable。",
-    "[2] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
+    "巴勒莫，这个曾被博尔赫斯在《埃瓦里斯托·卡列戈》中描述为“二十世纪一个默默无闻的郊区”，“充满贫穷与冷漠”的地方，正是我们此次 Airbnb 所在的街区。如今的巴勒莫与博氏作品中的描绘已豁然大异，南美洲冬阳下的街头，咖啡馆遍布，人们温和有礼。思绪不时沿着咖啡馆装潢里的几缕旧时情调，回到《卡列戈》的文学乡愁里，咀嚼探索阿根廷的“江湖”。巴勒莫的历史，如同咖啡馆与探戈，也经历了由粗犷至高雅的蜕变。午夜布宜诺斯艾利斯，乐器吟揉，舞池荏苒，所经历的一切与书中的描述交织成篇，形成一个博尔赫斯式的、虚构与真实杂糅的体验，如同做一场关于书的游戏：读一本书，然后忘记它，再按自己的想象重构它。那么就从马车铭文出发，来到空地看人斗刀，米隆加酒吧里不间断地跳着探戈，一个醉汉唱咏着粗鄙的诗歌，最后坐下品尝那叫作“泪”的咖啡之滋味。语言仿佛筑造了巨大的宫殿，我从里面抽取一本书，打开后进入了新的一天。[1]",
+    "[1] “探戈经过巴黎的净化，如今像走路般平常...歌词出自千百人不同的手笔，质量参差不齐，经历了半个世纪之后，终于形成了一个几乎盘根错节的 corpus poeticum (诗歌体)。” (《卡列戈 – 探戈的历史》)",
   ],
 };
 
@@ -2162,6 +2165,11 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
       const leadCount = chapter.key === "residuals" ? 0 : Math.max(0, essayCount - heldTotal);
+      // A lead plate (see Chapter.leadPlate) opens the chapter ahead
+      // of its leading essays: emitted here, right behind the
+      // chapter's opener spread, it lands on the verso and the first
+      // essay page faces it on the recto.
+      if (chapter.leadPlate) specs.push({ kind: "plate", chapter, item: chapter.leadPlate, plate: 0 });
       for (let i = 0; i < leadCount; i++) pushEssay(chapter, i);
       // The Thailand watercolor full-bleed spread stands inside Notes
       // from the Road AFTER the chapter's essay pages and before its
@@ -5794,6 +5802,13 @@ function useBookModel(args: {
         ...(SERIES_PLATES.shop ?? []).map((item) => ({ item, plate: 0 })),
         ...suoChapter.items,
       ];
+      // Her direction (2026-12-01, later the same day): Mundane
+      // Details of Life (2018) opens the chapter — 「放在章首」 —
+      // standing ahead of her introduction as the chapter's lead
+      // plate, the plate on the verso facing the introduction's
+      // recto (see SUO_LEAD_PLATE in seriesPlates.ts and the
+      // leadPlate emission in paginate()).
+      suoChapter.leadPlate = SUO_LEAD_PLATE;
     }
     // Her direction (2026-11-14): the two exhibition photographs she
     // sent that day close the In the Spirit of the 21st Century
@@ -6291,8 +6306,12 @@ function useBookModel(args: {
           { lang: "zh", items: [{ html: `<p>${fieldTexts["tx:watercolorNote:zh"]}</p>`, edit: "tx:watercolorNote:zh" }] },
         ];
       } else if (chapter.key === "shop") {
-        // Slightly Useful Objects: the Visions in Ceramics texts are this same series,
-        // so they lead the chapter, ahead of the shop's own description.
+        // Slightly Useful Objects: the chapter opens with her own
+        // introduction (SUO_INTRO_EN / SUO_INTRO_ZH in seriesPlates.ts,
+        // hers verbatim, approved 2026-12-01), which replaced the
+        // Visions in Ceramics essay paragraphs and the shop's hero
+        // description that used to lead the chapter. The ceramics text
+        // is still read here, for the method note below.
         const cer = BOOK_SERIES.find((x) => x.id === "ceramics");
         const cerEn = (cer && (textEdits["series:ceramics:en"] ?? cer.textEn)) || "";
         const cerZh = (cer && (textEdits["series:ceramics:zh"] ?? cer.textZh)) || "";
@@ -6300,10 +6319,8 @@ function useBookModel(args: {
           fieldTexts["series:ceramics:en"] = cerEn;
           fieldTexts["series:ceramics:zh"] = cerZh;
         }
-        // Paginated exactly like every other series text: paragraphs are
-        // split into <p> blocks and chunked by length, English pages first,
-        // then Chinese pages (see langChunks). The series text now carries a
-        // full essay, which no longer fits the old single page per language.
+        // The introduction paginates like every other chapter text:
+        // English pages first, then Chinese pages (see langChunks).
         //
         // One exception, at the artist's direction (2026-10-24): the first
         // paragraph of the ceramics text is the method note ("My ceramics
@@ -6318,16 +6335,12 @@ function useBookModel(args: {
         const cerZhBlocks = cerZh ? pBlocks(asParas(cerZh)) : [];
         const methodEn = cerEnBlocks[0];
         const methodZh = cerZhBlocks[0];
+        fieldTexts["suoIntro:en"] = textEdits["suoIntro:en"] ?? SUO_INTRO_EN;
+        fieldTexts["suoIntro:zh"] = textEdits["suoIntro:zh"] ?? SUO_INTRO_ZH;
         essayChunks[chapter.key] = [
           ...langChunks(
-            [
-              ...cerEnBlocks.slice(1).map((html) => ({ html, edit: "series:ceramics:en" })),
-              { html: `<p>${fieldTexts["tx:heroDesc:en"]}</p>`, edit: "tx:heroDesc:en" },
-            ],
-            [
-              ...cerZhBlocks.slice(1).map((html) => ({ html, edit: "series:ceramics:zh" })),
-              { html: `<p>${fieldTexts["tx:heroDesc:zh"]}</p>`, edit: "tx:heroDesc:zh" },
-            ],
+            [{ html: `<p>${fieldTexts["suoIntro:en"]}</p>`, edit: "suoIntro:en" }],
+            [{ html: `<p>${fieldTexts["suoIntro:zh"]}</p>`, edit: "suoIntro:zh" }],
           ),
           ...(methodEn && methodZh
             ? [
