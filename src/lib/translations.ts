@@ -165,8 +165,8 @@ export const translations = {
         "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材——使我们有可能在消失的事物中发现新的美。",
       ],
       elOtroEssayBody: [
-        "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",
-        "拉康说，自我诞生于一面镜子：一个比身体本身更完整的形象。我们从不直接遇见自己，我们总是绕道他人的面孔抵达。这一组里，他人的肖像与自画像交替出现。陌生人停下来，回望我的注视；然后我走进画面，成为那个陌生人。如果身份是从外部借来的认领，那么肖像就不是「某人是谁」的记录，而是两个人互相借出一个自我的瞬间。",
+        "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series of portraits, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",
+        "拉康说，自我诞生于一面镜子：一个比身体本身更完整的形象。我们从不直接遇见自己，我们总是绕道他人的面孔抵达。这一组人像里，他人的肖像与自画像交替出现。陌生人停下来，回望我的注视；然后我走进画面，成为那个陌生人。如果身份是从外部借来的认领，那么肖像就不是「某人是谁」的记录，而是两个人互相借出一个自我的瞬间。",
       ],
       paintingIntroBody: [],
       page: "Page",
@@ -386,8 +386,8 @@ export const translations = {
         "里维拉的这间博物馆可谓存续文化遗产的典范机构，收藏家凭热心发掘那些富象征性的碎片，并以当代人理解的语汇宣告其存在。随着历史转变的继续加速，过去本身也成为最超现实的题材——使我们有可能在消失的事物中发现新的美。",
       ],
       elOtroEssayBody: [
-        "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",
-        "拉康说，自我诞生于一面镜子：一个比身体本身更完整的形象。我们从不直接遇见自己，我们总是绕道他人的面孔抵达。这一组里，他人的肖像与自画像交替出现。陌生人停下来，回望我的注视；然后我走进画面，成为那个陌生人。如果身份是从外部借来的认领，那么肖像就不是「某人是谁」的记录，而是两个人互相借出一个自我的瞬间。",
+        "Lacan wrote that the self is born in a mirror: an image more whole than the body that claims it. We never meet ourselves directly. We arrive by way of other faces. In this series of portraits, portraits of others and self-portraits alternate. A stranger stops and returns my looking. Then I step into the frame and become the stranger. If identity is a recognition borrowed from outside, then a portrait is not a record of who someone is. It is the moment two people lend each other a self.",
+        "拉康说，自我诞生于一面镜子：一个比身体本身更完整的形象。我们从不直接遇见自己，我们总是绕道他人的面孔抵达。这一组人像里，他人的肖像与自画像交替出现。陌生人停下来，回望我的注视；然后我走进画面，成为那个陌生人。如果身份是从外部借来的认领，那么肖像就不是「某人是谁」的记录，而是两个人互相借出一个自我的瞬间。",
       ],
       paintingIntroBody: [],
       page: "页码",
