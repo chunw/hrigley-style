@@ -618,7 +618,7 @@ const SAHARA_NOTE = {
   labelEn: "November 24, 2022, Morocco · Marrakech",
   labelZh: "2022 年 11 月 24 日，摩洛哥 · 马拉喀什",
   textEn: "In the old city of Marrakech, Morocco, one narrative subject is the shops crammed with goods and the peddlers touting for business, the people gathered around televisions in the streets and alleys to watch the World Cup, the motorbikes speeding past each other and jangling your nerves without end. Right here, beside a street full of the smell of engine oil, you feast on the lamb stewed fresh and tender in the pointed clay pot the Amazigh people invented, and the acidity of pomegranate juice cuts the grease of the golden broth. In another branch of the sub-narrative, cool courtyards and mint tea settle you into stillness at once. The loudspeaker calling the prayer from the minaret sounds five times a day, as the rite prescribes, and sunlight cuts every rise and hollow of the carved patterns over the madrasa doorway into beautiful details of light and shade. No word is spoken, and everything is majestic in itself. The winding alleys built of pink mud brick lead toward who knows which branch of the narrative. The entrance to this labyrinth is Jemaa Square, where the magic flute winds on day and night, and the crowd that presses in and sits in a ring rises and falls with the drumbeats of a whole row of musicians, forming a temporary tribe: a living demo of the African music part of a world music composition class.",
-  textZh: "在摩洛哥马拉喀什老城，一种叙事主体是货物盈盈的店铺和兜揽生意的游商，街头巷尾围绕电视观看世界杯的人们，相对驰过的摩托不断搅乱人的神经，就在这充满机油气味的街旁，大快朵颐 Amazigh 民族所发明的那种尖顶陶锅炖羊肉的鲜嫩，石榴汁的酸度中和了金黄肉汤的油腻。另一个亚叙事的分支里，清凉的院落和薄荷茶让人即刻入定，清真寺的宣礼塔呼唤礼拜的喇叭一天五次进行如仪，神学院门楣纹饰的每处凹凸被阳光切割为阴阳向背的美丽局部，一切不言自威。粉红色泥砖砌成的曲折小巷不知通往何种叙事分支，这个迷宫般地方的入口就是吉玛广场，那里魔笛缭绕不舍昼夜，挤进围坐的人群随一整排乐师的鼓点子高低起伏组成临时部落 —— 世界音乐作曲课上非洲音乐部分活的 demo。",
+  textZh: "在摩洛哥马拉喀什老城，一种叙事主体是货物盈盈的店铺和兜揽生意的游商，街头巷尾围绕电视观看世界杯的人们，相对驰过的摩托不断搅乱人的神经，就在这充满机油气味的街旁，大快朵颐 Amazigh 民族所发明的那种尖顶陶锅炖羊肉的鲜嫩，石榴汁的酸度中和了金黄肉汤的油腻。另一个亚叙事的分支里，清凉的院落和薄荷茶让人即刻入定，清真寺的宣礼塔呼唤礼拜的喇叭一天五次进行如仪，神学院门楣纹饰的每处凹凸被阳光切割为阴阳向背的美丽局部，一切不言自威。粉红色泥砖砌成的曲折小巷不知通往何种叙事分支，这个迷宫般地方的入口就是吉玛广场，那里魔笛缭绕不舍昼夜，挤进围坐的人群随一整排乐师的鼓点子高低起伏组成临时部落，世界音乐作曲课上非洲音乐部分活的 demo。",
 };
 
 
@@ -763,7 +763,7 @@ const THAILAND_NOTE = {
     "Thai dishes look pure and innocent, but take care. Shreds of green papaya bury a few plump pieces of drunken crab. One chopstickful, and the heat arrives fast: mouth and tongue swell, and the whole body runs clear. A street stall sells tender sticky rice with skewers sweet from their meat juices; breakfast is settled for a few dozen cents. Egg fried rice with fish sauce folds softly over big prawns, especially good. Braised rice noodles, the broth fresh and the strands silky, are a fine taste of their moment.",
   ],
   parasZh: [
-    "飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。我对宗教的情感反反复复，但路边印度教寺庙中诵咒呢喃之声仍将我宰制 —— 原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颖悟，表彰出尘之象。",
+    "飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。我对宗教的情感反反复复，但路边印度教寺庙中诵咒呢喃之声仍将我宰制，原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颖悟，表彰出尘之象。",
     "在曼谷街头热力的气氛里走着，浓浓的怀旧情绪与陌生的兴旺气象浑然相契。听闻城中有数十米长卧佛，或楼厦间体量惊人之巨佛，不免向往，但也不急于求见，在逐一拜谒之前，任这佛塔烟云之城亦奇亦幻之感在胸中酝酿。这里也许是证悟苦谛的所在，也许只是在一个人需要休息时，宽容地接纳他，使其在慈眉善目的烟火气中领受遗忘的天赋。",
     "一些事情仍会发生，<br />只是在何地，是何事，<br />在何时，是何人，<br />以多少种形式，带着什么意图。<br />如果可以选择，<br />或许他不会成为自己的敌人。",
     "——",
@@ -877,7 +877,7 @@ const MEXICO_NOTE = {
     "远游的诱惑，有时仅凭摆在一起的几个字眼：一度人烟辏集、光彩夺目的玛雅文明消失于丛林中。",
     "奇琴伊察遗迹区城郭历然，金字塔巍然在望，剥离了丛林和血迹，只剩一间致密的豪厦，游客若不知其上祭祀的血腥，观望过去只觉宁静致远。在洞穴中匍匐潜水时遭遇了我所见过最陌生的景象。玛雅洞穴迥然独异的大手笔，是稍稍将头探入平凡水面之下就会赫然发现一座深不见底的礁石宫殿，石笋石柱森然标举，大小钟乳石俨然包围，通向地心的豁然大洞环伺内外，洞穴之水薄润透亮，上下浮动，天光从高高的洞口，透下微明，宏大有如罗马万神殿，很久才看清礁石宫殿暗沉沉辉煌的种种结构与壁饰，是“一生要来一次”的秘境。",
     "一切是在今天；“人不可能穿透的密林”已变身良好维护的花园，无法还原那些伟大探险的浪漫神秘。若要从遗迹的无情之中看出有情，要靠斯蒂芬斯和卡瑟伍德的《中美洲、恰帕斯和尤卡坦旅行纪事》把莽莽丛林与贫土之中那些散落的线索补充完整。石灰石似乎是玛雅物质文明的一根支柱：用它可同时制取玉米面团与复杂建筑；与树液混合则能得到一种极为耐久的浅奶油色灰泥，用来在石头神庙上粉出平滑表面，或雕塑装饰门面的神祇形象。显然，玛雅与中美洲最强大的Teotihuacán建立了联系，这里含混相沿了来自那里对武士的狂热崇拜、与军事有关的符号和神祇，一切艺术建筑似是为赋予王室治国合法性。国王在高台歌舞，世界重生了，灾难开始重叠，权威消失了，9世纪末，只剩下窃踞者在形销骨立的城市遗迹中勉强维生。玛雅人留下了足够多的历史，刻在石头上，城邦的兴衰可据此考究。",
-    "下面我要将心神动摇的一刻，留给在洞穴水下浮潜时的一个转身——一个巨型（事关比例！如图[4](下）示意）骷髅/人头猛然横亘眼前。它分明只是我对一座巨礁的想象，但在一片抽象形状的岩石之间奋然出现如此具体的形象，便容易被这想象力攫住。只见这尊巨型人头横卧，背靠一片幽暗水域，其神态严厉之状在洞穴内部的光洒之下异常清晰，当下照面，一瞬间不由心惊。潜入没顶的地下水本就是幽闭、卸除感官、无穷神秘、沉浸体验，此刻更觉险奇。折返路上不得不经过它，为了克服内心的恐惧，只能将身体停在它前方直面，感受那来自灵魂深处的战栗。",
+    "下面我要将心神动摇的一刻，留给在洞穴水下浮潜时的一个转身：一个巨型（事关比例！如图[4](下）示意）骷髅/人头猛然横亘眼前。它分明只是我对一座巨礁的想象，但在一片抽象形状的岩石之间奋然出现如此具体的形象，便容易被这想象力攫住。只见这尊巨型人头横卧，背靠一片幽暗水域，其神态严厉之状在洞穴内部的光洒之下异常清晰，当下照面，一瞬间不由心惊。潜入没顶的地下水本就是幽闭、卸除感官、无穷神秘、沉浸体验，此刻更觉险奇。折返路上不得不经过它，为了克服内心的恐惧，只能将身体停在它前方直面，感受那来自灵魂深处的战栗。",
   ],
 };
 
@@ -1445,12 +1445,12 @@ const COLLAGE_METHOD = {
  * translation's edition is undecided; no translator or publisher is
  * named anywhere. */
 const COLLAGE_EPIGRAPH = {
-  en: "Poetry is more philosophical and more serious than history; poetry speaks of the universal, history of the particular. — Aristotle, Poetics, Chapter 9",
-  zh: "诗比历史更哲学、更严肃；诗讲普遍的东西，历史讲个别的东西。——亚里士多德，《诗学》第九章",
+  en: "Poetry is more philosophical and more serious than history; poetry speaks of the universal, history of the particular. Aristotle, Poetics, Chapter 9",
+  zh: "诗比历史更哲学、更严肃；诗讲普遍的东西，历史讲个别的东西。亚里士多德，《诗学》第九章",
 };
 const COLLAGE_RESEARCH_QUESTION = {
-  en: "Few images in this book were made from nothing. They come from figurines, archives, research, and fragments on screens — taken apart and put back together. What I want to know is this: when the real survives only in fragments, can collage assemble a truth the records themselves cannot give — not what happened, but why things are the way they are.",
-  zh: "这本书里的图像很少是凭空来的。它们从陶俑、档案、研究和屏幕上的碎片里来，被拆开，再重新拼在一起。我想知道的是：当真实只剩下碎片，拼贴能不能拼出一种史料本身给不出的真实——不是发生过什么，而是事情为什么是这个样子。",
+  en: "Few images in this book were made from nothing. They come from figurines, archives, research, and fragments on screens, taken apart and put back together. What I want to know is this: when the real survives only in fragments, can collage assemble a truth the records themselves cannot give: not what happened, but why things are the way they are.",
+  zh: "这本书里的图像很少是凭空来的。它们从陶俑、档案、研究和屏幕上的碎片里来，被拆开，再重新拼在一起。我想知道的是：当真实只剩下碎片，拼贴能不能拼出一种史料本身给不出的真实：不是发生过什么，而是事情为什么是这个样子。",
 };
 const TRIPTYCH_ECHO = {
   en: "What an archive leaves behind is fragments. Fragments do not speak on their own. Put them back together, and the past begins to answer the questions of the present.",
@@ -1585,15 +1585,15 @@ const CLOSING_QUESTION = {
 const CLOSING_DIALOGUE: { en: string; zh: string }[] = [
   {
     en: "Aristotle, Poetics: collage. The collage in this book is not decoration. A single fragment is only something that happened. Putting the fragments together again is a way to say the universal situation that a single historical record cannot say.",
-    zh: "亚里士多德《诗学》——拼贴：这本书的拼贴不是装饰。单个碎片只是一件发生过的事；把碎片重新组合，是为了说出单个史料说不出的普遍处境。",
+    zh: "亚里士多德《诗学》，拼贴：这本书的拼贴不是装饰。单个碎片只是一件发生过的事；把碎片重新组合，是为了说出单个史料说不出的普遍处境。",
   },
   {
     en: "Debord, The Society of the Spectacle: spectacle. Debord's spectacle came from television and advertising. The spectacle this book faces is an algorithmic feed, and the power to decide what is seen has changed hands.",
-    zh: "德波《景观社会》——景观：德波的景观来自电视和广告；这本书面对的景观是一条算法信息流，决定什么被看见的权力换了主人。",
+    zh: "德波《景观社会》，景观：德波的景观来自电视和广告；这本书面对的景观是一条算法信息流，决定什么被看见的权力换了主人。",
   },
   {
     en: "Camus, The Myth of Sisyphus: the absurd. The figurines repeat, and so do we; it is the same repetition. Things have no end. This book gives no consolation. It only records going on.",
-    zh: "加缪《西西弗神话》——荒诞：陶俑的重复和我们的重复是同一种。事情没有终点，这本书不给安慰，只记录继续。",
+    zh: "加缪《西西弗神话》，荒诞：陶俑的重复和我们的重复是同一种。事情没有终点，这本书不给安慰，只记录继续。",
   },
 ];
 const CLOSING_REFS: { en: string; zh: string }[] = [
@@ -1692,7 +1692,7 @@ const REVERSE_INDEX = {
         { zh: "访谈里一句没说完的话", en: "a sentence in an interview, left unfinished", to: "艺术家访谈 Artist Interview" },
         { zh: "会议上的一句「无可奉告」", en: "“nothing to contribute,” said at a meeting", to: "遗迹 Remains" },
         { zh: "先于陶俑消失的语言", en: "the language that vanished before the figurine did", to: "前言 Preface" },
-        { zh: "机械臂写到一半的「我是人……」", en: "“I am huma—”, by a robot arm", to: "协商智能 Negotiated Intelligence" },
+        { zh: "机械臂写到一半的「我是人……」", en: "“I am huma…”, by a robot arm", to: "协商智能 Negotiated Intelligence" },
         { zh: "没人回答的问题：我们还能成为谁", en: "unanswered: who can we still be?", to: "协商智能 Negotiated Intelligence" },
       ],
     },
@@ -5386,7 +5386,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                                 : ctx.capLang === "zh"
                                   ? (e.nameZh ?? e.nameEn)
                                   : (<>{e.nameEn}{e.nameZh ? ` · ${e.nameZh}` : ""}</>)
-                              : sectionName(e.nameKey ?? "")} — {e.url}
+                              : sectionName(e.nameKey ?? "")}: {e.url}
                           </span>
                         </li>
                       );
