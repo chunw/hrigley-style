@@ -199,6 +199,9 @@ const RemainsDetail = () => {
                 <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
+              {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
+                <p>{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
+              )}
               <p>{withInches(lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`, lang)}</p>
             </div>
 

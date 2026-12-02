@@ -102,7 +102,7 @@ function buildCatalogProducts(showAll: boolean) {
     };
   }),
   ...spiritWorks
-    .filter((w) => showAll || w.showInStorefront !== false)
+    .filter((w) => !w.catalogOnly && (showAll || w.showInStorefront !== false))
     .map((w) => {
     const paddedId = w.id.padStart(2, "0");
     return {
