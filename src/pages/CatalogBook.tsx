@@ -12,7 +12,7 @@ import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, typ
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
 import { BOOK_SERIES } from "@/lib/bookSeries";
-import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
+import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_EXTRA_PLATES, ROAD_EXTRA_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
@@ -5500,6 +5500,21 @@ function useBookModel(args: {
       spiritChapter.items = [
         ...spiritChapter.items,
         ...SPIRIT_EXHIBITION_PLATES.map((item) => ({ item, plate: 0 })),
+      ];
+    }
+    // Her direction (2026-12-01): the Anahuacalli Museum photograph
+    // from the shop Remains packet page's Provenance section joins
+    // the book, leading the Remains chapter's plates — it stands
+    // immediately after the chapter's essay, ahead of No. 1, the
+    // way the Marrakech photograph leads the Sahara plates (see
+    // REMAINS_PROVENANCE_PLATES in seriesPlates.ts). No. 1's bleed
+    // spread keeps its own verso guard, so the spread alignment
+    // behind this plate is unchanged.
+    const remainsChapter = chapters.find((ch) => ch.key === "remains");
+    if (remainsChapter) {
+      remainsChapter.items = [
+        ...REMAINS_PROVENANCE_PLATES.map((item) => ({ item, plate: 0 })),
+        ...remainsChapter.items,
       ];
     }
     // Plates are numbered in book order across the whole volume.

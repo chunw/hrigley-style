@@ -644,6 +644,26 @@ export const EL_OTRO_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The Anahuacalli Museum photograph that stands with the Remains
+ * essay (her direction, 2026-12-01): the pottery figurines at Diego
+ * Rivera's museum, the series' source. It leads the chapter's
+ * plates, ahead of No. 1, the way the Marrakech photograph leads
+ * the Sahara plates. The picture already stands on the shop's
+ * Remains packet page, in its Provenance section, and keeps that
+ * page's caption verbatim in both languages. It is not a work, so
+ * it carries no title, year or medium line — the caption prints
+ * the museum line only.
+ */
+export const REMAINS_PROVENANCE_PLATES: CatalogItem[] = [
+  plate(
+    "", "", "",
+    "Pottery figurines, exhibits from the Anahuacalli Museum.",
+    "陶俑，Anahuacalli 博物馆展品。",
+    "/products/remains-packet-figurines.jpg",
+  ),
+];
+
+/**
  * Extra plate appended to the Remains chapter: an untitled collage dated
  * February 14, 2018, cut fragments reassembled on a single sheet. It
  * predates the Remains figurines by five years and shows the book's archive
