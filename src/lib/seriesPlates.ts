@@ -619,6 +619,238 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * The complete Sahara series as plates, appended after the chapter's
+ * title plate in timestamp order — the series is "from 6 to 10", the
+ * evening of November 25, 2022 running into the morning of November
+ * 26, and the plates follow the timestamps printed on the contact
+ * sheets she sent on 2026-12-01 (her direction that day: the whole
+ * series goes into the book). Until now the chapter carried only the
+ * black title plate and the Marrakech madrasa plate; the madrasa
+ * plate still leads, the title plate still follows it, and these
+ * seventeen plates complete the run.
+ *
+ * Sources: the black contact-sheet exports she sent, cross-checked
+ * against the website set in public/photography/07. Where a photo
+ * also exists in the website set, the plate is cropped from that
+ * file (equal or better resolution); two plates (series-09 and
+ * series-13) exist only in the website set's sheet 5.jpg, which she
+ * did not send, and one sheet she sent (DSC00318 / DSC00520) is not
+ * in the website set at all. The website set's 9.jpg is its 3.jpg
+ * sheet at higher resolution, and its main.jpg is the chapter's
+ * black title plate, not a photograph, so it has no timestamp and
+ * keeps its place ahead of the run. Every crop keeps the photograph
+ * only — black borders and the printed filename text are cut away.
+ * One photo (series-14, the blue-sky band) is overlapped by the
+ * portrait plate above it in every copy of its sheet, so its crop
+ * is the fully visible band below that overlap.
+ *
+ * Printed-label conflicts, flagged for her rather than resolved by
+ * guessing: DSC00470 is printed both for series-11 (8:26AM, on the
+ * sheet it shares with the 7:28PM caravan) and on the sheet holding
+ * series-12 and series-14; DSC00398 is printed with two times
+ * (9:03PM on series-07's own sheet, 7:34PM on the sheet holding
+ * series-05 and series-06); and the label blocks on the last two
+ * sheets appear shifted by one entry against their photographs.
+ * The order above follows the legible timestamps, with the light in
+ * each scene as the tiebreak (sunset silhouettes before the lit tent
+ * at dusk; the dark pre-sunrise dune before the 8:13AM camp). The
+ * full per-plate table is in the PR that added these plates.
+ *
+ * Captions follow the chapter's madrasa plate: no title, the meta
+ * line carries the year and medium, and the place line stands in the
+ * description — "Sahara, Morocco." over 「摩洛哥撒哈拉。」.
+ */
+export const SAHARA_SERIES_PLATES: CatalogItem[] = [
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-01.jpg",
+    fallback_image_url: "/book/sahara/series-01.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-02.jpg",
+    fallback_image_url: "/book/sahara/series-02.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-03.jpg",
+    fallback_image_url: "/book/sahara/series-03.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-04.jpg",
+    fallback_image_url: "/book/sahara/series-04.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-05.jpg",
+    fallback_image_url: "/book/sahara/series-05.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-06.jpg",
+    fallback_image_url: "/book/sahara/series-06.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-07.jpg",
+    fallback_image_url: "/book/sahara/series-07.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-08.jpg",
+    fallback_image_url: "/book/sahara/series-08.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-09.jpg",
+    fallback_image_url: "/book/sahara/series-09.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-10.jpg",
+    fallback_image_url: "/book/sahara/series-10.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-11.jpg",
+    fallback_image_url: "/book/sahara/series-11.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-12.jpg",
+    fallback_image_url: "/book/sahara/series-12.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-13.jpg",
+    fallback_image_url: "/book/sahara/series-13.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-14.jpg",
+    fallback_image_url: "/book/sahara/series-14.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-15.jpg",
+    fallback_image_url: "/book/sahara/series-15.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-16.jpg",
+    fallback_image_url: "/book/sahara/series-16.jpg",
+  },
+  {
+    title: "",
+    titleZh: null,
+    metaLine: "2022 · Photography",
+    mediumZh: "摄影作品",
+    year: "2022",
+    description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
+    category: "Inner Wilderness",
+    image_url: "/book/sahara/series-17.jpg",
+    fallback_image_url: "/book/sahara/series-17.jpg",
+  },
+];
+
+/**
  * Extra plates appended at the end of the El Otro, El Mismo chapter:
  * photographs from the series' puppetry portraits — first a black-and-white
  * one, a figure in a white doll dress slumped over a striped box, strings
