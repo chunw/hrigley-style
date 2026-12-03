@@ -142,7 +142,9 @@ The colonizers tore down the pyramids, so the villagers took the mountain that c
 
 The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
 
-(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+(Watercolor sketches of traditional food and folk customs encountered on the road.)
+
+Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
@@ -151,7 +153,9 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
 
-（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #2",
+（水彩速写旅途所遇传统饮食、民俗若干）
+
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #2",
     titleZh: "行旅拾记 其二",
     series: "IV",
     printInCatalog: true,
@@ -178,7 +182,9 @@ The colonizers tore down the pyramids, so the villagers took the mountain that c
 
 The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
 
-(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+(Watercolor sketches of traditional food and folk customs encountered on the road.)
+
+Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
@@ -187,7 +193,9 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
 
-（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #3",
+（水彩速写旅途所遇传统饮食、民俗若干）
+
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #3",
     titleZh: "行旅拾记 其三",
     series: "IV",
     printInCatalog: true,
@@ -214,7 +222,9 @@ The colonizers tore down the pyramids, so the villagers took the mountain that c
 
 The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
 
-(Watercolor sketches of traditional food and folk customs encountered on the road.)`,
+(Watercolor sketches of traditional food and folk customs encountered on the road.)
+
+Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
@@ -223,7 +233,9 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
 
-（水彩速写旅途所遇传统饮食、民俗若干）`,    title: "Notes from the Road #4",
+（水彩速写旅途所遇传统饮食、民俗若干）
+
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #4",
     titleZh: "行旅拾记 其四",
     series: "IV",
     printInCatalog: true,
@@ -242,9 +254,7 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
   {
     id: "49",
 
-    background: `Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.
-
-This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind: spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
+    background: `This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind: spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
 
 And yet the order of a visit decides the undertone of what you perceive. On the very first day we went to Comuna 13. As we squeezed into the lively crowds of commerce at its entrance, the guide said: no one used to be able to enter here, because the illegal guerrillas watched from the brick houses up high, and anyone who came in was shot dead. In 2002, in "Operation Orion," government forces entered the Comuna 13 slum en masse to fight the guerrillas. The houses here are mostly self-built on steep slopes, stacked layer upon layer, so the government helicopters fired directly onto the roofs; the roofs were extremely thin, the bullets passed through easily, and many civilians were killed or wounded in their sleep.
 
@@ -253,9 +263,7 @@ This is the coldest and most dramatically charged side of Medellín's transforma
 What can thirty years do, and what can it not do? Rebuilding civilization from ruins is by no means impossible. That is why, in Medellín, simply walking through a quiet neighborhood is a profound shock to the soul. The government planted escalators, cable cars and libraries with great force at the street corners where gunfire was once densest, performing urban surgery with enormous will. The murals all over the streets, weapons of memory, have long since turned history into narrative art, against the culture of silence that once was.
 
 I cannot help thinking of the Uber driver who picked us up from the airport a few days ago. Two years ago he tried to enter the United States through the scorching desert; of the group of twenty, only five survived to the end, and he was one of the five. In the dim twilight I looked out the window at the lovely silhouette of the mountain city and could not speak. The greatness of a city, in the end, comes down to how it shelters these children (tough as silk thread, fragile as paper) and returns to them the calm after the ordeal.`,
-    backgroundZh: `旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。
-
-这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
+    backgroundZh: `这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
 
 然而，游览顺序决定了感知的底色。第一天我们就去了13区。当我们跻身13区入口处热闹非凡的商业人潮，导游却说，这里以前无人能进，因为非法游击队就在高处的砖房里盯着，一旦有人进来就将其开枪击毙。2002年"猎户座行动"，政府军大规模进入13区贫民窟对战游击队。这里的房屋大多是私搭乱建在陡峭的山坡上的，层叠错落，于是政府军的直升机直接向屋顶开火，屋顶极薄，子弹轻易穿透，造成大量平民在睡梦中伤亡。
 
@@ -322,9 +330,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
   {
     id: "52",
 
-    background: `Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.
-
-This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind: spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
+    background: `This is the new promised land of digital nomads: Medellín. Cafés and co-working spaces of every kind: spacious, finely decorated, plants dense and lush, growing with tropical brute force, vying to show off their greens. After rain in the mountains, a wistful gaze over wild fields; the citizens ride a unique cable-car system; the broad slopes run up to the peaks, roof tiles in rows like fish scales, homes spreading without end; in the sunlight, reggaeton and street-dance rhythms fill the ears, and life proceeds as usual.
 
 And yet the order of a visit decides the undertone of what you perceive. On the very first day we went to Comuna 13. As we squeezed into the lively crowds of commerce at its entrance, the guide said: no one used to be able to enter here, because the illegal guerrillas watched from the brick houses up high, and anyone who came in was shot dead. In 2002, in "Operation Orion," government forces entered the Comuna 13 slum en masse to fight the guerrillas. The houses here are mostly self-built on steep slopes, stacked layer upon layer, so the government helicopters fired directly onto the roofs; the roofs were extremely thin, the bullets passed through easily, and many civilians were killed or wounded in their sleep.
 
@@ -333,9 +339,7 @@ This is the coldest and most dramatically charged side of Medellín's transforma
 What can thirty years do, and what can it not do? Rebuilding civilization from ruins is by no means impossible. That is why, in Medellín, simply walking through a quiet neighborhood is a profound shock to the soul. The government planted escalators, cable cars and libraries with great force at the street corners where gunfire was once densest, performing urban surgery with enormous will. The murals all over the streets, weapons of memory, have long since turned history into narrative art, against the culture of silence that once was.
 
 I cannot help thinking of the Uber driver who picked us up from the airport a few days ago. Two years ago he tried to enter the United States through the scorching desert; of the group of twenty, only five survived to the end, and he was one of the five. In the dim twilight I looked out the window at the lovely silhouette of the mountain city and could not speak. The greatness of a city, in the end, comes down to how it shelters these children (tough as silk thread, fragile as paper) and returns to them the calm after the ordeal.`,
-    backgroundZh: `旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。
-
-这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
+    backgroundZh: `这里是新晋数字游民的乐土。麦德林。各式各样的咖啡馆、共创区空间舒阔，精致装潢，植物稠密葱茏，以热带的蛮力生长，争相展示苍绿碧翠。山中雨歇野田怅望，市民以独特的缆车系统交通，广大坡面延伸向上及于峰峦，万瓦鳞次，民居连绵，阳光下雷鬼顿与街舞节奏贯耳，生活进行如仪。
 
 然而，游览顺序决定了感知的底色。第一天我们就去了13区。当我们跻身13区入口处热闹非凡的商业人潮，导游却说，这里以前无人能进，因为非法游击队就在高处的砖房里盯着，一旦有人进来就将其开枪击毙。2002年"猎户座行动"，政府军大规模进入13区贫民窟对战游击队。这里的房屋大多是私搭乱建在陡峭的山坡上的，层叠错落，于是政府军的直升机直接向屋顶开火，屋顶极薄，子弹轻易穿透，造成大量平民在睡梦中伤亡。
 

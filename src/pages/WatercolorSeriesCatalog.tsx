@@ -17,18 +17,6 @@ const WatercolorSeriesCatalog = () => {
   const isRoad = series?.slug === "notes-from-the-road";
   const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
   const roadIntro = isRoad ? (lang === "zh" ? series?.introZh : series?.intro) : undefined;
-  const backgroundTexts: string[] = [];
-  if (isRoad) {
-    const seen = new Set<string>();
-    for (const w of works) {
-      const txt = lang === "zh" ? w.backgroundZh : w.background;
-      if (txt && !seen.has(txt)) {
-        seen.add(txt);
-        backgroundTexts.push(txt);
-      }
-    }
-  }
-
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
@@ -107,33 +95,13 @@ const WatercolorSeriesCatalog = () => {
         )}
 
         <section className="mt-12">
-          <div className={`grid grid-cols-1 md:grid-cols-2 ${isRoad ? "" : "lg:grid-cols-3"} gap-x-8 gap-y-14`}>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {works.map((work) => (
               <WorkCard key={work.id} work={work} />
             ))}
           </div>
         </section>
 
-        {isRoad && backgroundTexts.length > 0 && (
-          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
-            </h2>
-            {backgroundTexts.map((txt, i) => {
-              const sep = txt.indexOf("\n\n");
-              const firstChunk = sep >= 0 ? txt.slice(0, sep) : txt;
-              const hasHead = sep >= 0 && firstChunk.length <= 60 && !firstChunk.includes("\n");
-              const head = hasHead ? firstChunk : null;
-              const body = hasHead ? txt.slice(sep + 2) : txt;
-              return (
-                <div key={i} className="mt-8">
-                  {head && <h3 className="text-base font-semibold text-foreground">{head}</h3>}
-                  <div className={`${head ? "mt-3 " : ""}text-base leading-relaxed text-muted-foreground whitespace-pre-line`}>{body}</div>
-                </div>
-              );
-            })}
-          </section>
-        )}
       </main>
 
       <Footer />
