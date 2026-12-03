@@ -45,7 +45,14 @@ export const translations = {
     // Every string has a counterpart in the other language below; nothing
     // here falls back to the other language.
     home: {
-      heroEyebrow: "New York · Original paintings, prints & handmade objects",
+      heroEyebrow: "New York studio · ships worldwide",
+      heroStatement:
+        "Original paintings, photography and clay objects by Chun Wang, together with fine art prints, art boxes and slightly useful objects of the same work, made one at a time in a small New York studio.",
+      heroShopCta: "Shop all work",
+      heroSeriesCta: "Browse the series",
+      statPieces: "pieces for sale",
+      statSeries: "series",
+      statBook: "art book",
       heroTitleA: "Small, weird everyday things,",
       heroTitleB: "made by hand.",
       heroAward: "Remains — Official Selection, 2024 London International Creative Competition",
@@ -316,7 +323,14 @@ export const translations = {
       ctaCatalog: "作品目录",
     },
     home: {
-      heroEyebrow: "纽约 · 原创绘画、版画与手作物",
+      heroEyebrow: "纽约工作室 · 全球配送",
+      heroStatement:
+        "王淳的绘画原作、摄影与陶土物件，以及同一批作品的艺术微喷版画、艺术盒与微用之物，全部在纽约的小工作室里一件一件手工完成。",
+      heroShopCta: "选购全部作品",
+      heroSeriesCta: "浏览作品系列",
+      statPieces: "件在售作品",
+      statSeries: "个系列",
+      statBook: "本画册",
       heroTitleA: "微小古怪的日常小事，",
       heroTitleB: "亲手做成。",
       heroAward: "《遗迹》——2024年伦敦国际创意大赛官方入选",
