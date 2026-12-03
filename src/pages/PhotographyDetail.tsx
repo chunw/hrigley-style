@@ -31,7 +31,7 @@ const PhotographyDetail = () => {
   usePageMeta({
     title: work ? work.title : "Photography",
     description: work?.description ? work.description.replace(/<[^>]*>/g, " ").trim() : catalogMeta.description.replace(/<[^>]*>/g, " ").trim(),
-    image: work ? `/photography/${paddedId}/main.jpg` : undefined,
+    image: work ? (work.coverImage ?? `/photography/${paddedId}/main.jpg`) : undefined,
     path: `/photography/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -39,7 +39,7 @@ const PhotographyDetail = () => {
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
-          image: `/photography/${paddedId}/main.jpg`,
+          image: work.coverImage ?? `/photography/${paddedId}/main.jpg`,
           description: work.description,
           price: work.price,
         })
@@ -50,10 +50,12 @@ const PhotographyDetail = () => {
     if (!paddedId) return;
     setSelectedIndex(0);
 
-    const candidates = [
-      `/photography/${paddedId}/main.jpg`,
-      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
-    ];
+    const candidates = work?.galleryImages?.length
+      ? work.galleryImages
+      : [
+          `/photography/${paddedId}/main.jpg`,
+          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
+        ];
 
     Promise.all(
       candidates.map(
@@ -269,7 +271,7 @@ const PhotographyDetail = () => {
             <ArtworkPurchase
               baseId={`photography-${work.id}`}
               title={work.title}
-              imageUrl={`/photography/${paddedId}/main.jpg`}
+              imageUrl={work.coverImage ?? `/photography/${paddedId}/main.jpg`}
               options={purchaseOptions}
             />
           </div>

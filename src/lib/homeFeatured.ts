@@ -141,7 +141,7 @@ export const seriesTiles: SeriesTileData[] = [
     to: "/photography-catalog",
     catalog: "photographyCatalog",
     image: "/photography/03/main.jpg",
-    hoverImage: "/photography/06/main.jpg",
+    hoverImage: "/photography/06/packet-cover-v3.jpg",
     focus: "object-center",
   },
 ];

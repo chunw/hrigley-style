@@ -47,6 +47,8 @@ export interface PhotographyWork {
   includeInArtbox?: boolean;
   cropPosition?: { x: number; y: number };
   printInCatalogImage?: string;
+  coverImage?: string;
+  galleryImages?: string[];
   year: string;
   medium: string;
   mediumZh?: string;
@@ -248,6 +250,13 @@ export const photographyWorks: PhotographyWork[] = [
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
     packetLabelZh: '带卡纸装裱迷你照片包（4 × 6 英寸，窗口 3 × 3 英寸）',
     packetPrice: 12,
+    coverImage: "/photography/06/packet-cover-v3.jpg",
+    galleryImages: [
+      "/photography/06/packet-cover-v3.jpg",
+      "/photography/06/4.jpg",
+      "/photography/06/5.jpg",
+      "/photography/06/6.jpg",
+    ],
     descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA Submission Fridays</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
