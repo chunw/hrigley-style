@@ -176,6 +176,17 @@ export interface SeriesTileData {
 }
 
 /**
+ * Cover overrides for the watercolour series tiles, keyed by series slug:
+ * a series listed here fronts the named image instead of its first visible
+ * work. The hover swap still comes from the series derivation below.
+ */
+const WATERCOLOR_TILE_COVER_OVERRIDES: Record<string, string> = {
+  // Still Things fronts the red dog (watercolours id 12, the featured
+  // Still Things #7), not the series' first visible work.
+  "still-things": "/watercolors/12/main.jpg",
+};
+
+/**
  * The three watercolour series as tiles of their own, derived from the
  * series data the same way the catalogs page derives them: first two
  * visible works of each series for the cover and the hover swap, and the
@@ -189,7 +200,7 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
     return {
       to: `/watercolor-catalog/${s.slug}`,
       catalog: "watercolorCatalog" as CatalogKey,
-      image: img(works[0]),
+      image: WATERCOLOR_TILE_COVER_OVERRIDES[s.slug] ?? img(works[0]),
       hoverImage: img(works[1] ?? works[0]),
       focus: "object-center",
       titleEn: s.englishName,
@@ -205,9 +216,11 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
  */
 export const seriesTiles: SeriesTileData[] = [
   {
+    // Cover: the spiked shortcake choker in hand, the photo she picked to
+    // front the objects (a compressed copy of her upload, 2026-12-03).
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
-    image: new URL("../assets/products/eggbaconmagnets/main.jpg", import.meta.url).href,
+    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203.webp", import.meta.url).href,
     hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
     focus: "object-center",
   },
@@ -222,9 +235,11 @@ export const seriesTiles: SeriesTileData[] = [
     focus: "object-top",
   },
   {
+    // Cover: Climate Collapse & The War Against Powered Interest
+    // (spirit works id 2), the piece she picked to front the series.
     to: "/21spirit-catalog",
     catalog: "spirit21Catalog",
-    image: "/21spirit/05/main.jpg",
+    image: "/21spirit/02/main.jpg",
     hoverImage: "/21spirit/06/main.jpg",
     focus: "object-center",
   },
