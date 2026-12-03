@@ -107,8 +107,8 @@ const Index = () => {
                 </p>
                 <p className="mt-2 text-sm text-white/70">
                   {lang === "zh"
-                    ? "2017–2026 年的作品与展览，在 chunwang.art 上看完整时间线。"
-                    : "Works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
+                    ? "2017–2026 年精选作品与展览，在 chunwang.art 上看完整时间线。"
+                    : "Selected works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
                 </p>
               </div>
               <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
