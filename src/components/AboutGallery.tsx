@@ -31,7 +31,17 @@ const PHOTOS: GalleryPhoto[] = [
   },
   {
     src: "/about/gallery-3.webp",
-    captionEn: "chun wang wearing design",
+    captionEn: "",
+    captionZh: "",
+  },
+  {
+    src: "/about/gallery-4.webp",
+    captionEn: "",
+    captionZh: "",
+  },
+  {
+    src: "/about/gallery-5.webp",
+    captionEn: "",
     captionZh: "",
   },
 ];
