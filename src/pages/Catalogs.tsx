@@ -7,6 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { buildCombinedPrintHTML, buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
+import { watercolors, seriesList } from "@/lib/watercolors";
 
 const CATALOGS = [
   {
@@ -16,11 +17,6 @@ const CATALOGS = [
       new URL("../assets/products/eggbaconmagnets/main.jpg", import.meta.url).href,
     ],
     labelKey: "usefulCatalog" as const,
-  },
-  {
-    to: "/watercolor-catalog",
-    images: ["/watercolors/01/main.jpg", "/watercolors/02/main.jpg"],
-    labelKey: "watercolorCatalog" as const,
   },
   {
     to: "/remains-catalog",
@@ -131,6 +127,22 @@ const Catalogs = () => {
     path: "/catalogs",
   });
 
+  // The four watercolor series each get their own tile, in place of the
+  // former single watercolor entry, linking straight to the series page.
+  const seriesTiles = seriesList.map((s) => {
+    const works = watercolors.filter((w) => w.series === s.id).slice(0, 2);
+    return {
+      to: `/watercolor-catalog/${s.slug}`,
+      images: works.map((w) => `/watercolors/${w.id.padStart(2, "0")}/main.jpg`),
+      label: lang === "zh" ? s.chineseName : s.englishName,
+    };
+  });
+  const tiles = [
+    ...CATALOGS.slice(0, 1).map((c) => ({ to: c.to, images: c.images as string[], label: t[c.labelKey].subtitle })),
+    ...seriesTiles,
+    ...CATALOGS.slice(1).map((c) => ({ to: c.to, images: c.images as string[], label: t[c.labelKey].subtitle })),
+  ];
+
   const handlePrint = (theme: "light" | "dark", mode: "combined" | "vendor") => {
     const html = mode === "vendor"
       ? buildVendorCatalogHTML(window.location.origin, lang, theme)
@@ -219,12 +231,12 @@ const Catalogs = () => {
       </div>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 border-t border-border">
-        {CATALOGS.map(({ to, images, labelKey }, index) => (
+        {tiles.map((tile, index) => (
           <CatalogTile
-            key={to}
-            to={to}
-            images={images}
-            label={t[labelKey].subtitle}
+            key={tile.to}
+            to={tile.to}
+            images={tile.images}
+            label={tile.label}
             isLeftColumn={index % 2 === 0}
           />
         ))}
