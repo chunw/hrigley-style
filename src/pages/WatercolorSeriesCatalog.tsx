@@ -5,6 +5,8 @@ import { watercolors, seriesList, catalogMeta } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
+import { products } from "@/lib/products";
+import ProductCard from "@/components/ProductCard";
 
 const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();
@@ -12,6 +14,9 @@ const WatercolorSeriesCatalog = () => {
   const series = seriesList.find((s) => s.slug === seriesSlug);
   const works = series ? watercolors.filter((w) => w.series === series.id) : [];
 
+  const isRoad = series?.slug === "notes-from-the-road";
+  const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
+  const roadIntro = isRoad ? (lang === "zh" ? series?.introZh : series?.intro) : undefined;
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
@@ -44,6 +49,11 @@ const WatercolorSeriesCatalog = () => {
 
         <header>
           <p className="small-title mt-3 text-4xl">{lang === "zh" ? series.chineseName : series.englishName}</p>
+          {isRoad && works[0] && (
+            <p className="text-xs text-muted-foreground/60 mt-1">
+              {lang === "zh" ? works[0].mediumZh : works[0].medium}
+            </p>
+          )}
           <p className="text-xs text-muted-foreground/60 mt-1">
             {works.length} {t.watercolorCatalog.works}
           </p>
@@ -53,15 +63,45 @@ const WatercolorSeriesCatalog = () => {
               dangerouslySetInnerHTML={{ __html: lang === "zh" ? (series.descriptionZh ?? series.description) : series.description }}
             />
           )}
+          {isRoad && roadIntro && (
+            <div className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
+              <div className="space-y-5">
+                {roadIntro.split("\n\n").map((para, i) => (
+                  <p key={i} className="whitespace-pre-line">{para}</p>
+                ))}
+              </div>
+            </div>
+          )}
         </header>
 
+        {isRoad && packet && (
+          <section className="mt-12 max-w-xs">
+            <ProductCard
+              id={packet.id}
+              name={packet.name}
+              title={packet.title}
+              title_zh={packet.title_zh}
+              description={packet.description}
+              description_zh={packet.description_zh}
+              price={packet.price}
+              currency={packet.currency}
+              image_url={packet.image_url}
+              category={packet.category}
+              category_zh={packet.category_zh}
+              paylink={packet.paylink}
+              is_active={packet.is_active}
+            />
+          </section>
+        )}
+
         <section className="mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {works.map((work) => (
               <WorkCard key={work.id} work={work} />
             ))}
           </div>
         </section>
+
       </main>
 
       <Footer />

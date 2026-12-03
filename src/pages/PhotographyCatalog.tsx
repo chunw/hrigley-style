@@ -244,7 +244,7 @@ const PhotographyCatalog = () => {
               {uniformHeight ? (lang === "zh" ? "查看原图高度" : "View Original Image Height") : (lang === "zh" ? "统一高度" : "Uniform Height")}
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {photographyWorks.map((work) => (
               <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} />
             ))}
