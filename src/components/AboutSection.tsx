@@ -30,7 +30,10 @@ const AboutSection = () => {
           <MarketsSection />
         </div>
 
-        {/* Row 2: bio + note, two columns max. */}
+        {/* Row 2: bio + the studio gallery. The gallery takes the place of
+            the sticky note, which she removed from the About page entirely
+            (her call, 2026-12-03); the gallery no longer sits at the foot
+            of the page. */}
         <div className="about-columns mt-14">
           <aside className="about-bio-column">
             <h2 className="about-bio-heading">{t.about.artistLabel}</h2>
@@ -40,35 +43,20 @@ const AboutSection = () => {
             />
           </aside>
 
-          <div className="handwritten-note">
-            <p
-              className="handwritten-note-text whitespace-pre-line"
-              dangerouslySetInnerHTML={{ __html: t.about.body }}
-            />
-
-            <nav className="handwritten-note-links" aria-label="about links">
-              <a
-                href="/#products"
-                className="sans-label gloria-button-label fun-sticker-btn inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-2.5 text-base font-bold hover:bg-primary/90 transition-colors text-center cursor-pointer"
-              >
-                {t.paymentSuccess.continueShopping}
-              </a>
-            </nav>
+          <div className="min-w-0 flex-1">
+            <AboutGallery />
           </div>
         </div>
 
-        {/* The Works Timeline banner sits directly below the sticky note
-            (her call, 2026-12-03), not down by the footer. */}
+        {/* The Works Timeline banner closes the page below the bio and
+            gallery row, as a full-width band before the footer. With the
+            sticky note gone it no longer takes its position from the note;
+            checked in the new layout, it blocks nothing and reads as the
+            page's closing link out to the artist site. */}
         <WorksTimelineBanner
           sectionClassName="mt-14 border-y border-white/25 text-left"
           innerClassName="flex items-center justify-between gap-6 py-8"
         />
-
-        {/* Row 3: the studio photo gallery (photos.html layout: numbered
-            cells, click opens the photo on a book page). */}
-        <div className="mt-14">
-          <AboutGallery />
-        </div>
       </div>
     </section>
   );
