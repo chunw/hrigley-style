@@ -938,7 +938,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "4.webp", "9.jpg", "main-neck.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
