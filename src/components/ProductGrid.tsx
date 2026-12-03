@@ -24,9 +24,16 @@ interface ProductGridProps {
   filterMode?: "default" | "all" | "hidden";
   /** Restrict this grid to a single category (e.g. a dedicated series page) and hide the category filter sidebar. */
   lockedCategory?: string;
+  /**
+   * The host page already supplies a section heading and the top spacing
+   * (the homepage does). Drops the grid's own top padding and aligns the
+   * search field to the content column instead of centring it, so the field,
+   * the heading above it and the filter sidebar below share one left edge.
+   */
+  compactTop?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -208,7 +215,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   return (
     <section id="shop" className="bg-background">
       <div className={`max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 ${lockedCategory ? "xl:px-24" : ""}`}>
-        <div ref={gridTopRef} className="max-w-xl mx-auto pt-16 mb-16">
+        <div ref={gridTopRef} className={compactTop ? "max-w-xl mb-12" : "max-w-xl mx-auto pt-16 mb-16"}>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input

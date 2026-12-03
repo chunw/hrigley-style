@@ -3,12 +3,8 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
-import {
-  HomeArtist,
-  HomeBook,
-  HomeHero,
-  HomeShopHeading,
-} from "@/components/HomeSections";
+import { HomeHero } from "@/components/HomeSections";
+import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -22,7 +18,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  * has to introduce the studio on its own.
  */
 const Index = () => {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const location = useLocation();
@@ -106,8 +102,8 @@ const Index = () => {
                 </p>
                 <p className="mt-2 text-sm text-white/70">
                   {lang === "zh"
-                    ? "2017–2026 年精选作品与展览，在 chunwang.art 上看完整时间线。"
-                    : "Selected works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
+                    ? "2017–2026 年的作品与展览，在 chunwang.art 上看完整时间线。"
+                    : "Works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
                 </p>
               </div>
               <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
@@ -118,10 +114,18 @@ const Index = () => {
         </section>
 
         <HomeSeries />
-        <HomeBook />
 
-        <section id="products" className="scroll-mt-6">
-          <HomeShopHeading />
+        <section id="products" className="border-t border-border">
+          <div className="home-container home-section-top">
+            <div className="home-section-head">
+              <div className="min-w-0">
+                <p className="home-eyebrow">{t.home.shopEyebrow}</p>
+                <h2 className="home-section-title">{t.home.shopTitle}</h2>
+                <p className="home-section-intro">{t.home.shopIntro}</p>
+              </div>
+            </div>
+          </div>
+
           <ProductGrid
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -129,10 +133,11 @@ const Index = () => {
             matchedCount={matchedCount}
             hideOrderButton
             hideShippingLabel
+            compactTop
           />
         </section>
 
-        <HomeArtist />
+        <HomeAbout />
       </main>
 
       <Footer />

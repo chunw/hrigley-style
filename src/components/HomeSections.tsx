@@ -113,8 +113,8 @@ export const HomeHero = () => {
           On desktop the stage spans both rows on the right and the
           two text blocks close up into one column on the left. */}
       <div className={`${CONTAINER} grid gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6 lg:py-16`}>
-        <div className="lg:col-span-5 lg:self-end">
-          <p className={`${EYEBROW} text-primary`}>{t.home.heroEyebrow}</p>
+        <div className="lg:col-span-5 lg:self-start">
+          <p className="home-eyebrow">{t.home.heroEyebrow}</p>
           {/* The pink half takes its own line in both languages, and the
               Chinese setting is a size smaller: at the English size the
               first line breaks inside 日常小事 and strands 事， on its own. */}
@@ -130,7 +130,7 @@ export const HomeHero = () => {
           </h1>
         </div>
 
-        <div className="lg:col-span-7 lg:row-span-2 lg:self-center">
+        <div className="lg:col-span-7 lg:row-span-2 lg:self-start">
           {current && (
             <div className="home-hero-stage">
               <p className="home-eyebrow home-stage-eyebrow">{t.home.heroFeatured}</p>
