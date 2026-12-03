@@ -129,7 +129,7 @@ const Catalogs = () => {
 
   // The four watercolor series each get their own tile, in place of the
   // former single watercolor entry, linking straight to the series page.
-  const seriesTiles = seriesList.map((s) => {
+  const seriesTiles = seriesList.filter((s) => !s.hidden).map((s) => {
     const works = watercolors.filter((w) => w.series === s.id).slice(0, 2);
     return {
       to: `/watercolor-catalog/${s.slug}`,

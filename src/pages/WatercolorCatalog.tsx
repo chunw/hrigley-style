@@ -7,12 +7,10 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
 
 
-const HIGHLIGHTED = new Set(["1", "9"]);
-
 export const WorkCard = ({ work }: { work: Watercolor }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
-  const highlighted = HIGHLIGHTED.has(work.id) || !!work.highlight;
+  const highlighted = !!work.highlight;
   const series = seriesList.find((s) => s.id === work.series);
   const [hovered, setHovered] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
