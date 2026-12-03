@@ -169,7 +169,15 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   });
 
   const sortedFilteredProducts = useMemo(
-    () => [...(filteredProducts || [])],
+    () =>
+      // Highlighted products lead their grid, the same rule the catalog
+      // works follow; the sort is stable, so every other product keeps
+      // its existing order.
+      [...(filteredProducts || [])].sort(
+        (a, b) =>
+          Number((b as { highlight?: boolean }).highlight ?? false) -
+          Number((a as { highlight?: boolean }).highlight ?? false)
+      ),
     [filteredProducts]
   );
 
