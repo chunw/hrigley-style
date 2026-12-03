@@ -104,7 +104,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       >
         <img
           ref={imgRef}
-          src={`/photography/${padded}/main.jpg`}
+          src={`/photography/${padded}/thumb.jpg`}
           alt={work.title}
           draggable={false}
           style={{
@@ -122,7 +122,12 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
             (e.target as HTMLImageElement).style.opacity = "1";
           }}
           onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
+            const img = e.target as HTMLImageElement;
+            if (!img.src.endsWith("/main.jpg")) {
+              img.src = `/photography/${padded}/main.jpg`;
+            } else {
+              img.style.display = "none";
+            }
           }}
         />
         {uniformHeight && (Math.round(objPos.x) !== 50 || Math.round(objPos.y) !== 50) && (

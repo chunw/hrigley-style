@@ -54,7 +54,7 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
         </div>
 
         <img
-          src={`/watercolors/${padded}/main.jpg`}
+          src={`/watercolors/${padded}/thumb.jpg`}
           alt={work.title}
           style={{
             position: "absolute",
@@ -69,7 +69,12 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
             (e.target as HTMLImageElement).style.opacity = "1";
           }}
           onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
+            const img = e.target as HTMLImageElement;
+            if (!img.src.endsWith("/main.jpg")) {
+              img.src = `/watercolors/${padded}/main.jpg`;
+            } else {
+              img.style.display = "none";
+            }
           }}
         />
 
@@ -166,7 +171,7 @@ const WatercolorCatalog = () => {
                   >
                     {cover && (
                       <img
-                        src={`/watercolors/${cover.id.padStart(2, "0")}/main.jpg`}
+                        src={`/watercolors/${cover.id.padStart(2, "0")}/thumb.jpg`}
                         alt={lang === "zh" ? srs.chineseName : srs.englishName}
                         className="absolute inset-0 w-full h-full object-cover"
                         onError={(e) => {

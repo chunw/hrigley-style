@@ -39,7 +39,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
         <img
           ref={imgRef}
-          src={`/21spirit/${padded}/main.jpg`}
+          src={`/21spirit/${padded}/thumb.jpg`}
           alt={work.title}
           style={{
             position: "absolute",
@@ -55,7 +55,12 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
             (e.target as HTMLImageElement).style.opacity = "1";
           }}
           onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
+            const img = e.target as HTMLImageElement;
+            if (!img.src.endsWith("/main.jpg")) {
+              img.src = `/21spirit/${padded}/main.jpg`;
+            } else {
+              img.style.display = "none";
+            }
           }}
         />
       </Link>
