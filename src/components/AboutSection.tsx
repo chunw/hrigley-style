@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
+import AboutGallery from "@/components/AboutGallery";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
@@ -53,6 +54,12 @@ const AboutSection = () => {
               </a>
             </nav>
           </div>
+        </div>
+
+        {/* Row 3: the studio photo gallery (photos.html layout: numbered
+            cells, click opens the photo on a book page). */}
+        <div className="mt-14">
+          <AboutGallery />
         </div>
       </div>
     </section>
