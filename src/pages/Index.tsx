@@ -12,7 +12,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 
 /**
  * Homepage, in the order a visitor needs it: the work itself, the
- * series, the book, everything for sale, the artist.
+ * series, the artist, everything for sale.
  * The shop is still ProductGrid whole — same search, same category and
  * collection filters, same cards, same deep links — it simply no longer
  * has to introduce the studio on its own.
@@ -48,7 +48,7 @@ const Index = () => {
   // manual scroll on mount. A ?category= arrival needs one too: detail
   // pages link their category chips to /?category=... with no hash, and
   // those filtered results now sit below the hero, the series and the
-  // book, so landing at the top would hide what was asked for.
+  // artist band, so landing at the top would hide what was asked for.
   useEffect(() => {
     const { hash, search } = arrival.current;
     const target = hash
@@ -115,6 +115,8 @@ const Index = () => {
 
         <HomeSeries />
 
+        <HomeAbout />
+
         <section id="products" className="border-t border-border">
           <div className="home-container home-section-top">
             <div className="home-section-head">
@@ -136,8 +138,6 @@ const Index = () => {
             compactTop
           />
         </section>
-
-        <HomeAbout />
       </main>
 
       <Footer />

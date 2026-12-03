@@ -5,8 +5,8 @@ import { INSTAGRAM_URL } from "@/lib/constants";
 import studioHands from "@/assets/hands_clay_objects_clean_skin.jpg";
 
 /**
- * Closing band: who makes this, and the way through to the full About page.
- * Third of the three "where next" destinations, after the series and the book.
+ * Artist band: who makes this, and the way through to the full About page.
+ * Sits between the series and the shop on the homepage.
  */
 const HomeAbout = () => {
   const { t } = useLanguage();
@@ -32,7 +32,7 @@ const HomeAbout = () => {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="home-inline-link"
+              className="home-btn home-btn-ghost"
             >
               <Instagram className="h-4 w-4" aria-hidden="true" />
               {t.index.ctaInstagram}

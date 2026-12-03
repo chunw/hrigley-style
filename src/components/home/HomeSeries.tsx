@@ -5,12 +5,12 @@ import HomeSection from "./HomeSection";
 import { seriesTiles } from "@/lib/homeFeatured";
 
 /**
- * The five catalogs, as image tiles. This is the homepage's answer to "shop a
- * series": one tile per body of work, plus a last tile into /catalogs, which
- * holds the per-series watercolour pages and the printable catalogs.
+ * The series, as image tiles. This is the homepage's answer to "shop a
+ * series": one tile per body of work, the three watercolour series
+ * included; /catalogs stays linked from the section head.
  */
 const HomeSeries = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <HomeSection
@@ -46,7 +46,14 @@ const HomeSeries = () => {
               />
               <span className="home-tile-scrim" aria-hidden="true" />
               <span className="home-tile-body">
-                <span className="home-tile-title">{t[tile.catalog].subtitle}</span>
+                <span className="home-tile-title">
+                  {tile.titleEn ? (lang === "zh" ? tile.titleZh : tile.titleEn) : t[tile.catalog].subtitle}
+                </span>
+                {tile.count !== undefined && (
+                  <span className="home-tile-count">
+                    {tile.count} {t.watercolorCatalog.works}
+                  </span>
+                )}
                 <span className="home-tile-action">
                   {t.home.seriesAction}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -56,18 +63,6 @@ const HomeSeries = () => {
           </Link>
         ))}
 
-        <Link to="/catalogs" className="home-tile home-tile-plain group">
-          <div className="home-tile-media home-tile-media-plain">
-            <span className="home-tile-body">
-              <span className="home-tile-title">{t.home.seriesAllTitle}</span>
-              <span className="home-tile-plain-intro">{t.home.seriesAllIntro}</span>
-              <span className="home-tile-action">
-                {t.home.seriesAction}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </span>
-          </div>
-        </Link>
       </div>
     </HomeSection>
   );

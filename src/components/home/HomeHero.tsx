@@ -41,7 +41,6 @@ const HomeHero = () => {
   const stats: { value: number; label: string }[] = [
     ...(pieceCount > 0 ? [{ value: pieceCount, label: t.home.statPieces as string }] : []),
     { value: seriesTiles.length, label: t.home.statSeries },
-    { value: 1, label: t.home.statBook },
   ];
 
   return (
@@ -94,7 +93,7 @@ const HomeHero = () => {
               ))}
 
               <Link to={current.path} className="home-stage-caption">
-                <span className="home-stage-caption-series">{t[current.catalog].subtitle}</span>
+                <span className="home-stage-caption-series">{current.subtitle ?? t[current.catalog].subtitle}</span>
                 <span className="home-stage-caption-title">{current.title}</span>
                 <span className="home-stage-caption-cta">
                   {t.home.heroViewWork}

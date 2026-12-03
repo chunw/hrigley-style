@@ -326,6 +326,7 @@ export const photographyWorks: PhotographyWork[] = [
   {
     id: "13",
     title: "Pre-iPhone Era",
+    highlight: true,
     series: "II",
     showInStorefront: false,
     printInCatalog: false,
