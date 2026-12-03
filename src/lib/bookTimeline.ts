@@ -9,7 +9,10 @@
 // the book; the Death Valley chapter's Chinese title is 死亡谷倒影).
 // Year rulings she gave for the timeline: In the Spirit of the 21st
 // Century runs to 2024; Theater 2019–2026 and still running; Cave
-// Dance 2022–2024.
+// Dance 2022–2024. Every series whose span reaches 2026 carries the
+// ongoing mark (her ruling, 2026-12-02): Residuals, Still Things,
+// Notes from the Road, Theater, Negotiated Intelligence and Slightly
+// Useful Objects.
 
 export interface TimelineSeries {
   /** The book chapter this series opens at (click-through target). */
@@ -38,9 +41,9 @@ export const TIMELINE_PARTS: { part: number; en: string; zh: string }[] = [
 export const TIMELINE_SERIES: TimelineSeries[] = [
   // Part 1 — Afterimages
   { chapterKey: "remains", part: 1, en: "Remains", zh: "遗迹", start: 2024, end: 2025 },
-  { chapterKey: "residuals", part: 1, en: "Residuals", zh: "残留", start: 2025, end: 2026 },
-  { chapterKey: "stillthings", part: 1, en: "Still Things", zh: "静物", start: 2025, end: 2026 },
-  { chapterKey: "road", part: 1, en: "Notes from the Road", zh: "出发", start: 2023, end: 2026 },
+  { chapterKey: "residuals", part: 1, en: "Residuals", zh: "残留", start: 2025, end: 2026, ongoing: true },
+  { chapterKey: "stillthings", part: 1, en: "Still Things", zh: "静物", start: 2025, end: 2026, ongoing: true },
+  { chapterKey: "road", part: 1, en: "Notes from the Road", zh: "出发", start: 2023, end: 2026, ongoing: true },
   { chapterKey: "spirit", part: 1, en: "In the Spirit of the 21st Century", zh: "21世纪精神", start: 2021, end: 2024 },
   // Part 2 — Inner Wilderness
   { chapterKey: "innerwilderness", part: 2, en: "Inner Wilderness", zh: "内在荒原", start: 2017, end: 2025 },
@@ -56,7 +59,7 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   // Part 4 — Rooms, Scores, Decisions
   { chapterKey: "series:immemory", part: 4, en: "IMMEMORY", zh: "IMMEMORY", start: 2019, end: 2022 },
   { chapterKey: "series:cavedance", part: 4, en: "Cave Dance", zh: "窟舞", start: 2022, end: 2024 },
-  { chapterKey: "series:negotiated", part: 4, en: "Negotiated Intelligence", zh: "协商智能", start: 2025, end: 2026 },
+  { chapterKey: "series:negotiated", part: 4, en: "Negotiated Intelligence", zh: "协商智能", start: 2025, end: 2026, ongoing: true },
   // Part 5 — Slightly Useful Objects
-  { chapterKey: "shop", part: 5, en: "Slightly Useful Objects", zh: "微用之物", start: 2026, end: 2026 },
+  { chapterKey: "shop", part: 5, en: "Slightly Useful Objects", zh: "微用之物", start: 2026, end: 2026, ongoing: true },
 ];
