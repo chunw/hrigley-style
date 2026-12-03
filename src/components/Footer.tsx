@@ -62,7 +62,7 @@ const Footer = () => {
             aria-label={t.footer.instagramLabel}
             className="transition-opacity hover:opacity-70"
           >
-            <Instagram className="h-[26px] w-[26px]" />
+            <Instagram className="h-9 w-9" />
           </a>
           <a
             href={LINKEDIN_URL}
@@ -71,7 +71,7 @@ const Footer = () => {
             aria-label={t.footer.linkedinLabel}
             className="transition-opacity hover:opacity-70"
           >
-            <Linkedin className="h-[26px] w-[26px]" />
+            <Linkedin className="h-9 w-9" />
           </a>
         </div>
           </div>
