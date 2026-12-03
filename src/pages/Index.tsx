@@ -10,8 +10,8 @@ import {
   HomeShopHeading,
 } from "@/components/HomeSections";
 import HomeSeries from "@/components/home/HomeSeries";
-import WorksTimelineBanner from "@/components/WorksTimelineBanner";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 /**
@@ -22,6 +22,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  * has to introduce the studio on its own.
  */
 const Index = () => {
+  const { lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const location = useLocation();
@@ -89,6 +90,33 @@ const Index = () => {
       <main>
         <HomeHero />
 
+        {/* Highlight: the Works Timeline lives on the artist site; the shop
+            homepage links out to it. */}
+        <section className="border-b border-border">
+          <a
+            href={`${SITE_URL}timeline.html`}
+            target="_blank"
+            rel="noreferrer"
+            className="group block bg-black text-white"
+          >
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-8 md:px-10 md:py-10">
+              <div>
+                <p className="small-title text-3xl md:text-4xl">
+                  {lang === "zh" ? "作品时间线" : "Works Timeline"}
+                </p>
+                <p className="mt-2 text-sm text-white/70">
+                  {lang === "zh"
+                    ? "2017–2026 年精选作品与展览，在 chunwang.art 上看完整时间线。"
+                    : "Selected works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
+                </p>
+              </div>
+              <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
+                →
+              </span>
+            </div>
+          </a>
+        </section>
+
         <HomeSeries />
         <HomeBook />
 
@@ -105,11 +133,6 @@ const Index = () => {
         </section>
 
         <HomeArtist />
-
-        {/* The Works Timeline banner sits below the artist section, whose
-            quote is the homepage's version of the About sticky note (her
-            call, 2026-12-03), not up by the hero. */}
-        <WorksTimelineBanner sectionClassName="border-t border-border" />
       </main>
 
       <Footer />
