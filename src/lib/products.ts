@@ -120,6 +120,7 @@ Dimension: 35 x 35 cm</p>
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
+    highlight: true,
     category: "Accessories",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
