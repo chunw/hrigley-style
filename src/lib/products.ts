@@ -730,7 +730,7 @@ Set of 2 original paintings.</p>`.trim(),
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Strawberry Shortcake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/strawberryshortcake/main.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/strawberryshortcake/cover-2026-12-03.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -935,7 +935,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "01.webp", "4.webp", "9.jpg"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "4.webp", "9.jpg"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
   "spiked-cupcake-choker": ["0.webp"],
@@ -949,6 +949,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
+  // New cover first, then the previous cover (renamed main-neck.webp), then
+  // the rest in their usual order. Hidden files are filtered out before this
+  // applies.
+  "spiked-strawberry-shortcake-choker": ["cover-2026-12-03.webp", "main-neck.webp", "1.jpg", "2.jpg", "3.webp", "5.jpg", "6.gif"],
 }
 
 // Auto-generated from each product's imageFolder, no manual entries needed.
