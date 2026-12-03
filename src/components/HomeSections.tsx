@@ -1,33 +1,9 @@
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { watercolors, seriesList } from "@/lib/watercolors";
-import { remainsWorks, catalogMeta as remainsMeta } from "@/lib/remains";
-import { spiritWorks, catalogMeta as spiritMeta } from "@/lib/21spirit";
-import { photographyWorks, catalogMeta as photographyMeta } from "@/lib/photography";
-import { products, getProductCollections } from "@/lib/products";
-
-/**
- * Homepage editorial sections, in reading order: hero, contents index,
- * series directory, the book, the shop heading (the grid itself stays
- * ProductGrid, untouched), and the artist.
- *
- * One layout system across all of them, so the page reads as one page
- * rather than a stack of widgets:
- * - the same container ProductGrid uses (max-w-7xl, px-6/8/12), so every
- *   section edge lines up with the shop grid below it;
- * - one section-heading pattern (numbered eyebrow, Gloria title, intro);
- * - Gloria for display type and Aileron for everything else, the site's
- *   two fonts, with Chinese falling through to Zhuque Fangsong exactly as
- *   it does on the product titles;
- * - black, white and the shop pink only, square corners, hairline rules.
- *
- * Language is never mixed and never falls back: copy comes from
- * `t.home`, and a work's title or medium is shown only in the current
- * language (a missing translation drops that fragment, as ProductCard
- * already does), never substituted from the other language.
- */
+import { products } from "@/lib/products";
+import { featuredWorksFor } from "@/lib/homeFeatured";
 
 const CONTAINER = "mx-auto max-w-7xl px-6 sm:px-8 lg:px-12";
 const EYEBROW =
@@ -39,7 +15,10 @@ const FOCUS =
 const inLang = (zh: boolean, en?: string | null, cn?: string | null) =>
   (zh ? cn : en)?.trim() || null;
 
-const pad = (id: string) => id.padStart(2, "0");
+const ROTATE_MS = 6000;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const SectionHeading = ({
   number,
@@ -111,20 +90,27 @@ const TextLink = ({
 export const HomeHero = () => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
-  const work = remainsWorks[0];
-  const caption = [
-    inLang(zh, work.title, work.titleZh),
-    work.year,
-    inLang(zh, work.medium, work.mediumZh),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const works = useMemo(() => featuredWorksFor(lang), [lang]);
+  const [active, setActive] = useState(0);
+  const [taken, setTaken] = useState(false);
+
+  // The featured set is language-dependent (untranslated works are dropped
+  // rather than shown in the other language), so the index has to stay in range.
+  const index = works.length > 0 ? active % works.length : 0;
+
+  useEffect(() => {
+    if (taken || works.length < 2 || prefersReducedMotion()) return;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % works.length), ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [taken, works.length]);
+
+  const current = works[index];
 
   return (
     <section className="bg-black text-white">
       {/* DOM order is the phone order — name, painting, then the words —
           so the work itself is in the first screen at phone width too.
-          On desktop the painting spans both rows on the right and the
+          On desktop the stage spans both rows on the right and the
           two text blocks close up into one column on the left. */}
       <div className={`${CONTAINER} grid gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6 lg:py-16`}>
         <div className="lg:col-span-5 lg:self-end">
@@ -144,27 +130,62 @@ export const HomeHero = () => {
           </h1>
         </div>
 
-        <figure className="lg:col-span-7 lg:row-span-2 lg:self-center">
-          <Link to={`/remains/${work.id}`} className={`block ${FOCUS}`}>
-            <img
-              src={`/remains/${pad(work.id)}/main.jpg`}
-              alt={inLang(zh, work.title, work.titleZh) ?? ""}
-              className="aspect-[7/5] w-full object-contain"
-              loading="eager"
-            />
-          </Link>
-          <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-3">
-            <span className="font-helvetica text-xs tracking-wide text-white/65">
-              {caption}
-            </span>
-            <TextLink to={`/remains/${work.id}`} className="text-white hover:text-primary">
-              {t.home.viewWork}
-            </TextLink>
-          </figcaption>
-        </figure>
+        <div className="lg:col-span-7 lg:row-span-2 lg:self-center">
+          {current && (
+            <div className="home-hero-stage">
+              <p className="home-eyebrow home-stage-eyebrow">{t.home.heroFeatured}</p>
+
+              <div className="home-stage-frame">
+                {works.map((work, i) => (
+                  <img
+                    key={work.key}
+                    src={work.image}
+                    alt={work.title}
+                    className={`home-stage-img ${i === index ? "is-active" : ""}`}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    aria-hidden={i === index ? undefined : true}
+                  />
+                ))}
+
+                <Link to={current.path} className="home-stage-caption">
+                  <span className="home-stage-caption-series">{t[current.catalog].subtitle}</span>
+                  <span className="home-stage-caption-title">{current.title}</span>
+                  <span className="home-stage-caption-cta">
+                    {t.home.heroViewWork}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </div>
+
+              {current.catalog === "remainsCatalog" && (
+                <p className="font-helvetica mt-4 border-l-2 border-primary pl-3 text-xs leading-relaxed text-white/65">
+                  {t.home.heroAward}
+                </p>
+              )}
+
+              <div className="home-stage-thumbs" role="group" aria-label={t.home.heroPickWork}>
+                {works.map((work, i) => (
+                  <button
+                    key={work.key}
+                    type="button"
+                    onClick={() => {
+                      setActive(i);
+                      setTaken(true);
+                    }}
+                    aria-label={work.title}
+                    aria-pressed={i === index}
+                    className={`home-thumb ${i === index ? "is-active" : ""}`}
+                  >
+                    <img src={work.image} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="lg:col-span-5 lg:self-start">
-          <p className="font-helvetica max-w-md text-base leading-relaxed text-white/80">
+          <p className="font-helvetica max-w-md whitespace-pre-line text-base leading-relaxed text-white/80">
             {t.hero.description}
           </p>
 
@@ -185,230 +206,6 @@ export const HomeHero = () => {
             >
               {t.home.seriesCta}
             </a>
-          </div>
-
-          <p className="font-helvetica mt-9 border-l-2 border-primary pl-3 text-xs leading-relaxed text-white/65">
-            {t.home.heroAward}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/** Contents, like the front of the book: the whole page in four lines,
- *  each one a jump. The same numbers head the sections below. */
-export const HomeIndex = () => {
-  const { t } = useLanguage();
-  const items = [
-    { href: "#series", label: t.home.indexSeries },
-    { href: "#book", label: t.home.indexBook },
-    { href: "#products", label: t.home.indexShop },
-    { href: "#artist", label: t.home.indexArtist },
-  ];
-  return (
-    <nav aria-label={t.catalogBook.contents} className="border-b border-foreground/15 bg-background">
-      <div className={CONTAINER}>
-        <ol className="grid grid-cols-2 lg:grid-cols-4">
-          {items.map((item, i) => (
-            <li
-              key={item.href}
-              className="border-foreground/15 odd:border-r max-lg:[&:nth-child(n+3)]:border-t lg:border-r lg:first:border-l"
-            >
-              <a
-                href={item.href}
-                className={`group flex items-center gap-3 px-1 py-4 sm:px-4 lg:py-5 ${FOCUS}`}
-              >
-                <span className="font-helvetica text-xs font-bold tracking-[0.15em] text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="small-title text-base leading-none sm:text-lg">
-                  {item.label}
-                </span>
-                <ArrowDown
-                  aria-hidden="true"
-                  className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-primary motion-reduce:transition-none"
-                />
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </nav>
-  );
-};
-
-interface SeriesTileData {
-  to: string;
-  name: string;
-  medium: string | null;
-  count: number;
-  image: string;
-  imageAlt: string;
-}
-
-const SeriesTile = ({ tile, large = false }: { tile: SeriesTileData; large?: boolean }) => {
-  const { t } = useLanguage();
-  return (
-    <Link to={tile.to} className={`group block ${FOCUS}`}>
-      {/* The work whole, matted on black, never cover-cropped: a portrait
-          watercolor and a landscape photograph keep one shared frame. */}
-      <div className="aspect-[4/3] overflow-hidden border border-foreground/15 bg-black">
-        <img
-          src={tile.image}
-          alt={tile.imageAlt}
-          loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-        />
-      </div>
-      <div className="flex items-start justify-between gap-4 pt-4">
-        <div>
-          <h3 className={`small-title leading-[1.45] group-hover:text-primary ${large ? "text-2xl" : "text-[1.05rem] sm:text-xl"}`}>
-            {tile.name}
-          </h3>
-          <p className="font-helvetica mt-1.5 text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
-            {[tile.medium, `${tile.count} ${t.watercolorCatalog.works}`]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        </div>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
-        />
-      </div>
-    </Link>
-  );
-};
-
-const GroupLabel = ({ children }: { children: ReactNode }) => (
-  <div className="flex items-center gap-5">
-    <h3 className={`${EYEBROW} shrink-0 text-muted-foreground`}>{children}</h3>
-    <span aria-hidden="true" className="h-px flex-1 bg-foreground/15" />
-  </div>
-);
-
-/**
- * Series directory. Every catalog the site has, grouped the way the work
- * is made — paintings and prints first, then photography and objects at
- * a larger size — instead of leaving the catalogs to a footer link.
- * Names, media and counts come from the series data itself and match
- * each catalog page (a catalog counts all of its works, so this does
- * too); only the cover work of each series is curated, by id, and it is
- * looked up inside that series so a tile can never show another
- * series' painting.
- */
-export const HomeSeries = () => {
-  const { t, lang } = useLanguage();
-  const zh = lang === "zh";
-
-  const watercolorTile = (slug: string, coverId: string, medium?: string): SeriesTileData | null => {
-    const series = seriesList.find((s) => s.slug === slug);
-    if (!series) return null;
-    const works = watercolors.filter((w) => w.series === series.id);
-    const cover = works.find((w) => w.id === coverId) ?? works[0];
-    if (!cover) return null;
-    const name = zh ? series.chineseName : series.englishName;
-    return {
-      to: `/watercolor-catalog/${series.slug}`,
-      name,
-      medium: medium ?? inLang(zh, cover.medium, cover.mediumZh),
-      count: works.length,
-      image: `/watercolors/${pad(cover.id)}/main.jpg`,
-      imageAlt: inLang(zh, cover.title, cover.titleZh) ?? name,
-    };
-  };
-
-  const remainsCover = remainsWorks.find((w) => w.id === "4") ?? remainsWorks[0];
-  const spiritCover = spiritWorks.find((w) => w.id === "4") ?? spiritWorks[0];
-  const photographyCover =
-    photographyWorks.find((w) => w.id === "3") ?? photographyWorks[0];
-  const choker = products.find((p) => p.id === "spiked-cupcake-choker");
-  const objects = products.filter(
-    (p) =>
-      p.showInStorefront !== false &&
-      getProductCollections(p).includes("Slightly Useful Object")
-  );
-
-  const paintings = [
-    watercolorTile("notes-from-the-road", "47"),
-    watercolorTile("residuals", "1"),
-    watercolorTile("still-things", "12"),
-    {
-      to: "/remains-catalog",
-      name: zh ? remainsMeta.zh : remainsMeta.en,
-      medium: inLang(zh, remainsMeta.medium, remainsMeta.mediumZh),
-      count: remainsWorks.length,
-      image: `/remains/${pad(remainsCover.id)}/main.jpg`,
-      imageAlt: inLang(zh, remainsCover.title, remainsCover.titleZh) ?? "",
-    },
-    {
-      to: "/21spirit-catalog",
-      name: zh ? spiritMeta.zh : spiritMeta.en,
-      medium: inLang(zh, spiritMeta.medium, spiritMeta.mediumZh),
-      count: spiritWorks.length,
-      image: `/21spirit/${pad(spiritCover.id)}/main.jpg`,
-      imageAlt: inLang(zh, spiritCover.title, spiritCover.titleZh) ?? "",
-    },
-    watercolorTile("studio-cards", "34", t.home.cardsMedium),
-  ].filter((tile): tile is SeriesTileData => tile !== null);
-
-  const photoAndObjects: SeriesTileData[] = [
-    {
-      to: "/photography-catalog",
-      name: zh ? photographyMeta.zh : photographyMeta.en,
-      medium: inLang(zh, photographyMeta.medium, photographyMeta.mediumZh),
-      count: photographyWorks.length,
-      image: `/photography/${pad(photographyCover.id)}/main.jpg`,
-      imageAlt: inLang(zh, photographyCover.title, photographyCover.titleZh) ?? "",
-    },
-    ...(choker?.image_url
-      ? [
-          {
-            to: "/slightlyusefulobject",
-            name: t.usefulCatalog.subtitle,
-            medium: t.home.objectsMedium,
-            count: objects.length,
-            image: choker.image_url,
-            imageAlt: inLang(zh, choker.title, choker.title_zh) ?? "",
-          },
-        ]
-      : []),
-  ];
-
-  return (
-    <section id="series" className="scroll-mt-6 bg-background">
-      <div className={`${CONTAINER} py-16 lg:py-24`}>
-        <SectionHeading
-          number="01"
-          eyebrow={t.home.seriesEyebrow}
-          title={t.home.seriesTitle.replace(
-            "{n}",
-            String(paintings.length + photoAndObjects.length)
-          )}
-          intro={t.home.seriesIntro}
-          action={
-            <TextLink to="/catalogs" className="mt-4 hover:text-primary">
-              {t.home.allCatalogs}
-            </TextLink>
-          }
-        />
-
-        <div className="mt-12 lg:mt-16">
-          <GroupLabel>{t.home.paintingGroup}</GroupLabel>
-          <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-3">
-            {paintings.map((tile) => (
-              <SeriesTile key={tile.to} tile={tile} />
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-14 lg:mt-20">
-          <GroupLabel>{t.home.photoObjectsGroup}</GroupLabel>
-          <div className="mt-7 grid gap-x-8 gap-y-12 sm:grid-cols-2">
-            {photoAndObjects.map((tile) => (
-              <SeriesTile key={tile.to} tile={tile} large />
-            ))}
           </div>
         </div>
       </div>

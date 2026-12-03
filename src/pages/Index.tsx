@@ -7,17 +7,16 @@ import {
   HomeArtist,
   HomeBook,
   HomeHero,
-  HomeIndex,
-  HomeSeries,
   HomeShopHeading,
 } from "@/components/HomeSections";
+import HomeSeries from "@/components/home/HomeSeries";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 /**
  * Homepage, in the order a visitor needs it: the work itself, the
- * contents, the series, the book, everything for sale, the artist.
+ * series, the book, everything for sale, the artist.
  * The shop is still ProductGrid whole — same search, same category and
  * collection filters, same cards, same deep links — it simply no longer
  * has to introduce the studio on its own.
@@ -118,7 +117,6 @@ const Index = () => {
           </a>
         </section>
 
-        <HomeIndex />
         <HomeSeries />
         <HomeBook />
 
