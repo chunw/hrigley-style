@@ -112,7 +112,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       >
         <img
           ref={imgRef}
-          src={`/photography/${padded}/thumb.jpg`}
+          src={work.coverImage ?? `/photography/${padded}/thumb.jpg`}
           alt={work.title}
           draggable={false}
           style={{
