@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Sun, Moon, User, Menu, ShoppingBag } from "lucide-react";
+import { Sun, Moon, User, Menu, ShoppingBag, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useCart } from "@/contexts/CartContext";
@@ -37,18 +37,39 @@ const Header = () => {
   const headerIsLight = isSlightlyUsefulObjectPage ? theme === "light" : (theme === "light" || useGloriaTitle);
   const controlColor = headerIsLight ? "text-foreground" : "text-white";
 
+  // The homepage groups everything under three destinations (shop / catalogs /
+  // about), so the header carries the same three everywhere. "Shop" is the
+  // homepage's #products anchor: a plain in-page jump when already home, a deep
+  // link otherwise (Index scrolls to the grid on arrival).
+  const shopHref = isHomePage ? "#products" : "/#products";
+  const navLinkClass = `transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`;
+
   return (
     <header className={`${headerIsLight ? "bg-background" : "bg-black"} ${isHomePage ? "home-header-adaptive" : ""}`}>
       <div className={isSlightlyUsefulObjectPage ? "px-4 sm:px-6 lg:px-16" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
         <div className={`relative flex items-center justify-between pt-6 pb-6 ${isSlightlyUsefulObjectPage ? "h-40" : "h-28"}`}>
-          <div className="absolute inset-y-0 right-0 hidden md:inline-flex items-center gap-8 text-sm fangsong-nav">
+          <div className="absolute inset-y-0 right-0 hidden md:inline-flex items-center gap-5 lg:gap-8 text-sm fangsong-nav">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
-                  to="/about"
-                  aria-label={t.index.ctaAbout}
-                  className={`transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
-                >
+                <a href={shopHref} aria-label={t.footer.navShop} className={navLinkClass}>
+                  {t.footer.navShop}
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>{t.footer.navShop}</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link to="/catalogs" aria-label={t.footer.navCatalogs} className={navLinkClass}>
+                  {t.footer.navCatalogs}
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>{t.footer.navCatalogs}</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link to="/about" aria-label={t.index.ctaAbout} className={navLinkClass}>
                   {t.index.ctaAbout}
                 </Link>
               </TooltipTrigger>
@@ -59,14 +80,17 @@ const Header = () => {
 
             <Tooltip>
               <TooltipTrigger asChild>
+                {/* Three nav labels plus the full Instagram wording would run
+                    into the wordmark at md; the icon stands in until lg. */}
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow on Instagram"
-                  className={`transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
+                  aria-label={t.index.ctaInstagram}
+                  className={`inline-flex items-center ${navLinkClass}`}
                 >
-                  {t.index.ctaInstagram}
+                  <Instagram className={`h-4 w-4 lg:hidden ${controlColor}`} aria-hidden="true" />
+                  <span className="hidden lg:inline">{t.index.ctaInstagram}</span>
                 </a>
               </TooltipTrigger>
               <TooltipContent>{t.index.ctaInstagram}</TooltipContent>
@@ -200,6 +224,8 @@ const Header = () => {
                     {theme === "light" ? "Dark" : "Light"}
                   </button>
 
+                  <DrawerClose asChild><a href={shopHref} className="text-sm p-2 text-foreground">{t.footer.navShop}</a></DrawerClose>
+                  <DrawerClose asChild><Link to="/catalogs" className="text-sm p-2 text-foreground">{t.footer.navCatalogs}</Link></DrawerClose>
                   <DrawerClose asChild><Link to="/about" className="text-sm p-2 text-foreground">{t.index.ctaAbout}</Link></DrawerClose>
 <DrawerClose asChild>
                   <a

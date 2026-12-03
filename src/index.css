@@ -1024,6 +1024,623 @@ All colors MUST be HSL.
   border: none;
 }
 
+/* ==========================================================================
+   Homepage (src/pages/Index.tsx + src/components/home/*)
+
+   One container width, one gutter and one vertical rhythm for every band, so
+   the hero, the series tiles, the book, the shop grid and the about strip all
+   line up on the same left edge at every width. The gutter deliberately
+   matches ProductGrid's own `px-6 sm:px-8 lg:px-12`, since the grid keeps
+   rendering its own container inside the shop band.
+
+   Everything here is theme-token based (background / foreground / primary /
+   border), so the page follows the site-wide light/dark toggle. The image
+   plates are the one exception: artwork sits on black in both themes, the
+   same way the /catalogs tiles already do.
+   ========================================================================== */
+
+.home-container {
+  width: 100%;
+  max-width: 80rem; /* = Tailwind max-w-7xl, matching ProductGrid */
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.home-section {
+  padding-block: 4.5rem;
+}
+
+/* Opens a band whose content supplies its own bottom spacing (the shop grid). */
+.home-section-top {
+  padding-top: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .home-container {
+    padding-inline: 2rem;
+  }
+  .home-section {
+    padding-block: 6rem;
+  }
+  .home-section-top {
+    padding-top: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-container {
+    padding-inline: 3rem;
+  }
+  .home-section {
+    padding-block: 7rem;
+  }
+  .home-section-top {
+    padding-top: 7rem;
+  }
+}
+
+/* --- Shared type scale ---------------------------------------------------- */
+
+.home-eyebrow {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  margin: 0;
+}
+
+.home-section-title {
+  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: hsl(var(--foreground));
+  margin: 0.9rem 0 0;
+}
+
+.home-section-intro {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  max-width: 52ch;
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+}
+
+.home-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.home-section-action {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .home-section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+  .home-section-head > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .home-section-head .home-section-action {
+    flex: 0 0 auto;
+    padding-bottom: 0.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-section-head {
+    margin-bottom: 3.5rem;
+  }
+}
+
+/* --- Buttons and inline links --------------------------------------------- */
+
+.home-btn {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  border: 1px solid transparent;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-btn-primary {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.home-btn-primary:hover,
+.home-btn-primary:focus-visible {
+  background: transparent;
+  color: hsl(var(--primary));
+}
+
+.home-btn-ghost {
+  border-color: hsl(var(--foreground) / 0.35);
+  color: hsl(var(--foreground));
+}
+
+.home-btn-ghost:hover,
+.home-btn-ghost:focus-visible {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+.home-inline-link {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.3);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-inline-link:hover,
+.home-inline-link:focus-visible {
+  color: hsl(var(--primary));
+  border-bottom-color: hsl(var(--primary));
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.home-hero {
+  background: hsl(var(--background));
+}
+
+.home-hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3rem 4.5rem;
+}
+
+/* Two columns only once the copy column is wide enough to hold the wordmark
+   on three lines and the two buttons side by side; below that the hero stacks. */
+@media (min-width: 1100px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4.5rem;
+    padding-block: 4.5rem 6rem;
+    min-height: calc(100vh - 7rem); /* header is h-28 */
+  }
+}
+
+.home-hero-title {
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 0.92;
+  letter-spacing: 0.05em;
+  margin: 1.25rem 0 0;
+  color: hsl(var(--foreground));
+}
+
+.home-hero-title-sub {
+  font-size: 0.78em;
+}
+
+.home-hero-statement {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  max-width: 46ch;
+  margin: 1.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.25rem;
+  margin-top: 2.25rem;
+}
+
+/* On a phone two buttons of different widths stack raggedly, so they take the
+   full column instead. */
+@media (max-width: 479px) {
+  .home-hero-actions .home-btn {
+    flex: 1 1 100%;
+  }
+}
+
+.home-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.home-hero-stat-value {
+  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: hsl(var(--foreground));
+}
+
+.home-hero-stat-label {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 0.6rem 0 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* --- Hero stage (featured work) ------------------------------------------- */
+
+/* Stacked under the copy, the stage is capped so it stays a picture on the
+   page rather than a full-width banner; side by side it fills its column. */
+.home-hero-stage {
+  width: 100%;
+  max-width: 40rem;
+}
+
+@media (min-width: 1100px) {
+  .home-hero-stage {
+    max-width: none;
+  }
+}
+
+.home-stage-eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.home-stage-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  overflow: hidden;
+}
+
+/* On a phone the caption takes a large share of a 4:3 frame, so the stage
+   goes square and gives the work back its height. */
+@media (max-width: 639px) {
+  .home-stage-frame {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.home-stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  padding-bottom: clamp(5rem, 11vw, 7rem); /* clear of the caption */
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.home-stage-img.is-active {
+  opacity: 1;
+}
+
+.home-stage-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  padding: 3.5rem 1.5rem 1.4rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 100%);
+  color: #fff;
+  text-decoration: none;
+}
+
+.home-stage-caption-series {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.home-stage-caption-title {
+  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.home-stage-caption-cta {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+
+.home-stage-caption:hover .home-stage-caption-cta {
+  color: #fff;
+}
+
+.home-stage-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.home-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #000;
+  border: 1px solid hsl(var(--border));
+  padding: 0;
+  overflow: hidden;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.home-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
+.home-thumb:hover,
+.home-thumb:focus-visible {
+  opacity: 1;
+}
+
+.home-thumb.is-active {
+  opacity: 1;
+  border-color: hsl(var(--primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stage-img {
+    transition: none;
+  }
+}
+
+/* --- Series tiles --------------------------------------------------------- */
+
+.home-tile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .home-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Three across only from 1280: at 1024 a third column squeezes the tiles
+   until the title and the "view series" line collide. */
+@media (min-width: 1280px) {
+  .home-tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home-tile {
+  display: block;
+  text-decoration: none;
+}
+
+.home-tile-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  overflow: hidden;
+}
+
+.home-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+}
+
+.home-tile-img-hover {
+  opacity: 0;
+}
+
+.home-tile:hover .home-tile-img,
+.home-tile:focus-visible .home-tile-img {
+  transform: scale(1.05);
+}
+
+.home-tile:hover .home-tile-img-hover,
+.home-tile:focus-visible .home-tile-img-hover {
+  opacity: 1;
+}
+
+/* Several covers carry lettering of their own, so the scrim has to be heavy
+   enough across the whole caption area for the tile title to stay the only
+   thing being read down there. */
+.home-tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.97) 0%,
+    rgba(0, 0, 0, 0.88) 32%,
+    rgba(0, 0, 0, 0.35) 58%,
+    rgba(0, 0, 0, 0) 85%
+  );
+}
+
+.home-tile-body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  padding: 1.5rem;
+  color: #fff;
+}
+
+.home-tile-title {
+  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
+  display: block;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  line-height: 1.2;
+}
+
+.home-tile-action {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s ease;
+}
+
+.home-tile:hover .home-tile-action,
+.home-tile:focus-visible .home-tile-action {
+  color: hsl(var(--primary));
+}
+
+/* Last tile of the grid: no artwork, just the way through to every catalog. */
+.home-tile-media-plain {
+  display: flex;
+  align-items: flex-end;
+  background: transparent;
+  border: 1px solid hsl(var(--border));
+  transition: border-color 0.2s ease;
+}
+
+.home-tile-plain:hover .home-tile-media-plain,
+.home-tile-plain:focus-visible .home-tile-media-plain {
+  border-color: hsl(var(--foreground));
+}
+
+.home-tile-media-plain .home-tile-body {
+  position: static;
+  color: hsl(var(--foreground));
+}
+
+.home-tile-plain-intro {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: hsl(var(--muted-foreground));
+}
+
+.home-tile-media-plain .home-tile-action {
+  color: hsl(var(--muted-foreground));
+}
+
+/* --- Art book band -------------------------------------------------------- */
+
+.home-book,
+.home-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .home-book {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4.5rem;
+  }
+  .home-about {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4.5rem;
+  }
+}
+
+.home-book-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  aspect-ratio: 4 / 3;
+}
+
+.home-book-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-book-specs {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  max-width: 46ch;
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+
+.home-book-price {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+}
+
+/* --- About band ----------------------------------------------------------- */
+
+.home-about-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+}
+
+.home-about-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Mobile layout for the "Slightly Useful Object" hero (HeroSection with logoSrc): the
    text overlay runs edge to edge over the photo instead of floating as a narrow card, and
    the thick outer frame thins out since the full 20px width reads heavy at this size. */

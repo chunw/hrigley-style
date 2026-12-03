@@ -235,3 +235,13 @@ export const useProducts = (showAll: boolean = false) => {
     },
   });
 };
+
+/**
+ * How many items the default storefront grid shows, for the homepage hero's
+ * "N pieces for sale" line. Shares ProductGrid's query (and so its cache) and
+ * applies the same storefront filter it does in its default mode.
+ */
+export const useStorefrontCount = (): number => {
+  const { data } = useProducts(true);
+  return data?.filter((p) => p.showInStorefront !== false).length ?? 0;
+};

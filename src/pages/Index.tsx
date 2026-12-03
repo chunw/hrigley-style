@@ -3,10 +3,19 @@ import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
+import HomeHero from "@/components/home/HomeHero";
+import HomeSeries from "@/components/home/HomeSeries";
+import HomeBook from "@/components/home/HomeBook";
+import HomeAbout from "@/components/home/HomeAbout";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
+/**
+ * Homepage, read top to bottom as: see the work → pick a series → the book →
+ * buy anything → who made it. The shop grid keeps the #products anchor it has
+ * always had, so every existing deep link still lands on it.
+ */
 const Index = () => {
   const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
@@ -37,46 +46,68 @@ const Index = () => {
 
   return (
     <div className="relative min-h-screen bg-background">
-      
       <Header />
 
-      {/* Highlight: the Works Timeline lives on the artist site; the shop
-          homepage links out to it. */}
-      <section className="border-b border-border">
-        <a
-          href={`${SITE_URL}timeline.html`}
-          target="_blank"
-          rel="noreferrer"
-          className="group block bg-black text-white"
-        >
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-8 md:px-10 md:py-10">
-            <div>
-              <p className="small-title text-3xl md:text-4xl">
-                {lang === "zh" ? "作品时间线" : "Works Timeline"}
-              </p>
-              <p className="mt-2 text-sm text-white/70">
-                {lang === "zh"
-                  ? "2017–2026 年的作品与展览，在 chunwang.art 上看完整时间线。"
-                  : "Works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
-              </p>
-            </div>
-            <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
-              →
-            </span>
-          </div>
-        </a>
-      </section>
+      <main>
+        <HomeHero />
 
-      <section id="products">
-        <ProductGrid
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onMatchCountChange={setMatchedCount}
-          matchedCount={matchedCount}
-          hideOrderButton
-          hideShippingLabel
-        />
-      </section>
+        {/* Highlight: the Works Timeline lives on the artist site; the shop
+            homepage links out to it. */}
+        <section className="border-b border-border">
+          <a
+            href={`${SITE_URL}timeline.html`}
+            target="_blank"
+            rel="noreferrer"
+            className="group block bg-black text-white"
+          >
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-8 md:px-10 md:py-10">
+              <div>
+                <p className="small-title text-3xl md:text-4xl">
+                  {lang === "zh" ? "作品时间线" : "Works Timeline"}
+                </p>
+                <p className="mt-2 text-sm text-white/70">
+                  {lang === "zh"
+                    ? "2017–2026 年的作品与展览，在 chunwang.art 上看完整时间线。"
+                    : "Works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
+                </p>
+              </div>
+              <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
+                →
+              </span>
+            </div>
+          </a>
+        </section>
+
+        <HomeSeries />
+
+        <HomeBook />
+
+        {/* The grid supplies its own bottom rhythm, so this band only opens the
+            top spacing and hands the rest to ProductGrid. */}
+        <section id="products" className="border-t border-border">
+          <div className="home-container home-section-top">
+            <div className="home-section-head">
+              <div className="min-w-0">
+                <p className="home-eyebrow">{t.home.shopEyebrow}</p>
+                <h2 className="home-section-title">{t.home.shopTitle}</h2>
+                <p className="home-section-intro">{t.home.shopIntro}</p>
+              </div>
+            </div>
+          </div>
+
+          <ProductGrid
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onMatchCountChange={setMatchedCount}
+            matchedCount={matchedCount}
+            hideOrderButton
+            hideShippingLabel
+            compactTop
+          />
+        </section>
+
+        <HomeAbout />
+      </main>
 
       <Footer />
     </div>
