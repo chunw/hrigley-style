@@ -16,6 +16,9 @@ interface GalleryPhoto {
   src: string;
   captionEn: string;
   captionZh: string;
+  /** When the photo shows her wearing a shop product, the caption says so
+   *  and links straight to that product (her call, 2026-12-03). */
+  wearing?: { path: string; nameEn: string; nameZh: string };
 }
 
 const PHOTOS: GalleryPhoto[] = [
@@ -33,16 +36,19 @@ const PHOTOS: GalleryPhoto[] = [
     src: "/about/gallery-3.webp",
     captionEn: "",
     captionZh: "",
+    wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
   },
   {
     src: "/about/gallery-4.webp",
     captionEn: "",
     captionZh: "",
+    wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
   },
   {
     src: "/about/gallery-5.webp",
     captionEn: "",
     captionZh: "",
+    wearing: { path: "/product/spiked-strawberry-shortcake-choker", nameEn: "Spiked Strawberry Shortcake Choker", nameZh: "尖钉草莓奶油蛋糕挂坠项圈" },
   },
 ];
 
@@ -157,10 +163,30 @@ const AboutGallery = () => {
               alt=""
               className="mx-auto block max-h-[72vh] w-auto max-w-full object-contain"
             />
-            {caption && (
+            {current?.wearing ? (
               <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
-                {caption}
+                {zh ? (
+                  <>
+                    Chun Wang 戴着
+                    <a href={current.wearing.path} className="underline underline-offset-2">
+                      {current.wearing.nameZh}
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    Chun Wang wearing the{" "}
+                    <a href={current.wearing.path} className="underline underline-offset-2">
+                      {current.wearing.nameEn}
+                    </a>
+                  </>
+                )}
               </figcaption>
+            ) : (
+              caption && (
+                <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
+                  {caption}
+                </figcaption>
+              )
             )}
             <div className="mt-4 text-right text-[0.72rem] tracking-[0.14em] text-neutral-500">
               {open !== null ? open + 1 : ""}
