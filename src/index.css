@@ -1537,3 +1537,81 @@ All colors MUST be HSL.
   gap: 0.875rem 1.25rem;
   margin-top: 2.25rem;
 }
+
+/* --- Hero (PR #467 design, ported) ---------------------------------------- */
+
+.home-hero {
+  background: hsl(var(--background));
+}
+
+.home-hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3rem 4.5rem;
+}
+
+/* Two columns only once the copy column is wide enough to hold the wordmark
+   on three lines and the two buttons side by side; below that the hero stacks. */
+@media (min-width: 1100px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4.5rem;
+    padding-block: 4.5rem 6rem;
+    min-height: calc(100vh - 7rem); /* header is h-28 */
+  }
+}
+
+.home-hero-title {
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 0.92;
+  letter-spacing: 0.05em;
+  margin: 1.25rem 0 0;
+  color: hsl(var(--foreground));
+}
+
+.home-hero-title-sub {
+  font-size: 0.78em;
+}
+
+.home-hero-statement {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  max-width: 46ch;
+  margin: 1.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+}
+
+/* On a phone two buttons of different widths stack raggedly, so they take the
+   full column instead. */
+@media (max-width: 479px) {
+  .home-hero-actions .home-btn {
+    flex: 1 1 100%;
+  }
+}
+
+.home-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.home-hero-stat-value {
+  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: hsl(var(--foreground));
+}
+
+.home-hero-stat-label {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 0.6rem 0 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
