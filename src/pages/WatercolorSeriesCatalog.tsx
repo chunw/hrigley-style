@@ -16,9 +16,7 @@ const WatercolorSeriesCatalog = () => {
 
   const isRoad = series?.slug === "notes-from-the-road";
   const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
-  const packetIntroHtml = packet
-    ? (lang === "zh" ? packet.detailed_description_html_zh : packet.detailed_description_html)
-    : undefined;
+  const roadIntro = isRoad ? (lang === "zh" ? series?.introZh : series?.intro) : undefined;
   const backgroundTexts: string[] = [];
   if (isRoad) {
     const seen = new Set<string>();
@@ -74,11 +72,12 @@ const WatercolorSeriesCatalog = () => {
           )}
         </header>
 
-        {isRoad && packetIntroHtml && (
-          <div
-            className="description-html text-base leading-relaxed text-muted-foreground mt-6 max-w-prose space-y-3"
-            dangerouslySetInnerHTML={{ __html: packetIntroHtml }}
-          />
+        {isRoad && roadIntro && (
+          <div className="text-base leading-relaxed text-muted-foreground mt-6 max-w-prose space-y-3">
+            {roadIntro.split("\n\n").map((para, i) => (
+              <p key={i} className="whitespace-pre-line">{para}</p>
+            ))}
+          </div>
         )}
 
         {isRoad && backgroundTexts.length > 0 && (
