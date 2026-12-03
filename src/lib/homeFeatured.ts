@@ -28,6 +28,11 @@ export interface FeaturedWork {
   image: string;
   path: string;
   catalog: CatalogKey;
+  /** Award line for this work, shown under the hero stage when the work is
+   *  on stage. Either language may be missing; a missing one simply means
+   *  no line in that language, never a fallback to the other language. */
+  awardEn?: string;
+  awardZh?: string;
 }
 
 type Source = { id: string; title: string; titleZh?: string };
@@ -49,6 +54,22 @@ const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
   { catalog: "photographyCatalog", id: "12" },
 ];
 
+/**
+ * Award lines for the featured works that have one. Only two of the five
+ * carry an award: Remains (kept verbatim from the site's existing copy) and
+ * Rebirth (new line, pending the artist's review).
+ */
+const AWARDS: Record<string, { en: string; zh: string }> = {
+  "remainsCatalog-1": {
+    en: "Remains — Official Selection, 2024 London International Creative Competition",
+    zh: "《遗迹》——2024年伦敦国际创意大赛官方入选",
+  },
+  "photographyCatalog-3": {
+    en: "Rebirth, Official Nominee in Fine Art, 15th International Color Awards, 2022",
+    zh: "《重生》，第15届国际色彩大奖艺术类官方提名，2022年",
+  },
+};
+
 const SOURCES: Record<
   Exclude<CatalogKey, "usefulCatalog">,
   { works: Source[]; imageDir: string; detailBase: string }
@@ -64,6 +85,7 @@ export const featuredWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
   const source = SOURCES[catalog];
   const work = pick(source.works, id);
   if (!work) return [];
+  const award = AWARDS[`${catalog}-${id}`];
   return [
     {
       key: `${catalog}-${id}`,
@@ -72,6 +94,7 @@ export const featuredWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
       image: `${source.imageDir}/${pad(id)}/main.jpg`,
       path: `${source.detailBase}/${id}`,
       catalog,
+      ...(award ? { awardEn: award.en, awardZh: award.zh } : {}),
     },
   ];
 });
@@ -79,6 +102,8 @@ export const featuredWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 export interface LocalizedFeaturedWork extends FeaturedWork {
   /** The work's title in the requested language. */
   title: string;
+  /** The work's award line in the requested language, when it has one. */
+  award?: string;
 }
 
 /**
@@ -89,7 +114,8 @@ export interface LocalizedFeaturedWork extends FeaturedWork {
 export const featuredWorksFor = (lang: "en" | "zh"): LocalizedFeaturedWork[] =>
   featuredWorks.flatMap((work) => {
     const title = lang === "zh" ? work.titleZh : work.titleEn;
-    return title ? [{ ...work, title }] : [];
+    const award = lang === "zh" ? work.awardZh : work.awardEn;
+    return title ? [{ ...work, title, ...(award ? { award } : {}) }] : [];
   });
 
 export interface SeriesTileData {
