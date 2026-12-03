@@ -4004,8 +4004,10 @@ function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"
   // line — English and Chinese together, the book's bilingual
   // caption convention — where the spread stacked them.
   const oneLine = half === "single" && lang === "both";
-  const rangeText = (s: TimelineSeries) =>
-    s.start === s.end ? `${s.start}` : `${s.start} – ${s.end}${s.ongoing ? (lang === "zh" ? " · 进行中" : " · ongoing") : ""}`;
+  const rangeText = (s: TimelineSeries) => {
+    const base = s.start === s.end ? `${s.start}` : `${s.start} – ${s.end}`;
+    return s.ongoing ? `${base}${lang === "zh" ? " · 进行中" : " · ongoing"}` : base;
+  };
   const row = (s: TimelineSeries) => (
     <div className="bk-tl-row" key={s.en}>
       <button type="button" className="bk-tl-name" onClick={() => go(s.chapterKey)}>

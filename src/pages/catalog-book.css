@@ -3170,6 +3170,7 @@
   inset: 0;
   background: var(--paper);
   color: var(--text);
+  line-height: 1.2;
   display: flex;
   flex-direction: column;
   padding: calc(var(--bleed) + .58in) calc(var(--bleed) + .6in) calc(var(--bleed) + .7in);
@@ -3177,11 +3178,12 @@
 .bk-tl-left { padding-right: calc(var(--bleed) + .34in); }
 .bk-tl-right { padding-left: calc(var(--bleed) + .34in); }
 .bk-tl-single {
-  --tl-name-w: 1.95in;
+  --tl-name-w: 2.85in;
   padding: calc(var(--bleed) + .5in) calc(var(--bleed) + .55in) calc(var(--bleed) + .55in);
 }
 .bk-tl-kicker {
   font-size: 8.5pt;
+  line-height: 1.2;
   letter-spacing: .35em;
   text-transform: uppercase;
   color: var(--muted);
@@ -3195,6 +3197,7 @@
   flex: 1;
   text-align: center;
   font-size: 8.5pt;
+  line-height: 1.2;
   letter-spacing: .08em;
   color: var(--muted);
 }
@@ -3220,10 +3223,10 @@
 .bk-tl-cluster { position: relative; }
 .bk-tl-cluster + .bk-tl-cluster { margin-top: .1in; }
 .bk-tl-head { display: flex; align-items: center; gap: .16in; margin-bottom: .05in; }
-.bk-tl-num { font-size: 30pt; line-height: 1; color: #8A3C00; }
+.bk-tl-num { font-size: 30pt; line-height: 1.2; color: #8A3C00; }
 .bk-tl-ptitles { display: block; }
-.bk-tl-pen { display: block; font-size: 13pt; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; }
-.bk-tl-pzh { display: block; font-size: 12.5pt; line-height: 1.25; }
+.bk-tl-pen { display: block; font-size: 13pt; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
+.bk-tl-pzh { display: block; font-size: 12.5pt; line-height: 1.2; }
 .bk-tl-route {
   flex: 1;
   height: 1px;
@@ -3248,10 +3251,10 @@
   justify-content: center;
   gap: 1px;
 }
-.bk-tl-en { display: block; font-size: 10.5pt; line-height: 1.18; }
-.bk-tl-zh { display: block; font-size: 9.5pt; line-height: 1.25; color: var(--muted); }
+.bk-tl-en { display: block; font-size: 10.5pt; line-height: 1.2; }
+.bk-tl-zh { display: block; font-size: 9.5pt; line-height: 1.2; color: var(--muted); }
 .bk-tl-zh-main { font-size: 10.5pt; color: var(--text); }
-.bk-tl-years { display: block; font-size: 8.5pt; letter-spacing: .06em; color: #8A3C00; margin-top: 1px; }
+.bk-tl-years { display: block; font-size: 8.5pt; line-height: 1.2; letter-spacing: .06em; color: #8A3C00; margin-top: 1px; }
 .bk-tl-plot { flex: 1; position: relative; }
 .bk-tl-bar {
   position: absolute;
@@ -3283,11 +3286,14 @@
 .bk-tl-single .bk-tl-row { min-height: .335in; }
 /* The single-page bilingual form: part titles and series names set
    on one line, English and Chinese together (the book's bilingual
-   caption convention), in a wider name measure so the longest
-   bilingual names wrap less; the whole drawing is tightened a
+   caption convention), in a wider name measure — widened again
+   2026-12-02 (2.3in → 4.05in, EN/ZH single 1.95in → 2.85in) so even
+   the longest bilingual names stand on one line and no Chinese name
+   is split across lines; the whole drawing is tightened a
    step — names 9pt EN / 8.5pt ZH, years 7.5pt — so all five parts
-   stand on the one page. */
-.bk-tl-single.bk-tl-lang-both { --tl-name-w: 2.3in; padding-bottom: calc(var(--bleed) + .42in); }
+   stand on the one page. All timeline text sets line-height 1.2
+   (her ruling, 2026-12-02). */
+.bk-tl-single.bk-tl-lang-both { --tl-name-w: 4.05in; padding-bottom: calc(var(--bleed) + .42in); }
 .bk-tl-single.bk-tl-lang-both .bk-tl-ptitles { display: flex; align-items: baseline; gap: .14in; }
 .bk-tl-single.bk-tl-lang-both .bk-tl-pen { display: inline; font-size: 10.5pt; }
 .bk-tl-single.bk-tl-lang-both .bk-tl-pzh { display: inline; font-size: 10.5pt; }
@@ -3297,11 +3303,11 @@
 .bk-tl-single.bk-tl-lang-both .bk-tl-head { margin-bottom: .01in; }
 .bk-tl-single.bk-tl-lang-both .bk-tl-num { font-size: 18pt; }
 .bk-tl-single.bk-tl-lang-both .bk-tl-row { min-height: .29in; }
-.bk-tl-single.bk-tl-lang-both .bk-tl-years { font-size: 7.5pt; line-height: 1.1; }
+.bk-tl-single.bk-tl-lang-both .bk-tl-years { font-size: 7.5pt; line-height: 1.2; }
 .bk-tl-single.bk-tl-lang-both .bk-tl-name { gap: 0; }
-.bk-tl-name-line { display: block; }
-.bk-tl-en-inline { font-size: 9pt; line-height: 1.15; }
-.bk-tl-zh-inline { font-size: 8.5pt; line-height: 1.18; color: var(--muted); margin-left: .55em; }
+.bk-tl-name-line { display: block; line-height: 1.2; }
+.bk-tl-en-inline { font-size: 9pt; line-height: 1.2; }
+.bk-tl-zh-inline { font-size: 8.5pt; line-height: 1.2; color: var(--muted); margin-left: .55em; }
 
 /* ── Dated passages (design E, 2026-11-06) ─────────────────────────
    Her own writings that carry a date are set in a narrower measure:
