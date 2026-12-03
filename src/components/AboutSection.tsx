@@ -30,6 +30,13 @@ const AboutSection = () => {
           <MarketsSection />
         </div>
 
+        {/* The Works Timeline banner comes before the studio gallery, on
+            top of it (her call, 2026-12-03). */}
+        <WorksTimelineBanner
+          sectionClassName="mt-14 border-y border-white/25 text-left"
+          innerClassName="flex items-center justify-between gap-6 py-8"
+        />
+
         {/* Row 2: bio + the studio gallery. The gallery takes the place of
             the sticky note, which she removed from the About page entirely
             (her call, 2026-12-03); the gallery no longer sits at the foot
@@ -47,16 +54,6 @@ const AboutSection = () => {
             <AboutGallery />
           </div>
         </div>
-
-        {/* The Works Timeline banner closes the page below the bio and
-            gallery row, as a full-width band before the footer. With the
-            sticky note gone it no longer takes its position from the note;
-            checked in the new layout, it blocks nothing and reads as the
-            page's closing link out to the artist site. */}
-        <WorksTimelineBanner
-          sectionClassName="mt-14 border-y border-white/25 text-left"
-          innerClassName="flex items-center justify-between gap-6 py-8"
-        />
       </div>
     </section>
   );

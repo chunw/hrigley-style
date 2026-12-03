@@ -1509,6 +1509,23 @@ All colors MUST be HSL.
   color: hsl(var(--background));
 }
 
+/* Artist band actions: no border on the story button, no underline on the
+   Instagram link (her call, 2026-12-03). Scoped to the band so the same
+   classes keep their lines elsewhere. */
+.home-about .home-btn-ghost {
+  border-color: transparent;
+}
+
+.home-about .home-btn-ghost:hover,
+.home-about .home-btn-ghost:focus-visible {
+  border-color: transparent;
+}
+
+.home-about .home-inline-link {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 .home-inline-link {
   font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   display: inline-flex;
