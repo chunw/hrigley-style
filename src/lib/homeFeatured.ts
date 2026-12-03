@@ -112,14 +112,18 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
  * the product page rather than a catalog page. None of them carries an
  * award line. (Titles and images are spelled out here because the product
  * module is not imported into the homepage curation file; the values are
- * the product records' own, checked against products.ts.)
+ * the product records' own, checked against products.ts. One exception:
+ * the postcard packet's stage image is the poster noted on its entry.)
  */
 const productFeaturedWorks: FeaturedWork[] = [
   {
     key: "product-notes-from-the-road-postcard-packet",
     titleEn: "Notes from the Road: Postcard Packet (Set of 16)",
     titleZh: "《行旅拾记》明信片套装（16张一套）",
-    image: "/watercolors/44/main.jpg",
+    // Featured-stage image only: the series poster the artist picked for
+    // this slot, not the product's own main image (the product page keeps
+    // its Tierra Viva cover).
+    image: new URL("../assets/products/notes-postcard-packet/notes-postcard-packet-poster-20261203.webp", import.meta.url).href,
     path: "/product/notes-from-the-road-postcard-packet",
     catalog: "watercolorCatalog",
     subtitleEn: "Notes from the Road",
