@@ -120,6 +120,7 @@ Dimension: 35 x 35 cm</p>
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
+    highlight: true,
     category: "Accessories",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
@@ -215,7 +216,6 @@ One size.</p>
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
-    highlight: true,
     category: "Home Decor",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
@@ -704,7 +704,7 @@ Set of 2 original paintings.</p>`.trim(),
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Cake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/spikedcupcakechoker/main.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/spikedcupcakechoker/cover-full-2026-12-03.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -939,10 +939,10 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "4.webp", "9.jpg"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "4.webp", "9.jpg", "main-neck.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp", "6.jpg"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -957,6 +957,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
   "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "2.jpg", "3.webp", "5.jpg", "6.gif"],
+  // The full-view cover first, then the previous cover (renamed cover-prev.png),
+  // then the rest in their usual order. Hidden files are filtered out first.
+  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
 }
 
 // Auto-generated from each product's imageFolder, no manual entries needed.
