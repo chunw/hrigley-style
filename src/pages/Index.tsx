@@ -5,7 +5,6 @@ import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
 import {
   HomeArtist,
-  HomeBook,
   HomeHero,
   HomeShopHeading,
 } from "@/components/HomeSections";
@@ -118,7 +117,6 @@ const Index = () => {
         </section>
 
         <HomeSeries />
-        <HomeBook />
 
         <section id="products" className="scroll-mt-6">
           <HomeShopHeading />
