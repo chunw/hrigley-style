@@ -21,13 +21,13 @@ interface GalleryPhoto {
 const PHOTOS: GalleryPhoto[] = [
   {
     src: "/about/gallery-1.jpg",
-    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects",
-    captionZh: "刚烤好的软陶物件 · 微用之物",
+    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的软陶物件，微用之物系列。",
   },
   {
     src: "/about/gallery-2.jpg",
-    captionEn: "Fresh out of the oven: a polymer clay breakfast plate and a slice of cake",
-    captionZh: "刚烤好的软陶：早餐盘和一块蛋糕",
+    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的软陶物件，微用之物系列。",
   },
 ];
 
