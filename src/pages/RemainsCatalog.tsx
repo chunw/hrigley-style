@@ -39,7 +39,7 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
 
         <img
           ref={imgRef}
-          src={`/remains/${padded}/main.jpg`}
+          src={`/remains/${padded}/thumb.jpg`}
           alt={work.title}
           style={{
             position: "absolute",
@@ -55,7 +55,12 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
             (e.target as HTMLImageElement).style.opacity = "1";
           }}
           onError={(e) => {
-            (e.target as HTMLImageElement).style.display = "none";
+            const img = e.target as HTMLImageElement;
+            if (!img.src.endsWith("/main.jpg")) {
+              img.src = `/remains/${padded}/main.jpg`;
+            } else {
+              img.style.display = "none";
+            }
           }}
         />
       </Link>
