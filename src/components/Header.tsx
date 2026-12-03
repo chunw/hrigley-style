@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/drawer";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { INSTAGRAM_URL } from "@/lib/constants";
-import slightlyUsefulLogo from "@/assets/slightly_useful_mid_byline.png";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -40,7 +39,7 @@ const Header = () => {
   return (
     <header className={`${headerIsLight ? "bg-background" : "bg-black"} ${isHomePage ? "home-header-adaptive" : ""}`}>
       <div className={isSlightlyUsefulObjectPage ? "px-4 sm:px-6 lg:px-16" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-        <div className={`relative flex items-center justify-between pt-6 pb-6 ${isSlightlyUsefulObjectPage ? "h-40" : "h-28"}`}>
+        <div className="relative flex items-center justify-between pt-6 pb-6 h-28">
           <div className="absolute inset-y-0 right-0 hidden md:inline-flex items-center gap-8 text-sm fangsong-nav">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -246,28 +245,16 @@ const Header = () => {
 
           {/* Left - Logo */}
           <div className="flex-shrink-0">
-            {isSlightlyUsefulObjectPage ? (
-              <Link to="/" className="block cursor-pointer group">
-                <img
-                  src={slightlyUsefulLogo}
-                  alt="Slightly Useful Object"
-                  className="h-36 w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6"
-                />
+            <div className="shop-title gloria-title text-2xl leading-none transition-colors header-shop-scale">
+              <Link to="/" className="header-brand-link block cursor-pointer">
+                {t.shopTitle.line1}
+                <br />
+                {t.shopTitle.line2}
               </Link>
-            ) : (
-              (
-                <div className="shop-title gloria-title text-2xl leading-none transition-colors header-shop-scale">
-                  <Link to="/" className="header-brand-link block cursor-pointer">
-                    {t.shopTitle.line1}
-                    <br />
-                    {t.shopTitle.line2}
-                  </Link>
-                  <Link to="/" className="block text-primary cursor-pointer">
-                    {t.shopTitle.line3}
-                  </Link>
-                </div>
-              )
-            )}
+              <Link to="/" className="block text-primary cursor-pointer">
+                {t.shopTitle.line3}
+              </Link>
+            </div>
           </div>
 
           <div className="flex-1" />
