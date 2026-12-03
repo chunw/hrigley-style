@@ -19,7 +19,11 @@ interface GalleryPhoto {
 }
 
 const PHOTOS: GalleryPhoto[] = [
-  { src: "/about/gallery-1.jpg", captionEn: "", captionZh: "" },
+  {
+    src: "/about/gallery-1.jpg",
+    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects",
+    captionZh: "刚烤好的软陶物件 · 微用之物",
+  },
 ];
 
 const AboutGallery = () => {
@@ -50,6 +54,9 @@ const AboutGallery = () => {
 
   return (
     <div>
+      <h2 className="small-title mb-7 text-2xl text-white sm:text-3xl">
+        {t.about.galleryLabel}
+      </h2>
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {PHOTOS.map((photo, i) => (
           <button

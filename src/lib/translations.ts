@@ -26,6 +26,7 @@ export const translations = {
       artistLabel: "About the Artist",
       backToShop: "Back to Shop",
       galleryHint: "Select a page to open the book",
+      galleryLabel: "From the Studio",
     },
     shopTitle: {
       line1: "Chun Wang",
@@ -288,6 +289,7 @@ export const translations = {
       artistLabel: "关于艺术家",
       backToShop: "返回商店",
       galleryHint: "点任意一页打开影集",
+      galleryLabel: "工作室日常",
     },
     shopTitle: {
       line1: "Chun Wang",
