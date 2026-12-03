@@ -5,12 +5,31 @@ import { watercolors, seriesList, catalogMeta } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
+import { products } from "@/lib/products";
+import ProductCard from "@/components/ProductCard";
 
 const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
   const works = series ? watercolors.filter((w) => w.series === series.id) : [];
+
+  const isRoad = series?.slug === "notes-from-the-road";
+  const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
+  const packetIntroHtml = packet
+    ? (lang === "zh" ? packet.detailed_description_html_zh : packet.detailed_description_html)
+    : undefined;
+  const backgroundTexts: string[] = [];
+  if (isRoad) {
+    const seen = new Set<string>();
+    for (const w of works) {
+      const txt = lang === "zh" ? w.backgroundZh : w.background;
+      if (txt && !seen.has(txt)) {
+        seen.add(txt);
+        backgroundTexts.push(txt);
+      }
+    }
+  }
 
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
@@ -54,6 +73,54 @@ const WatercolorSeriesCatalog = () => {
             />
           )}
         </header>
+
+        {isRoad && packetIntroHtml && (
+          <div
+            className="description-html text-base leading-relaxed text-muted-foreground mt-6 max-w-prose space-y-3"
+            dangerouslySetInnerHTML={{ __html: packetIntroHtml }}
+          />
+        )}
+
+        {isRoad && backgroundTexts.length > 0 && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Background"}
+            </h2>
+            {backgroundTexts.map((txt, i) => {
+              const sep = txt.indexOf("\n\n");
+              const firstChunk = sep >= 0 ? txt.slice(0, sep) : txt;
+              const hasHead = sep >= 0 && firstChunk.length <= 60 && !firstChunk.includes("\n");
+              const head = hasHead ? firstChunk : null;
+              const body = hasHead ? txt.slice(sep + 2) : txt;
+              return (
+                <div key={i} className="mt-8">
+                  {head && <h3 className="text-base font-semibold text-foreground">{head}</h3>}
+                  <div className={`${head ? "mt-3 " : ""}text-base leading-relaxed text-muted-foreground whitespace-pre-line`}>{body}</div>
+                </div>
+              );
+            })}
+          </section>
+        )}
+
+        {isRoad && packet && (
+          <section className="mt-12 max-w-xs">
+            <ProductCard
+              id={packet.id}
+              name={packet.name}
+              title={packet.title}
+              title_zh={packet.title_zh}
+              description={packet.description}
+              description_zh={packet.description_zh}
+              price={packet.price}
+              currency={packet.currency}
+              image_url={packet.image_url}
+              category={packet.category}
+              category_zh={packet.category_zh}
+              paylink={packet.paylink}
+              is_active={packet.is_active}
+            />
+          </section>
+        )}
 
         <section className="mt-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">

@@ -15,6 +15,15 @@ import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useCart } from "@/contexts/CartContext";
 
+// Products that belong to a catalog series page link back to it.
+const SERIES_PAGE_LINKS: Record<string, { path: string; labelEn: string; labelZh: string }> = {
+  "notes-from-the-road-postcard-packet": {
+    path: "/watercolor-catalog/notes-from-the-road",
+    labelEn: "Notes from the Road",
+    labelZh: "行旅拾记",
+  },
+};
+
 const ProductDetails = () => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
@@ -115,6 +124,7 @@ const ProductDetails = () => {
   const displayEditionInfo = zh ? product.edition_info_zh : product.edition_info;
   const artboxPrintCount = getArtboxPrintCount(product.id);
   const displayDimensions = zh ? (product as any).dimensions_zh : product.dimensions;
+  const seriesPageLink = SERIES_PAGE_LINKS[product.id];
 
   return (
     <div className="min-h-screen bg-background">
@@ -296,6 +306,17 @@ const ProductDetails = () => {
                 <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
                   {zh ? "售罄" : "Sold Out"}
                 </div>
+              </div>
+            )}
+
+            {seriesPageLink && (
+              <div className="pt-4">
+                <Link
+                  to={seriesPageLink.path}
+                  className="font-helvetica text-sm text-foreground underline underline-offset-4 hover:opacity-70 transition-opacity"
+                >
+                  {zh ? `查看完整系列：${seriesPageLink.labelZh}` : `View the full series: ${seriesPageLink.labelEn}`} →
+                </Link>
               </div>
             )}
 

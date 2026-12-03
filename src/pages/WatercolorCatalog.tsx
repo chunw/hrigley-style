@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { watercolors, seriesList, catalogMeta, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
+import { useState } from "react";
 
 
 const HIGHLIGHTED = new Set(["1", "9"]);
@@ -14,7 +14,15 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
   const padded = work.id.padStart(2, "0");
   const highlighted = HIGHLIGHTED.has(work.id);
   const series = seriesList.find((s) => s.id === work.series);
-  const { imgRef, imgStyle, hoverHandlers, wrapperHoverClassName } = useImageHoverExpand("cover");
+  const [hovered, setHovered] = useState(false);
+  const hoverHandlers = {
+    onMouseEnter: () => {
+      if (typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+        setHovered(true);
+      }
+    },
+    onMouseLeave: () => setHovered(false),
+  };
 
   return (
     <article>
@@ -29,7 +37,7 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
         to={`/watercolors/${work.id}`}
         className={`block relative overflow-hidden ${
           highlighted ? "border-2" : "border border-border"
-        } ${wrapperHoverClassName}`}
+        }`}
         style={{
           aspectRatio: "8.5/11",
           backgroundColor: "#111",
@@ -44,7 +52,6 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
         </div>
 
         <img
-          ref={imgRef}
           src={`/watercolors/${padded}/main.jpg`}
           alt={work.title}
           style={{
@@ -54,8 +61,7 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
             height: "100%",
             objectFit: "cover",
             opacity: 0,
-            ...imgStyle,
-            transition: `opacity 0.2s, ${imgStyle.transition}`,
+            transition: "opacity 0.2s",
           }}
           onLoad={(e) => {
             (e.target as HTMLImageElement).style.opacity = "1";
@@ -82,6 +88,18 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
       <div className="mt-3">
         <h3 className="text-sm leading-snug product-title">{lang === "zh" ? work.titleZh : work.title}</h3>
       </div>
+
+      {hovered && (
+        <>
+          <div className="fixed inset-0 z-40 bg-black/60 pointer-events-none" />
+          <img
+            src={`/watercolors/${padded}/main.jpg`}
+            alt={work.title}
+            className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 pointer-events-none shadow-2xl"
+            style={{ maxWidth: "92vw", maxHeight: "88vh", width: "auto", height: "auto" }}
+          />
+        </>
+      )}
     </article>
   );
 };
