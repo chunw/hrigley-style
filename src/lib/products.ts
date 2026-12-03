@@ -793,7 +793,7 @@ Set of 2 original paintings.</p>`.trim(),
     image_url: new URL("../assets/products/rocknecklace/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Jewelry",
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
@@ -935,6 +935,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
+  "spiked-strawberry-shortcake-choker": ["01.webp", "4.webp", "9.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
