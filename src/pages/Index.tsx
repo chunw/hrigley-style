@@ -3,11 +3,8 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
-import {
-  HomeArtist,
-  HomeHero,
-  HomeShopHeading,
-} from "@/components/HomeSections";
+import { HomeHero } from "@/components/HomeSections";
+import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -21,7 +18,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  * has to introduce the studio on its own.
  */
 const Index = () => {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const location = useLocation();
@@ -118,8 +115,17 @@ const Index = () => {
 
         <HomeSeries />
 
-        <section id="products" className="scroll-mt-6">
-          <HomeShopHeading />
+        <section id="products" className="border-t border-border">
+          <div className="home-container home-section-top">
+            <div className="home-section-head">
+              <div className="min-w-0">
+                <p className="home-eyebrow">{t.home.shopEyebrow}</p>
+                <h2 className="home-section-title">{t.home.shopTitle}</h2>
+                <p className="home-section-intro">{t.home.shopIntro}</p>
+              </div>
+            </div>
+          </div>
+
           <ProductGrid
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -127,10 +133,11 @@ const Index = () => {
             matchedCount={matchedCount}
             hideOrderButton
             hideShippingLabel
+            compactTop
           />
         </section>
 
-        <HomeArtist />
+        <HomeAbout />
       </main>
 
       <Footer />
