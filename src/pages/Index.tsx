@@ -114,6 +114,7 @@ const Index = () => {
             hideOrderButton
             hideShippingLabel
             compactTop
+            showHighlightFilter
           />
         </section>
       </main>

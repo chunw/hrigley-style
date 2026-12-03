@@ -31,9 +31,16 @@ interface ProductGridProps {
    * the heading above it and the filter sidebar below share one left edge.
    */
   compactTop?: boolean;
+  /**
+   * Show a "Highlighted" toggle in the filter sidebar that narrows the
+   * grid to products carrying the highlight flag (the same flag the
+   * catalog works use). The homepage shop section opts in; other grids
+   * keep the sidebar exactly as it was.
+   */
+  showHighlightFilter?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -41,6 +48,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const location = useLocation();
   const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [highlightOnly, setHighlightOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { data: products, isLoading, error } = useProducts(true);
   const firstMatchedCardRef = useRef<HTMLDivElement | null>(null);
@@ -160,12 +168,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
       .join(" ");
   };
 
+  // Products carrying the highlight flag (the same field the catalog
+  // works use; detail pages mark it with a pink star and the sort below
+  // already leads with it). The sidebar toggle narrows the grid to
+  // exactly this set, and any product flagged later joins automatically.
+  const highlightedCount = visibleProducts?.filter((p) => !!(p as { highlight?: boolean }).highlight).length ?? 0;
+
   const filteredProducts = visibleProducts?.filter(product => {
     const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
-    return categoryMatch && searchMatch && sizeMatch;
+    const highlightMatch = !highlightOnly || !!(product as { highlight?: boolean }).highlight;
+    return categoryMatch && searchMatch && sizeMatch && highlightMatch;
   });
 
   const sortedFilteredProducts = useMemo(
@@ -279,6 +294,24 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                   ))}
                 </nav>
 
+                {showHighlightFilter && highlightedCount > 0 && (
+                  <nav className="flex flex-col items-start gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setHighlightOnly((prev) => !prev)}
+                      aria-pressed={highlightOnly}
+                      className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
+                        highlightOnly
+                          ? "border-foreground text-foreground"
+                          : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <span className="mr-1 align-middle leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>
+                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
+                    </button>
+                  </nav>
+                )}
+
                 {selectedCategory === "Fine Art Prints" && sizeOptions.length > 0 && (
                   <nav className="flex flex-col items-start gap-3">
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
@@ -340,12 +373,14 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
           {/* Products Grid */}
           <div className="flex-1 min-w-0">
-            {hasActiveSearch && sortedFilteredProducts.length === 0 ? (
+            {(hasActiveSearch || highlightOnly) && sortedFilteredProducts.length === 0 ? (
               <div className="border border-destructive/40 bg-destructive/5 px-6 py-10 text-center">
                 <p className="font-helvetica text-lg text-destructive">{t.productGrid.noResults}</p>
-                <p className="font-helvetica text-sm text-muted-foreground mt-2">
-                  {t.productGrid.noResultsDetail} "{normalizedSearchQuery}".
-                </p>
+                {hasActiveSearch && (
+                  <p className="font-helvetica text-sm text-muted-foreground mt-2">
+                    {t.productGrid.noResultsDetail} "{normalizedSearchQuery}".
+                  </p>
+                )}
               </div>
             ) : (
               <div className={`grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20 auto-rows-auto ${lockedCategory ? "lg:grid-cols-3 xl:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-3"}`}>
