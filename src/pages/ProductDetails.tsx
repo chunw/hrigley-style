@@ -114,6 +114,8 @@ const ProductDetails = () => {
   // Language fields never fall back across languages: in Chinese mode a field
   // without a Chinese version is not shown at all (no English mixed in).
   const displayTitle = zh ? product.title_zh : (product.title || product.name);
+  // Same highlight marker as the catalog works: a small pink star by the title.
+  const highlighted = !!(product as { highlight?: boolean }).highlight;
   const englishCategories = getProductCategories(product);
   const displayCategories = zh ? getProductCategoriesZh(product) : englishCategories;
   const englishCollections = getProductCollections(product);
@@ -205,6 +207,7 @@ const ProductDetails = () => {
             <div>
               <h1 className="product-title text-3xl md:text-4xl leading-tight mb-2 mt-4 text-foreground">
                 {displayTitle}
+                {highlighted && <span className="ml-2 align-middle leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
               {(displayCategories.length > 0 || displayCollections.length > 0) && (
                 <div className="flex flex-wrap gap-2 mt-3">
