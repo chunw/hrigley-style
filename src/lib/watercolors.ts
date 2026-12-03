@@ -124,7 +124,9 @@ export interface Watercolor {
   hidden?: boolean;
   mergedInto?: string;
   /** Highlighted work: pink star on its card, sorted first in its series. */
-  highlight?: boolean;}
+  highlight?: boolean;
+  /** Pinned ahead of the other highlighted works in its series. */
+  pinFirst?: boolean;}
 
 export const PRINT_9X12_PAYLINK = "https://www.paypal.com/ncp/payment/PHRVNL65LDTX2";
 export const PRINT_FRAMED_PAYLINK = "https://www.paypal.com/ncp/payment/WCB5Q7U8XM9TS";
@@ -614,6 +616,7 @@ to blow up my inhale.`,
   }, {
     id: "1",
     title: "Breakfast Residuals",
+    highlight: true,
     titleZh: "早餐残留",
     series: "I",
     printInCatalog: true,
@@ -673,6 +676,7 @@ to blow up my inhale.`,
   {
     id: "3",
      title: "Residuals #3",
+    highlight: true,
     titleZh: "残留 其三",
     series: "I",
     printInCatalog: true,
@@ -793,6 +797,7 @@ to blow up my inhale.`,
     printInCatalog: true,
     showInStorefront: false,
     highlight: true,
+    pinFirst: true,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -827,6 +832,7 @@ to blow up my inhale.`,
 {
     id: "9",
     title: "Still Things #7",
+    highlight: true,
     titleZh: "静物 其七",
     series: "II",
     printInCatalog: false,

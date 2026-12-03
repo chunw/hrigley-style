@@ -20,17 +20,17 @@ const CATALOGS = [
   },
   {
     to: "/remains-catalog",
-    images: ["/remains/01/main.jpg", "/remains/02/main.jpg"],
+    images: ["/remains/01/thumb.jpg", "/remains/02/thumb.jpg"],
     labelKey: "remainsCatalog" as const,
   },
   {
     to: "/21spirit-catalog",
-    images: ["/21spirit/01/main.jpg", "/21spirit/02/main.jpg"],
+    images: ["/21spirit/01/thumb.jpg", "/21spirit/02/thumb.jpg"],
     labelKey: "spirit21Catalog" as const,
   },
   {
     to: "/photography-catalog",
-    images: ["/photography/01/main.jpg", "/photography/02/main.jpg"],
+    images: ["/photography/01/thumb.jpg", "/photography/02/thumb.jpg"],
     labelKey: "photographyCatalog" as const,
   },
 ];
@@ -129,11 +129,11 @@ const Catalogs = () => {
 
   // The four watercolor series each get their own tile, in place of the
   // former single watercolor entry, linking straight to the series page.
-  const seriesTiles = seriesList.map((s) => {
+  const seriesTiles = seriesList.filter((s) => !s.hidden).map((s) => {
     const works = watercolors.filter((w) => w.series === s.id).slice(0, 2);
     return {
       to: `/watercolor-catalog/${s.slug}`,
-      images: works.map((w) => `/watercolors/${w.id.padStart(2, "0")}/main.jpg`),
+      images: works.map((w) => `/watercolors/${w.id.padStart(2, "0")}/thumb.jpg`),
       label: lang === "zh" ? s.chineseName : s.englishName,
     };
   });

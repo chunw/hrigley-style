@@ -15,7 +15,11 @@ const WatercolorSeriesCatalog = () => {
   const works = series
     ? watercolors
         .filter((w) => w.series === series.id && !w.hidden)
-        .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+        // Highlighted works lead the series; a pinned work leads them.
+        .sort((a, b) => {
+          const score = (w: typeof a) => (w.pinFirst ? 0 : w.highlight ? 1 : 2);
+          return score(a) - score(b);
+        })
     : [];
 
   const isRoad = series?.slug === "notes-from-the-road";
