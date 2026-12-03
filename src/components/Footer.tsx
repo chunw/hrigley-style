@@ -16,6 +16,7 @@ const Footer = () => {
   const exploreLinks = [
     { href: "/#products", label: t.footer.navShop },
     { href: "/catalogs", label: t.footer.navCatalogs },
+    { href: "/wall-preview", label: t.footer.navWallPreview },
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
   ];
