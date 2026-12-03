@@ -2,6 +2,20 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { SITE_URL } from "@/lib/constants";
 
 /**
+ * A dimmed peek at the timeline: one still from each of the series the
+ * timeline covers, all of them images the shop already carries. Purely
+ * visual, no captions, part of the same single link as the banner itself.
+ */
+const PEEK_IMAGES = [
+  "/remains/04/main.jpg",
+  "/photography/03/main.jpg",
+  "/21spirit/05/main.jpg",
+  "/watercolors/12/main.jpg",
+  "/photography/06/main.jpg",
+  "/watercolors/01/main.jpg",
+];
+
+/**
  * The Works Timeline lives on the artist site; the shop links out to it
  * with this black banner. One shared component so the homepage and the
  * About page always carry the same banner in the same words.
@@ -38,7 +52,20 @@ const WorksTimelineBanner = ({
             →
           </span>
         </div>
-        {/* A dimmed visual peek strip is added below in a follow-up change. */}
+        <div aria-hidden="true" className="relative h-14 overflow-hidden md:h-[4.5rem]">
+          <div className="flex h-full w-full">
+            {PEEK_IMAGES.map((src) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                loading="lazy"
+                className="h-full min-w-0 flex-1 object-cover opacity-40"
+              />
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black" />
+        </div>
       </a>
     </section>
   );
