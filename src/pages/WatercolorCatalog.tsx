@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { watercolors, seriesList, catalogMeta, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 
 const HIGHLIGHTED = new Set(["1", "9"]);
@@ -12,22 +12,29 @@ const HIGHLIGHTED = new Set(["1", "9"]);
 export const WorkCard = ({ work }: { work: Watercolor }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
-  const highlighted = HIGHLIGHTED.has(work.id);
+  const highlighted = HIGHLIGHTED.has(work.id) || !!work.highlight;
   const series = seriesList.find((s) => s.id === work.series);
   const [hovered, setHovered] = useState(false);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverHandlers = {
     onMouseEnter: () => {
       if (typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
-        setHovered(true);
+        // Hover-intent delay: only a resting pointer opens the full-photo
+        // preview; sweeping across the grid does nothing.
+        if (hoverTimer.current) clearTimeout(hoverTimer.current);
+        hoverTimer.current = setTimeout(() => setHovered(true), 400);
       }
     },
-    onMouseLeave: () => setHovered(false),
+    onMouseLeave: () => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+      setHovered(false);
+    },
   };
 
   return (
     <article>
       <div className="flex justify-between items-center mb-2">
-        <span className="text-xs">P{padded}</span>
+        <span className="text-xs">P{padded}{highlighted && <span className="ml-1 align-middle text-base leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>}</span>
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
           {series ? `${lang === "zh" ? series.chineseName : series.englishName}` : `Series ${work.series}`}
         </span>
@@ -35,13 +42,10 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
 
       <Link
         to={`/watercolors/${work.id}`}
-        className={`block relative overflow-hidden ${
-          highlighted ? "border-2" : "border border-border"
-        }`}
+        className="block relative overflow-hidden border border-border"
         style={{
           aspectRatio: "8.5/11",
           backgroundColor: "#111",
-          borderColor: highlighted ? "rgba(244,114,182,0.7)" : undefined,
         }}
         {...hoverHandlers}
       >
@@ -70,13 +74,6 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
             (e.target as HTMLImageElement).style.display = "none";
           }}
         />
-
-        {highlighted && (
-          <div
-            className="absolute top-2 left-2 w-2 h-2 rounded-full"
-            style={{ backgroundColor: "rgba(244,114,182,0.8)" }}
-          />
-        )}
 
         {work.soldOut && (
           <div className="absolute top-2 right-2 w-16 h-16 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
@@ -138,7 +135,7 @@ const WatercolorCatalog = () => {
               {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {watercolors.length} {t.watercolorCatalog.works}
+              {watercolors.filter((w) => !w.hidden).length} {t.watercolorCatalog.works}
             </p>
             {(lang === "zh" ? catalogMeta.descriptionHtmlZh : catalogMeta.descriptionHtml) ? (
               <div
@@ -159,8 +156,8 @@ const WatercolorCatalog = () => {
         {/* Series tiles */}
         <section className="mt-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
-            {seriesList.map((srs) => {
-              const works = watercolors.filter((w) => w.series === srs.id);
+            {seriesList.filter((srs) => !srs.hidden).map((srs) => {
+              const works = watercolors.filter((w) => w.series === srs.id && !w.hidden);
               const cover = works[0];
               return (
                 <article key={srs.id}>

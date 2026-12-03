@@ -24,7 +24,9 @@ export function useImageHoverExpand(objectFit: "cover" | "contain" = "cover") {
 
   const [origin, setOrigin] = useState("50% 50%");
 
-  const onMouseEnter = useCallback(() => {
+  const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activate = useCallback(() => {
     if (!supportsHover()) return;
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
@@ -60,7 +62,18 @@ export function useImageHoverExpand(objectFit: "cover" | "contain" = "cover") {
     setHovered(true);
   }, [objectFit]);
 
-  const onMouseLeave = useCallback(() => setHovered(false), []);
+  // Hover-intent delay: sweeping the pointer across a grid must not fire
+  // the expansion; only a pointer that rests on the card activates it.
+  const onMouseEnter = useCallback(() => {
+    if (!supportsHover()) return;
+    if (enterTimer.current) clearTimeout(enterTimer.current);
+    enterTimer.current = setTimeout(activate, 400);
+  }, [activate]);
+
+  const onMouseLeave = useCallback(() => {
+    if (enterTimer.current) clearTimeout(enterTimer.current);
+    setHovered(false);
+  }, []);
 
   const imgStyle: CSSProperties = {
     transform: hovered ? `scale(${scale})` : undefined,

@@ -82,6 +82,15 @@ const WatercolorDetail = () => {
     return <Navigate to="/watercolors/14" replace />;
   }
 
+  // Hidden works (merged duplicates, withdrawn pieces, hidden series):
+  // merged pieces go to the surviving listing, the rest to the catalog.
+  if (work?.hidden) {
+    return <Navigate to={work.mergedInto ? `/watercolors/${work.mergedInto}` : "/watercolor-catalog"} replace />;
+  }
+  if (work?.series === "III") {
+    return <Navigate to="/watercolor-catalog" replace />;
+  }
+
   if (!work) {
     return (
       <div className="min-h-screen bg-background">

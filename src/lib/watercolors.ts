@@ -11,6 +11,8 @@ export const catalogMeta = {
 
 export interface WatercolorSeries {
   id: string;
+  /** Hidden series are not listed or routed in the shop (data kept for the book). */
+  hidden?: boolean;
   slug: string;
   englishName: string;
   chineseName: string;
@@ -64,6 +66,7 @@ Journeys end, one after another. An experience is never left whole, only in frag
   {
     id: "III",
     slug: "studio-cards",
+    hidden: true,
     englishName: "Chun Wang Studio Cards",
     chineseName: "王淳工作室卡片",
   },
@@ -116,7 +119,12 @@ export interface Watercolor {
   // When set, the detail page shows one "Various options available" button
   // linking here instead of a single price, e.g. print vs. framed original.
   multiOptionsPaylink?: string;
-}
+
+  /** Hidden from shop grids; detail page redirects to mergedInto when set. */
+  hidden?: boolean;
+  mergedInto?: string;
+  /** Highlighted work: pink star on its card, sorted first in its series. */
+  highlight?: boolean;}
 
 export const PRINT_9X12_PAYLINK = "https://www.paypal.com/ncp/payment/PHRVNL65LDTX2";
 export const PRINT_FRAMED_PAYLINK = "https://www.paypal.com/ncp/payment/WCB5Q7U8XM9TS";
@@ -631,7 +639,7 @@ to blow up my inhale.`,
 
   {
     id: "8",
-     title: "Residuals #5",
+     title: "Lanzhou Lamian",
     titleZh: "兰州拉面",
    series: "I",
     printInCatalog: true,
@@ -767,6 +775,7 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: false,
     showInStorefront: false,
+    hidden: true,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -783,6 +792,7 @@ to blow up my inhale.`,
     series: "I",
     printInCatalog: true,
     showInStorefront: false,
+    highlight: true,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1043,11 +1053,13 @@ to blow up my inhale.`,
   // the Still Things sequence past #16.
   {
     id: "61",
-    title: "Residuals #27",
+    title: "Breakfast Inventory Analysis No. 2",
     titleZh: "早餐存量分析 其二",
     series: "I",
     printInCatalog: true,
     showInStorefront: false,
+    hidden: true,
+    mergedInto: "3",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1058,11 +1070,13 @@ to blow up my inhale.`,
   },
   {
     id: "62",
-    title: "Residuals #29",
+    title: "Lingering Hot Pot",
     titleZh: "火锅余韵",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
+    hidden: true,
+    mergedInto: "2",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1076,11 +1090,13 @@ to blow up my inhale.`,
   },
   {
     id: "63",
-    title: "Residuals #28",
+    title: "Oil, Vinegar, Soup",
     titleZh: "油、醋、汤",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
+    hidden: true,
+    mergedInto: "13",
     year: "2025",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1091,7 +1107,7 @@ to blow up my inhale.`,
   },
   {
     id: "64",
-    title: "Still Things #17",
+    title: "Table Lamp",
     titleZh: "台灯",
     series: "II",
     printInCatalog: true,
