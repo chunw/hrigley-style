@@ -1,0 +1,160 @@
+import { useCallback, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+/**
+ * Studio photo gallery at the bottom of the About page, laid out the way
+ * chunwang.art/photos.html lays out its photographs: an overview grid of
+ * numbered cells, and clicking a cell opens the photo large on a book
+ * page (paper surface, folio number in the corner).
+ *
+ * Captions are hers to write: a photo's caption renders only once its
+ * text exists here, in the current language only, never substituted
+ * from the other language.
+ */
+interface GalleryPhoto {
+  src: string;
+  captionEn: string;
+  captionZh: string;
+}
+
+const PHOTOS: GalleryPhoto[] = [
+  {
+    src: "/about/gallery-1.jpg",
+    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects",
+    captionZh: "刚烤好的软陶物件 · 微用之物",
+  },
+  {
+    src: "/about/gallery-2.jpg",
+    captionEn: "Fresh out of the oven: a polymer clay breakfast plate and a slice of cake",
+    captionZh: "刚烤好的软陶：早餐盘和一块蛋糕",
+  },
+];
+
+const AboutGallery = () => {
+  const { t, lang } = useLanguage();
+  const zh = lang === "zh";
+  const [open, setOpen] = useState<number | null>(null);
+
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback(
+    (delta: number) =>
+      setOpen((i) => (i === null ? i : (i + delta + PHOTOS.length) % PHOTOS.length)),
+    []
+  );
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, close, step]);
+
+  const current = open !== null ? PHOTOS[open] : null;
+  const caption = current ? (zh ? current.captionZh : current.captionEn).trim() : "";
+
+  return (
+    <div>
+      <h2 className="small-title mb-7 text-2xl text-white sm:text-3xl">
+        {t.about.galleryLabel}
+      </h2>
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        {PHOTOS.map((photo, i) => (
+          <button
+            key={photo.src}
+            type="button"
+            onClick={() => setOpen(i)}
+            className="rounded-md border border-white/20 bg-white/5 p-[0.7rem] pb-[0.55rem] text-left transition duration-200 hover:-translate-y-[3px] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+          >
+            <span className="flex aspect-[4/3.4] items-center justify-center overflow-hidden">
+              <img
+                src={photo.src}
+                alt=""
+                loading="lazy"
+                className="block max-h-full max-w-full object-contain"
+              />
+            </span>
+            <span className="mt-[0.55rem] block text-[0.72rem] tracking-[0.14em] text-white/50">
+              {i + 1}
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-5 text-center text-xs tracking-wide text-white/45">
+        {t.about.galleryHint}
+      </p>
+
+      {current && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          onClick={close}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="absolute right-4 top-4 p-2 text-white/60 transition-colors hover:text-primary"
+          >
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
+
+          {PHOTOS.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(-1);
+                }}
+                className="absolute left-2 top-1/2 z-10 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+              >
+                <ChevronLeft className="h-8 w-8" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(1);
+                }}
+                className="absolute right-2 top-1/2 z-10 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+              >
+                <ChevronRight className="h-8 w-8" aria-hidden="true" />
+              </button>
+            </>
+          )}
+
+          {/* The book page: paper surface, the photo, its caption when
+              she has written one, and the folio number in the corner. */}
+          <figure
+            className="w-full max-w-[min(92vw,560px)] bg-[#f5f2ea] p-5 text-neutral-900 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={current.src}
+              alt=""
+              className="mx-auto block max-h-[72vh] w-auto max-w-full object-contain"
+            />
+            {caption && (
+              <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
+                {caption}
+              </figcaption>
+            )}
+            <div className="mt-4 text-right text-[0.72rem] tracking-[0.14em] text-neutral-500">
+              {open !== null ? open + 1 : ""}
+            </div>
+          </figure>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AboutGallery;
