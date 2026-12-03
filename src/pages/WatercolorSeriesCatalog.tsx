@@ -61,6 +61,11 @@ const WatercolorSeriesCatalog = () => {
 
         <header>
           <p className="small-title mt-3 text-4xl">{lang === "zh" ? series.chineseName : series.englishName}</p>
+          {isRoad && works[0] && (
+            <p className="text-xs text-muted-foreground/60 mt-1">
+              {lang === "zh" ? works[0].mediumZh : works[0].medium}
+            </p>
+          )}
           <p className="text-xs text-muted-foreground/60 mt-1">
             {works.length} {t.watercolorCatalog.works}
           </p>
@@ -70,36 +75,16 @@ const WatercolorSeriesCatalog = () => {
               dangerouslySetInnerHTML={{ __html: lang === "zh" ? (series.descriptionZh ?? series.description) : series.description }}
             />
           )}
+          {isRoad && roadIntro && (
+            <div className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
+              <div className="space-y-5">
+                {roadIntro.split("\n\n").map((para, i) => (
+                  <p key={i} className="whitespace-pre-line">{para}</p>
+                ))}
+              </div>
+            </div>
+          )}
         </header>
-
-        {isRoad && roadIntro && (
-          <div className="text-base leading-relaxed text-muted-foreground mt-6 max-w-prose space-y-3">
-            {roadIntro.split("\n\n").map((para, i) => (
-              <p key={i} className="whitespace-pre-line">{para}</p>
-            ))}
-          </div>
-        )}
-
-        {isRoad && backgroundTexts.length > 0 && (
-          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
-            </h2>
-            {backgroundTexts.map((txt, i) => {
-              const sep = txt.indexOf("\n\n");
-              const firstChunk = sep >= 0 ? txt.slice(0, sep) : txt;
-              const hasHead = sep >= 0 && firstChunk.length <= 60 && !firstChunk.includes("\n");
-              const head = hasHead ? firstChunk : null;
-              const body = hasHead ? txt.slice(sep + 2) : txt;
-              return (
-                <div key={i} className="mt-8">
-                  {head && <h3 className="text-base font-semibold text-foreground">{head}</h3>}
-                  <div className={`${head ? "mt-3 " : ""}text-base leading-relaxed text-muted-foreground whitespace-pre-line`}>{body}</div>
-                </div>
-              );
-            })}
-          </section>
-        )}
 
         {isRoad && packet && (
           <section className="mt-12 max-w-xs">
@@ -122,12 +107,33 @@ const WatercolorSeriesCatalog = () => {
         )}
 
         <section className="mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <div className={`grid grid-cols-1 md:grid-cols-2 ${isRoad ? "" : "lg:grid-cols-3"} gap-x-8 gap-y-14`}>
             {works.map((work) => (
               <WorkCard key={work.id} work={work} />
             ))}
           </div>
         </section>
+
+        {isRoad && backgroundTexts.length > 0 && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Background"}
+            </h2>
+            {backgroundTexts.map((txt, i) => {
+              const sep = txt.indexOf("\n\n");
+              const firstChunk = sep >= 0 ? txt.slice(0, sep) : txt;
+              const hasHead = sep >= 0 && firstChunk.length <= 60 && !firstChunk.includes("\n");
+              const head = hasHead ? firstChunk : null;
+              const body = hasHead ? txt.slice(sep + 2) : txt;
+              return (
+                <div key={i} className="mt-8">
+                  {head && <h3 className="text-base font-semibold text-foreground">{head}</h3>}
+                  <div className={`${head ? "mt-3 " : ""}text-base leading-relaxed text-muted-foreground whitespace-pre-line`}>{body}</div>
+                </div>
+              );
+            })}
+          </section>
+        )}
       </main>
 
       <Footer />
