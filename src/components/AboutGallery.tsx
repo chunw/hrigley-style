@@ -29,6 +29,11 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
     captionZh: "刚烤好的软陶物件，微用之物系列。",
   },
+  {
+    src: "/about/gallery-3.webp",
+    captionEn: "chun wang wearing design",
+    captionZh: "",
+  },
 ];
 
 const AboutGallery = () => {
