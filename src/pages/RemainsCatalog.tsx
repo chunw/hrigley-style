@@ -65,6 +65,9 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
         {work.year && (
           <p className="text-xs text-muted-foreground mt-1">{work.year}</p>
         )}
+        {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
+          <p className="text-xs text-muted-foreground mt-1">{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
+        )}
       </div>
     </article>
   );
