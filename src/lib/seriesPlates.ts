@@ -1196,6 +1196,45 @@ export const SPIRIT_EXHIBITION_PLATES: CatalogItem[] = [
 ];
 
 /**
+ * Two further works of the series join the book (her direction,
+ * 2026-12-02), standing as a pair immediately behind the Spirit
+ * chapter's opener spread, ahead of the chapter's essay: Air Strike
+ * first (the crisis itself), then Bubbles on Red (the people inside
+ * it). They are book plates only, emitted in paginate() like the
+ * Residuals tofu diptych, not through the chapter's item run, and
+ * they are not shop works. Her records give Air Strike no year and
+ * no medium, and neither work a size, so its caption prints the
+ * title and her sentence only, and Bubbles on Red's prints the title
+ * and the medium with the year; a missing field omits only its own
+ * line. Air Strike carries no Chinese title in her records, and
+ * Bubbles on Red's Chinese medium is Beignet's faithful rendering,
+ * pending her review.
+ */
+export const SPIRIT_NEW_PLATES: CatalogItem[] = [
+  {
+    title: "Air Strike",
+    titleZh: null,
+    year: "",
+    description: "<p>In War, the first casualty is truth.</p>",
+    category: "In the Spirit of the 21st Century",
+    image_url: "/book/spirit/air-strike.jpg",
+    fallback_image_url: "/book/spirit/air-strike.jpg",
+  },
+  {
+    title: "Bubbles on Red",
+    titleZh: null,
+    metaLine: "2026 · Mixed media on paper",
+    medium: "Mixed media on paper",
+    mediumZh: "纸本综合媒材",
+    year: "2026",
+    description: "",
+    category: "In the Spirit of the 21st Century",
+    image_url: "/book/spirit/bubbles-on-red.jpg",
+    fallback_image_url: "/book/spirit/bubbles-on-red.jpg",
+  },
+];
+
+/**
  * Her introduction for the Slightly Useful Objects chapter (given and
  * approved 2026-12-01, hers verbatim in both languages). It leads the
  * chapter in CatalogBook.tsx, replacing the ceramics essay paragraphs
