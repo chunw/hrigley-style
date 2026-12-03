@@ -3,7 +3,7 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
-import { HomeHero } from "@/components/HomeSections";
+import HomeHero from "@/components/home/HomeHero";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
