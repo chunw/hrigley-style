@@ -40,6 +40,32 @@ const Index = () => {
       
       <Header />
 
+      {/* Highlight: the Works Timeline lives on the artist site; the shop
+          homepage links out to it. */}
+      <section className="border-b border-border">
+        <a
+          href={`${SITE_URL}timeline.html`}
+          target="_blank"
+          rel="noreferrer"
+          className="group block bg-black text-white"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-8 md:px-10 md:py-10">
+            <div>
+              <p className="small-title text-3xl md:text-4xl">
+                {lang === "zh" ? "作品时间线" : "Works Timeline"}
+              </p>
+              <p className="mt-2 text-sm text-white/70">
+                {lang === "zh"
+                  ? "2017–2026 年的作品与展览，在 chunwang.art 上看完整时间线。"
+                  : "Works and exhibitions, 2017–2026. See the full timeline at chunwang.art."}
+              </p>
+            </div>
+            <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-1.5">
+              →
+            </span>
+          </div>
+        </a>
+      </section>
 
       <section id="products">
         <ProductGrid

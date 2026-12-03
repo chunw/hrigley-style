@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { watercolors, seriesList, catalogMeta } from "@/lib/watercolors";
@@ -12,7 +12,11 @@ const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
-  const works = series ? watercolors.filter((w) => w.series === series.id) : [];
+  const works = series
+    ? watercolors
+        .filter((w) => w.series === series.id && !w.hidden)
+        .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+    : [];
 
   const isRoad = series?.slug === "notes-from-the-road";
   const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
@@ -23,6 +27,10 @@ const WatercolorSeriesCatalog = () => {
     image: works[0] ? `/watercolors/${works[0].id.padStart(2, "0")}/main.jpg` : "/watercolors/01/main.jpg",
     path: `/watercolor-catalog/${seriesSlug ?? ""}`,
   });
+
+  if (series?.hidden) {
+    return <Navigate to="/watercolor-catalog" replace />;
+  }
 
   if (!series) {
     return (
