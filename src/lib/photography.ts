@@ -58,6 +58,10 @@ export interface PhotographyWork {
   printInfoZh?: string;
   printPrice?: number;
   printPrice12x18?: number;
+  highlight?: boolean;
+  packetLabelEn?: string;
+  packetLabelZh?: string;
+  packetPrice?: number;
   price?: number;
   paylink?: string;
   paylink12x18?: string;
@@ -71,6 +75,7 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Highland Scottlands: The heroism of the vista #1",
     titleZh: "苏格兰高地：视域的英雄主义 其一",
     series: "III",
+    highlight: true,
     showInStorefront: true,
     printInCatalog: true,
     year: "2024",
@@ -108,6 +113,7 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Highland Scottlands: The heroism of the vista #3",
     titleZh: "苏格兰高地：视域的英雄主义 其三",
     series: "III",
+    highlight: true,
     showInStorefront: true,
     printInCatalog: true,
     year: "2024",
@@ -230,24 +236,36 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Reflections in the Death Valley",
     titleZh: "死亡谷的倒影",
     series: "II",
+    highlight: true,
     showInStorefront: false,
     printInCatalog: false,
     year: "2017",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
-    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA Submission Fridays</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    printInfo: 'Matted mini print packet · 4 × 6 in mat, 3 × 3 in window',
+    printInfoZh: '带卡纸装裱迷你照片包 · 外框 4 × 6 英寸，窗口 3 × 3 英寸',
+    packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
+    packetLabelZh: '带卡纸装裱迷你照片包（4 × 6 英寸，窗口 3 × 3 英寸）',
+    packetPrice: 12,
+    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA Submission Fridays</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",
     title: "Sahara from 6 to 10: An Archive",
     titleZh:  "撒哈拉晚六时至早十时",
     series: "II",
+    highlight: true,
     showInStorefront: false,
     printInCatalog: false,
     year: "2021",
     medium: "Photography",
     mediumZh: "摄影作品",
+    printInfo: 'Mini print packet · 4 × 6 in prints',
+    printInfoZh: '迷你照片包 · 4 × 6 英寸',
+    packetLabelEn: 'Mini print packet (4 × 6 in)',
+    packetLabelZh: '迷你照片包（4 × 6 英寸）',
+    packetPrice: 15,
     description: "Sahara, 2021.",
     descriptionZh: "撒哈拉，2021年。",
   },
@@ -256,6 +274,7 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Theater #1",
     titleZh: "登台 其一",
     series: "II",
+    highlight: true,
     showInStorefront: true,
     printInCatalog: true,
     year: "2023",
@@ -284,6 +303,7 @@ export const photographyWorks: PhotographyWork[] = [
      title: "Theater #3",
     titleZh: "登台 其三",
     series: "II",
+    highlight: true,
     showInStorefront: true,
     printInCatalog: false,
     year: "2019",
@@ -296,13 +316,20 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "13",
-    title: "",
+    title: "Pre-iPhone Era",
     series: "II",
     showInStorefront: false,
     printInCatalog: false,
-    year: "",
+    year: "2018",
     medium: "Photography",
     mediumZh: "摄影作品",
+    description: `Featured on <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA Submission Fridays</a>.`,
+    descriptionZh: `入选 <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA Submission Fridays</a> 专题推荐。`,
+    printInfo: '4 × 6 in print',
+    printInfoZh: '4 × 6 英寸照片',
+    packetLabelEn: '4 × 6 in print',
+    packetLabelZh: '4 × 6 英寸照片',
+    packetPrice: 10,
   },
 ];
 
