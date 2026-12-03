@@ -103,6 +103,12 @@ const HomeHero = () => {
               </Link>
             </div>
 
+            {current.award && (
+              <p className="font-helvetica mt-4 border-l-2 border-primary pl-3 text-xs leading-relaxed text-white/65">
+                {current.award}
+              </p>
+            )}
+
             <div className="home-stage-thumbs" role="group" aria-label={t.home.heroPickWork}>
               {works.map((work, i) => (
                 <button
