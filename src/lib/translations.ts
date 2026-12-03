@@ -133,6 +133,7 @@ export const translations = {
       collectionsHeading: "Collections",
       sizeHeading: "Print Size",
       sizeAll: "All Sizes",
+      highlighted: "Highlighted",
     },
     productDetails: {
       loading: "Loading...",
@@ -408,6 +409,7 @@ export const translations = {
       collectionsHeading: "系列",
       sizeHeading: "印品尺寸",
       sizeAll: "全部尺寸",
+      highlighted: "精选",
     },
     productDetails: {
       loading: "加载中……",
