@@ -129,26 +129,6 @@ const productFeaturedWorks: FeaturedWork[] = [
     subtitleEn: "Notes from the Road",
     subtitleZh: "行旅拾记",
   },
-  {
-    key: "product-spirit-21-fine-art-print-packet",
-    titleEn: "In the Spirit of the 21st Century Fine Art Print Packet",
-    titleZh: "《21世纪精神》艺术微喷印刷套装",
-    image: new URL("../assets/products/spirit21-print-packet/main.jpg", import.meta.url).href,
-    path: "/product/spirit-21-fine-art-print-packet",
-    catalog: "spirit21Catalog",
-    subtitleEn: "In the Spirit of the 21st Century",
-    subtitleZh: "21世纪精神",
-  },
-  {
-    key: "product-remains-fine-art-print-packet",
-    titleEn: "Remains Fine Art Print Packet",
-    titleZh: "《遗迹》艺术微喷印刷套装",
-    image: new URL("../assets/products/remains-print-packet/main.webp", import.meta.url).href,
-    path: "/product/remains-fine-art-print-packet",
-    catalog: "remainsCatalog",
-    subtitleEn: "Remains",
-    subtitleZh: "遗迹",
-  },
 ];
 
 export const featuredWorks: FeaturedWork[] = [...catalogFeaturedWorks, ...productFeaturedWorks];
