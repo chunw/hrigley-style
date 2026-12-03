@@ -97,9 +97,18 @@ const PhotographyDetail = () => {
       ? shopOrderNavigableItems[shopIndex + 1]
       : undefined;
 
-  // Purchasable options for the cart: the 23 × 30 cm print at the price the
-  // PayPal link charges, plus the 30 × 46 cm print where the work has one.
-  const purchaseOptions: ArtworkCartOption[] = [
+  // Works sold as a print packet (packetPrice set in the data) get a single
+  // packet option instead of the standard print sizes.
+  const purchaseOptions: ArtworkCartOption[] = work.packetPrice
+    ? [
+        {
+          key: "packet",
+          labelEn: work.packetLabelEn ?? work.printInfo ?? "Print packet",
+          labelZh: work.packetLabelZh ?? work.printInfoZh ?? "照片包",
+          price: work.packetPrice,
+        },
+      ]
+    : [
     {
       key: "print-9x12",
       labelEn: '23 × 30 cm fine art print',
@@ -116,7 +125,7 @@ const PhotographyDetail = () => {
           } as ArtworkCartOption,
         ]
       : []),
-  ];
+    ];
 
   // Shop display rule (2026-11-20): option labels carry inch conversions.
   purchaseOptions.forEach((o) => {

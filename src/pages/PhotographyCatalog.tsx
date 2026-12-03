@@ -82,7 +82,15 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
   return (
     <article>
       <div className="flex justify-between items-center mb-2">
-        <span className="text-xs">PH{padded}</span>
+        <span className="text-xs">
+          PH{padded}
+          {work.highlight && (
+            <span className="text-base" style={{ color: "rgb(244, 114, 182)" }}>
+              {" "}
+              ★
+            </span>
+          )}
+        </span>
         {series && (
           <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
             {lang === "zh" ? series.chineseName : series.englishName}
@@ -250,9 +258,11 @@ const PhotographyCatalog = () => {
             </button>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-            {photographyWorks.map((work) => (
-              <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} />
-            ))}
+            {[...photographyWorks]
+              .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+              .map((work) => (
+                <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} />
+              ))}
           </div>
         </section>
 
