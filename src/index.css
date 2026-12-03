@@ -1464,3 +1464,76 @@ All colors MUST be HSL.
   height: 100%;
   object-fit: cover;
 }
+
+/* Homepage buttons and action rows (ported from the homepage redesign). */
+
+.home-btn {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  border: 1px solid transparent;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-btn-primary {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.home-btn-primary:hover,
+.home-btn-primary:focus-visible {
+  background: transparent;
+  color: hsl(var(--primary));
+}
+
+.home-btn-ghost {
+  border-color: hsl(var(--foreground) / 0.35);
+  color: hsl(var(--foreground));
+}
+
+.home-btn-ghost:hover,
+.home-btn-ghost:focus-visible {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+.home-inline-link {
+  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.3);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-inline-link:hover,
+.home-inline-link:focus-visible {
+  color: hsl(var(--primary));
+  border-bottom-color: hsl(var(--primary));
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.25rem;
+  margin-top: 2.25rem;
+}
