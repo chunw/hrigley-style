@@ -216,6 +216,7 @@ One size.</p>
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
+    highlight: true,
     category: "Home Decor",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
