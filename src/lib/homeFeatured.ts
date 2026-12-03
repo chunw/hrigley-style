@@ -1,7 +1,7 @@
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
-import { watercolors } from "./watercolors";
+import { watercolors, seriesList } from "./watercolors";
 
 /**
  * Homepage curation only: which existing works open the site, and which image
@@ -33,6 +33,11 @@ export interface FeaturedWork {
    *  no line in that language, never a fallback to the other language. */
   awardEn?: string;
   awardZh?: string;
+  /** Caption series line override, for entries that are not a catalog work
+   *  (the highlighted products below): the series name in each language,
+   *  from the series data, never a fallback to the other language. */
+  subtitleEn?: string;
+  subtitleZh?: string;
 }
 
 type Source = { id: string; title: string; titleZh?: string };
@@ -80,7 +85,7 @@ const SOURCES: Record<
   watercolorCatalog: { works: watercolors, imageDir: "/watercolors", detailBase: "/watercolors" },
 };
 
-export const featuredWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id }) => {
+const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id }) => {
   if (catalog === "usefulCatalog") return [];
   const source = SOURCES[catalog];
   const work = pick(source.works, id);
@@ -99,11 +104,60 @@ export const featuredWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
   ];
 });
 
+/**
+ * Highlighted products, appended after the five catalog works in the order
+ * the artist picked them. They ride the same stage: title and image come
+ * from the product record in spirit (name, Chinese name, main image), the
+ * caption line is the series each packet belongs to, and the link lands on
+ * the product page rather than a catalog page. None of them carries an
+ * award line. (Titles and images are spelled out here because the product
+ * module is not imported into the homepage curation file; the values are
+ * the product records' own, checked against products.ts.)
+ */
+const productFeaturedWorks: FeaturedWork[] = [
+  {
+    key: "product-notes-from-the-road-postcard-packet",
+    titleEn: "Notes from the Road: Postcard Packet (Set of 16)",
+    titleZh: "《行旅拾记》明信片套装（16张一套）",
+    image: "/watercolors/44/main.jpg",
+    path: "/product/notes-from-the-road-postcard-packet",
+    catalog: "watercolorCatalog",
+    subtitleEn: "Notes from the Road",
+    subtitleZh: "行旅拾记",
+  },
+  {
+    key: "product-spirit-21-fine-art-print-packet",
+    titleEn: "In the Spirit of the 21st Century Fine Art Print Packet",
+    titleZh: "《21世纪精神》艺术微喷印刷套装",
+    image: new URL("../assets/products/spirit21-print-packet/main.jpg", import.meta.url).href,
+    path: "/product/spirit-21-fine-art-print-packet",
+    catalog: "spirit21Catalog",
+    subtitleEn: "In the Spirit of the 21st Century",
+    subtitleZh: "21世纪精神",
+  },
+  {
+    key: "product-remains-fine-art-print-packet",
+    titleEn: "Remains Fine Art Print Packet",
+    titleZh: "《遗迹》艺术微喷印刷套装",
+    image: new URL("../assets/products/remains-print-packet/main.webp", import.meta.url).href,
+    path: "/product/remains-fine-art-print-packet",
+    catalog: "remainsCatalog",
+    subtitleEn: "Remains",
+    subtitleZh: "遗迹",
+  },
+];
+
+export const featuredWorks: FeaturedWork[] = [...catalogFeaturedWorks, ...productFeaturedWorks];
+
 export interface LocalizedFeaturedWork extends FeaturedWork {
   /** The work's title in the requested language. */
   title: string;
   /** The work's award line in the requested language, when it has one. */
   award?: string;
+  /** The caption series line in the requested language, when the entry
+   *  carries its own (highlighted products); otherwise the hero reads the
+   *  catalog subtitle. */
+  subtitle?: string;
 }
 
 /**
@@ -115,7 +169,8 @@ export const featuredWorksFor = (lang: "en" | "zh"): LocalizedFeaturedWork[] =>
   featuredWorks.flatMap((work) => {
     const title = lang === "zh" ? work.titleZh : work.titleEn;
     const award = lang === "zh" ? work.awardZh : work.awardEn;
-    return title ? [{ ...work, title, ...(award ? { award } : {}) }] : [];
+    const subtitle = lang === "zh" ? work.subtitleZh : work.subtitleEn;
+    return title ? [{ ...work, title, ...(award ? { award } : {}), ...(subtitle ? { subtitle } : {}) }] : [];
   });
 
 export interface SeriesTileData {
@@ -126,11 +181,43 @@ export interface SeriesTileData {
   hoverImage: string;
   /** Tailwind object-position class, tuned per cover so nothing important is cropped away. */
   focus: string;
+  /** Title override for tiles that are one series inside a catalog (the
+   *  watercolour series below): the series name in each language, read
+   *  from the series data, never a fallback to the other language. */
+  titleEn?: string;
+  titleZh?: string;
+  /** Work count for those same tiles, counted the way the watercolour
+   *  catalog page counts a series (its works that are not hidden). */
+  count?: number;
 }
 
 /**
- * The five catalogs, in the order the homepage introduces them: the everyday
- * objects first (the cheapest way in), then the four art series.
+ * The three watercolour series as tiles of their own, derived from the
+ * series data the same way the catalogs page derives them: first two
+ * visible works of each series for the cover and the hover swap, and the
+ * visible-work count the series page itself shows.
+ */
+const watercolorSeriesTiles: SeriesTileData[] = seriesList
+  .filter((s) => !s.hidden)
+  .map((s) => {
+    const works = watercolors.filter((w) => w.series === s.id && !w.hidden);
+    const img = (w: (typeof works)[number]) => `/watercolors/${w.id.padStart(2, "0")}/main.jpg`;
+    return {
+      to: `/watercolor-catalog/${s.slug}`,
+      catalog: "watercolorCatalog" as CatalogKey,
+      image: img(works[0]),
+      hoverImage: img(works[1] ?? works[0]),
+      focus: "object-center",
+      titleEn: s.englishName,
+      titleZh: s.chineseName,
+      count: works.length,
+    };
+  });
+
+/**
+ * The homepage series tiles, in the order the homepage introduces them:
+ * the everyday objects first (the cheapest way in), then the three
+ * watercolour series, then the other art series.
  */
 export const seriesTiles: SeriesTileData[] = [
   {
@@ -140,13 +227,7 @@ export const seriesTiles: SeriesTileData[] = [
     hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
     focus: "object-center",
   },
-  {
-    to: "/watercolor-catalog",
-    catalog: "watercolorCatalog",
-    image: "/watercolors/12/main.jpg",
-    hoverImage: "/watercolors/01/main.jpg",
-    focus: "object-center",
-  },
+  ...watercolorSeriesTiles,
   {
     // Cropped from the top: this painting carries its own caption along the
     // bottom edge, which would otherwise sit under the tile title.
