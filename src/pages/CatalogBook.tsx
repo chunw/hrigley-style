@@ -2282,7 +2282,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     // places and sides.
     // Two further works of the series stand immediately behind the
     // chapter's opener spread, ahead of that blank and the essay (her
-    // direction, 2026-12-02): Air Strike and Bubbles on Red, a pair —
+    // direction, 2026-12-02): Air Strike and Bubbles on Red, a pair:
     // the crisis itself, then the people inside it (see
     // SPIRIT_NEW_PLATES in seriesPlates.ts). The opener spread ends
     // on a recto, so the pair lands verso–recto facing with no guard
