@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
+import WorksTimelineBanner from "@/components/WorksTimelineBanner";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
@@ -55,6 +56,13 @@ const AboutSection = () => {
             </nav>
           </div>
         </div>
+
+        {/* The Works Timeline banner sits directly below the sticky note
+            (her call, 2026-12-03), not down by the footer. */}
+        <WorksTimelineBanner
+          sectionClassName="mt-14 border-y border-white/25 text-left"
+          innerClassName="flex items-center justify-between gap-6 py-8"
+        />
 
         {/* Row 3: the studio photo gallery (photos.html layout: numbered
             cells, click opens the photo on a book page). */}
