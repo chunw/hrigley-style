@@ -935,7 +935,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
-  "spiked-strawberry-shortcake-choker": ["01.webp", "4.webp", "9.jpg"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "01.webp", "4.webp", "9.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
