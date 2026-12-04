@@ -50,6 +50,13 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "",
     wearing: { path: "/product/spiked-strawberry-shortcake-choker", nameEn: "Spiked Strawberry Shortcake Choker", nameZh: "尖钉草莓奶油蛋糕挂坠项圈" },
   },
+  {
+    // The shortcake four-panel strip, moved here from the choker's product
+    // gallery on her call (2026-12-03). Caption is hers to write.
+    src: "/about/gallery-6.webp",
+    captionEn: "",
+    captionZh: "",
+  },
 ];
 
 const AboutGallery = () => {

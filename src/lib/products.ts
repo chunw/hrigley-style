@@ -940,7 +940,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp"],
