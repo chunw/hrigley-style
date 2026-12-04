@@ -18,6 +18,7 @@ const Footer = () => {
     { href: "/catalogs", label: t.footer.navCatalogs },
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
+    { href: "/room-preview", label: t.footer.navPreviewRoom },
   ];
 
   const headingClass =

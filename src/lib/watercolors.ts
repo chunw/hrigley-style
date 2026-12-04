@@ -1008,7 +1008,6 @@ to blow up my inhale.`,
   {
     id: "12",
     title: "Still Things #7",
-    highlight: true,
     titleZh: "静物 其七",
     series: "II",
     printInCatalog: false,

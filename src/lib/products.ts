@@ -651,7 +651,6 @@ Set of 2 original paintings.</p>`.trim(),
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
-    highlight: true,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/59VBZ7ZPA6T7G"
