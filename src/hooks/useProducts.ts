@@ -69,6 +69,7 @@ function buildCatalogProducts(showAll: boolean) {
         category_zh: "版画 · 限量版号",
         paylink: p.paylink ?? PRINT_9X12_PAYLINK,
         showInStorefront: p.showInStorefront !== false,
+        notForSale: p.notForSale === true,
         soldOut: p.soldOut,
         detailPath: `/photography/${p.id}`,
         is_active: true,
