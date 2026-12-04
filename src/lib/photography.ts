@@ -3,8 +3,10 @@ export const catalogMeta = {
   zh: "内在荒原",
   medium: "Photography",
   mediumZh: "摄影",
-  description: "",
-  descriptionZh: "",
+  description:
+    "My photographic practice begins with a proposition: that the camera can be a philosophical instrument.\n\nWhat remains is a wilderness in time; the wilderness is what remains in space. My camera wanders between the two: one spread across a face, one at the edge of the world. What I care about is the part of the human heart that life has not tamed: no signposts, no audience, only traces, kept as witness where no one is watching.",
+  descriptionZh:
+    "我的摄影始于一个命题：相机可以是一种哲学工具。\n\n残留是时间里的荒原，荒原是空间里的残留。我的相机在两者之间游走：一片在人的脸上，一片在世界的边上。我关心的是人心里面那片没有被生活驯化的地方：没有路牌，没有观众，只有痕迹，在无人观看之处留作见证。",
 };
 
 export interface PhotographySeries {
