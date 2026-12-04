@@ -21,6 +21,9 @@ import {
 import { roomPreviewRecords, type PrintRecord } from "@/room/catalogAdapter";
 import "./RoomPreview.css";
 
+/* Starting capacity of the wall state array. The wall itself has no
+   fixed limit: hanging a packet adds a frame per print inside it, and
+   the array (and the scene's slots) grow to fit. */
 const SLOT_COUNT = 6;
 const PREHANG_COUNT = 3;
 const DEFAULT_VIEW = { yaw: 0, pitch: 0.12, radius: 3.8 };
@@ -33,21 +36,41 @@ function recordTitle(record: PrintRecord, zh: boolean): string {
   return zh && record.titleZh ? record.titleZh : record.title;
 }
 
-function printSizeInches(record: PrintRecord | undefined): { wIn: number; hIn: number; stated: boolean } {
-  if (record?.statedSizeCm) {
-    return {
-      wIn: record.statedSizeCm.widthCm / 2.54,
-      hIn: record.statedSizeCm.heightCm / 2.54,
-      stated: true,
-    };
-  }
-  return { wIn: 4, hIn: 6, stated: false };
+function chosenSizeCm(record: PrintRecord, sizeIdx: number): { widthCm: number; heightCm: number } {
+  return record.sizesCm[sizeIdx] ?? record.sizesCm[0] ?? { widthCm: 10, heightCm: 15 };
 }
 
-function statedSizeInches(record: PrintRecord): { wIn: number; hIn: number } | undefined {
-  return record.statedSizeCm
-    ? { wIn: record.statedSizeCm.widthCm / 2.54, hIn: record.statedSizeCm.heightCm / 2.54 }
-    : undefined;
+function printSizeInches(
+  record: PrintRecord | undefined,
+  sizeIdx: number,
+): { wIn: number; hIn: number; stated: boolean } {
+  if (!record) return { wIn: 4, hIn: 6, stated: false };
+  const size = chosenSizeCm(record, sizeIdx);
+  return { wIn: size.widthCm / 2.54, hIn: size.heightCm / 2.54, stated: true };
+}
+
+function statedSizeInches(record: PrintRecord, sizeIdx: number): { wIn: number; hIn: number } {
+  const size = chosenSizeCm(record, sizeIdx);
+  return { wIn: size.widthCm / 2.54, hIn: size.heightCm / 2.54 };
+}
+
+/* A packet hangs as one wall entry per print inside it; the entries
+   are the record id plus a piece index. Plain prints hang as their
+   own record id. */
+function pieceIdsOf(record: PrintRecord): string[] {
+  return record.contents?.length
+    ? record.contents.map((_, i) => `${record.id}#${i}`)
+    : [record.id];
+}
+
+function recordIdOfPiece(pieceId: string): string {
+  return pieceId.split("#")[0];
+}
+
+function pieceTextureOf(record: PrintRecord, pieceId: string): string {
+  if (!record.contents?.length) return record.textureUrl;
+  const idx = Number(pieceId.split("#")[1] ?? 0);
+  return record.contents[idx]?.textureUrl ?? record.textureUrl;
 }
 
 export default function RoomPreview() {
@@ -87,12 +110,40 @@ export default function RoomPreview() {
     clearSlot: (slotId: number) => void;
   } | null>(null);
 
+  const [sizeChoice, setSizeChoice] = useState<Record<string, number>>({});
   const byId = useMemo(() => new Map(records.map((r) => [r.id, r])), [records]);
   const selected = useMemo(() => {
     const hungId = wall.find((id) => id !== null);
-    return (hungId ? byId.get(hungId) : undefined) ?? records[0];
+    return (hungId ? byId.get(recordIdOfPiece(hungId)) : undefined) ?? records[0];
   }, [wall, byId, records]);
-  const size = printSizeInches(selected);
+  const selectedSizeIdx = selected ? (sizeChoice[selected.id] ?? 0) : 0;
+  const size = printSizeInches(selected, selectedSizeIdx);
+  /* The readout follows the same orientation rule as the wall: the
+     stated size's long side follows the image. */
+  const [selectedAspect, setSelectedAspect] = useState<number | null>(null);
+  useEffect(() => {
+    if (!selected) {
+      setSelectedAspect(null);
+      return;
+    }
+    let live = true;
+    const img = new Image();
+    img.onload = () => {
+      if (live && img.width > 0) setSelectedAspect(img.width / img.height);
+    };
+    img.src = selected.contents?.[0]?.textureUrl ?? selected.textureUrl;
+    return () => {
+      live = false;
+    };
+  }, [selected]);
+  if (
+    selectedAspect !== null &&
+    ((size.wIn > size.hIn && selectedAspect < 1) || (size.wIn < size.hIn && selectedAspect > 1))
+  ) {
+    const swapped = size.wIn;
+    size.wIn = size.hIn;
+    size.hIn = swapped;
+  }
   const frame = FRAME_MATERIALS.find((f) => f.id === frameId) ?? FRAME_MATERIALS[1];
   const framed = framedDimsM(size.wIn, size.hIn, hasMat, matWidthCm);
   const hungCount = wall.filter(Boolean).length;
@@ -103,8 +154,8 @@ export default function RoomPreview() {
   usePageMeta({
     title: zh ? "房间预览" : "Room Preview",
     description: zh
-      ? "在配有家具的房间里，把至多六幅艺术微喷挂上墙面，调整画框与灯光，看看它们在家中的样子。"
-      : "Hang up to six fine art prints on the wall of a furnished room, adjust the frame and lighting, and see how each print looks at home.",
+      ? "在配有家具的房间里，把艺术微喷挂上墙面，调整画框与灯光，看看它们在家中的样子。"
+      : "Hang fine art prints on the wall of a furnished room, adjust the frame and lighting, and see how each print looks at home.",
     image: selected?.textureUrl,
     path: "/room-preview",
   });
@@ -166,9 +217,14 @@ export default function RoomPreview() {
       const next = [...wallRef.current];
       for (let i = 0; i < Math.min(PREHANG_COUNT, list.length); i += 1) {
         const record = list[i];
+        const pieceId = pieceIdsOf(record)[0];
         try {
-          await room.setSlotArtwork(i, { id: record.id, image: record.textureUrl, ...statedSizeInches(record) }, false);
-          if (!disposed) next[i] = record.id;
+          await room.setSlotArtwork(
+            i,
+            { id: pieceId, image: pieceTextureOf(record, pieceId), ...statedSizeInches(record, 0) },
+            false,
+          );
+          if (!disposed) next[i] = pieceId;
         } catch (error) {
           console.error("Room preview texture could not load", record.id, error);
           if (!disposed) {
@@ -262,7 +318,7 @@ export default function RoomPreview() {
       if (draggingFrame !== null && !moved) {
         setFocusedSlot(draggingFrame);
         const slot = room.slots[draggingFrame];
-        const record = list.find((r) => r.id === slot.artworkId);
+        const record = list.find((r) => r.id === recordIdOfPiece(slot.artworkId ?? ""));
         if (record) {
           const isZh = zhRef.current;
           setWallStatus(
@@ -293,7 +349,7 @@ export default function RoomPreview() {
         else return;
         if (e.key.startsWith("Arrow")) {
           e.preventDefault();
-          const record = list.find((r) => r.id === slot.artworkId);
+          const record = list.find((r) => r.id === recordIdOfPiece(slot.artworkId ?? ""));
           if (record) {
             const xCm = Math.round(slot.group.position.x * 100);
             const yCm = Math.round(slot.group.position.y * 100);
@@ -402,34 +458,52 @@ export default function RoomPreview() {
   const toggleRecord = async (record: PrintRecord) => {
     const api = roomApiRef.current;
     if (!api) return;
+    const pieces = pieceIdsOf(record);
     const current = [...wallRef.current];
-    const onWall = current.indexOf(record.id);
-    if (onWall !== -1) {
-      current[onWall] = null;
+    const onWallAt = pieces
+      .map((piece) => current.indexOf(piece))
+      .filter((idx) => idx !== -1);
+    if (onWallAt.length) {
+      onWallAt.forEach((idx) => {
+        current[idx] = null;
+        api.clearSlot(idx);
+      });
+      if (focusedSlot !== null && onWallAt.includes(focusedSlot)) setFocusedSlot(null);
       setWallState(current);
-      api.clearSlot(onWall);
-      if (focusedSlot === onWall) setFocusedSlot(null);
       setWallStatus("");
       return;
     }
-    const slotId = current.indexOf(null);
-    if (slotId === -1) {
-      setWallStatus(
-        zh ? "墙面已满，请先取下一幅作品。" : "The wall is full — take one artwork down first.",
-      );
-      return;
+    /* Hang every piece: fill empty slots first, then grow the wall. */
+    const next = [...current];
+    const targets: number[] = [];
+    for (const piece of pieces) {
+      let idx = next.indexOf(null);
+      if (idx === -1) {
+        next.push(piece);
+        idx = next.length - 1;
+      } else {
+        next[idx] = piece;
+      }
+      targets.push(idx);
     }
+    api.room.ensureSlots(next.length);
     setFailedIds((prev) => {
       if (!prev.has(record.id)) return prev;
-      const next = new Set(prev);
-      next.delete(record.id);
-      return next;
+      const cleaned = new Set(prev);
+      cleaned.delete(record.id);
+      return cleaned;
     });
     setHangingIds((prev) => new Set(prev).add(record.id));
-    current[slotId] = record.id;
-    setWallState(current);
+    setWallState(next);
+    const sizeIdx = sizeChoice[record.id] ?? 0;
     try {
-      await api.room.setSlotArtwork(slotId, { id: record.id, image: record.textureUrl, ...statedSizeInches(record) }, true);
+      for (let k = 0; k < pieces.length; k += 1) {
+        await api.room.setSlotArtwork(
+          targets[k],
+          { id: pieces[k], image: pieceTextureOf(record, pieces[k]), ...statedSizeInches(record, sizeIdx) },
+          true,
+        );
+      }
       setWallStatus(
         zh
           ? `${recordTitle(record, true)} 已挂上墙面。`
@@ -437,7 +511,9 @@ export default function RoomPreview() {
       );
     } catch (error) {
       console.error("Room preview texture could not load", record.id, error);
-      setWallState(wallRef.current.map((id, i) => (i === slotId && id === record.id ? null : id)));
+      setWallState(
+        wallRef.current.map((id) => (id !== null && pieces.includes(id) ? null : id)),
+      );
       setFailedIds((prev) => new Set(prev).add(record.id));
       setWallStatus(
         zh
@@ -446,12 +522,35 @@ export default function RoomPreview() {
       );
     } finally {
       setHangingIds((prev) => {
-        const next = new Set(prev);
-        next.delete(record.id);
-        return next;
+        const cleaned = new Set(prev);
+        cleaned.delete(record.id);
+        return cleaned;
       });
       roomApiRef.current?.applyOptions();
     }
+  };
+
+  /* Re-hang a record's pieces at a newly chosen print size. */
+  const changeSize = async (record: PrintRecord, sizeIdx: number) => {
+    setSizeChoice((prev) => ({ ...prev, [record.id]: sizeIdx }));
+    const api = roomApiRef.current;
+    if (!api) return;
+    const pieces = pieceIdsOf(record);
+    const current = wallRef.current;
+    for (const piece of pieces) {
+      const idx = current.indexOf(piece);
+      if (idx === -1) continue;
+      try {
+        await api.room.setSlotArtwork(
+          idx,
+          { id: piece, image: pieceTextureOf(record, piece), ...statedSizeInches(record, sizeIdx) },
+          false,
+        );
+      } catch (error) {
+        console.error("Room preview texture could not load", record.id, error);
+      }
+    }
+    roomApiRef.current?.applyOptions();
   };
 
   const clearWall = () => {
@@ -459,7 +558,7 @@ export default function RoomPreview() {
     wall.forEach((id, slotId) => {
       if (id !== null) api?.clearSlot(slotId);
     });
-    setWallState(Array<string | null>(SLOT_COUNT).fill(null));
+    setWallState(wallRef.current.map(() => null));
     setFocusedSlot(null);
     setWallStatus(zh ? "墙面已清空。" : "The wall is clear.");
   };
@@ -521,8 +620,8 @@ export default function RoomPreview() {
               </h1>
               <p className="description-html text-sm text-muted-foreground leading-relaxed mt-3 max-w-xl">
                 {zh
-                  ? "在配有家具的房间里，把至多六幅艺术微喷挂上墙面。拖动画框移动位置，调整画框与灯光，看看它们在家中的样子。"
-                  : "Hang up to six fine art prints on the wall of a furnished room. Drag a frame to move it, and use the frame and lighting controls to see each print at home."}
+                  ? "在配有家具的房间里，把艺术微喷挂上墙面。拖动画框移动位置，调整画框与灯光，看看它们在家中的样子。"
+                  : "Hang fine art prints on the wall of a furnished room. Drag a frame to move it, and use the frame and lighting controls to see each print at home."}
               </p>
             </div>
             {selected && (
@@ -661,11 +760,11 @@ export default function RoomPreview() {
                   <div className="space-y-8">
                     <section>
                       <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                        {zh ? "版画" : "Prints"} · {hungCount}/6
+                        {zh ? "版画" : "Prints"} · {hungCount}
                       </h2>
-                      <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择版画" : "Choose prints"}>
+                      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8" role="group" aria-label={zh ? "选择版画" : "Choose prints"}>
                         {records.map((record) => {
-                          const hung = wall.includes(record.id);
+                          const hung = wall.some((id) => id !== null && recordIdOfPiece(id) === record.id);
                           const failed = failedIds.has(record.id);
                           const hanging = hangingIds.has(record.id);
                           return (
@@ -675,10 +774,10 @@ export default function RoomPreview() {
                               disabled={controlsDisabled || hanging}
                               onClick={() => void toggleRecord(record)}
                               aria-pressed={hung}
-                              className={`w-24 text-left ${hung ? "" : "opacity-70 hover:opacity-100"} ${controlsDisabled ? "cursor-wait" : ""}`}
+                              className={`w-full text-left ${hung ? "" : "opacity-70 hover:opacity-100"} ${controlsDisabled ? "cursor-wait" : ""}`}
                             >
                               <span
-                                className={`relative block w-24 h-24 overflow-hidden bg-black ${
+                                className={`relative block aspect-square w-full overflow-hidden bg-black ${
                                   hung ? "ring-2 ring-primary" : failed ? "border border-destructive" : "border border-border"
                                 }`}
                               >
@@ -687,7 +786,7 @@ export default function RoomPreview() {
                                   ${record.price}
                                 </span>
                               </span>
-                              <span className="product-title block text-xs mt-2 leading-snug">
+                              <span className="product-title block text-xs mt-2 leading-snug h-8 overflow-hidden">
                                 {recordTitle(record, zh)}
                                 {record.soldOut ? (zh ? "（已售罄）" : " (sold out)") : ""}
                               </span>
@@ -828,7 +927,35 @@ export default function RoomPreview() {
                         <h2 className="sans-label text-xs uppercase tracking-widest mb-4">
                           {zh ? "所选作品" : "Selected print"}
                         </h2>
+                        {selected.sizesCm.length > 1 && (
+                          <div className="flex gap-2 flex-wrap mb-4" role="group" aria-label={zh ? "选择印刷尺寸" : "Choose print size"}>
+                            {selected.sizesCm.map((option, idx) => (
+                              <button
+                                key={`${option.widthCm}x${option.heightCm}`}
+                                type="button"
+                                disabled={controlsDisabled}
+                                onClick={() => void changeSize(selected, idx)}
+                                aria-pressed={selectedSizeIdx === idx}
+                                className={`text-xs px-3 py-2 border transition-colors ${
+                                  selectedSizeIdx === idx
+                                    ? "border-primary ring-1 ring-primary"
+                                    : "border-border hover:border-foreground"
+                                }`}
+                              >
+                                {option.widthCm} × {option.heightCm} cm
+                              </button>
+                            ))}
+                          </div>
+                        )}
                         <dl className="text-xs space-y-2 text-muted-foreground">
+                          {selected.contents?.length ? (
+                            <div className="flex justify-between gap-4">
+                              <dt>{zh ? "包内" : "In packet"}</dt>
+                              <dd className="text-foreground">
+                                {zh ? `${selected.contents.length} 张` : `${selected.contents.length} prints`}
+                              </dd>
+                            </div>
+                          ) : null}
                           <div className="flex justify-between gap-4">
                             <dt>{zh ? "印刷" : "Print"}</dt>
                             <dd className="text-foreground">

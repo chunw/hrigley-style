@@ -10,7 +10,7 @@ const _allProductImages = import.meta.glob(
 
 // Print packets bundle a selection of images from a series, surface each
 // item's own image as a detail image so buyers can see what's inside.
-const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
+export const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
   // The Spirit packet holds a fixed set of four prints (works 1 to 4). The
   // list is explicit so works added to the series later do not flow into
