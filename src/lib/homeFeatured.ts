@@ -238,20 +238,11 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
 
 /**
  * The homepage series tiles, in the order the homepage introduces them:
- * the everyday objects first (the cheapest way in), then the three
- * watercolour series, then the other art series.
+ * Remains first (her call, 2026-12-04), then the three watercolour
+ * series and the other art series in their existing order, with the
+ * everyday objects (Slightly Useful Objects) last.
  */
 export const seriesTiles: SeriesTileData[] = [
-  {
-    // Cover: the spiked shortcake choker in hand, the photo she picked to
-    // front the objects (a compressed copy of her upload, 2026-12-03).
-    to: "/slightlyusefulobject",
-    catalog: "usefulCatalog",
-    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203.webp", import.meta.url).href,
-    hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
-    focus: "object-center",
-  },
-  ...watercolorSeriesTiles,
   {
     // Cropped from the top: this painting carries its own caption along the
     // bottom edge, which would otherwise sit under the tile title.
@@ -261,6 +252,7 @@ export const seriesTiles: SeriesTileData[] = [
     hoverImage: "/remains/04/main.jpg",
     focus: "object-top",
   },
+  ...watercolorSeriesTiles,
   {
     // Cover: Climate Collapse & The War Against Powered Interest
     // (spirit works id 2), the piece she picked to front the series.
@@ -275,6 +267,15 @@ export const seriesTiles: SeriesTileData[] = [
     catalog: "photographyCatalog",
     image: "/photography/03/main.jpg",
     hoverImage: "/photography/06/packet-cover-v3.jpg",
+    focus: "object-center",
+  },
+  {
+    // Cover: the spiked shortcake choker in hand, the photo she picked to
+    // front the objects (a compressed copy of her upload, 2026-12-03).
+    to: "/slightlyusefulobject",
+    catalog: "usefulCatalog",
+    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203.webp", import.meta.url).href,
+    hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
     focus: "object-center",
   },
 ];
