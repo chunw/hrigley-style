@@ -47,7 +47,7 @@ export const translations = {
     home: {
       heroEyebrow: "New York studio · ships worldwide",
       heroStatement:
-        "Original paintings, photography and clay objects by Chun Wang, together with fine art prints, art boxes and slightly useful objects of the same work, made one at a time in a small New York studio.",
+        "Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.",
       heroShopCta: "Shop all work",
       heroSeriesCta: "Browse the series",
       statPieces: "works for sale",
@@ -327,7 +327,7 @@ export const translations = {
     home: {
       heroEyebrow: "纽约工作室 · 全球配送",
       heroStatement:
-        "王淳的绘画原作、摄影与陶土物件，以及同一批作品的艺术微喷版画、艺术盒与微用之物，全部在纽约的小工作室里一件一件手工完成。",
+        "一切都始于那些微小、古怪的日常小事，我总忍不住留意它们、想得太多，然后它们被做成俏皮的手工小物件，你可以拿来用、送人，或者只是盯着看，带着一种存在主义式的好奇。",
       heroShopCta: "选购全部作品",
       heroSeriesCta: "浏览作品系列",
       statPieces: "件在售作品",
