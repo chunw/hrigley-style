@@ -249,6 +249,7 @@ const WatercolorDetail = () => {
               </p>
               <h1 className="shop-title product-title text-4xl leading-none">
                 {lang === "zh" ? work.titleZh : work.title}
+                {work.highlight && <span className="ml-2 align-middle leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
             </div>
             <div className="flex flex-wrap gap-2 mt-3">
