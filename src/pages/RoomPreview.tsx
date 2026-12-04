@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
-import { Move, RotateCcw } from "lucide-react";
+import { Move, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Switch } from "@/components/ui/switch";
@@ -14,9 +14,10 @@ import {
   DEFAULT_FRAME_ID,
   DEFAULT_MAT_WIDTH_CM,
   framedDimsM,
-  dimsTextIn,
-  formatLengthCm,
+  dimsTextUnit,
+  formatLengthUnit,
   applyPrintOptionsToScene,
+  type LengthUnit,
 } from "@/room/framing";
 import { roomPreviewRecords, type PrintRecord } from "@/room/catalogAdapter";
 import "./RoomPreview.css";
@@ -91,6 +92,22 @@ export default function RoomPreview() {
   const [status, setStatus] = useState<SceneStatus>("loading");
   const [wallStatus, setWallStatus] = useState("");
   const [viewReset, setViewReset] = useState(0);
+  /* One unit for every measurement on this page, visitor's choice,
+     remembered across visits. */
+  const [unit, setUnit] = useState<LengthUnit>(() => {
+    try {
+      return window.localStorage.getItem("room-preview-unit") === "in" ? "in" : "cm";
+    } catch {
+      return "cm";
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("room-preview-unit", unit);
+    } catch {
+      /* storage unavailable: the choice lasts for this visit only */
+    }
+  }, [unit]);
 
   const mountRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef(wall);
@@ -100,7 +117,10 @@ export default function RoomPreview() {
   focusedSlotRef.current = focusedSlot;
   const zhRef = useRef(zh);
   zhRef.current = zh;
+  const unitRef = useRef(unit);
+  unitRef.current = unit;
   const resetViewRef = useRef<() => void>(() => {});
+  const zoomRef = useRef<(dir: number) => void>(() => {});
   const optionsRef = useRef({ frameId, hasMat, matWidthCm });
   const presetRef = useRef(activePreset);
   const roomApiRef = useRef<{
@@ -260,6 +280,17 @@ export default function RoomPreview() {
     let downX = 0;
     let downY = 0;
     let moved = false;
+    /* Active pointers, for pinch zoom on touch screens: two fingers
+       adjust the same radius the wheel uses. Once a pinch happens the
+       rest of that gesture stays inert, so lifting one finger does not
+       resume a view or frame drag mid-gesture. */
+    const activePointers = new Map<number, { x: number; y: number }>();
+    let pinch: { startDist: number; startRadius: number } | null = null;
+    let gestureInert = false;
+    const pinchDistance = () => {
+      const [a, b] = [...activePointers.values()];
+      return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+    };
 
     const pointerToRay = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
@@ -283,6 +314,18 @@ export default function RoomPreview() {
     };
 
     const onDown = (e: PointerEvent) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        pinch = { startDist: pinchDistance(), startRadius: goal.radius };
+        gestureInert = false;
+        draggingView = false;
+        draggingFrame = null;
+        moved = true;
+        el.setPointerCapture(e.pointerId);
+        el.style.cursor = "grabbing";
+        return;
+      }
+      if (activePointers.size > 1 || gestureInert) return;
       downX = e.clientX;
       downY = e.clientY;
       px = e.clientX;
@@ -302,6 +345,20 @@ export default function RoomPreview() {
       }
     };
     const onMove = (e: PointerEvent) => {
+      const tracked = activePointers.get(e.pointerId);
+      if (tracked) {
+        tracked.x = e.clientX;
+        tracked.y = e.clientY;
+      }
+      if (pinch && activePointers.size >= 2) {
+        const dist = pinchDistance();
+        if (dist > 0 && pinch.startDist > 0) {
+          goal.radius = THREE.MathUtils.clamp(pinch.startRadius * (pinch.startDist / dist), 1.8, 5);
+        }
+        moved = true;
+        return;
+      }
+      if (gestureInert) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) moved = true;
       if (draggingFrame !== null) {
         const point = wallPoint(e);
@@ -314,7 +371,17 @@ export default function RoomPreview() {
       px = e.clientX;
       py = e.clientY;
     };
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
+      if (pinch && activePointers.size < 2) {
+        pinch = null;
+        gestureInert = true;
+        draggingView = false;
+        draggingFrame = null;
+        el.style.cursor = "grab";
+        return;
+      }
+      if (activePointers.size === 0) gestureInert = false;
       if (draggingFrame !== null && !moved) {
         setFocusedSlot(draggingFrame);
         const slot = room.slots[draggingFrame];
@@ -354,10 +421,11 @@ export default function RoomPreview() {
             const xCm = Math.round(slot.group.position.x * 100);
             const yCm = Math.round(slot.group.position.y * 100);
             const isZh = zhRef.current;
+            const u = unitRef.current;
             setWallStatus(
               isZh
-                ? `${recordTitle(record, true)} 已移至墙面（中心偏 ${xCm} 厘米，离地 ${yCm} 厘米）。`
-                : `${recordTitle(record, false)} moved to ${xCm} cm from centre, ${yCm} cm from the floor.`,
+                ? `${recordTitle(record, true)} 已移至墙面（中心偏 ${formatLengthUnit(xCm, u, true)}，离地 ${formatLengthUnit(yCm, u, true)}）。`
+                : `${recordTitle(record, false)} moved to ${formatLengthUnit(xCm, u, false)} from centre, ${formatLengthUnit(yCm, u, false)} from the floor.`,
             );
           }
         }
@@ -381,6 +449,9 @@ export default function RoomPreview() {
     el.setAttribute("aria-describedby", "room-preview-instructions");
     el.addEventListener("keydown", onKey);
     resetViewRef.current = resetView;
+    zoomRef.current = (dir: number) => {
+      goal.radius = THREE.MathUtils.clamp(goal.radius * (dir > 0 ? 0.78 : 1.28), 1.8, 5);
+    };
 
     const resize = () => {
       const w = mount.clientWidth;
@@ -454,6 +525,8 @@ export default function RoomPreview() {
   useEffect(() => {
     if (viewReset > 0) resetViewRef.current();
   }, [viewReset]);
+
+  const zoomBy = (dir: number) => zoomRef.current(dir);
 
   const toggleRecord = async (record: PrintRecord) => {
     const api = roomApiRef.current;
@@ -594,11 +667,11 @@ export default function RoomPreview() {
   };
   const readout = size.stated
     ? zh
-      ? `装裱后：${dimsTextIn(framed.widthM, framed.heightM)} · 印刷：${dimsTextIn(size.wIn * 0.0254, size.hIn * 0.0254)} · ${hasMat ? `含 ${formatLengthCm(matWidthCm, true)} 卡纸` : "无卡纸"}`
-      : `Framed: ${dimsTextIn(framed.widthM, framed.heightM)} · Print: ${dimsTextIn(size.wIn * 0.0254, size.hIn * 0.0254)} · ${hasMat ? `Mat ${formatLengthCm(matWidthCm, false)}` : "No mat"}`
+      ? `装裱后：${dimsTextUnit(framedCm.w, framedCm.h, unit, true)} · 印刷：${dimsTextUnit(printCm.w, printCm.h, unit, true)} · ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
+      : `Framed: ${dimsTextUnit(framedCm.w, framedCm.h, unit, false)} · Print: ${dimsTextUnit(printCm.w, printCm.h, unit, false)} · ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`
     : zh
-      ? `装裱（预览）：按图片比例 · 未注明印刷尺寸 · ${hasMat ? `含 ${formatLengthCm(matWidthCm, true)} 卡纸` : "无卡纸"}`
-      : `Framed (preview): follows the loaded image's proportions · Print size not stated for this work · ${hasMat ? `Mat ${formatLengthCm(matWidthCm, false)}` : "No mat"}`;
+      ? `装裱（预览）：按图片比例 · 未注明印刷尺寸 · ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
+      : `Framed (preview): follows the loaded image's proportions · Print size not stated for this work · ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`;
   const selectedTitle = selected ? recordTitle(selected, zh) : "";
   const selectedPrintInfo = selected ? (zh ? (selected.printInfoZh ?? selected.printInfo) : selected.printInfo) : undefined;
 
@@ -658,11 +731,31 @@ export default function RoomPreview() {
         ) : (
           <>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-end gap-2 mb-2">
+                <span className="sans-label text-[11px] uppercase tracking-widest text-muted-foreground">
+                  {zh ? "单位" : "Units"}
+                </span>
+                <div className="flex" role="group" aria-label={zh ? "选择单位" : "Choose units"}>
+                  {(["cm", "in"] as const).map((u) => (
+                    <button
+                      key={u}
+                      type="button"
+                      onClick={() => setUnit(u)}
+                      aria-pressed={unit === u}
+                      className={`sans-label text-[11px] uppercase tracking-widest px-3 py-1.5 border transition-colors ${
+                        unit === u ? "border-primary ring-1 ring-primary" : "border-border hover:border-foreground"
+                      }`}
+                    >
+                      {u === "cm" ? (zh ? "厘米" : "cm") : zh ? "英寸" : "in"}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="room-preview-stage relative border border-border overflow-hidden">
                 <div
                   ref={mountRef}
                   className="w-full h-[58vh] min-h-[340px] sm:h-[64vh]"
-                  aria-label={zh ? "三维房间预览，拖动以改变视角" : "3D room preview, drag to shift the viewpoint"}
+                  aria-label={zh ? "三维房间预览，拖动改变视角，双指捏合缩放" : "3D room preview, drag to shift the viewpoint, pinch to zoom"}
                 />
                 <p className="sr-only" role="status" aria-live="polite">
                   {status === "loading"
@@ -696,7 +789,7 @@ export default function RoomPreview() {
                     <p className="text-[11px] uppercase tracking-widest">{selectedTitle}</p>
                     {size.stated && (
                       <p className="text-[11px] text-white/70">
-                        {zh ? "含框" : "Framed"} {framedCm.w} × {framedCm.h} {zh ? "厘米" : "cm"}
+                        {zh ? "含框" : "Framed"} {dimsTextUnit(framedCm.w, framedCm.h, unit, zh)}
                       </p>
                     )}
                   </div>
@@ -709,18 +802,36 @@ export default function RoomPreview() {
                   <RotateCcw className="h-3.5 w-3.5" />
                   {zh ? "重置视角" : "Reset view"}
                 </button>
+                <div className="absolute bottom-3 right-3 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => zoomBy(-1)}
+                    aria-label={zh ? "拉远" : "Zoom out"}
+                    className="bg-black/55 text-white p-2.5 hover:text-primary transition-colors"
+                  >
+                    <ZoomOut className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => zoomBy(1)}
+                    aria-label={zh ? "拉近" : "Zoom in"}
+                    className="bg-black/55 text-white p-2.5 hover:text-primary transition-colors"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </button>
+                </div>
                 <p
                   id="room-preview-instructions"
                   className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] px-3 py-2 pointer-events-none"
                 >
                   <Move className="h-3.5 w-3.5" />
-                  {zh ? "拖动换视角 · 滚轮远近 · 拖动画框移动" : "Drag to look around · Scroll to move closer · Drag a frame to move it"}
+                  {zh ? "拖动换视角 · 双指捏合或滚轮缩放 · 拖动画框移动" : "Drag to look around · Pinch or scroll to zoom · Drag a frame to move it"}
                 </p>
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
                 {zh
-                  ? "墙高 2.75 米。点击已挂的画框后，可用方向键移动；按 Esc 取消选中。注明尺寸的版画会裁切至该尺寸居中显示；未注明尺寸的，画框按图片比例预览。"
-                  : "Wall 2.75 m high. Click a hung frame, then use the arrow keys to move it; press Esc to deselect. Prints with a stated size are centre-cropped to fill it; otherwise the frame follows the image's proportions."}
+                  ? `墙高 ${formatLengthUnit(275, unit, true)}。点击已挂的画框后，可用方向键移动；按 Esc 取消选中。注明尺寸的版画会裁切至该尺寸居中显示；未注明尺寸的，画框按图片比例预览。`
+                  : `Wall ${formatLengthUnit(275, unit, false)} high. Click a hung frame, then use the arrow keys to move it; press Esc to deselect. Prints with a stated size are centre-cropped to fill it; otherwise the frame follows the image's proportions.`}
               </p>
               <p className="text-xs mt-2 min-h-4" role="status" aria-live="polite">
                 {wallStatus}
@@ -853,15 +964,17 @@ export default function RoomPreview() {
                       <span className="flex items-center gap-2 ml-auto">
                         <input
                           type="range"
-                          min="0.5"
-                          max="8"
-                          step="0.5"
-                          value={matWidthCm}
+                          min={unit === "cm" ? "0.5" : "0.25"}
+                          max={unit === "cm" ? "8" : "3.25"}
+                          step={unit === "cm" ? "0.5" : "0.25"}
+                          value={unit === "cm" ? matWidthCm : Math.round((matWidthCm / 2.54) * 4) / 4}
                           disabled={controlsDisabled || !hasMat}
-                          onChange={(e) => setMatWidthCm(Number(e.target.value))}
+                          onChange={(e) =>
+                            setMatWidthCm(unit === "cm" ? Number(e.target.value) : Number(e.target.value) * 2.54)
+                          }
                           aria-label={zh ? "卡纸宽度" : "Mat width"}
                         />
-                        <output className="text-xs w-12 text-right">{formatLengthCm(matWidthCm, zh)}</output>
+                        <output className="text-xs w-12 text-right">{formatLengthUnit(matWidthCm, unit, zh)}</output>
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">{readout}</p>
@@ -942,7 +1055,7 @@ export default function RoomPreview() {
                                     : "border-border hover:border-foreground"
                                 }`}
                               >
-                                {option.widthCm} × {option.heightCm} cm
+                                {dimsTextUnit(option.widthCm, option.heightCm, unit, zh)}
                               </button>
                             ))}
                           </div>
@@ -959,13 +1072,13 @@ export default function RoomPreview() {
                           <div className="flex justify-between gap-4">
                             <dt>{zh ? "印刷" : "Print"}</dt>
                             <dd className="text-foreground">
-                              {size.stated ? `${printCm.w} × ${printCm.h} cm` : zh ? "未注明" : "Not stated"}
+                              {size.stated ? dimsTextUnit(printCm.w, printCm.h, unit, zh) : zh ? "未注明" : "Not stated"}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-4">
                             <dt>{zh ? "含框" : "Framed"}</dt>
                             <dd className="text-foreground">
-                              {size.stated ? `${framedCm.w} × ${framedCm.h} cm` : zh ? "预览（按图片比例）" : "Preview (image proportions)"}
+                              {size.stated ? dimsTextUnit(framedCm.w, framedCm.h, unit, zh) : zh ? "预览（按图片比例）" : "Preview (image proportions)"}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-4">
