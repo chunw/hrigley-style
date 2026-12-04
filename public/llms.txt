@@ -1,0 +1,26 @@
+# Chun Wang Studio Shop
+
+> Prints, originals, objects, apparel and stationery. The online shop of Chun Wang, a multidisciplinary artist based in New York City. Everything is designed and shipped from her New York studio.
+
+Chun Wang's work spans photography, painting, art objects and web projects. The shop sells fine art prints and original paintings from her series, the Slightly Useful Objects line of small handmade objects and jewelry, apparel and stationery. Her artist portfolio, including a full works timeline from 2017 to 2026, lives at https://www.chunwang.art/.
+
+## Shop
+
+- [Shop everything](https://www.chunwangshop.com/): Prints, originals, objects, apparel and stationery, all in one grid with search and filters.
+- [Shop all items](https://www.chunwangshop.com/all-items): Every item in the shop on one page.
+- [Catalogs](https://www.chunwangshop.com/catalogs): The four art catalogs: Watercolors, Remains, In the Spirit of the 21st Century, and Photography.
+- [Slightly Useful Objects](https://www.chunwangshop.com/slightlyusefulobject): Small handmade objects and jewelry, each nearly useful.
+
+## Art catalogs
+
+- [Watercolors](https://www.chunwangshop.com/watercolor-catalog): Original watercolor paintings and fine art prints, including the Residuals, Still Things, and Notes from the Road series.
+- [Remains](https://www.chunwangshop.com/remains-catalog): Mixed media works that place ancient museum figurines in modern daily life.
+- [In the Spirit of the 21st Century](https://www.chunwangshop.com/21spirit-catalog): Mixed media paintings translating the defining crises of the early 21st century into figures and scenes.
+- [Photography](https://www.chunwangshop.com/photography-catalog): Fine art photography prints.
+
+## About
+
+- [About the artist](https://www.chunwangshop.com/about): Chun Wang is a multidisciplinary artist, technologist, and curator based in New York City.
+- [Remains, the book](https://www.chunwangshop.com/catalogs/book): Her self-published art book collecting the series.
+- [Artist portfolio](https://www.chunwang.art/): Full portfolio, works timeline and exhibitions.
+- [Instagram](https://www.instagram.com/chunwang.art/): Studio updates and new work.
