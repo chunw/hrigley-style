@@ -4,6 +4,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 export interface RoomArtwork {
   id: string;
   image: string;
+  /** Stated print size, in inches. Absent when no size is stated: the
+      slot then follows the loaded texture's aspect instead. */
+  wIn?: number;
+  hIn?: number;
 }
 
 export interface WallSlot {
@@ -16,6 +20,10 @@ export interface WallSlot {
   frameMat: THREE.MeshStandardMaterial;
   printMat: THREE.MeshStandardMaterial;
   artworkId: string | null;
+  /** This slot's print size, in inches: the stated size, or the
+      texture-aspect preview size once the texture has loaded. */
+  printWIn: number;
+  printHIn: number;
   home: THREE.Vector3;
   start: THREE.Vector3;
   pinned: boolean;
@@ -25,9 +33,9 @@ export interface WallSlot {
   tween: { t: number; duration: number; from: THREE.Vector3; pending: string | null } | null;
 }
 
+/* Frame/mat options shared by every slot. Print size is per slot:
+   each slot keeps its own stated size, or its texture-aspect size. */
 export interface PrintOptions {
-  wIn: number;
-  hIn: number;
   hasMat: boolean;
   matBorderM: number;
   frameHex: string;
@@ -199,7 +207,9 @@ export class RoomScene {
   private readonly loader = new GLTFLoader();
   private readonly textures = new THREE.TextureLoader();
   private readonly textureCache = new Map<string, THREE.Texture>();
-  private printAspect = 4 / 6;
+  private frameHex = "#171717";
+  private hasMat = true;
+  private matBorderM = 0.05;
 
   constructor(scene: THREE.Scene) {
     scene.add(this.group);
@@ -269,36 +279,48 @@ export class RoomScene {
         this.group.add(group);
         this.slots.push({
           id, group, printMesh, frameMesh: frame, matMesh: mat, backingMesh: backing, frameMat, printMat,
-          artworkId: null, home, start,
+          artworkId: null, printWIn: 4, printHIn: 6, home, start,
           pinned: false, fadingOut: false, freePosition: null, requestSeq: 0, tween: null,
         });
         id += 1;
       }
     }
-    this.applyPrintOptions({ wIn: 4, hIn: 6, hasMat: true, matBorderM: 0.05, frameHex: "#171717" });
+    this.applyPrintOptions({ hasMat: true, matBorderM: 0.05, frameHex: "#171717" });
   }
 
-  /* Resize every wall frame to the chosen print size, mat, and frame
-     material, and re-space the slot grid so large frames never overlap.
-     Freely dragged frames keep their dragged positions. */
+  /* Apply the shared frame/mat options and resize every frame to its
+     own slot's print size, re-spacing the slot grid from the largest
+     frame so frames never overlap. Freely dragged frames keep their
+     dragged positions. */
   applyPrintOptions(options: PrintOptions): void {
-    this.printAspect = options.wIn / options.hIn;
-    const printW = options.wIn * 0.0254;
-    const printH = options.hIn * 0.0254;
-    const matBorder = options.hasMat ? options.matBorderM : 0;
-    const frameW = printW + 2 * matBorder + 2 * FRAME_WIDTH;
-    const frameH = printH + 2 * matBorder + 2 * FRAME_WIDTH;
-    const colGap = Math.max(0.42, frameW + 0.08);
-    const rowGap = Math.max(0.47, frameH + 0.06);
+    this.frameHex = options.frameHex;
+    this.hasMat = options.hasMat;
+    this.matBorderM = options.matBorderM;
+    this.layoutSlots();
+  }
+
+  private layoutSlots(): void {
+    const matBorder = this.hasMat ? this.matBorderM : 0;
+    const frameSize = (slot: WallSlot): { w: number; h: number } => ({
+      w: slot.printWIn * 0.0254 + 2 * matBorder + 2 * FRAME_WIDTH,
+      h: slot.printHIn * 0.0254 + 2 * matBorder + 2 * FRAME_WIDTH,
+    });
+    const maxFrameW = Math.max(...this.slots.map((s) => frameSize(s).w));
+    const maxFrameH = Math.max(...this.slots.map((s) => frameSize(s).h));
+    const colGap = Math.max(0.42, maxFrameW + 0.08);
+    const rowGap = Math.max(0.47, maxFrameH + 0.06);
     const cols = [-colGap, 0, colGap];
     const rows = [1.8 + rowGap / 2, 1.8 - rowGap / 2];
     for (const slot of this.slots) {
+      const printW = slot.printWIn * 0.0254;
+      const printH = slot.printHIn * 0.0254;
+      const { w: frameW, h: frameH } = frameSize(slot);
       slot.backingMesh.scale.set(frameW + 0.01, frameH + 0.01, 1);
       slot.frameMesh.scale.set(frameW, frameH, 1);
       slot.matMesh.scale.set(printW + 2 * matBorder, printH + 2 * matBorder, 1);
-      slot.matMesh.visible = options.hasMat;
+      slot.matMesh.visible = this.hasMat;
       slot.printMesh.scale.set(printW, printH, 1);
-      slot.frameMat.color.set(options.frameHex);
+      slot.frameMat.color.set(this.frameHex);
       slot.home.set(cols[slot.id % 3], rows[Math.floor(slot.id / 3)], WALL_Z + 0.02);
       if (slot.printMat.map) coverFit(slot.printMat.map, printW / printH);
       if (slot.pinned && !slot.freePosition) {
@@ -313,9 +335,25 @@ export class RoomScene {
     const texture = await this.loaderTexture(artwork.image);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 4;
-    coverFit(texture, this.printAspect);
     this.textureCache.set(artwork.id, texture);
     return texture;
+  }
+
+  /* Size a slot from its artwork: the stated print size when one is
+     given, otherwise the loaded texture's aspect at a 6 in long edge,
+     so the frame follows the image instead of a default label. */
+  private sizeSlotFromTexture(slot: WallSlot, artwork: RoomArtwork, texture: THREE.Texture): void {
+    if (artwork.wIn && artwork.hIn) {
+      slot.printWIn = artwork.wIn;
+      slot.printHIn = artwork.hIn;
+      return;
+    }
+    const image = texture.image as HTMLImageElement | undefined;
+    const aspect = image ? image.width / image.height : NaN;
+    if (Number.isFinite(aspect) && aspect > 0) {
+      slot.printHIn = 6;
+      slot.printWIn = 6 * aspect;
+    }
   }
 
   private loaderTexture(url: string): Promise<THREE.Texture> {
@@ -350,8 +388,10 @@ export class RoomScene {
         throw error;
       }
       if (seq !== slot.requestSeq || slot.artworkId !== artwork.id) return;
+      this.sizeSlotFromTexture(slot, artwork, texture);
       slot.printMat.map = texture;
       slot.printMat.needsUpdate = true;
+      this.layoutSlots();
     } else {
       slot.printMat.map = null;
       slot.printMat.needsUpdate = true;
@@ -433,10 +473,13 @@ export class RoomScene {
           slot.freePosition = null;
           slot.printMat.map = null;
           slot.printMat.needsUpdate = true;
+          slot.printWIn = 4;
+          slot.printHIn = 6;
           slot.fadingOut = false;
           slot.tween = null;
           slot.group.position.copy(slot.start);
           this.setSlotOpacity(slot, 0);
+          this.layoutSlots();
         }
         continue;
       }

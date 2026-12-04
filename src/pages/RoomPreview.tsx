@@ -44,6 +44,12 @@ function printSizeInches(record: PrintRecord | undefined): { wIn: number; hIn: n
   return { wIn: 4, hIn: 6, stated: false };
 }
 
+function statedSizeInches(record: PrintRecord): { wIn: number; hIn: number } | undefined {
+  return record.statedSizeCm
+    ? { wIn: record.statedSizeCm.widthCm / 2.54, hIn: record.statedSizeCm.heightCm / 2.54 }
+    : undefined;
+}
+
 export default function RoomPreview() {
   const { lang } = useLanguage();
   const zh = lang === "zh";
@@ -141,12 +147,7 @@ export default function RoomPreview() {
     const applyOptions = () => {
       const opts = optionsRef.current;
       const currentFrame = FRAME_MATERIALS.find((f) => f.id === opts.frameId) ?? FRAME_MATERIALS[1];
-      const hungId = wallRef.current.find((id) => id !== null);
-      const current = list.find((r) => r.id === hungId) ?? list[0];
-      const currentSize = printSizeInches(current);
       applyPrintOptionsToScene(room, {
-        wIn: currentSize.wIn,
-        hIn: currentSize.hIn,
         hasMat: opts.hasMat,
         matBorderM: opts.matWidthCm / 100,
         frameHex: currentFrame.hex,
@@ -166,7 +167,7 @@ export default function RoomPreview() {
       for (let i = 0; i < Math.min(PREHANG_COUNT, list.length); i += 1) {
         const record = list[i];
         try {
-          await room.setSlotArtwork(i, { id: record.id, image: record.textureUrl }, false);
+          await room.setSlotArtwork(i, { id: record.id, image: record.textureUrl, ...statedSizeInches(record) }, false);
           if (!disposed) next[i] = record.id;
         } catch (error) {
           console.error("Room preview texture could not load", record.id, error);
@@ -428,7 +429,7 @@ export default function RoomPreview() {
     current[slotId] = record.id;
     setWallState(current);
     try {
-      await api.room.setSlotArtwork(slotId, { id: record.id, image: record.textureUrl }, true);
+      await api.room.setSlotArtwork(slotId, { id: record.id, image: record.textureUrl, ...statedSizeInches(record) }, true);
       setWallStatus(
         zh
           ? `${recordTitle(record, true)} 已挂上墙面。`
@@ -497,8 +498,8 @@ export default function RoomPreview() {
       ? `装裱后：${dimsTextIn(framed.widthM, framed.heightM)} · 印刷：${dimsTextIn(size.wIn * 0.0254, size.hIn * 0.0254)} · ${hasMat ? `含 ${formatLengthCm(matWidthCm, true)} 卡纸` : "无卡纸"}`
       : `Framed: ${dimsTextIn(framed.widthM, framed.heightM)} · Print: ${dimsTextIn(size.wIn * 0.0254, size.hIn * 0.0254)} · ${hasMat ? `Mat ${formatLengthCm(matWidthCm, false)}` : "No mat"}`
     : zh
-      ? `装裱后（预览）：${dimsTextIn(framed.widthM, framed.heightM)} · 未注明印刷尺寸 · ${hasMat ? `含 ${formatLengthCm(matWidthCm, true)} 卡纸` : "无卡纸"}`
-      : `Framed (preview): ${dimsTextIn(framed.widthM, framed.heightM)} · Print size not stated for this work · ${hasMat ? `Mat ${formatLengthCm(matWidthCm, false)}` : "No mat"}`;
+      ? `装裱（预览）：按图片比例 · 未注明印刷尺寸 · ${hasMat ? `含 ${formatLengthCm(matWidthCm, true)} 卡纸` : "无卡纸"}`
+      : `Framed (preview): follows the loaded image's proportions · Print size not stated for this work · ${hasMat ? `Mat ${formatLengthCm(matWidthCm, false)}` : "No mat"}`;
   const selectedTitle = selected ? recordTitle(selected, zh) : "";
   const selectedPrintInfo = selected ? (zh ? (selected.printInfoZh ?? selected.printInfo) : selected.printInfo) : undefined;
 
@@ -594,10 +595,11 @@ export default function RoomPreview() {
                 {selected && status !== "error" && (
                   <div className="absolute top-3 left-3 bg-black/55 text-white px-3 py-2 pointer-events-none">
                     <p className="text-[11px] uppercase tracking-widest">{selectedTitle}</p>
-                    <p className="text-[11px] text-white/70">
-                      {zh ? "含框" : "Framed"} {framedCm.w} × {framedCm.h} {zh ? "厘米" : "cm"}
-                      {!size.stated ? (zh ? "（预览尺寸）" : " (preview size)") : ""}
-                    </p>
+                    {size.stated && (
+                      <p className="text-[11px] text-white/70">
+                        {zh ? "含框" : "Framed"} {framedCm.w} × {framedCm.h} {zh ? "厘米" : "cm"}
+                      </p>
+                    )}
                   </div>
                 )}
                 <button
@@ -618,8 +620,8 @@ export default function RoomPreview() {
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
                 {zh
-                  ? "墙高 2.75 米。点击已挂的画框后，可用方向键移动；按 Esc 取消选中。预览图会裁切至所选尺寸，居中显示。"
-                  : "Wall 2.75 m high. Click a hung frame, then use the arrow keys to move it; press Esc to deselect. Artwork is centre-cropped to fill the print size."}
+                  ? "墙高 2.75 米。点击已挂的画框后，可用方向键移动；按 Esc 取消选中。注明尺寸的版画会裁切至该尺寸居中显示；未注明尺寸的，画框按图片比例预览。"
+                  : "Wall 2.75 m high. Click a hung frame, then use the arrow keys to move it; press Esc to deselect. Prints with a stated size are centre-cropped to fill it; otherwise the frame follows the image's proportions."}
               </p>
               <p className="text-xs mt-2 min-h-4" role="status" aria-live="polite">
                 {wallStatus}
@@ -836,7 +838,7 @@ export default function RoomPreview() {
                           <div className="flex justify-between gap-4">
                             <dt>{zh ? "含框" : "Framed"}</dt>
                             <dd className="text-foreground">
-                              {framedCm.w} × {framedCm.h} cm
+                              {size.stated ? `${framedCm.w} × ${framedCm.h} cm` : zh ? "预览（按图片比例）" : "Preview (image proportions)"}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-4">
