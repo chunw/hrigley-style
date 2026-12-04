@@ -118,7 +118,12 @@ function productContents(productId: string, fallbackTitle: string, fallbackTitle
 
 function buildRecords(): PrintRecord[] {
   const packetRecords: PrintRecord[] = products
-    .filter((p) => p.is_active && p.showInStorefront !== false && p.category === "Fine Art Prints")
+    .filter(
+      (p) =>
+        p.is_active &&
+        p.showInStorefront !== false &&
+        (p.category === "Fine Art Prints" || p.categories?.includes("Fine Art Prints")),
+    )
     .map((p) => {
       const sizesCm: PrintSizeCm[] = [sizeFromText(p.dimensions) ?? { widthCm: 10, heightCm: 15 }];
       return {
