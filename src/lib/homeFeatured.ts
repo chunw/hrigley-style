@@ -143,7 +143,7 @@ const productFeaturedWorks: FeaturedWork[] = [
     key: "product-tote",
     titleEn: "Remains Tote Bag",
     titleZh: "《遗迹》托特包",
-    image: new URL("../assets/products/remainstote/main.jpg", import.meta.url).href,
+    image: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
     path: "/product/tote",
     catalog: "remainsCatalog",
     subtitleEn: "Remains",
