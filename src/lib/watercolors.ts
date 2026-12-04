@@ -764,8 +764,8 @@ to blow up my inhale.`,
 
 {
     id: "26",
-     title: "Residuals #8",
-    titleZh: "残留 其八",
+     title: "Egg Fossil",
+    titleZh: "蛋的化石",
     series: "I",
     includeInArtbox: false,
     printInCatalog: false,
