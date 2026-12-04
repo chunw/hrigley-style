@@ -205,9 +205,9 @@ const ProductDetails = () => {
           {/* Product Information */}
           <div className="space-y-6">
             <div>
-              <h1 className="product-title text-3xl md:text-4xl leading-tight mb-2 mt-4 text-foreground">
-                {displayTitle}
-                {highlighted && <span className="ml-2 align-middle leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
+              <h1 className="product-title text-3xl md:text-4xl leading-tight mb-2 mt-4 text-foreground flex items-center">
+                <span>{displayTitle}</span>
+                {highlighted && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
               {(displayCategories.length > 0 || displayCollections.length > 0) && (
                 <div className="flex flex-wrap gap-2 mt-3">
