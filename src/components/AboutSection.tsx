@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
+import ArtistPortrait from "@/components/ArtistPortrait";
 import WorksTimelineBanner from "@/components/WorksTimelineBanner";
 
 const AboutSection = () => {
@@ -20,6 +21,10 @@ const AboutSection = () => {
             2026-12-04, see the bottom of this section). */}
         <div className="about-columns">
           <aside className="about-bio-column">
+            {/* Her photo opens the bio column, the same small round
+                portrait as the homepage Meet the artist band (her
+                call, 2026-12-04). */}
+            <ArtistPortrait className="mb-6" />
             <h2 className="about-bio-heading">{t.about.artistLabel}</h2>
             <p
               className="about-bio-text whitespace-pre-line"
