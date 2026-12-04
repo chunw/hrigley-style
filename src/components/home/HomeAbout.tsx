@@ -14,7 +14,7 @@ const HomeAbout = () => {
     <section className="home-section border-t border-border">
       <div className="home-container home-about">
         <div className="home-about-media">
-          <img src="/about/meet-artist-round-20261204.webp" alt="" aria-hidden="true" loading="lazy" />
+          <img src="/about/meet-artist-circle-20261204.webp" alt="" aria-hidden="true" loading="lazy" />
         </div>
 
         <div className="home-about-copy">
