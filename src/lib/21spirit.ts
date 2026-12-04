@@ -217,6 +217,24 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "",
     price: 4,
   },
+  {
+    // Poster version of work 1, added 2026-12-04 on her call as a
+    // standalone 4 x 6 print. Shop catalog only: printInCatalog false
+    // keeps it out of the book, and the spirit print packet's fixed
+    // gallery (works 1-4) does not include it.
+    id: "11",
+    title: "Alone Together (Poster)",
+    titleZh: "我们之间的距离（海报）",
+    printInCatalog: false,
+    year: "2021",
+    medium: "Mixed Media",
+    mediumZh: "综合媒材",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    price: 4,
+  },
 ];
 
 /** The shop-facing main image for a work: its override when one is set. */

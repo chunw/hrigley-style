@@ -1241,6 +1241,28 @@ to blow up my inhale.`,
   { id: "37", title: "Chun Wang Studio Card #10", titleZh: "王淳工作室卡片 #10", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "38", title: "Chun Wang Studio Card #11", titleZh: "王淳工作室卡片 #11", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "39", title: "Chun Wang Studio Card #12", titleZh: "王淳工作室卡片 #12", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
+
+  // Added 2026-12-04 on her call: a Still Things collage piece sold as a
+  // standalone 4 x 6 print at $4. printInCatalog false keeps it out of
+  // the book.
+  {
+    id: "65",
+    title: "Still Things #18",
+    titleZh: "静物 其十八",
+    series: "II",
+    printInCatalog: false,
+    showInStorefront: true,
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    printInfo: "10 × 15 cm print on matte fine art paper",
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
   ];
 
 export function getWatercolor(id: string): Watercolor | undefined {
