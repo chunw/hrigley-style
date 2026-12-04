@@ -47,13 +47,16 @@ const pick = (works: Source[], id: string): Source | undefined => works.find((w)
 const pad = (id: string) => id.padStart(2, "0");
 
 /**
- * The catalog works that open the homepage. None at the moment: on
- * 2026-12-04 she replaced the last one standing (Remains No. 1) with the
- * bath mat product, so the whole stage is the three featured products
- * below. (Featured and highlight are separate switches; no highlight
- * state was touched by any of these moves.)
+ * The catalog works that open the homepage, ahead of the featured
+ * products below. On 2026-12-04 she put the Alone Together poster
+ * (spirit work 11) on the stage; earlier that day she had replaced the
+ * last catalog work standing (Remains No. 1) with the bath mat product.
+ * (Featured and highlight are separate switches; no highlight state was
+ * touched by any of these moves.)
  */
-const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [];
+const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
+  { catalog: "spirit21Catalog", id: "11" },
+];
 
 /**
  * Award lines for featured works that have one, kept on record even

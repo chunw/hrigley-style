@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
 import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
-import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
+import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY } from "@/lib/products";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -246,6 +246,15 @@ const ProductDetails = () => {
                 <span className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</span>
               )}
             </div>
+
+            {/* An original states clearly that it comes with a
+                certificate of authenticity signed by the artist
+                (her call, 2026-12-04). */}
+            {englishCategories.includes(ORIGINAL_ART_CATEGORY) && (
+              <p className="text-sm text-muted-foreground font-helvetica">
+                {zh ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}
+              </p>
+            )}
 
             {displayDescription && (
               <div className="space-y-2">

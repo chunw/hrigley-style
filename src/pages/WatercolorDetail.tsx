@@ -314,6 +314,20 @@ const WatercolorDetail = () => {
               {work.series === "IV" && (
                 <p>{lang === "zh" ? "明信片，哑光艺术纸印制。" : "Postcard, printed on matte fine art paper."}</p>
               )}
+              {/* Every printed work states its print paper in the
+                  details block (her call, 2026-12-04). Series IV's
+                  postcard line above already states it; original-only
+                  works sell no print, so they skip this line. */}
+              {work.series !== "IV" && !work.originalArt && (
+                <p>{lang === "zh" ? "哑光艺术纸印制。" : "Printed on matte fine art paper."}</p>
+              )}
+              {/* An original states clearly that it comes with a
+                  certificate of authenticity signed by the artist
+                  (her call, 2026-12-04). The same condition drives
+                  the Original Art chip above. */}
+              {(isMultiOption || work.originalArt) && (
+                <p>{lang === "zh" ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}</p>
+              )}
             </div>
 
             <ArtworkPurchase
