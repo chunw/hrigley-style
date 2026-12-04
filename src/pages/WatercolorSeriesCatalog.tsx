@@ -24,7 +24,10 @@ const WatercolorSeriesCatalog = () => {
 
   const isRoad = series?.slug === "notes-from-the-road";
   const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
-  const roadIntro = isRoad ? (lang === "zh" ? series?.introZh : series?.intro) : undefined;
+  // Series intro, rendered as the black overview block (same presentation as
+  // the catalog pages' catalogMeta overview). Any series with intro text
+  // gets the block; currently Notes from the Road and Residuals have one.
+  const seriesIntro = series ? (lang === "zh" ? series.introZh : series.intro) : undefined;
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
@@ -75,10 +78,10 @@ const WatercolorSeriesCatalog = () => {
               dangerouslySetInnerHTML={{ __html: lang === "zh" ? (series.descriptionZh ?? series.description) : series.description }}
             />
           )}
-          {isRoad && roadIntro && (
+          {seriesIntro && (
             <div className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
               <div className="space-y-5">
-                {roadIntro.split("\n\n").map((para, i) => (
+                {seriesIntro.split("\n\n").map((para, i) => (
                   <p key={i} className="whitespace-pre-line">{para}</p>
                 ))}
               </div>
