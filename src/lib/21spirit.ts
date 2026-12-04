@@ -14,6 +14,11 @@ export interface SpiritWork {
   showInStorefront?: boolean;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
+  /** Main image override. Most works use /21spirit/<id>/main.jpg; a work
+   *  whose image was later cropped or replaced points here instead, so the
+   *  original file stays untouched for the book data, which reads the
+   *  conventional path. */
+  image?: string;
   includeInArtbox?: boolean;
   year: string;
   medium: string;
@@ -179,6 +184,10 @@ export const spiritWorks: SpiritWork[] = [
     id: "9",
     title: "Air Strike",
     titleZh: "空袭",
+    // Cropped 2026-12-04 on her call: the original main.jpg carries a
+    // 361px pure white band on its right edge (20.1% of its width). The
+    // shop shows this cropped copy; the original file stays as is.
+    image: "/21spirit/09/main-cropped-2026-12-04.jpg",
     printInCatalog: false,
     highlight: true,
     year: "",
@@ -206,6 +215,11 @@ export const spiritWorks: SpiritWork[] = [
     price: 4,
   },
 ];
+
+/** The shop-facing main image for a work: its override when one is set. */
+export function spiritMainImage(work: SpiritWork): string {
+  return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`;
+}
 
 export function getSpiritWork(id: string): SpiritWork | undefined {
   return spiritWorks.find((w) => w.id === id);
