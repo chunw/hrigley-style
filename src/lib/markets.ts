@@ -58,7 +58,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     nameZh: "Lately Cafe 本地市集",
     venueEn: "Lately Cafe, Long Island City",
     venueZh: "Lately Cafe · 长岛市",
-    nameUrl: "https://www.latelycafelic.com/",
+    nameUrl: "https://www.instagram.com/p/DeFN-SyGHZD/?img_index=1",
     nameLinkTextZh: "Lately Cafe",
     venueUrl: "https://www.latelycafelic.com/",
     venueLinkTextEn: "Lately Cafe",
