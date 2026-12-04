@@ -47,21 +47,20 @@ const pick = (works: Source[], id: string): Source | undefined => works.find((w)
 const pad = (id: string) => id.padStart(2, "0");
 
 /**
- * The four works that open the homepage, chosen across all four art catalogs
- * so the first screen shows the range of the practice: a painting, a
- * mixed-media piece, a photograph and a watercolour.
+ * The catalog works that open the homepage. Since 2026-12-04 the stage is
+ * Remains No. 1 followed by the three featured products below, on her call;
+ * Rebirth, Black Mirror and Still Things #7 left the rotation (their
+ * highlight state is untouched, featured and highlight are separate).
  */
 const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
   { catalog: "remainsCatalog", id: "1" },
-  { catalog: "photographyCatalog", id: "3" },
-  { catalog: "spirit21Catalog", id: "6" },
-  { catalog: "watercolorCatalog", id: "12" },
 ];
 
 /**
- * Award lines for the featured works that have one. Only two of the four
- * carry an award: Remains (kept verbatim from the site's existing copy) and
- * Rebirth (new line, pending the artist's review).
+ * Award lines for the featured works that have one. Of the current stage
+ * only Remains carries one (kept verbatim from the site's existing copy).
+ * Rebirth's line stays on record below even though it left the rotation
+ * in the 2026-12-04 narrowing.
  */
 const AWARDS: Record<string, { en: string; zh: string }> = {
   "remainsCatalog-1": {
@@ -104,17 +103,29 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 });
 
 /**
- * Highlighted products, appended after the four catalog works in the order
- * the artist picked them. They ride the same stage: title and image come
+ * Featured products, appended after the catalog work above in the order
+ * the artist picked them (2026-12-04: Spirit print packet, postcard
+ * packet, Remains tote). They ride the same stage: title and image come
  * from the product record in spirit (name, Chinese name, main image), the
- * caption line is the series each packet belongs to, and the link lands on
- * the product page rather than a catalog page. None of them carries an
- * award line. (Titles and images are spelled out here because the product
- * module is not imported into the homepage curation file; the values are
- * the product records' own, checked against products.ts. One exception:
- * the postcard packet's stage image is the poster noted on its entry.)
+ * caption line is the series each product belongs to, and the link lands
+ * on the product page rather than a catalog page. None of them carries
+ * an award line. (Titles and images are spelled out here because the
+ * product module is not imported into the homepage curation file; the
+ * values are the product records' own, checked against products.ts. One
+ * exception: the postcard packet's stage image is the poster noted on
+ * its entry.)
  */
 const productFeaturedWorks: FeaturedWork[] = [
+  {
+    key: "product-spirit-21-fine-art-print-packet",
+    titleEn: "In the Spirit of the 21st Century Fine Art Print Packet",
+    titleZh: "《21世纪精神》艺术微喷印刷套装",
+    image: new URL("../assets/products/spirit21-print-packet/main.jpg", import.meta.url).href,
+    path: "/product/spirit-21-fine-art-print-packet",
+    catalog: "spirit21Catalog",
+    subtitleEn: "In the Spirit of the 21st Century",
+    subtitleZh: "21世纪精神",
+  },
   {
     key: "product-notes-from-the-road-postcard-packet",
     titleEn: "Notes from the Road: Postcard Packet (Set of 16)",
@@ -127,6 +138,16 @@ const productFeaturedWorks: FeaturedWork[] = [
     catalog: "watercolorCatalog",
     subtitleEn: "Notes from the Road",
     subtitleZh: "行旅拾记",
+  },
+  {
+    key: "product-tote",
+    titleEn: "Remains Tote Bag",
+    titleZh: "《遗迹》托特包",
+    image: new URL("../assets/products/remainstote/main.jpg", import.meta.url).href,
+    path: "/product/tote",
+    catalog: "remainsCatalog",
+    subtitleEn: "Remains",
+    subtitleZh: "遗迹",
   },
 ];
 
@@ -186,6 +207,9 @@ const WATERCOLOR_TILE_COVER_OVERRIDES: Record<string, string> = {
   // Residuals fronts watercolours id 54 (Residuals #26), on her call
   // (2026-12-03), not the series' first visible work.
   "residuals": "/watercolors/54/main.jpg",
+  // Notes from the Road fronts her car watercolour (a compressed copy of
+  // her upload, 2026-12-04), not the series' first visible work.
+  "notes-from-the-road": new URL("../assets/homepage/notes-road-car-cover-20261204.webp", import.meta.url).href,
 };
 
 /**
