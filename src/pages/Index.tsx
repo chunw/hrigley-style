@@ -29,17 +29,45 @@ const Index = () => {
   const arrival = useRef({ hash: location.hash, search: location.search });
 
   usePageMeta({
-    title: "Jewelry, Objects & Original Art",
-    description: "Handmade jewelry, Slightly Useful Objects, original paintings and prints by New York artist Chun Wang. Shop clay necklaces, charms, earrings and planters.",
+    title: "Prints, Originals, Objects, Apparel and Stationery",
+    description: "Prints, originals, objects, apparel and stationery. Original paintings, photography and Slightly Useful Objects, handmade in New York by artist Chun Wang.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "OnlineStore",
-      name: "Chun Wang Studio Shop",
-      url: SHOP_URL,
-      description: "Handmade jewelry, Slightly Useful Objects, original paintings, fine art prints and photography by New York artist Chun Wang.",
-      founder: { "@type": "Person", name: "Chun Wang", url: SITE_URL },
-      sameAs: [INSTAGRAM_URL, SITE_URL],
+      "@graph": [
+        {
+          "@type": "OnlineStore",
+          "@id": "https://www.chunwangshop.com/#store",
+          name: "Chun Wang Studio Shop",
+          url: SHOP_URL,
+          description: "Prints, originals, objects, apparel and stationery.",
+          founder: { "@id": "https://www.chunwang.art/#artist" },
+          sameAs: [INSTAGRAM_URL, SITE_URL],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "New York",
+            addressRegion: "NY",
+            addressCountry: "US",
+          },
+          currenciesAccepted: "USD",
+          paymentAccepted: "PayPal",
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.chunwangshop.com/#website",
+          url: SHOP_URL,
+          name: "Chun Wang Studio Shop",
+          publisher: { "@id": "https://www.chunwangshop.com/#store" },
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.chunwang.art/#artist",
+          name: "Chun Wang",
+          url: SITE_URL,
+          jobTitle: "Artist",
+          sameAs: [INSTAGRAM_URL],
+        },
+      ],
     },
   });
 

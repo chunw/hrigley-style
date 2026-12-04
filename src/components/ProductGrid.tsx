@@ -197,13 +197,18 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
   const sortedFilteredProducts = useMemo(
     () =>
-      // Highlighted products lead their grid, the same rule the catalog
-      // works follow; the sort is stable, so every other product keeps
-      // its existing order.
+      // Default view: the site-wide highlighted set leads the grid. The
+      // set is read from the one shared reader in lib/highlighted (grid
+      // items converted from the catalogs do not carry the flag on the
+      // item itself, so the item's own `highlight` field is not enough).
+      // The sort is stable, so every other item keeps its existing
+      // order, and it only ever reorders the filtered result: any
+      // category, size, search or highlighted-only selection the visitor
+      // makes is applied first and never overridden.
       [...(filteredProducts || [])].sort(
         (a, b) =>
-          Number((b as { highlight?: boolean }).highlight ?? false) -
-          Number((a as { highlight?: boolean }).highlight ?? false)
+          Number(isHighlightedGridItem(b.id)) -
+          Number(isHighlightedGridItem(a.id))
       ),
     [filteredProducts]
   );

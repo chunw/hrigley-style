@@ -41,6 +41,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const itemTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
+    // Destination sales tax is not known until the buyer picks a shipping
+    // address inside PayPal; the order starts with tax_total 0 and
+    // /api/paypal/update-order-tax patches the real amount in from the
+    // buttons' onShippingChange callback. The breakdown must always sum
+    // to the charged value: item_total + tax_total = value.
+    const taxTotal = 0;
+    const total = Math.round((itemTotal + taxTotal) * 100) / 100;
+    if (Math.abs(total - (itemTotal + taxTotal)) > 0.001) {
+      return res.status(500).json({ error: "Order totals do not reconcile" });
+    }
+
     const accessToken = await getAccessToken();
 
     const orderResponse = await fetch(`${PAYPAL_API_BASE}/v2/checkout/orders`, {
@@ -55,9 +66,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           {
             amount: {
               currency_code: currency,
-              value: itemTotal.toFixed(2),
+              value: total.toFixed(2),
               breakdown: {
                 item_total: { currency_code: currency, value: itemTotal.toFixed(2) },
+                tax_total: { currency_code: currency, value: taxTotal.toFixed(2) },
               },
             },
             items: items.map((item) => ({

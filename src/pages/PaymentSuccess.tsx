@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import deliveryGif from "@/assets/delivery.gif";
@@ -99,14 +98,13 @@ const PaymentSuccess = () => {
           </div>
 
           <div className="text-center pt-10">
-            <Button
+            <button
+              type="button"
               onClick={() => (window.location.href = "/")}
-              variant="outline-pink"
-              size="lg"
-              className="sans-label fun-sticker-btn"
+              className="shop-btn-primary"
             >
               {s.continueShopping}
-            </Button>
+            </button>
           </div>
         </div>
       </main>
