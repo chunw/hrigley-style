@@ -40,9 +40,16 @@ interface ProductGridProps {
    * other grids keep the sidebar exactly as it was.
    */
   showHighlightFilter?: boolean;
+  /**
+   * Two products per row on phone-width screens instead of one. The
+   * homepage shop section opts in (owner decision, Dec 2026); the other
+   * grids using this component (Slightly Useful Object, All Items,
+   * Hidden Items) keep the single-column phone layout.
+   */
+  mobileTwoColumns?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, mobileTwoColumns = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -388,7 +395,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                 )}
               </div>
             ) : (
-              <div className={`grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20 auto-rows-auto ${lockedCategory ? "lg:grid-cols-3 xl:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-3"}`}>
+              <div className={`grid ${mobileTwoColumns ? "grid-cols-2 gap-x-4 gap-y-10" : "grid-cols-1 gap-x-6 gap-y-14"} sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20 auto-rows-auto ${lockedCategory ? "lg:grid-cols-3 xl:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-3"}`}>
                 {sortedFilteredProducts.map((product, index) => (
                   <div key={product.id} ref={index === 0 && hasActiveSearch ? firstMatchedCardRef : null} className="h-full">
                     <ProductCard

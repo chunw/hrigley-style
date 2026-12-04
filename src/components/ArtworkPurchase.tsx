@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { toast } from "sonner";
 
 export interface ArtworkCartOption {
   key: string;
@@ -48,9 +47,8 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
       image_url: imageUrl,
       variant: optionLabel(selected),
     });
-    toast(zh ? "已加入购物车" : "Added to cart", {
-      description: `${title} · ${optionLabel(selected)} · $${selected.price}`,
-    });
+    // Feedback is centralised in CartProvider.addItem (desktop: cart
+    // drawer; mobile: header count only), so no toast here.
   };
 
   return (

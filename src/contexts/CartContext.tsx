@@ -33,6 +33,9 @@ interface CartContextType {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
+  cartOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -93,6 +96,7 @@ const calculateTotals = (items: CartItem[]): CartState => {
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(cartReducer, { items: [], total: 0, itemCount: 0 });
+  const [cartOpen, setCartOpen] = React.useState(false);
 
   // Load cart from localStorage on mount
   useEffect(() => {
@@ -114,6 +118,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addItem = (item: Omit<CartItem, 'quantity'>) => {
     dispatch({ type: 'ADD_ITEM', payload: item });
+    // Add-to-cart feedback (owner decision, Dec 2026): on desktop the cart
+    // drawer slides in; on mobile nothing pops — the header count simply
+    // goes up. The breakpoint is the site's own (useIsMobile: 768px).
+    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches) {
+      setCartOpen(true);
+    }
   };
 
   const removeItem = (id: string) => {
@@ -128,8 +138,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     dispatch({ type: 'CLEAR_CART' });
   };
 
+  const openCart = () => setCartOpen(true);
+  const closeCart = () => setCartOpen(false);
+
   return (
-    <CartContext.Provider value={{ state, addItem, removeItem, updateQuantity, clearCart }}>
+    <CartContext.Provider value={{ state, addItem, removeItem, updateQuantity, clearCart, cartOpen, openCart, closeCart }}>
       {children}
     </CartContext.Provider>
   );

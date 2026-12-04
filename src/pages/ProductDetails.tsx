@@ -11,7 +11,6 @@ import { shopOrderNavigableItems, getArtboxPrintCount } from "@/hooks/useProduct
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
-import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useCart } from "@/contexts/CartContext";
 
@@ -107,8 +106,8 @@ const ProductDetails = () => {
       currency: product.currency ?? "USD",
       image_url: product.image_url,
     });
-    const cartTitle = zh ? product.title_zh : (product.title || product.name);
-    toast(`${cartTitle}${t.productDetails.addedToCartSuffix}`);
+    // Feedback is centralised in CartProvider.addItem (desktop: cart
+    // drawer; mobile: header count only), so no toast here.
   };
 
   // Language fields never fall back across languages: in Chinese mode a field

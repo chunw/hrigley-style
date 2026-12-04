@@ -212,7 +212,7 @@ const Cart = () => {
                     </div>
                     <div className="flex justify-between items-baseline font-helvetica text-sm">
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-                      <span className="tracking-wide">{t.cart.included}</span>
+                      <span className="tracking-wide">{t.cart.shippingFree}</span>
                     </div>
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
