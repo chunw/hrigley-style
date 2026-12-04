@@ -2,7 +2,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import WorksTimelineBanner from "@/components/WorksTimelineBanner";
-import studioHands from "@/assets/hands_clay_objects_clean_skin.jpg";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
@@ -22,7 +21,7 @@ const AboutSection = () => {
         <div className="about-columns">
           <div className="flex-[0_1_560px] max-w-[560px]">
             <img
-              src={studioHands}
+              src="/about/studio-1.jpg"
               alt=""
               className="block w-full h-auto"
             />
