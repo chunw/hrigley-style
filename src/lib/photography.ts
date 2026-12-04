@@ -348,7 +348,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '4 × 6 英寸照片',
     packetLabelEn: '4 × 6 in print',
     packetLabelZh: '4 × 6 英寸照片',
-    packetPrice: 10,
+    packetPrice: 4,
   },
 ];
 
