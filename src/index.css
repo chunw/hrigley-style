@@ -1506,6 +1506,35 @@ All colors MUST be HSL.
   }
 }
 
+/* Room Preview teaser band: the screenshot takes the wider column and
+   the invitation the narrower one, echoing the artist band's rhythm
+   without repeating its layout. Below desktop the two stack, image
+   first, so the room itself makes the pitch before the words. */
+.home-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .home-room {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3.5rem;
+  }
+}
+
+.home-room-media {
+  display: block;
+  border: 1px solid hsl(var(--border));
+}
+
+.home-room-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Small round portrait, matching the circular avatar on the About
    page of her personal site (140px, round crop, thin border, soft
    shadow) instead of a full-width 4/3 frame. One shared definition:
