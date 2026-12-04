@@ -29,6 +29,20 @@ const SLOT_COUNT = 6;
 const PREHANG_COUNT = 3;
 const DEFAULT_VIEW = { yaw: 0, pitch: 0.12, radius: 3.8 };
 const VIEW_TARGET = new THREE.Vector3(0, 1.15, -0.4);
+/* Zoom range shared by the wheel, pinch and button paths. The floor
+   used to be 1.8; she asked to get much closer to a print on the wall
+   (2026-12-04), so below the old floor the view target also dollies
+   toward the wall (see the render loop) and the camera ends up about
+   0.6 m short of the wall: close enough to read one print, never
+   through the wall or a frame. */
+const MIN_RADIUS = 0.45;
+const MAX_RADIUS = 5;
+const DOLLY_START_RADIUS = 1.8;
+const MAX_DOLLY = 0.95;
+/* The deep-zoom aim also rises from the room target toward the hang
+   line (slot homes centre at y 1.8 in room.ts): without it the prints
+   leave the top of the frame long before the camera gets close. */
+const MAX_DOLLY_Y = 0.6;
 const WALL_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1.55);
 
 type SceneStatus = "loading" | "ready" | "error";
@@ -353,7 +367,7 @@ export default function RoomPreview() {
       if (pinch && activePointers.size >= 2) {
         const dist = pinchDistance();
         if (dist > 0 && pinch.startDist > 0) {
-          goal.radius = THREE.MathUtils.clamp(pinch.startRadius * (pinch.startDist / dist), 1.8, 5);
+          goal.radius = THREE.MathUtils.clamp(pinch.startRadius * (pinch.startDist / dist), MIN_RADIUS, MAX_RADIUS);
         }
         moved = true;
         return;
@@ -401,7 +415,7 @@ export default function RoomPreview() {
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      goal.radius = THREE.MathUtils.clamp(goal.radius + e.deltaY * 0.0025, 1.8, 5);
+      goal.radius = THREE.MathUtils.clamp(goal.radius + e.deltaY * 0.0025, MIN_RADIUS, MAX_RADIUS);
     };
     const onKey = (e: KeyboardEvent) => {
       const slotId = focusedSlotRef.current;
@@ -450,7 +464,7 @@ export default function RoomPreview() {
     el.addEventListener("keydown", onKey);
     resetViewRef.current = resetView;
     zoomRef.current = (dir: number) => {
-      goal.radius = THREE.MathUtils.clamp(goal.radius * (dir > 0 ? 0.78 : 1.28), 1.8, 5);
+      goal.radius = THREE.MathUtils.clamp(goal.radius * (dir > 0 ? 0.78 : 1.28), MIN_RADIUS, MAX_RADIUS);
     };
 
     const resize = () => {
@@ -479,12 +493,19 @@ export default function RoomPreview() {
       if (Math.abs(goal.pitch - view.pitch) < 0.0004) view.pitch = goal.pitch;
       if (Math.abs(goal.radius - view.radius) < 0.0004) view.radius = goal.radius;
       const cp = Math.cos(view.pitch);
+      // Past the old 1.8 floor the target dollies toward the wall as
+      // the radius shrinks, so a full zoom-in ends up close to the
+      // prints themselves instead of to a point floating in mid-room.
+      const dollyT =
+        THREE.MathUtils.clamp((DOLLY_START_RADIUS - view.radius) / (DOLLY_START_RADIUS - MIN_RADIUS), 0, 1);
+      const targetZ = VIEW_TARGET.z - dollyT * MAX_DOLLY;
+      const targetY = VIEW_TARGET.y + dollyT * MAX_DOLLY_Y;
       camera.position.set(
         VIEW_TARGET.x + view.radius * Math.sin(view.yaw) * cp,
-        VIEW_TARGET.y + view.radius * Math.sin(view.pitch),
-        VIEW_TARGET.z + view.radius * Math.cos(view.yaw) * cp,
+        targetY + view.radius * Math.sin(view.pitch),
+        targetZ + view.radius * Math.cos(view.yaw) * cp,
       );
-      camera.lookAt(VIEW_TARGET);
+      camera.lookAt(VIEW_TARGET.x, targetY, targetZ);
       room.update(dt);
       lighting.update(scene, dt, reduced);
       renderer.render(scene, camera);
