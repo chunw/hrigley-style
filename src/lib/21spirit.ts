@@ -189,7 +189,6 @@ export const spiritWorks: SpiritWork[] = [
     // shop shows this cropped copy; the original file stays as is.
     image: "/21spirit/09/main-cropped-2026-12-04.jpg",
     printInCatalog: false,
-    highlight: true,
     year: "",
     medium: "",
     mediumZh: "",
@@ -204,7 +203,6 @@ export const spiritWorks: SpiritWork[] = [
     title: "Bubbles on Red",
     titleZh: "红上的相位",
     printInCatalog: false,
-    highlight: true,
     year: "2026",
     medium: "Mixed media on paper",
     mediumZh: "纸上综合媒材",

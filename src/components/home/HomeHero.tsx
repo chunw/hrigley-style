@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { featuredWorksFor, seriesTiles } from "@/lib/homeFeatured";
+import { featuredWorksFor } from "@/lib/homeFeatured";
 import { SITE_URL } from "@/lib/constants";
-import { useStorefrontCount } from "@/hooks/useProducts";
 
 const ROTATE_MS = 6000;
 
@@ -23,7 +22,6 @@ const HomeHero = () => {
   const works = useMemo(() => featuredWorksFor(lang), [lang]);
   const [active, setActive] = useState(0);
   const [taken, setTaken] = useState(false);
-  const pieceCount = useStorefrontCount();
 
   // The featured set is language-dependent (untranslated works are dropped
   // rather than shown in the other language), so the index has to stay in range.
@@ -36,13 +34,6 @@ const HomeHero = () => {
   }, [taken, works.length]);
 
   const current = works[index];
-
-  // The piece count only appears once the product query has resolved, so the
-  // row never flashes a "0 pieces for sale" line on first paint.
-  const stats: { value: number; label: string }[] = [
-    ...(pieceCount > 0 ? [{ value: pieceCount, label: t.home.statPieces as string }] : []),
-    { value: seriesTiles.length, label: t.home.statSeries },
-  ];
 
   return (
     <section className="home-hero">
@@ -84,14 +75,6 @@ const HomeHero = () => {
             </a>
           </div>
 
-          <dl className="home-hero-stats">
-            {stats.map((stat) => (
-              <div key={stat.label} className="home-hero-stat">
-                <dt className="home-hero-stat-value">{stat.value}</dt>
-                <dd className="home-hero-stat-label">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {current && (

@@ -243,15 +243,22 @@ export class RoomScene {
   }
 
   private buildSlots(): void {
-    const cols = [-0.42, 0, 0.42];
-    const rows = [1.98, 1.62];
-    let id = 0;
-    for (let row = 0; row < 2; row += 1) {
-      for (let col = 0; col < 3; col += 1) {
-        const home = new THREE.Vector3(cols[col], rows[row], WALL_Z + 0.02);
-        const start = new THREE.Vector3(cols[col], 0.35, 1.4);
-        const group = new THREE.Group();
-        group.position.copy(start);
+    for (let id = 0; id < 6; id += 1) this.createSlot(id);
+    this.applyPrintOptions({ hasMat: true, matBorderM: 0.05, frameHex: "#171717" });
+  }
+
+  /* The wall grows with what is hung on it: a packet can hold more
+     prints than the classic six frames, so slots are created on demand
+     instead of capping the wall at a fixed count. */
+  ensureSlots(count: number): void {
+    while (this.slots.length < count) this.createSlot(this.slots.length);
+  }
+
+  private createSlot(id: number): void {
+    const home = new THREE.Vector3(0, 1.8, WALL_Z + 0.02);
+    const start = new THREE.Vector3(0, 0.35, 1.4);
+    const group = new THREE.Group();
+    group.position.copy(start);
         /* Dark backing rim: the white frame is 1.06:1 against the wall
            and vanishes without a separating edge. The rim shows as a
            thin dark outline around every frame, most of all the white. */
@@ -274,18 +281,14 @@ export class RoomScene {
         const printMat = new THREE.MeshStandardMaterial({ roughness: 0.85, transparent: true, opacity: 0 });
         const printMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), printMat);
         printMesh.position.z = 0.009;
-        group.add(backing, frame, mat, printMesh);
-        group.userData.slotId = id;
-        this.group.add(group);
-        this.slots.push({
-          id, group, printMesh, frameMesh: frame, matMesh: mat, backingMesh: backing, frameMat, printMat,
-          artworkId: null, printWIn: 4, printHIn: 6, home, start,
-          pinned: false, fadingOut: false, freePosition: null, requestSeq: 0, tween: null,
-        });
-        id += 1;
-      }
-    }
-    this.applyPrintOptions({ hasMat: true, matBorderM: 0.05, frameHex: "#171717" });
+    group.add(backing, frame, mat, printMesh);
+    group.userData.slotId = id;
+    this.group.add(group);
+    this.slots.push({
+      id, group, printMesh, frameMesh: frame, matMesh: mat, backingMesh: backing, frameMat, printMat,
+      artworkId: null, printWIn: 4, printHIn: 6, home, start,
+      pinned: false, fadingOut: false, freePosition: null, requestSeq: 0, tween: null,
+    });
   }
 
   /* Apply the shared frame/mat options and resize every frame to its
@@ -305,12 +308,31 @@ export class RoomScene {
       w: slot.printWIn * 0.0254 + 2 * matBorder + 2 * FRAME_WIDTH,
       h: slot.printHIn * 0.0254 + 2 * matBorder + 2 * FRAME_WIDTH,
     });
-    const maxFrameW = Math.max(...this.slots.map((s) => frameSize(s).w));
-    const maxFrameH = Math.max(...this.slots.map((s) => frameSize(s).h));
-    const colGap = Math.max(0.42, maxFrameW + 0.08);
-    const rowGap = Math.max(0.47, maxFrameH + 0.06);
-    const cols = [-colGap, 0, colGap];
-    const rows = [1.8 + rowGap / 2, 1.8 - rowGap / 2];
+    /* Grid cells go to the slots that hold artwork, in slot order, so
+       the wall packs tightly however many prints are hung: the classic
+       3 by 2 for six or fewer, wider grids beyond that, with rows
+       compressed when a tall stack would outgrow the wall. */
+    const hung = this.slots.filter((s) => s.artworkId !== null);
+    const sized = hung.length ? hung : this.slots;
+    const maxFrameW = Math.max(...sized.map((s) => frameSize(s).w));
+    const maxFrameH = Math.max(...sized.map((s) => frameSize(s).h));
+    const n = hung.length;
+    const colCount = n <= 3 ? Math.max(n, 1) : n <= 6 ? 3 : n <= 12 ? 4 : 5;
+    const rowCount = Math.max(1, Math.ceil(n / colCount));
+    const colStep = Math.max(maxFrameW + 0.08, n <= 6 ? 0.42 : 0);
+    let rowStep = Math.max(maxFrameH + 0.06, n <= 6 ? 0.47 : 0);
+    if (rowCount > 1 && maxFrameH + (rowCount - 1) * rowStep > 2.2) {
+      rowStep = Math.max(maxFrameH + 0.03, (2.2 - maxFrameH) / (rowCount - 1));
+    }
+    const blockH = maxFrameH + (rowCount - 1) * rowStep;
+    const centreY = n <= 6 ? 1.8 : 1.5;
+    const topCentreY = centreY + blockH / 2 - maxFrameH / 2;
+    hung.forEach((slot, index) => {
+      const row = Math.floor(index / colCount);
+      const inRow = Math.min(colCount, n - row * colCount);
+      const col = index % colCount;
+      slot.home.set((col - (inRow - 1) / 2) * colStep, topCentreY - row * rowStep, WALL_Z + 0.02);
+    });
     for (const slot of this.slots) {
       const printW = slot.printWIn * 0.0254;
       const printH = slot.printHIn * 0.0254;
@@ -321,7 +343,6 @@ export class RoomScene {
       slot.matMesh.visible = this.hasMat;
       slot.printMesh.scale.set(printW, printH, 1);
       slot.frameMat.color.set(this.frameHex);
-      slot.home.set(cols[slot.id % 3], rows[Math.floor(slot.id / 3)], WALL_Z + 0.02);
       if (slot.printMat.map) coverFit(slot.printMat.map, printW / printH);
       if (slot.pinned && !slot.freePosition) {
         slot.group.position.copy(slot.home);
@@ -341,11 +362,21 @@ export class RoomScene {
 
   /* Size a slot from its artwork: the stated print size when one is
      given, otherwise the loaded texture's aspect at a 6 in long edge,
-     so the frame follows the image instead of a default label. */
+     so the frame follows the image instead of a default label. A
+     stated size keeps its dimensions but follows the image's own
+     orientation: a landscape photograph sold as a 10 by 15 print hangs
+     in a landscape frame, not a portrait one. */
   private sizeSlotFromTexture(slot: WallSlot, artwork: RoomArtwork, texture: THREE.Texture): void {
     if (artwork.wIn && artwork.hIn) {
-      slot.printWIn = artwork.wIn;
-      slot.printHIn = artwork.hIn;
+      let w = artwork.wIn;
+      let h = artwork.hIn;
+      const image = texture.image as HTMLImageElement | undefined;
+      const aspect = image ? image.width / image.height : NaN;
+      if (Number.isFinite(aspect) && aspect > 0 && ((w > h && aspect < 1) || (w < h && aspect > 1))) {
+        [w, h] = [h, w];
+      }
+      slot.printWIn = w;
+      slot.printHIn = h;
       return;
     }
     const image = texture.image as HTMLImageElement | undefined;

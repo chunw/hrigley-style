@@ -10,7 +10,7 @@ const _allProductImages = import.meta.glob(
 
 // Print packets bundle a selection of images from a series, surface each
 // item's own image as a detail image so buyers can see what's inside.
-const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
+export const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
   // The Spirit packet holds a fixed set of four prints (works 1 to 4). The
   // list is explicit so works added to the series later do not flow into
@@ -119,7 +119,7 @@ Dimension: 35 x 35 cm</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Tote Bag",
-    image_url: new URL("../assets/products/remainstote/Remains Tote 12.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -651,7 +651,6 @@ Set of 2 original paintings.</p>`.trim(),
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
-    highlight: true,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/59VBZ7ZPA6T7G"
@@ -965,6 +964,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
   "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
+  // The subway photo she picked on 2026-12-04 first, then the previous
+  // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
+  "tote": ["cover-2026-12-04.webp", "cover-prev-2026-12-04.jpg"],
 }
 
 // Auto-generated from each product's imageFolder, no manual entries needed.

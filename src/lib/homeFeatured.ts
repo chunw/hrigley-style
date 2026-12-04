@@ -103,7 +103,8 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 
 /**
  * Featured products, the whole stage since 2026-12-04, in the order the
- * artist picked them: bath mat, postcard packet, Remains tote. (The
+ * artist picked them: bath mat, Remains tote, postcard packet (the two
+ * Remains pieces sit next to each other, her call on 2026-12-04). (The
  * Spirit print packet was on the stage only briefly that day before she
  * took it back off.) They ride the hero stage: title and image come from
  * the product record in spirit (name, Chinese name, main image), the
@@ -127,6 +128,16 @@ const productFeaturedWorks: FeaturedWork[] = [
     subtitleZh: "遗迹",
   },
   {
+    key: "product-tote",
+    titleEn: "Remains Tote Bag",
+    titleZh: "《遗迹》托特包",
+    image: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
+    path: "/product/tote",
+    catalog: "remainsCatalog",
+    subtitleEn: "Remains",
+    subtitleZh: "遗迹",
+  },
+  {
     key: "product-notes-from-the-road-postcard-packet",
     titleEn: "Notes from the Road: Postcard Packet (Set of 16)",
     titleZh: "《行旅拾记》明信片套装（16张一套）",
@@ -138,16 +149,6 @@ const productFeaturedWorks: FeaturedWork[] = [
     catalog: "watercolorCatalog",
     subtitleEn: "Notes from the Road",
     subtitleZh: "行旅拾记",
-  },
-  {
-    key: "product-tote",
-    titleEn: "Remains Tote Bag",
-    titleZh: "《遗迹》托特包",
-    image: new URL("../assets/products/remainstote/main.jpg", import.meta.url).href,
-    path: "/product/tote",
-    catalog: "remainsCatalog",
-    subtitleEn: "Remains",
-    subtitleZh: "遗迹",
   },
 ];
 
