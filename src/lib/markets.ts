@@ -28,6 +28,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     date: "2026-07-11",
     nameEn: "PopUp Gallery",
     nameZh: "PopUp Gallery",
+    nameUrl: "https://popupgallerymarket.com/",
     venueEn: "The High Line Hotel, New York",
     venueZh: "The High Line Hotel · 纽约",
     venueUrl: "https://www.thehighlinehotel.com/",
