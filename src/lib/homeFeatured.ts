@@ -240,7 +240,7 @@ export const seriesTiles: SeriesTileData[] = [
     catalog: "spirit21Catalog",
     image: "/21spirit/02/main.jpg",
     hoverImage: "/21spirit/06/main.jpg",
-    focus: "object-center",
+    focus: "object-[center_78%]",
   },
   {
     to: "/photography-catalog",
