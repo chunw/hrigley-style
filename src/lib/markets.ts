@@ -70,7 +70,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     date: "2026-12-05",
     nameEn: "NYC Resistor Holiday Market",
     nameZh: "NYC Resistor 假日市集",
-    nameUrl: "https://www.nycresistor.com/",
+    nameUrl: "https://www.instagram.com/p/DfpPC8_pg8b/",
     nameLinkTextEn: "NYC Resistor",
     nameLinkTextZh: "NYC Resistor",
     venueEn: "Brooklyn",
