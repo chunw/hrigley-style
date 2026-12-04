@@ -107,8 +107,12 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   // since their label strings live in separate namespaces.
   const visibleProducts = products?.filter((product) => {
     const storefrontMatch = filterMode === "hidden" ? product.showInStorefront === false : (filterMode === "all" || product.showInStorefront !== false);
+    // Not-for-sale works never appear in the default shop grid; other grid
+    // modes keep them and their cards carry the not-for-sale label instead
+    // of a purchase entry (see ProductCard).
+    const notForSaleMatch = filterMode !== "default" || (product as { notForSale?: boolean }).notForSale !== true;
     const lockedCategoryMatch = !lockedCategory || getProductCategories(product).includes(lockedCategory) || getProductCollections(product).includes(lockedCategory);
-    return storefrontMatch && lockedCategoryMatch;
+    return storefrontMatch && notForSaleMatch && lockedCategoryMatch;
   });
   const categories = ["ALL", ...Array.from(new Set(visibleProducts?.flatMap(p => getProductCategories(p)) || [])).sort((a, b) => a.localeCompare(b))];
   const collections = Array.from(new Set(visibleProducts?.flatMap(p => getProductCollections(p)) || [])).sort((a, b) => {

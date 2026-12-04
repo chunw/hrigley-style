@@ -33,10 +33,11 @@ interface ProductCardProps {
   highlightQuery?: string;
   artboxPrintCount?: number;
   soldOut?: boolean;
+  notForSale?: boolean;
   is_active?: boolean;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, artboxPrintCount, soldOut, is_active }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, artboxPrintCount, soldOut, notForSale, is_active }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -171,6 +172,11 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
               <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-white text-center leading-tight">{zh ? "售罄" : "Sold Out"}</span>
             </div>
           )}
+          {!soldOut && notForSale && (
+            <div className="absolute top-3 left-3 z-10 border border-foreground/40 bg-background px-2.5 py-1.5 shadow-lg">
+              <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground text-center leading-tight">{t.productDetails.notForSale}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col flex-1">
@@ -186,7 +192,9 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           </div>
 
           <div className="mt-auto pt-4 space-y-2.5">
-            {(priceLabel || price > 0) && (
+            {notForSale ? (
+              <p className="text-sm font-helvetica uppercase tracking-[0.15em] text-foreground">{t.productDetails.notForSale}</p>
+            ) : (priceLabel || price > 0) && (
               <>
                 <p className="text-sm font-helvetica tracking-wide text-foreground product-price">
                   {renderHighlightedText(priceLabel ?? `${currency === 'gbp' ? '£' : '$'}${price.toFixed(2)}`)}

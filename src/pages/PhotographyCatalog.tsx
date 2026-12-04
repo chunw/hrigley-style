@@ -9,7 +9,7 @@ import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
 
 const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeight: boolean }) => {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const padded = work.id.padStart(2, "0");
   const title = lang === "zh" ? work.titleZh : work.title;
@@ -154,6 +154,13 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
         <h3 className="text-sm leading-snug product-title">{title}</h3>
         {work.year && (
           <p className="text-xs text-muted-foreground mt-1">{work.year}</p>
+        )}
+        {work.notForSale && (
+          <p className="mt-2">
+            <span className="inline-block border border-foreground/40 px-2 py-0.5 font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground">
+              {t.productDetails.notForSale}
+            </span>
+          </p>
         )}
       </div>
     </article>

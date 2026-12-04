@@ -46,6 +46,8 @@ export interface PhotographyWork {
   titleZh?: string;
   series?: string;
   showInStorefront?: boolean;
+  /** Not for sale: hidden from the shop grid, shown with a label in catalogs and on the detail page, with no purchase entry. */
+  notForSale?: boolean;
   printInCatalog?: boolean;
   includeInArtbox?: boolean;
   cropPosition?: { x: number; y: number };
@@ -227,9 +229,10 @@ export const photographyWorks: PhotographyWork[] = [
 
   {
     id: "8",
-    title: "",
+    title: "Anxiety",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
@@ -303,6 +306,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "登台 其二",
     series: "II",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: false,
     year: "2019",
     medium: "Photography",

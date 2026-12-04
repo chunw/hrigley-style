@@ -271,15 +271,23 @@ const PhotographyDetail = () => {
                 <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
-              <p>{withInches(lang === "zh" ? `现提供${work.printInfoZh ?? '23 × 30 厘米精细艺术哑光纸印刷品'}` : `Available as ${work.printInfo ?? '23 × 30 cm fine art matte paper print'}`, lang)}</p>
+              {!work.notForSale && (
+                <p>{withInches(lang === "zh" ? `现提供${work.printInfoZh ?? '23 × 30 厘米精细艺术哑光纸印刷品'}` : `Available as ${work.printInfo ?? '23 × 30 cm fine art matte paper print'}`, lang)}</p>
+              )}
             </div>
 
-            <ArtworkPurchase
-              baseId={`photography-${work.id}`}
-              title={work.title}
-              imageUrl={work.coverImage ?? `/photography/${paddedId}/main.jpg`}
-              options={purchaseOptions}
-            />
+            {work.notForSale ? (
+              <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
+                {t.productDetails.notForSale}
+              </div>
+            ) : (
+              <ArtworkPurchase
+                baseId={`photography-${work.id}`}
+                title={work.title}
+                imageUrl={work.coverImage ?? `/photography/${paddedId}/main.jpg`}
+                options={purchaseOptions}
+              />
+            )}
           </div>
         </div>
 
