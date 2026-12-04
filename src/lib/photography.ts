@@ -3,12 +3,8 @@ export const catalogMeta = {
   zh: "内在荒原",
   medium: "Photography",
   mediumZh: "摄影",
-  description: `My photographic practice begins with a proposition: that the camera can be a philosophical instrument. Philosophy asks its questions in language. Photography asks them in looking. In El Otro, El Mismo, the human figure arrives burdened by what only humans carry: the knowledge that they exist, that they will not always, and that neither fact explains the other. The portraits capture these existential essences: There is the loneliness that comes not from abandonment but from becoming, an act of separation from the familiar anchor is also an act of growth, and the cost of that growth is an existential solitude that is fundamental. There is time, which does not pass abstractly but is inscribed in faces, made legible in light and shadow. There is the passage from the unrestrained freedom of youth into a world that seeks to shape and contain it. And there is death, which is never only death: a body arranged in the posture of an ending can discover it is also the posture of a beginning.
-
-Departures are not a departure from these human portraits but a change of scale. Where the portrait turns the existential inward, the landscape turns it outward, into terrain that predates the human figure and will outlast it. The emphasis falls not on nature as scenery or spectacle but on the space held between the human presence and the land that contains it. Reading towards the end of the book, the same questions surface, about proportion, about time, about what it means to be a self inside something so indifferent and so vast.`,
-  descriptionZh: `我的摄影实践始于一个命题：相机可以成为一种哲学工具。哲学在语言中提问，摄影在凝视中提问。在《El Otro, El Mismo》（《另一个，同一个》）系列中，人的形体带着只有人类才能承载的重担降临：他们知道自己存在，知道这种存在终将消逝，却也知道这两个事实彼此无法解释。这些肖像捕捉了存在的本质：有一种孤独，来自成为自我的过程，与熟悉的锚点分离，亦是一种成长，而成长的代价是一种根本性的存在孤独。有时间，它不是抽象地流逝，而是铭刻在面容之上，在光与影中变得可读。有从青春无拘的自由走向一个试图塑造与约束它的世界的过程。还有死亡，它从不只是死亡：一具以终结姿态安置的躯体，或许会发现那也正是开始的姿态。
-
-《离去》系列则并非对人物肖像的离弃，而是一种尺度的转换。若说肖像将存在之问转向内心，风景则将其转向外部，转向那片早于人类而存在、也将在人类之后延续的土地。重心不在于自然作为风景或奇观，而在于人的在场与承载它的土地之间悬置的空间。读至书的末尾，同样的问题再度浮现，关于比例，关于时间，关于在如此冷漠而辽阔的存在之中，何谓自我。`,
+  description: "",
+  descriptionZh: "",
 };
 
 export interface PhotographySeries {
@@ -17,6 +13,9 @@ export interface PhotographySeries {
   chineseName: string;
   subtitle?: string;
   subtitleZh?: string;
+  /** Background text (series conceptual background), shown on the detail page. */
+  background?: string;
+  backgroundZh?: string;
 }
 
 export const seriesList: PhotographySeries[] = [
@@ -24,6 +23,8 @@ export const seriesList: PhotographySeries[] = [
     id: "I",
     englishName: "El Otro, El Mismo",
     chineseName: "另一个，同一个",
+    background: `My photographic practice begins with a proposition: that the camera can be a philosophical instrument. Philosophy asks its questions in language. Photography asks them in looking. In El Otro, El Mismo, the human figure arrives burdened by what only humans carry: the knowledge that they exist, that they will not always, and that neither fact explains the other. The portraits capture these existential essences: There is the loneliness that comes not from abandonment but from becoming, an act of separation from the familiar anchor is also an act of growth, and the cost of that growth is an existential solitude that is fundamental. There is time, which does not pass abstractly but is inscribed in faces, made legible in light and shadow. There is the passage from the unrestrained freedom of youth into a world that seeks to shape and contain it. And there is death, which is never only death: a body arranged in the posture of an ending can discover it is also the posture of a beginning.`,
+    backgroundZh: `我的摄影实践始于一个命题：相机可以成为一种哲学工具。哲学在语言中提问，摄影在凝视中提问。在《El Otro, El Mismo》（《另一个，同一个》）系列中，人的形体带着只有人类才能承载的重担降临：他们知道自己存在，知道这种存在终将消逝，却也知道这两个事实彼此无法解释。这些肖像捕捉了存在的本质：有一种孤独，来自成为自我的过程，与熟悉的锚点分离，亦是一种成长，而成长的代价是一种根本性的存在孤独。有时间，它不是抽象地流逝，而是铭刻在面容之上，在光与影中变得可读。有从青春无拘的自由走向一个试图塑造与约束它的世界的过程。还有死亡，它从不只是死亡：一具以终结姿态安置的躯体，或许会发现那也正是开始的姿态。`,
   },
   {
     id: "II",
@@ -34,6 +35,8 @@ export const seriesList: PhotographySeries[] = [
     id: "III",
     englishName: "Highland Scottlands: The heroism of the vista",
     chineseName: "苏格兰高地：视域的英雄主义",
+    background: `Where the portrait turns the existential inward, the landscape turns it outward, into terrain that predates the human figure and will outlast it. The emphasis falls not on nature as scenery or spectacle but on the space held between the human presence and the land that contains it. Reading towards the end of the book, the same questions surface, about proportion, about time, about what it means to be a self inside something so indifferent and so vast.`,
+    backgroundZh: `若说肖像将存在之问转向内心，风景则将其转向外部，转向那片早于人类而存在、也将在人类之后延续的土地。重心不在于自然作为风景或奇观，而在于人的在场与承载它的土地之间悬置的空间。读至书的末尾，同样的问题再度浮现，关于比例，关于时间，关于在如此冷漠而辽阔的存在之中，何谓自我。`,
   },
 ];
 
