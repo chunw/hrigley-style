@@ -12,7 +12,10 @@ const _allProductImages = import.meta.glob(
 // item's own image as a detail image so buyers can see what's inside.
 const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
-  "spirit-21-fine-art-print-packet": spiritWorks.filter((w) => !w.catalogOnly).map((w) => `/21spirit/${w.id.padStart(2, "0")}/main.jpg`),
+  // The Spirit packet holds a fixed set of four prints (works 1 to 4). The
+  // list is explicit so works added to the series later do not flow into
+  // the packet on their own (her rule, 2026-12-04).
+  "spirit-21-fine-art-print-packet": ["1", "2", "3", "4"].map((id) => `/21spirit/${id.padStart(2, "0")}/main.jpg`),
 }
 
 // Reference these when tagging a product as framed, to keep the name consistent.
@@ -674,7 +677,7 @@ Set of 2 original paintings.</p>`.trim(),
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Postcard Packet",
-    image_url: "/watercolors/44/main.jpg",
+    image_url: new URL("../assets/products/notes-postcard-packet/cover-2026-12-04.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -940,6 +943,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp"],
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.

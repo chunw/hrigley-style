@@ -27,6 +27,14 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
+    // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
+    // first image), put first in the gallery on her call (2026-12-04).
+    // Caption left empty until she writes one, as with the other photos.
+    src: "/about/gallery-2026-12-04.webp",
+    captionEn: "",
+    captionZh: "",
+  },
+  {
     src: "/about/gallery-1.jpg",
     captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
     captionZh: "刚烤好的软陶物件，微用之物系列。",

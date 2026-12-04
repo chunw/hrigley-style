@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { spiritWorks, catalogMeta, type SpiritWork } from "@/lib/21spirit";
+import { spiritWorks, catalogMeta, spiritMainImage, type SpiritWork } from "@/lib/21spirit";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
@@ -38,7 +38,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
         <img
           ref={imgRef}
-          src={`/21spirit/${padded}/thumb.jpg`}
+          src={work.image ?? `/21spirit/${padded}/thumb.jpg`}
           alt={work.title}
           style={{
             position: "absolute",
@@ -56,7 +56,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
           onError={(e) => {
             const img = e.target as HTMLImageElement;
             if (!img.src.endsWith("/main.jpg")) {
-              img.src = `/21spirit/${padded}/main.jpg`;
+              img.src = spiritMainImage(work);
             } else {
               img.style.display = "none";
             }

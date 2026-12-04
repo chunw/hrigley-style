@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { spiritWorks } from "@/lib/21spirit";
+import { spiritWorks, spiritMainImage } from "@/lib/21spirit";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { shopOrderNavigableItems } from "@/hooks/useProducts";
@@ -33,7 +33,7 @@ const Spirit21Detail = () => {
   usePageMeta({
     title: work ? work.title : "In the Spirit of the 21st Century",
     description: work?.description ? work.description.replace(/<[^>]*>/g, " ").trim() : catalogMeta.description.replace(/<[^>]*>/g, " ").trim(),
-    image: work ? `/21spirit/${paddedId}/main.jpg` : undefined,
+    image: work ? spiritMainImage(work) : undefined,
     path: `/21spirit/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -41,7 +41,7 @@ const Spirit21Detail = () => {
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
-          image: `/21spirit/${paddedId}/main.jpg`,
+          image: spiritMainImage(work),
           description: work.description || catalogMeta.description,
           price: work.price,
         })
@@ -53,7 +53,7 @@ const Spirit21Detail = () => {
     setSelectedIndex(0);
 
     const candidates = [
-      `/21spirit/${paddedId}/main.jpg`,
+      work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
       ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
     ];
 
@@ -238,7 +238,7 @@ const Spirit21Detail = () => {
             <ArtworkPurchase
               baseId={`spirit-${work.id}`}
               title={work.title}
-              imageUrl={`/21spirit/${paddedId}/main.jpg`}
+              imageUrl={spiritMainImage(work)}
               options={purchaseOptions}
             />
             )}

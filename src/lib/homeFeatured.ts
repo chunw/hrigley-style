@@ -47,20 +47,19 @@ const pick = (works: Source[], id: string): Source | undefined => works.find((w)
 const pad = (id: string) => id.padStart(2, "0");
 
 /**
- * The catalog works that open the homepage. Since 2026-12-04 the stage is
- * Remains No. 1 followed by the three featured products below, on her call;
- * Rebirth, Black Mirror and Still Things #7 left the rotation (their
- * highlight state is untouched, featured and highlight are separate).
+ * The catalog works that open the homepage. None at the moment: on
+ * 2026-12-04 she replaced the last one standing (Remains No. 1) with the
+ * bath mat product, so the whole stage is the three featured products
+ * below. (Featured and highlight are separate switches; no highlight
+ * state was touched by any of these moves.)
  */
-const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
-  { catalog: "remainsCatalog", id: "1" },
-];
+const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [];
 
 /**
- * Award lines for the featured works that have one. Of the current stage
- * only Remains carries one (kept verbatim from the site's existing copy).
- * Rebirth's line stays on record below even though it left the rotation
- * in the 2026-12-04 narrowing.
+ * Award lines for featured works that have one, kept on record even
+ * after the work leaves the rotation: Remains No. 1's line (verbatim
+ * from the site's existing copy) and Rebirth's, which left in the
+ * 2026-12-04 narrowing. Neither is on the current stage.
  */
 const AWARDS: Record<string, { en: string; zh: string }> = {
   "remainsCatalog-1": {
@@ -103,10 +102,11 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 });
 
 /**
- * Featured products, appended after the catalog work above in the order
- * the artist picked them (2026-12-04: Spirit print packet, postcard
- * packet, Remains tote). They ride the same stage: title and image come
- * from the product record in spirit (name, Chinese name, main image), the
+ * Featured products, the whole stage since 2026-12-04, in the order the
+ * artist picked them: bath mat, postcard packet, Remains tote. (The
+ * Spirit print packet was on the stage only briefly that day before she
+ * took it back off.) They ride the hero stage: title and image come from
+ * the product record in spirit (name, Chinese name, main image), the
  * caption line is the series each product belongs to, and the link lands
  * on the product page rather than a catalog page. None of them carries
  * an award line. (Titles and images are spelled out here because the
@@ -117,14 +117,14 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
  */
 const productFeaturedWorks: FeaturedWork[] = [
   {
-    key: "product-spirit-21-fine-art-print-packet",
-    titleEn: "In the Spirit of the 21st Century Fine Art Print Packet",
-    titleZh: "《21世纪精神》艺术微喷印刷套装",
-    image: new URL("../assets/products/spirit21-print-packet/main.jpg", import.meta.url).href,
-    path: "/product/spirit-21-fine-art-print-packet",
-    catalog: "spirit21Catalog",
-    subtitleEn: "In the Spirit of the 21st Century",
-    subtitleZh: "21世纪精神",
+    key: "product-every-flush-bath-mat",
+    titleEn: "Every flush is a new beginning Bath mat",
+    titleZh: "每次冲水都是新的开始 浴室地垫",
+    image: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo.jpg", import.meta.url).href,
+    path: "/product/every-flush-bath-mat",
+    catalog: "remainsCatalog",
+    subtitleEn: "Remains",
+    subtitleZh: "遗迹",
   },
   {
     key: "product-notes-from-the-road-postcard-packet",
