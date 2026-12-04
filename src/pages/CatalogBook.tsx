@@ -11,7 +11,7 @@ import { translations, type Translations } from "@/lib/translations";
 import { PAGE_BACKGROUNDS, hexToRgb, isHexPageBg, rgbToHex, type PageBgKind, type PageBgValue } from "@/lib/pageBackgrounds";
 import { IMAGE_EDITS } from "@/lib/imageEdits";
 import { PAGE_BACKGROUND_IMAGES, type PageBgImage } from "@/lib/pageBackgroundImages";
-import { BOOK_SERIES } from "@/lib/bookSeries";
+import { BOOK_SERIES, RESIDUALS_HILL_REVIEW } from "@/lib/bookSeries";
 import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, SAHARA_SHEET_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SPIRIT_NEW_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
@@ -2419,7 +2419,16 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // open the plate run as a facing pair, the catalog plates
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
-      const leadCount = chapter.key === "residuals" ? 0 : Math.max(0, essayCount - heldTotal);
+      // Update (her direction, 2026-12-03): the chapter has an
+      // introduction again — her new series statement stands in the
+      // BOOK_SERIES residuals entry and paginates as essay pages at
+      // the head of the chapter's run, like its sibling chapters.
+      // The Maria Hill review is untouched by this: it stays on the
+      // exhibition-view page in full, now read from
+      // RESIDUALS_HILL_REVIEW. The plate run's parity guards (the
+      // teapot pair, the #1 pair) absorb the added pages, so every
+      // named facing pair keeps its sides.
+      const leadCount = Math.max(0, essayCount - heldTotal);
       // A lead plate (see Chapter.leadPlate) opens the chapter ahead
       // of its leading essays: emitted here, right behind the
       // chapter's opener spread, it lands on the verso and the first
@@ -2511,8 +2520,9 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         // then the catalog plates run in their order; and the
         // Residuals #1 pair — the painting, then its exhibition
         // view, facing each other as one spread (the exhibition page
-        // carries the review; no essay pages stand in this chapter
-        // any more) — closes the section. (Earlier revisions: #1 and
+        // carries the review; the chapter's introduction pages stand
+        // at the head of the run since 2026-12-03 — see the lead
+        // count above) — closes the section. (Earlier revisions: #1 and
         // #26 together closed the section behind the review and the
         // teapot stood in the main run; then #1 stood immediately
         // before the review pages; then the teapot/#26 pair closed
@@ -4811,9 +4821,13 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       // lines do NOT repeat here; they stand on the facing painting
       // page, which in turn no longer prints the exhibition line
       // under the painting (the line lives here, emphasised).
+      // The review text is read from RESIDUALS_HILL_REVIEW
+      // (bookSeries.ts), not from the BOOK_SERIES entry: since
+      // 2026-12-03 that entry carries her own series statement,
+      // which stands as the chapter's introduction pages; the review
+      // keeps printing here, word for word as before.
       const isResidualsExhibition = chapter.key === "residuals" && item.image_url.includes("residuals-01-exhibition");
       if (isResidualsExhibition) {
-        const series = BOOK_SERIES.find((s) => s.id === "residuals");
         const paras = (txt?: string) => (txt ?? "").split("\n\n").map((p) => p.trim()).filter(Boolean);
         const reviewBlock = (txt: string | undefined, lang: "en" | "zh") => {
           const ps = paras(txt);
@@ -4833,8 +4847,8 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             </div>
             {item.description && <div className="bk-exhibition-info">{item.description}</div>}
             <div className="bk-exhibition-review">
-              {ctx.capLang !== "zh" && reviewBlock(series?.textEn, "en")}
-              {ctx.capLang !== "en" && reviewBlock(series?.textZh, "zh")}
+              {ctx.capLang !== "zh" && reviewBlock(RESIDUALS_HILL_REVIEW.en, "en")}
+              {ctx.capLang !== "en" && reviewBlock(RESIDUALS_HILL_REVIEW.zh, "zh")}
             </div>
             <Folio number={number} tag={`${b.title} | ${chapter.title}`} lang={ctx.capLang} tagEn={chapter.titleEn ?? chapter.title} tagZh={chapter.titleZh} />
           </Page>

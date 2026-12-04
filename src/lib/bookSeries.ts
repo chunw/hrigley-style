@@ -117,8 +117,14 @@ export const BOOK_SERIES: BookSeries[] = [
     titleEn: "Residuals",
     titleZh: "残留",
     years: "",
-    textEn: "Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.\n\nExcerpted from: Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026.",
-    textZh: "《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。\n\n节选自：Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日。",
+    // Her new series statement (2026-12-03): this text now stands as
+    // the chapter's introduction pages again. The Chinese is a draft
+    // translation, pending her review. The Maria Hill review excerpt
+    // that stood here until now is NOT deleted: it lives in
+    // RESIDUALS_HILL_REVIEW below and still prints in full on the
+    // Residuals #1 exhibition-view page, as before.
+    textEn: "I keep what the world calls disposable.\n\nA stain is never staged, and decay never lies. What remains is the entropy of human activity, made visible: slow, one-way, everywhere, unwatched.\n\nTo decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.",
+    textZh: "我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。",
     mergedInto: "watercolor-split",
   },
   {
@@ -194,3 +200,18 @@ export const BOOK_SERIES: BookSeries[] = [
     textZh: "旅行摄影：街头抓到的戏剧感瞬间，不是字面意义的剧场。",
   },
 ];
+
+/**
+ * Maria Hill's review of the Breakfast Residuals works (Artist
+ * Weekly, May 29, 2026), printed in full on the Residuals #1
+ * exhibition-view page, under the exhibition photograph (her
+ * direction, 2026-11-11). Until 2026-12-03 this text was stored in
+ * the residuals BOOK_SERIES entry above and read from there by the
+ * exhibition page; the entry now carries her own series statement
+ * (the chapter's introduction), so the review keeps its own home
+ * here. The wording is unchanged, including the attribution lines.
+ */
+export const RESIDUALS_HILL_REVIEW = {
+  en: "Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.\n\nExcerpted from: Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026.",
+  zh: "《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。\n\n节选自：Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日。",
+} as const;
