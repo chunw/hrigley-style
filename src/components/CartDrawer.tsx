@@ -1,0 +1,143 @@
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { useCart } from "@/contexts/CartContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+/**
+ * The cart side drawer, built on the site's existing Sheet (side panel)
+ * primitives. It opens from CartContext when an item is added on desktop
+ * (see CartProvider.addItem); on mobile it never auto-opens and the header
+ * count is the only feedback. The full cart page (/cart) stays the place
+ * to check out — this is a review-and-continue panel.
+ */
+const CartDrawer = () => {
+  const { state, updateQuantity, removeItem, cartOpen, closeCart } = useCart();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Any navigation (the View Cart button, a link clicked behind the
+  // overlay, back/forward) closes the drawer.
+  useEffect(() => {
+    closeCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  const formatPrice = (price: number, currency: string) => {
+    const symbol = currency === "gbp" ? "£" : currency === "eur" ? "€" : "$";
+    return `${symbol}${price.toFixed(2)}`;
+  };
+
+  const handleQuantityChange = (id: string, newQuantity: number) => {
+    if (newQuantity < 1) {
+      removeItem(id);
+    } else {
+      updateQuantity(id, newQuantity);
+    }
+  };
+
+  return (
+    <Sheet open={cartOpen} onOpenChange={(open) => { if (!open) closeCart(); }}>
+      <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
+        <SheetHeader>
+          <SheetTitle className="cart-title font-bold uppercase tracking-[0.1em]">
+            {t.cart.title}
+          </SheetTitle>
+        </SheetHeader>
+
+        <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1">
+          {state.items.map((item) => (
+            <div key={item.id} className="flex items-center space-x-3">
+              <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded bg-background">
+                <img
+                  src={item.image_url || "/placeholder.svg"}
+                  alt={item.title || item.name}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="product-title truncate text-sm leading-snug">
+                  {item.title || item.name}
+                </h3>
+                {item.variant && (
+                  <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+                    {item.variant}
+                  </p>
+                )}
+                <p className="font-helvetica text-sm tracking-wide text-primary">
+                  {formatPrice(item.price, item.currency)}
+                </p>
+              </div>
+              <div className="flex items-center space-x-1.5">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                  className="h-7 w-7"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </Button>
+                <span className="w-6 text-center font-helvetica text-sm">{item.quantity}</span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                  className="h-7 w-7"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => removeItem(item.id)}
+                className="h-7 w-7 text-destructive hover:text-destructive"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-3 border-t border-border pt-4">
+          <div className="flex items-baseline justify-between font-helvetica text-sm">
+            <span className="uppercase tracking-[0.15em] text-muted-foreground">
+              {t.cart.items} ({state.itemCount}):
+            </span>
+            <span className="tracking-wide">${state.total.toFixed(2)}</span>
+          </div>
+          <div className="flex items-baseline justify-between font-helvetica text-sm">
+            <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
+            <span className="tracking-wide">{t.cart.shippingFree}</span>
+          </div>
+          <div className="flex items-baseline justify-between border-t border-border pt-3 font-helvetica text-base">
+            <span className="font-medium uppercase tracking-[0.12em]">{t.cart.total}</span>
+            <span className="font-medium tracking-wide">${state.total.toFixed(2)}</span>
+          </div>
+          <Button
+            className="w-full rounded-none"
+            onClick={() => {
+              closeCart();
+              navigate("/cart");
+            }}
+          >
+            {t.cart.viewCart}
+          </Button>
+          <Button variant="ghost" className="w-full text-sm" onClick={closeCart}>
+            {t.cart.continueShopping}
+          </Button>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};
+
+export default CartDrawer;

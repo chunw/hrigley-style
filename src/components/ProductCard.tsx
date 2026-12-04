@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { toast } from "sonner";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 import { useCart } from "@/contexts/CartContext";
@@ -141,7 +140,8 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
       image_url,
       variant: cartVariantLabel,
     });
-    toast(`${displayTitle ?? ""}${t.productDetails.addedToCartSuffix}`);
+    // Feedback is centralised in CartProvider.addItem (desktop: cart
+    // drawer; mobile: header count only), so no toast here.
   };
 
   return (
