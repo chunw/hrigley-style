@@ -6,82 +6,56 @@ import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildCombinedPrintHTML, buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 import { watercolors, seriesList } from "@/lib/watercolors";
 
+// Each /catalogs tile shows exactly ONE cover image (her 2026-12-03 rule:
+// one image per series tile on this page, no second image, no hover swap).
 const CATALOGS = [
   {
     to: "/slightlyusefulobject",
-    images: [
-      new URL("../assets/products/spikedcupcakechoker/main.webp", import.meta.url).href,
-      new URL("../assets/products/eggbaconmagnets/main.jpg", import.meta.url).href,
-    ],
+    // The old first image pointed at spikedcupcakechoker/main.webp, a file
+    // that does not exist in the repo (that layer never rendered). Use the
+    // choker cover photo she picked for the homepage SUO tile (PR #507).
+    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203.webp", import.meta.url).href,
     labelKey: "usefulCatalog" as const,
   },
   {
     to: "/remains-catalog",
-    images: ["/remains/01/thumb.jpg", "/remains/02/thumb.jpg"],
+    image: "/remains/01/thumb.jpg",
     labelKey: "remainsCatalog" as const,
   },
   {
     to: "/21spirit-catalog",
-    images: ["/21spirit/01/thumb.jpg", "/21spirit/02/thumb.jpg"],
+    image: "/21spirit/01/thumb.jpg",
     labelKey: "spirit21Catalog" as const,
   },
   {
     to: "/photography-catalog",
-    images: ["/photography/01/thumb.jpg", "/photography/02/thumb.jpg"],
+    image: "/photography/01/thumb.jpg",
     labelKey: "photographyCatalog" as const,
   },
 ];
 
 const CatalogTile = ({
   to,
-  images,
+  image,
   label,
   isLeftColumn,
 }: {
   to: string;
-  images: string[];
+  image: string;
   label: string;
   isLeftColumn: boolean;
 }) => {
-  const rightImage = useImageHoverExpand("cover");
-  const leftImage = useImageHoverExpand("cover");
-
   return (
     <Link
       to={to}
-      className={`group relative block bg-black border-b border-border overflow-hidden aspect-video ${
+      className={`relative block bg-black border-b border-border overflow-hidden aspect-video ${
         isLeftColumn ? "sm:border-r" : ""
       }`}
       style={{ maxHeight: "85vh", minHeight: "300px" }}
-      onMouseEnter={() => { rightImage.hoverHandlers.onMouseEnter(); leftImage.hoverHandlers.onMouseEnter(); }}
-      onMouseLeave={() => { rightImage.hoverHandlers.onMouseLeave(); leftImage.hoverHandlers.onMouseLeave(); }}
     >
-      {/* ── Layer 1 (back): RIGHT image, BEHIND the title text ── */}
-      <div
-        className="absolute top-0 right-0 overflow-hidden"
-        style={{
-          width: "38%",
-          height: "50%",
-          zIndex: 5,
-          // soft right and bottom edges, organic, not rigid
-          maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-        }}
-      >
-        <img
-          ref={rightImage.imgRef}
-          src={images[1]}
-          alt={`${label} fine art print`}
-          className="w-full h-full object-cover opacity-90 group-hover:opacity-70 transition-opacity duration-700"
-          style={rightImage.imgStyle}
-          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-        />
-      </div>
-
-      {/* ── Layer 2 (middle): TITLE, in front of right image, behind left image ── */}
+      {/* ── TITLE, behind the cover image ── */}
       {/* spans the full row width */}
       <div
         className="absolute bottom-0 left-0 right-0 px-5 pb-5"
@@ -92,8 +66,8 @@ const CatalogTile = ({
         </h2>
       </div>
 
-      {/* ── Layer 3 (front): LEFT image, ON TOP of the title, rests on the text ── */}
-      {/* natural gap on the right side; bottom mask lets title peek through */}
+      {/* ── Single COVER image, ON TOP of the title, rests on the text ── */}
+      {/* bottom mask lets title peek through; no hover change */}
       <div
         className="absolute top-0 left-0 overflow-hidden"
         style={{
@@ -105,11 +79,9 @@ const CatalogTile = ({
         }}
       >
         <img
-          ref={leftImage.imgRef}
-          src={images[0]}
+          src={image}
           alt={`${label} original artwork`}
-          className="w-full h-full object-cover opacity-90 group-hover:opacity-70 transition-opacity duration-700"
-          style={leftImage.imgStyle}
+          className="w-full h-full object-cover opacity-90"
           onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
         />
       </div>
@@ -130,17 +102,17 @@ const Catalogs = () => {
   // The four watercolor series each get their own tile, in place of the
   // former single watercolor entry, linking straight to the series page.
   const seriesTiles = seriesList.filter((s) => !s.hidden).map((s) => {
-    const works = watercolors.filter((w) => w.series === s.id).slice(0, 2);
+    const firstWork = watercolors.find((w) => w.series === s.id);
     return {
       to: `/watercolor-catalog/${s.slug}`,
-      images: works.map((w) => `/watercolors/${w.id.padStart(2, "0")}/thumb.jpg`),
+      image: firstWork ? `/watercolors/${firstWork.id.padStart(2, "0")}/thumb.jpg` : "",
       label: lang === "zh" ? s.chineseName : s.englishName,
     };
   });
   const tiles = [
-    ...CATALOGS.slice(0, 1).map((c) => ({ to: c.to, images: c.images as string[], label: t[c.labelKey].subtitle })),
+    ...CATALOGS.slice(0, 1).map((c) => ({ to: c.to, image: c.image, label: t[c.labelKey].subtitle })),
     ...seriesTiles,
-    ...CATALOGS.slice(1).map((c) => ({ to: c.to, images: c.images as string[], label: t[c.labelKey].subtitle })),
+    ...CATALOGS.slice(1).map((c) => ({ to: c.to, image: c.image, label: t[c.labelKey].subtitle })),
   ];
 
   const handlePrint = (theme: "light" | "dark", mode: "combined" | "vendor") => {
@@ -235,7 +207,7 @@ const Catalogs = () => {
           <CatalogTile
             key={tile.to}
             to={tile.to}
-            images={tile.images}
+            image={tile.image}
             label={tile.label}
             isLeftColumn={index % 2 === 0}
           />
