@@ -774,7 +774,10 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    price: 25,
+    price: 35,
+    originalArt: true,
+    printInfo: "Original art",
+    printInfoZh: "原作",
   },
 
 {
