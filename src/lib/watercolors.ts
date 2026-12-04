@@ -1097,8 +1097,8 @@ to blow up my inhale.`,
   
     {
     id: "18",
-    title: "What the Traveler Wore I",
-    titleZh: "旅人穿过的 其一",
+    title: "Rest Stop No. 1",
+    titleZh: "歇脚 其一",
     series: "IV",
     postcardPrice: 4,
     printInCatalog: false,
@@ -1114,8 +1114,8 @@ to blow up my inhale.`,
 
   {
     id: "19",
-    title: "What the Traveler Wore II",
-    titleZh: "旅人穿过的 其二",
+    title: "Rest Stop No. 2",
+    titleZh: "歇脚 其二",
     series: "IV",
     postcardPrice: 4,
     printInCatalog: false,
