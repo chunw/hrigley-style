@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { INSTAGRAM_URL } from "@/lib/constants";
-import studioHands from "@/assets/hands_clay_objects_clean_skin.jpg";
 
 /**
  * Artist band: who makes this, and the way through to the full About page.
@@ -15,7 +14,7 @@ const HomeAbout = () => {
     <section className="home-section border-t border-border">
       <div className="home-container home-about">
         <div className="home-about-media">
-          <img src={studioHands} alt="" aria-hidden="true" loading="lazy" />
+          <img src="/about/studio-1.jpg" alt="" aria-hidden="true" loading="lazy" />
         </div>
 
         <div className="home-about-copy">
