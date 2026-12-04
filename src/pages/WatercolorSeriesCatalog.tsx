@@ -112,7 +112,7 @@ const WatercolorSeriesCatalog = () => {
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {works.map((work) => (
-              <WorkCard key={work.id} work={work} />
+              <WorkCard key={work.id} work={work} showCityTitle={isRoad} />
             ))}
           </div>
         </section>

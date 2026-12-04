@@ -8,7 +8,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
 
 
-export const WorkCard = ({ work }: { work: Watercolor }) => {
+export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTitle?: boolean }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
   const highlighted = !!work.highlight;
@@ -87,7 +87,11 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
       </Link>
 
       <div className="mt-3">
-        <h3 className="text-sm leading-snug product-title">{lang === "zh" ? work.titleZh : work.title}</h3>
+        <h3 className="text-sm leading-snug product-title">
+          {showCityTitle && (lang === "zh" ? work.cityZh : work.city)
+            ? (lang === "zh" ? work.cityZh : work.city)
+            : (lang === "zh" ? work.titleZh : work.title)}
+        </h3>
       </div>
 
       {hovered && (
