@@ -56,6 +56,8 @@ Journeys end, one after another. An experience is never left whole, only in frag
     slug: "residuals",
     englishName: "Residuals",
     chineseName: "残留",
+    description: `These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows 'what remains after disappearance' to reveal itself step by step.<br /><br />Excerpted from: Maria Hill, 'Forms Before Dissolving: An Exhibition on Perceptual Structures,' Artist Weekly, May 29, 2026.`,
+    descriptionZh: `这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。<br /><br />节选自：Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日。`,
   },
   {
     id: "II",
