@@ -164,8 +164,12 @@ export const BOOK_SERIES: BookSeries[] = [
     titleEn: "Inner Wilderness",
     titleZh: "内在荒原",
     years: "2017 – 2025",
-    textEn: "The land comes first, before language, before the self, and what I bring back from it is not a view but a state: distances that reorganize the person looking.\nThis line of work is ongoing. Alongside the landscapes, the portraits and street scenes gathered here, El Otro, El Mismo and Theater, keep the same question at human scale: what does a place, or a face, leave in the one who passes through it?",
-    textZh: "土地在先，在语言之前，在自我之前，我从那里带回的不是一个景象，而是一种状态：让观看者重新排列自身的距离\n\n这条线索仍在继续。与风景并置的，是这里收录的人像与街头场景，《另一个，同一个》和《登场》，在人的尺度上追问同一个问题：一个地方，或一张脸，会在经过它的人身上留下什么？",
+    // Her new series statement (2026-12-03, her final wording) stands
+    // at the head of this entry as the photography part's
+    // introduction. The two paragraphs that stood here before follow
+    // it unchanged, word for word, in their original place behind it.
+    textEn: "My photographic practice begins with a proposition: that the camera can be a philosophical instrument.\n\nWhat remains is a wilderness in time; the wilderness is what remains in space. My camera wanders between the two: one spread across a face, one at the edge of the world. What I care about is the part of the human heart that life has not tamed: no signposts, no audience, only traces, kept as witness where no one is watching.\n\nThe land comes first, before language, before the self, and what I bring back from it is not a view but a state: distances that reorganize the person looking.\nThis line of work is ongoing. Alongside the landscapes, the portraits and street scenes gathered here, El Otro, El Mismo and Theater, keep the same question at human scale: what does a place, or a face, leave in the one who passes through it?",
+    textZh: "我的摄影始于一个命题：相机可以是一种哲学工具。\n\n残留是时间里的荒原，荒原是空间里的残留。我的相机在两者之间游走：一片在人的脸上，一片在世界的边上。我关心的是人心里面那片没有被生活驯化的地方：没有路牌，没有观众，只有痕迹，在无人观看之处留作见证。\n\n土地在先，在语言之前，在自我之前，我从那里带回的不是一个景象，而是一种状态：让观看者重新排列自身的距离\n\n这条线索仍在继续。与风景并置的，是这里收录的人像与街头场景，《另一个，同一个》和《登场》，在人的尺度上追问同一个问题：一个地方，或一张脸，会在经过它的人身上留下什么？",
   },
   {
     id: "deathvalley",
