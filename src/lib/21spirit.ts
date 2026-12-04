@@ -29,6 +29,8 @@ export interface SpiritWork {
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
   catalogOnly?: boolean;
+  /** Highlighted works: pink star, sorted first in the catalog, part of the site-wide highlighted set. */
+  highlight?: boolean;
   /** Extra media shown with the essay: a local GIF or an embedded video player. */
   extraMedia?: { kind: "gif" | "video"; src: string }[];
 }
@@ -166,6 +168,34 @@ export const spiritWorks: SpiritWork[] = [
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
+  },
+  {
+    id: "9",
+    title: "Air Strike",
+    titleZh: "空袭",
+    highlight: true,
+    year: "",
+    medium: "",
+    mediumZh: "",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    price: 4,
+  },
+  {
+    id: "10",
+    title: "Bubbles on Red",
+    titleZh: "红上的相位",
+    highlight: true,
+    year: "2026",
+    medium: "Mixed media on paper",
+    mediumZh: "纸上综合媒材",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    price: 4,
   },
 ];
 

@@ -5,6 +5,7 @@ import { spiritWorks, catalogMeta, type SpiritWork } from "@/lib/21spirit";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
@@ -18,9 +19,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
   return (
     <article>
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-xs">S{padded}</span>
-      </div>
+      <CatalogCardHeader code={`S${padded}`} highlighted={!!work.highlight} />
 
       <Link
         to={`/21spirit/${work.id}`}
@@ -146,9 +145,11 @@ const Spirit21Catalog = () => {
         {/* Works grid */}
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-            {spiritWorks.map((work) => (
-              <WorkCard key={work.id} work={work} />
-            ))}
+            {[...spiritWorks]
+              .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+              .map((work) => (
+                <WorkCard key={work.id} work={work} />
+              ))}
           </div>
         </section>
 
