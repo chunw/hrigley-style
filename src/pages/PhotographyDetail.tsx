@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { photographyWorks, catalogMeta, seriesList } from "@/lib/photography";
 import { withInches } from "@/lib/dimensions";
 import { PRINT_9X12_PAYLINK } from "@/lib/watercolors";
-import { shopOrderNavigableItems } from "@/hooks/useProducts";
+import { buyableNavigableItems, photographyCatalogNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -22,6 +22,7 @@ const PhotographyDetail = () => {
   const { t, lang } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -90,13 +91,18 @@ const PhotographyDetail = () => {
     });
   };
 
-  const shopIndex = shopOrderNavigableItems.findIndex(
+  // Prev/next follows the catalog list only when the visitor arrived from
+  // the photography catalog; otherwise it cycles the buyable works only.
+  const fromCatalog =
+    (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
+  const navItems = fromCatalog ? photographyCatalogNavigableItems : buyableNavigableItems;
+  const shopIndex = navItems.findIndex(
     (item) => item.type === "photography" && item.id === work.id
   );
-  const shopPrevItem = shopIndex > 0 ? shopOrderNavigableItems[shopIndex - 1] : undefined;
+  const shopPrevItem = shopIndex > 0 ? navItems[shopIndex - 1] : undefined;
   const shopNextItem =
-    shopIndex >= 0 && shopIndex < shopOrderNavigableItems.length - 1
-      ? shopOrderNavigableItems[shopIndex + 1]
+    shopIndex >= 0 && shopIndex < navItems.length - 1
+      ? navItems[shopIndex + 1]
       : undefined;
 
   // Works sold as a print packet (packetPrice set in the data) get a single
@@ -156,7 +162,7 @@ const PhotographyDetail = () => {
                 {shopPrevItem && (
                   <button
                     type="button"
-                    onClick={() => navigate(shopPrevItem.path)}
+                    onClick={() => navigate(shopPrevItem.path, { state: location.state })}
                     className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <ArrowLeft className="h-4 w-4" />
@@ -166,7 +172,7 @@ const PhotographyDetail = () => {
                 {shopNextItem && (
                   <button
                     type="button"
-                    onClick={() => navigate(shopNextItem.path)}
+                    onClick={() => navigate(shopNextItem.path, { state: location.state })}
                     className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {lang === "zh" ? "下一件" : "Next"}

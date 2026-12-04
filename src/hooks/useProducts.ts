@@ -211,10 +211,60 @@ export const shopOrderNavigableItems = [
     .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` })),
 ];
 
-// Ordered to match the print catalog (includes works not for sale in the shop).
-export const photographyCatalogNavigableItems = photographyWorks
-  .filter((p) => p.printInCatalog !== false)
+// Buyable-only cycle for detail pages reached the ordinary way (shop grid,
+// search, a direct link). The artist's rule (2026-12-04): prev/next moves
+// only among works that can actually be bought. Same order as the shop
+// list above, minus the stops that are not for sale: photography works
+// flagged notForSale, spirit works that are catalog-only, and sold-out
+// watercolors and products.
+export const buyableNavigableItems = [
+  ...products
+    .filter((p) => p.showInStorefront !== false && !p.soldOut)
+    .map((p) => ({ type: "product" as const, id: p.id, path: `/product/${p.id}` })),
+  ...photographyWorks
+    .filter((p) => p.showInStorefront && !p.notForSale)
+    .map((p) => ({ type: "photography" as const, id: p.id, path: `/photography/${p.id}` })),
+  ...remainsWorks
+    .filter((w) => w.showInStorefront !== false)
+    .map((w) => ({ type: "remains" as const, id: w.id, path: `/remains/${w.id}` })),
+  ...spiritWorks
+    .filter((w) => !w.catalogOnly)
+    .map((w) => ({ type: "spirit" as const, id: w.id, path: `/21spirit/${w.id}` })),
+  ...watercolors
+    .filter((w) => w.showInStorefront !== false && w.series !== "III" && !w.soldOut)
+    .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` })),
+  ...watercolors
+    .filter((w) => w.showInStorefront !== false && w.series === "III" && !w.soldOut)
+    .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` })),
+];
+
+// Catalog cycles, used only when the visitor arrived from a catalog page
+// (the catalog pages pass navFrom: "catalog" in the router state, and the
+// detail pages forward it as they move). Each list mirrors its catalog
+// page's own list and order, including works that are not for sale: from
+// the catalog you can keep browsing the catalog.
+export const photographyCatalogNavigableItems = [...photographyWorks]
+  .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
   .map((p) => ({ type: "photography" as const, id: p.id, path: `/photography/${p.id}` }));
+
+export const remainsCatalogNavigableItems = remainsWorks.map((w) => ({
+  type: "remains" as const,
+  id: w.id,
+  path: `/remains/${w.id}`,
+}));
+
+export const spiritCatalogNavigableItems = [...spiritWorks]
+  .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+  .map((w) => ({ type: "spirit" as const, id: w.id, path: `/21spirit/${w.id}` }));
+
+export const watercolorSeriesNavigableItems = (seriesId: string) =>
+  watercolors
+    .filter((w) => w.series === seriesId && !w.hidden)
+    .sort((a, b) => {
+      const score = (w: (typeof watercolors)[number]) => (w.pinFirst ? 0 : w.highlight ? 1 : 2);
+      return score(a) - score(b);
+    })
+    .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` }));
 
 export function getArtboxPrintCount(productId: string): number {
   if (productId === "artbox-watercolor") return watercolors.filter(w => w.includeInArtbox).length;

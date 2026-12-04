@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { remainsWorks } from "@/lib/remains";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
-import { shopOrderNavigableItems } from "@/hooks/useProducts";
+import { buyableNavigableItems, remainsCatalogNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -23,6 +23,7 @@ const RemainsDetail = () => {
   const { t, lang } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -89,12 +90,17 @@ const RemainsDetail = () => {
     });
   };
 
-  const currentIndex = shopOrderNavigableItems.findIndex(
+  // Prev/next follows the catalog list only when the visitor arrived from
+  // the catalog; otherwise it cycles the buyable works only.
+  const fromCatalog =
+    (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
+  const navItems = fromCatalog ? remainsCatalogNavigableItems : buyableNavigableItems;
+  const currentIndex = navItems.findIndex(
     (item) => item.type === "remains" && item.id === work.id
   );
-  const prevItem = currentIndex > 0 ? shopOrderNavigableItems[currentIndex - 1] : undefined;
-  const nextItem = currentIndex >= 0 && currentIndex < shopOrderNavigableItems.length - 1
-    ? shopOrderNavigableItems[currentIndex + 1]
+  const prevItem = currentIndex > 0 ? navItems[currentIndex - 1] : undefined;
+  const nextItem = currentIndex >= 0 && currentIndex < navItems.length - 1
+    ? navItems[currentIndex + 1]
     : undefined;
 
   const title = lang === "zh" ? work.titleZh : work.title;
@@ -111,7 +117,7 @@ const RemainsDetail = () => {
             {prevItem && (
               <button
                 type="button"
-                onClick={() => navigate(prevItem.path)}
+                onClick={() => navigate(prevItem.path, { state: location.state })}
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -121,7 +127,7 @@ const RemainsDetail = () => {
             {nextItem && (
               <button
                 type="button"
-                onClick={() => navigate(nextItem.path)}
+                onClick={() => navigate(nextItem.path, { state: location.state })}
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 {lang === "zh" ? "下一件" : "Next"}

@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { spiritWorks, spiritMainImage } from "@/lib/21spirit";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
-import { shopOrderNavigableItems } from "@/hooks/useProducts";
+import { buyableNavigableItems, spiritCatalogNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -24,6 +24,7 @@ const Spirit21Detail = () => {
   const { t, lang } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -90,12 +91,17 @@ const Spirit21Detail = () => {
     });
   };
 
-  const currentIndex = shopOrderNavigableItems.findIndex(
+  // Prev/next follows the catalog list only when the visitor arrived from
+  // the catalog; otherwise it cycles the buyable works only.
+  const fromCatalog =
+    (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
+  const navItems = fromCatalog ? spiritCatalogNavigableItems : buyableNavigableItems;
+  const currentIndex = navItems.findIndex(
     (item) => item.type === "spirit" && item.id === work.id
   );
-  const prevItem = currentIndex > 0 ? shopOrderNavigableItems[currentIndex - 1] : undefined;
-  const nextItem = currentIndex >= 0 && currentIndex < shopOrderNavigableItems.length - 1
-    ? shopOrderNavigableItems[currentIndex + 1]
+  const prevItem = currentIndex > 0 ? navItems[currentIndex - 1] : undefined;
+  const nextItem = currentIndex >= 0 && currentIndex < navItems.length - 1
+    ? navItems[currentIndex + 1]
     : undefined;
 
   // Purchasable options for the cart. The one work with its own paylink has
@@ -139,7 +145,7 @@ const Spirit21Detail = () => {
         <div className="flex items-center gap-3 mt-4 mb-10">
           <button
             type="button"
-            onClick={() => prevItem && navigate(prevItem.path)}
+            onClick={() => prevItem && navigate(prevItem.path, { state: location.state })}
             disabled={!prevItem}
             className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors"
           >
@@ -148,7 +154,7 @@ const Spirit21Detail = () => {
           </button>
           <button
             type="button"
-            onClick={() => nextItem && navigate(nextItem.path)}
+            onClick={() => nextItem && navigate(nextItem.path, { state: location.state })}
             disabled={!nextItem}
             className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors"
           >

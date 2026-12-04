@@ -40,6 +40,7 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
 
       <Link
         to={`/watercolors/${work.id}`}
+        state={{ navFrom: "catalog" }}
         className="block relative overflow-hidden border border-border"
         style={{
           aspectRatio: "8.5/11",

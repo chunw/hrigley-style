@@ -24,6 +24,7 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
 
       <Link
         to={`/remains/${work.id}`}
+        state={{ navFrom: "catalog" }}
         className={`block relative overflow-hidden border border-border ${wrapperHoverClassName}`}
         style={{
           aspectRatio: "8.5/11",
