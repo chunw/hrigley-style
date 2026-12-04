@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
-import WorksTimelineBanner from "@/components/WorksTimelineBanner";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -86,10 +85,6 @@ const Index = () => {
 
       <main>
         <HomeHero />
-
-        {/* Highlight: the Works Timeline lives on the artist site; the shop
-            homepage links out to it. Shared with the About page. */}
-        <WorksTimelineBanner sectionClassName="border-b border-border" />
 
         <HomeSeries />
 
