@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
+import HomeRoomPreview from "@/components/home/HomeRoomPreview";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -115,6 +116,8 @@ const Index = () => {
         <HomeHero />
 
         <HomeSeries />
+
+        <HomeRoomPreview />
 
         <HomeAbout />
 
