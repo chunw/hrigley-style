@@ -25,6 +25,7 @@ const STATIC_ROUTES = [
   "/photography-catalog",
   "/photography-photobook",
   "/book",
+  "/room-preview",
 ];
 
 async function main() {

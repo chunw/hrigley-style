@@ -1,0 +1,15 @@
+.room-preview {
+  --sans: "Aileron", "Plus Jakarta Sans", "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+}
+
+.room-preview .control-label,
+.room-preview .lighting-heading {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.room-preview-stage {
+  background: #000;
+}
