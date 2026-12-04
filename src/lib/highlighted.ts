@@ -1,6 +1,7 @@
 import { products } from "@/lib/products";
 import { watercolors } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
+import { spiritWorks } from "@/lib/21spirit";
 
 /**
  * The site-wide highlighted set, read from one place.
@@ -14,7 +15,7 @@ import { photographyWorks } from "@/lib/photography";
  * entries with a pink star and the catalog pages sort them first, off the
  * same flag in the data.
  */
-export type HighlightedKind = "product" | "watercolor" | "photography";
+export type HighlightedKind = "product" | "watercolor" | "photography" | "spirit";
 
 export interface HighlightedEntry {
   kind: HighlightedKind;
@@ -59,6 +60,16 @@ export const highlightedEntries: HighlightedEntry[] = [
       titleZh: w.titleZh ?? null,
       detailPath: `/photography/${w.id}`,
     })),
+  ...spiritWorks
+    .filter((w) => w.highlight)
+    .map((w) => ({
+      kind: "spirit" as const,
+      id: String(w.id),
+      gridId: `spirit-${w.id}`,
+      title: w.title,
+      titleZh: w.titleZh ?? null,
+      detailPath: `/21spirit/${w.id}`,
+    })),
 ];
 
 /** Shop-grid ids of every highlighted entry, for grid filtering/counting. */
@@ -74,5 +85,6 @@ export const highlightedCounts = {
   product: highlightedEntries.filter((e) => e.kind === "product").length,
   watercolor: highlightedEntries.filter((e) => e.kind === "watercolor").length,
   photography: highlightedEntries.filter((e) => e.kind === "photography").length,
+  spirit: highlightedEntries.filter((e) => e.kind === "spirit").length,
   total: highlightedEntries.length,
 };
