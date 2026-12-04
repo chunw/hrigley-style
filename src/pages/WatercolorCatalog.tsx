@@ -8,6 +8,17 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
 
 
+/* Road catalog card title: "City, Country" from the work's recorded
+   place (her call, 2026-12-04). Works without a recorded place keep
+   their work title. */
+const placeTitle = (work: Watercolor, zh: boolean): string | undefined => {
+  const city = zh ? work.cityZh : work.city;
+  if (!city) return undefined;
+  const country = zh ? work.countryZh : work.country;
+  if (!country) return city;
+  return zh ? `${city}，${country}` : `${city}, ${country}`;
+};
+
 export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTitle?: boolean }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
@@ -88,8 +99,8 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
 
       <div className="mt-3">
         <h3 className="text-sm leading-snug product-title">
-          {showCityTitle && (lang === "zh" ? work.cityZh : work.city)
-            ? (lang === "zh" ? work.cityZh : work.city)
+          {showCityTitle && placeTitle(work, lang === "zh")
+            ? placeTitle(work, lang === "zh")
             : (lang === "zh" ? work.titleZh : work.title)}
         </h3>
       </div>
