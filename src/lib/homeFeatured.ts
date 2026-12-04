@@ -47,20 +47,19 @@ const pick = (works: Source[], id: string): Source | undefined => works.find((w)
 const pad = (id: string) => id.padStart(2, "0");
 
 /**
- * The five works that open the homepage, chosen across all four art catalogs
+ * The four works that open the homepage, chosen across all four art catalogs
  * so the first screen shows the range of the practice: a painting, a
- * mixed-media piece, two photographs and a watercolour.
+ * mixed-media piece, a photograph and a watercolour.
  */
 const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
   { catalog: "remainsCatalog", id: "1" },
   { catalog: "photographyCatalog", id: "3" },
   { catalog: "spirit21Catalog", id: "6" },
   { catalog: "watercolorCatalog", id: "12" },
-  { catalog: "photographyCatalog", id: "12" },
 ];
 
 /**
- * Award lines for the featured works that have one. Only two of the five
+ * Award lines for the featured works that have one. Only two of the four
  * carry an award: Remains (kept verbatim from the site's existing copy) and
  * Rebirth (new line, pending the artist's review).
  */
@@ -105,7 +104,7 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 });
 
 /**
- * Highlighted products, appended after the five catalog works in the order
+ * Highlighted products, appended after the four catalog works in the order
  * the artist picked them. They ride the same stage: title and image come
  * from the product record in spirit (name, Chinese name, main image), the
  * caption line is the series each packet belongs to, and the link lands on
