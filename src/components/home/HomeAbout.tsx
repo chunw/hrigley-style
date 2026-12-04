@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { INSTAGRAM_URL } from "@/lib/constants";
+import ArtistPortrait from "@/components/ArtistPortrait";
 
 /**
  * Artist band: who makes this, and the way through to the full About page.
@@ -11,11 +12,9 @@ const HomeAbout = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="home-section border-t border-border">
+    <section className="home-section reveal-up border-t border-border">
       <div className="home-container home-about">
-        <div className="home-about-media">
-          <img src="/about/meet-artist-circle-20261204.webp" alt="" aria-hidden="true" loading="lazy" />
-        </div>
+        <ArtistPortrait />
 
         <div className="home-about-copy">
           <p className="home-eyebrow">{t.home.aboutEyebrow}</p>

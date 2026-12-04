@@ -13,7 +13,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
-import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH } from "@/lib/products";
+import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
 const MAX_DETAIL_IMAGES = 20;
@@ -189,6 +189,10 @@ const WatercolorDetail = () => {
 
   const detailChips: { en: string; zh: string }[] = [
     work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
+    // Notes from the Road prints are also labelled Postcards (her
+    // call, 2026-12-04); the chip links to the Postcards category,
+    // which the grid composition in useProducts fills for series IV.
+    ...(work.series === "IV" ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
     ...(work.framed ? [{ en: FRAMED_ART_CATEGORY, zh: FRAMED_ART_CATEGORY_ZH }] : []),
     ...((isMultiOption || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
   ];
@@ -292,6 +296,13 @@ const WatercolorDetail = () => {
             <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
               {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
               <p>{work.year}</p>
+              {/* Notes from the Road prints state what they are in the
+                  details block (her call, 2026-12-04): a postcard on
+                  matte fine art paper. The Postcards chip above is the
+                  label; this line is the product detail. */}
+              {work.series === "IV" && (
+                <p>{lang === "zh" ? "明信片，哑光艺术纸印制。" : "Postcard, printed on matte fine art paper."}</p>
+              )}
             </div>
 
             <ArtworkPurchase
@@ -307,7 +318,16 @@ const WatercolorDetail = () => {
         {(lang === "zh" ? work.backgroundZh : work.background) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
+              {/* Notes from the Road works carry the series name as this
+                  section's title instead of Background (her call,
+                  2026-12-04); every other series keeps Background. */}
+              {work.series === "IV"
+                ? lang === "zh"
+                  ? "行旅拾记"
+                  : "Notes from the Road"
+                : lang === "zh"
+                  ? "作品背景"
+                  : "Background"}
             </h2>
             <div className="mt-6 space-y-4">
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")

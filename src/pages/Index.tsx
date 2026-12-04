@@ -118,7 +118,7 @@ const Index = () => {
 
         <HomeAbout />
 
-        <section id="products" className="border-t border-border">
+        <section id="products" className="reveal-up border-t border-border">
           <div className="home-container home-section-top">
             <div className="home-section-head">
               <div className="min-w-0">

@@ -18,7 +18,7 @@ interface HomeSectionProps {
  * eyebrow / title / intro stack is typeset identically in both languages.
  */
 const HomeSection = ({ id, eyebrow, title, intro, action, bordered = false, children }: HomeSectionProps) => (
-  <section id={id} className={`home-section ${bordered ? "border-t border-border" : ""}`}>
+  <section id={id} className={`home-section reveal-up ${bordered ? "border-t border-border" : ""}`}>
     <div className="home-container">
       <div className="home-section-head">
         <div className="min-w-0">

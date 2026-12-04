@@ -23,6 +23,8 @@ export const FRAMED_ART_CATEGORY = "Framed Art";
 export const FRAMED_ART_CATEGORY_ZH = "装裱艺术品";
 export const ORIGINAL_ART_CATEGORY = "Original Art";
 export const ORIGINAL_ART_CATEGORY_ZH = "原作";
+export const POSTCARD_CATEGORY = "Postcards";
+export const POSTCARD_CATEGORY_ZH = "明信片";
 
 // A product's category is `category` by default. To put a product in more than
 // one category (e.g. an original painting that's also framed), set `categories`
