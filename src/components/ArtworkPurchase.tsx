@@ -80,7 +80,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
       <button
         onClick={soldOut ? undefined : handleAddToCart}
         disabled={soldOut}
-        className={`sans-label gloria-button-label inline-block w-full bg-primary text-primary-foreground px-8 py-3 text-lg font-bold hover:bg-primary/90 transition-colors text-center ${soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+        className={`shop-btn-primary w-full ${soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
       >
         {soldOut ? t.productDetails.soldOut : zh ? "加入购物车" : "Add to Cart"}
       </button>

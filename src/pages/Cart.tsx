@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { estimatedDeliveryRange, formatDeliveryRange } from "@/lib/deliveryEstimate";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -54,6 +55,30 @@ const Cart = () => {
     return order.id as string;
   };
 
+  // Sales tax is destination-based and the address only exists once the
+  // buyer picks it inside PayPal, so the amount is patched server-side
+  // whenever the shipping address changes; the buyer then approves the
+  // tax-inclusive total. Types mirror the PayPal JS SDK callback shape.
+  const onShippingChange = async (
+    data: {
+      orderID?: string;
+      shipping_address?: { city: string; state: string; country_code: string; postal_code: string };
+    },
+    actions: { resolve: () => Promise<void>; reject: () => Promise<void> }
+  ) => {
+    try {
+      const response = await fetch("/api/paypal/update-order-tax", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderID: data.orderID, shippingAddress: data.shipping_address }),
+      });
+      if (!response.ok) return actions.reject();
+      return actions.resolve();
+    } catch {
+      return actions.reject();
+    }
+  };
+
   const onError = (error: unknown) => {
     console.error("PayPal checkout error:", error);
     toast({
@@ -88,17 +113,17 @@ const Cart = () => {
     return (
       <div className="min-h-screen bg-background">
         <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-        <main className="container mx-auto px-4 py-8">
+        <main className="container mx-auto px-4 py-28 md:py-40">
           <div className="max-w-2xl mx-auto text-center">
-            <h1 className="cart-title font-bold uppercase tracking-[0.1em] leading-[0.9] text-3xl md:text-4xl mb-6">{t.cart.title}</h1>
-            <div className="space-y-6">
+            <h1 className="cart-title font-bold uppercase tracking-[0.1em] leading-[0.9] text-3xl md:text-4xl mb-10">{t.cart.title}</h1>
+            <div className="space-y-10">
               <p className="font-helvetica text-lg text-foreground">
                 {lang === "zh" ? "你的购物车是空的，不过工作室是满的 👀" : "Your cart is empty, but the studio is full 👀"}
               </p>
               <button
                 type="button"
                 onClick={() => navigate("/")}
-                className="sans-label gloria-button-label fun-sticker-btn inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-2.5 text-base font-bold hover:bg-primary/90 transition-colors text-center cursor-pointer"
+                className="shop-btn-primary"
               >
                 {t.cart.continueShopping}
               </button>
@@ -120,7 +145,7 @@ const Cart = () => {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="sans-label gloria-button-label fun-sticker-btn inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-2.5 text-base font-bold hover:bg-primary/90 transition-colors text-center cursor-pointer"
+              className="shop-btn-primary"
             >
               {t.cart.continueShopping}
             </button>
@@ -214,6 +239,14 @@ const Cart = () => {
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
                       <span className="tracking-wide">{t.cart.shippingFree}</span>
                     </div>
+                    <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
+                      <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.tax}</span>
+                      <span className="tracking-wide text-right">{t.cart.taxAtCheckout}</span>
+                    </div>
+                    <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
+                      <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.estimatedDelivery}</span>
+                      <span className="tracking-wide text-right">{formatDeliveryRange(estimatedDeliveryRange(), lang)}</span>
+                    </div>
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>
@@ -236,6 +269,7 @@ const Cart = () => {
                         <PayPalButtons
                           style={{ layout: "vertical", label: "pay" }}
                           createOrder={createOrder}
+                          onShippingChange={onShippingChange}
                           onApprove={onApprove}
                           onError={onError}
                         />

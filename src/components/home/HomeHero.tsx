@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { featuredWorksFor, seriesTiles } from "@/lib/homeFeatured";
+import { SITE_URL } from "@/lib/constants";
 import { useStorefrontCount } from "@/hooks/useProducts";
 
 const ROTATE_MS = 6000;
@@ -55,15 +56,32 @@ const HomeHero = () => {
             <span className="block text-primary">{t.shopTitle.line3}</span>
           </h1>
 
-          <p className="home-hero-statement">{t.home.heroStatement}</p>
+          <p className="home-hero-statement">
+            {lang === "en" && t.home.heroStatement.includes("Chun Wang") ? (
+              <>
+                {t.home.heroStatement.split("Chun Wang")[0]}
+                <a
+                  href={SITE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  Chun Wang
+                </a>
+                {t.home.heroStatement.split("Chun Wang").slice(1).join("Chun Wang")}
+              </>
+            ) : (
+              t.home.heroStatement
+            )}
+          </p>
 
           <div className="home-hero-actions">
             <a href="#products" className="home-btn home-btn-primary">
               {t.home.heroShopCta}
             </a>
-            <Link to="/catalogs" className="home-btn home-btn-ghost">
+            <a href="#series" className="home-btn home-btn-ghost">
               {t.home.heroSeriesCta}
-            </Link>
+            </a>
           </div>
 
           <dl className="home-hero-stats">
