@@ -307,7 +307,16 @@ const WatercolorDetail = () => {
         {(lang === "zh" ? work.backgroundZh : work.background) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
+              {/* Notes from the Road works carry the series name as this
+                  section's title instead of Background (her call,
+                  2026-12-04); every other series keeps Background. */}
+              {work.series === "IV"
+                ? lang === "zh"
+                  ? "行旅拾记"
+                  : "Notes from the Road"
+                : lang === "zh"
+                  ? "作品背景"
+                  : "Background"}
             </h2>
             <div className="mt-6 space-y-4">
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
