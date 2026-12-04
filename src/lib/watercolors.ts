@@ -1097,8 +1097,8 @@ to blow up my inhale.`,
   
     {
     id: "18",
-    title: "Still Things #12",
-    titleZh: "静物 其十二",
+    title: "What the Traveler Wore I",
+    titleZh: "旅人穿过的 其一",
     series: "IV",
     postcardPrice: 4,
     printInCatalog: false,
@@ -1114,8 +1114,8 @@ to blow up my inhale.`,
 
   {
     id: "19",
-    title: "Still Things #13",
-    titleZh: "静物 其十三",
+    title: "What the Traveler Wore II",
+    titleZh: "旅人穿过的 其二",
     series: "IV",
     postcardPrice: 4,
     printInCatalog: false,
