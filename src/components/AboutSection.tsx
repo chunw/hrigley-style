@@ -15,9 +15,9 @@ const AboutSection = () => {
           </>
         )}
 
-        {/* Row 1: bio + markets & pop-ups. This row is the first thing the
-            About page shows (her call, 2026-12-03, reversing the earlier
-            same-day order). */}
+        {/* Row 1: the artist bio on its own. Markets & pop-ups used to
+            share this row; they close the page now (her call,
+            2026-12-04, see the bottom of this section). */}
         <div className="about-columns">
           <aside className="about-bio-column">
             <h2 className="about-bio-heading">{t.about.artistLabel}</h2>
@@ -26,8 +26,6 @@ const AboutSection = () => {
               dangerouslySetInnerHTML={{ __html: t.about.bio }}
             />
           </aside>
-
-          <MarketsSection />
         </div>
 
         {/* The Works Timeline banner sits between the two rows. */}
@@ -51,6 +49,13 @@ const AboutSection = () => {
           <div className="min-w-0 flex-1">
             <AboutGallery />
           </div>
+        </div>
+
+        {/* Markets & pop-ups close the page (her call, 2026-12-04): the
+            popup list is the last block on the About page, below the
+            studio photo and the gallery. */}
+        <div className="about-markets-bottom">
+          <MarketsSection />
         </div>
       </div>
     </section>

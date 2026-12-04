@@ -703,7 +703,8 @@ All colors MUST be HSL.
 .about-hero .cargo-hero-inner {
   max-width: 1340px;
 }
-/* Markets & pop-ups column: leftmost on desktop, first on mobile. */
+/* Markets & pop-ups block: the flex basis is its old column width, kept
+   for the record; .about-markets-bottom below sets its standalone size. */
 .about-markets-column {
   flex: 0 1 300px;
   min-width: 0;
@@ -711,11 +712,25 @@ All colors MUST be HSL.
   text-align: left;
 }
 /* The markets subtitle shares the bio subtitle's font treatment wholesale
-   (see .about-bio-heading) so the About columns' subtitles are consistent;
-   only the spacing above the cards stays specific to this column. */
-.about-columns .about-markets-heading {
+   (see .about-bio-heading) so the About page's subtitles are consistent;
+   only the spacing above the cards stays specific to this block. */
+.about-markets-heading {
   text-align: left;
   margin-bottom: 1.6rem;
+}
+/* Markets & pop-ups close the About page as a block of their own
+   (2026-12-04), no longer a column beside the bio: the flyer cards keep
+   their vertical stack, centred at the width the stacked layout below
+   1024px already used. */
+.about-markets-bottom {
+  margin-top: 3.5rem;
+}
+.about-markets-bottom .about-markets-column {
+  flex: none;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  padding-top: 0;
 }
 .about-markets-cards {
   display: flex;
@@ -1171,11 +1186,9 @@ All colors MUST be HSL.
   overflow: hidden;
 }
 
-@media (max-width: 639px) {
-  .home-stage-frame {
-    aspect-ratio: 1 / 1;
-  }
-}
+/* Phones keep the desktop 4 / 3 stage frame (her mobile layout call,
+   2026-12-04); the old square phone frame made the first screen one
+   tall image deep. */
 
 .home-stage-img {
   position: absolute;
@@ -1280,10 +1293,13 @@ All colors MUST be HSL.
   }
 }
 
+/* Two tiles per row on phones (her mobile layout call, 2026-12-04):
+   one step down from the desktop three, never a single stacked column
+   of full-width images. */
 .home-tile-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -1392,6 +1408,26 @@ All colors MUST be HSL.
   color: hsl(var(--primary));
 }
 
+/* The narrower phone tiles carry a shrunken caption block to match:
+   tighter padding, a smaller title, tighter meta lines. Desktop tile
+   captions keep the sizes above. */
+@media (max-width: 639px) {
+  .home-tile-body {
+    padding: 0.8rem;
+  }
+  .home-tile-title {
+    font-size: 1rem;
+  }
+  .home-tile-count {
+    margin-top: 0.25rem;
+    font-size: 0.5625rem;
+  }
+  .home-tile-action {
+    margin-top: 0.45rem;
+    font-size: 0.5625rem;
+  }
+}
+
 .home-tile-media-plain {
   display: flex;
   align-items: flex-end;
@@ -1434,6 +1470,32 @@ All colors MUST be HSL.
   .home-about {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 4.5rem;
+  }
+}
+
+/* Below that breakpoint the band keeps its two-column shape with a
+   smaller photo beside the copy (her mobile layout call, 2026-12-04),
+   instead of stacking one full-width image over the text. The copy
+   shrinks a step to fit the narrower column. */
+@media (max-width: 1023px) {
+  .home-about {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .home-about .home-section-title {
+    font-size: 1.375rem;
+  }
+  .home-about .home-section-intro {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin-top: 0.75rem;
+  }
+  /* The band's buttons keep their labels on one line inside the
+     narrower copy column. */
+  .home-about .home-btn {
+    padding-inline: 0.85rem;
+    font-size: 0.625rem;
   }
 }
 
