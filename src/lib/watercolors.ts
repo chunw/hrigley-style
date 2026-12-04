@@ -56,8 +56,8 @@ Journeys end, one after another. An experience is never left whole, only in frag
     slug: "residuals",
     englishName: "Residuals",
     chineseName: "残留",
-    description: `These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows 'what remains after disappearance' to reveal itself step by step.<br /><br />Excerpted from: Maria Hill, 'Forms Before Dissolving: An Exhibition on Perceptual Structures,' Artist Weekly, May 29, 2026.`,
-    descriptionZh: `这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。<br /><br />节选自：Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日。`,
+    description: `I keep what the world calls disposable.<br /><br />A stain is never staged, and decay never lies. What remains is the entropy of human activity, made visible: slow, one-way, everywhere, unwatched.<br /><br />To decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.`,
+    descriptionZh: `我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。`,
   },
   {
     id: "II",
