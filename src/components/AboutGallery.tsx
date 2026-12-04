@@ -27,6 +27,15 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
+    // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
+    // cleaned here: status bar, date header and black bands cropped off,
+    // collage only). Put first as the newest gallery photo. The caption is
+    // Beignet's draft, pending her review.
+    src: "/about/gallery-market-july-2026-12-04.webp",
+    captionEn: "At the market, July 2026.",
+    captionZh: "2026 年 7 月，摆摊现场。",
+  },
+  {
     // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
     // first image), put first in the gallery on her call (2026-12-04).
     // Caption left empty until she writes one, as with the other photos.
