@@ -169,10 +169,17 @@ export const spiritWorks: SpiritWork[] = [
     description: "",
     descriptionZh: "",
   },
+  // printInCatalog: false for ids 9 and 10: the book carries these two
+  // works as its own plates (SPIRIT_NEW_PLATES in seriesPlates.ts, her
+  // direction 2026-12-03: keep the plates, drop the catalog-fed
+  // duplicates). The flag only governs the book's section builder
+  // (printCatalog.ts artItems); the shop catalog reads spiritWorks
+  // directly and keeps selling both.
   {
     id: "9",
     title: "Air Strike",
     titleZh: "空袭",
+    printInCatalog: false,
     highlight: true,
     year: "",
     medium: "",
@@ -187,6 +194,7 @@ export const spiritWorks: SpiritWork[] = [
     id: "10",
     title: "Bubbles on Red",
     titleZh: "红上的相位",
+    printInCatalog: false,
     highlight: true,
     year: "2026",
     medium: "Mixed media on paper",
