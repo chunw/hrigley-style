@@ -93,6 +93,11 @@ export interface Watercolor {
    *  not carried onto the card. */
   country?: string;
   countryZh?: string;
+  /** The work's place is recorded (city/country above) but its road
+   *  catalog card keeps the work title itself instead of the
+   *  "City, Country" place title (the two Rest Stop works, her call
+   *  2026-12-04). */
+  keepTitleOnCard?: boolean;
   /** Also sold as a single 4x6 postcard print at this price, on top of
       the work's regular print option (her call, 2026-12-04, for the two
       Still Things works moved into Notes from the Road). */
@@ -1100,6 +1105,11 @@ to blow up my inhale.`,
     title: "Rest Stop No. 1",
     titleZh: "歇脚 其一",
     series: "IV",
+    city: "Tokyo",
+    cityZh: "东京",
+    country: "Japan",
+    countryZh: "日本",
+    keepTitleOnCard: true,
     postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
@@ -1108,8 +1118,8 @@ to blow up my inhale.`,
     mediumZh: "纸本水彩",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: "Painted in Tokyo, Japan, in our temporary Airbnb.",
+    descriptionZh: "在日本东京暂住的 Airbnb 里画的。",
   },
 
   {
@@ -1117,6 +1127,11 @@ to blow up my inhale.`,
     title: "Rest Stop No. 2",
     titleZh: "歇脚 其二",
     series: "IV",
+    city: "Tokyo",
+    cityZh: "东京",
+    country: "Japan",
+    countryZh: "日本",
+    keepTitleOnCard: true,
     postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
@@ -1125,8 +1140,8 @@ to blow up my inhale.`,
     mediumZh: "纸本水彩",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: "Painted in Tokyo, Japan, in our temporary Airbnb.",
+    descriptionZh: "在日本东京暂住的 Airbnb 里画的。",
   },
 
   {

@@ -12,6 +12,7 @@ import { useRef, useState } from "react";
    place (her call, 2026-12-04). Works without a recorded place keep
    their work title. */
 const placeTitle = (work: Watercolor, zh: boolean): string | undefined => {
+  if (work.keepTitleOnCard) return undefined;
   const city = zh ? work.cityZh : work.city;
   if (!city) return undefined;
   const country = zh ? work.countryZh : work.country;
