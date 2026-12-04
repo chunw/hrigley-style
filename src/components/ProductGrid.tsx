@@ -5,6 +5,7 @@ import ProductCard from "./ProductCard";
 import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProducts";
 import { withInches } from "@/lib/dimensions";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
+import { isHighlightedGridItem } from "@/lib/highlighted";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -33,9 +34,10 @@ interface ProductGridProps {
   compactTop?: boolean;
   /**
    * Show a "Highlighted" toggle in the filter sidebar that narrows the
-   * grid to products carrying the highlight flag (the same flag the
-   * catalog works use). The homepage shop section opts in; other grids
-   * keep the sidebar exactly as it was.
+   * grid to the site-wide highlighted set: shop products plus watercolor
+   * and photography works carrying the highlight flag, read from the one
+   * shared reader in lib/highlighted. The homepage shop section opts in;
+   * other grids keep the sidebar exactly as it was.
    */
   showHighlightFilter?: boolean;
 }
@@ -168,18 +170,21 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
       .join(" ");
   };
 
-  // Products carrying the highlight flag (the same field the catalog
-  // works use; detail pages mark it with a pink star and the sort below
-  // already leads with it). The sidebar toggle narrows the grid to
-  // exactly this set, and any product flagged later joins automatically.
-  const highlightedCount = visibleProducts?.filter((p) => !!(p as { highlight?: boolean }).highlight).length ?? 0;
+  // The highlighted set is site-wide (shop products plus watercolor and
+  // photography works) and is read from the one shared reader in
+  // lib/highlighted; this grid recognises its own items by their grid id.
+  // The count covers only items this grid can actually show, so a work
+  // its data file keeps out of the storefront (showInStorefront: false)
+  // is not promised here even though it carries the flag. Any entry
+  // flagged later joins automatically.
+  const highlightedCount = visibleProducts?.filter((p) => isHighlightedGridItem(p.id)).length ?? 0;
 
   const filteredProducts = visibleProducts?.filter(product => {
     const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
-    const highlightMatch = !highlightOnly || !!(product as { highlight?: boolean }).highlight;
+    const highlightMatch = !highlightOnly || isHighlightedGridItem(product.id);
     return categoryMatch && searchMatch && sizeMatch && highlightMatch;
   });
 
