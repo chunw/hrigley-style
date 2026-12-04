@@ -46,7 +46,7 @@ const Header = () => {
                 <Link
                   to="/about"
                   aria-label={t.index.ctaAbout}
-                  className={`transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
+                  className={`nav-slide-link transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
                 >
                   {t.index.ctaAbout}
                 </Link>
@@ -63,7 +63,7 @@ const Header = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow on Instagram"
-                  className={`transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
+                  className={`nav-slide-link transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
                 >
                   {t.index.ctaInstagram}
                 </a>
@@ -169,9 +169,9 @@ const Header = () => {
                 </button>
               </DrawerTrigger>
 
-              <DrawerContent>
+              <DrawerContent className="menu-drawer">
                 <DrawerHeader className="text-left">
-                  <DrawerTitle className="shop-title gloria-title text-lg font-bold leading-tight tracking-wide text-left pl-2">
+                  <DrawerTitle className="menu-item shop-title gloria-title text-lg font-bold leading-tight tracking-wide text-left pl-2">
                     <DrawerClose asChild>
                     <Link to="/" className="block cursor-pointer">
                       {t.shopTitle.line1}
@@ -189,7 +189,7 @@ const Header = () => {
                     type="button"
                     onClick={toggleTheme}
                     aria-label="Toggle dark/light mode"
-                    className="flex items-center gap-2 text-sm p-2 transition-colors text-foreground"
+                    className="menu-item d1 flex items-center gap-2 text-sm p-2 transition-colors text-foreground"
                   >
                     {theme === "light" ? (
                       <Moon className="h-4 w-4 text-foreground" />
@@ -199,19 +199,19 @@ const Header = () => {
                     {theme === "light" ? "Dark" : "Light"}
                   </button>
 
-                  <DrawerClose asChild><Link to="/about" className="text-sm p-2 text-foreground">{t.index.ctaAbout}</Link></DrawerClose>
+                  <DrawerClose asChild><Link to="/about" className="menu-item d2 nav-slide-link self-start text-sm p-2 text-foreground">{t.index.ctaAbout}</Link></DrawerClose>
 <DrawerClose asChild>
                   <a
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm p-2 text-foreground"
+                    className="menu-item d3 nav-slide-link self-start text-sm p-2 text-foreground"
                   >
                     {t.index.ctaInstagram}
                   </a>
                   </DrawerClose>
 
-                  <div className="flex items-center gap-2 p-2 text-sm" role="group" aria-label="Language">
+                  <div className="menu-item d4 flex items-center gap-2 p-2 text-sm" role="group" aria-label="Language">
                     <button
                       type="button"
                       onClick={() => setLang("en")}
@@ -236,7 +236,7 @@ const Header = () => {
 
                 <DrawerFooter>
                   <DrawerClose asChild>
-                    <button className="w-full p-3 text-center">Close</button>
+                    <button className="menu-item d5 w-full p-3 text-center">Close</button>
                   </DrawerClose>
                 </DrawerFooter>
               </DrawerContent>

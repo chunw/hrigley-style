@@ -11,7 +11,7 @@ const HomeAbout = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="home-section border-t border-border">
+    <section className="home-section reveal-up border-t border-border">
       <div className="home-container home-about">
         <div className="home-about-media">
           <img src="/about/meet-artist-circle-20261204.webp" alt="" aria-hidden="true" loading="lazy" />

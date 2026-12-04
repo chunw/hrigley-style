@@ -1676,3 +1676,169 @@ All colors MUST be HSL.
   }
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Motion pack (2026-12-04): restrained, artistic movement for the     */
+/* header/menu and the homepage bands. Transform and opacity only,     */
+/* 200-400ms, no animation library, no layout-affecting properties.    */
+/* Everything in this block switches off under reduced motion.         */
+/* ------------------------------------------------------------------ */
+
+/* Nav links: a pink underline that slides in from the left on hover.  */
+/* scaleX on a pseudo-element, so no letter-spacing reflow.            */
+.nav-slide-link {
+  position: relative;
+}
+
+.nav-slide-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  height: 2px;
+  background: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nav-slide-link:hover::after,
+.nav-slide-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu (vaul drawer): items slip in one after another when the */
+/* drawer opens, and slip back as it closes. The drawer panel itself   */
+/* is animated by vaul; only the words move here.                      */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes menu-item-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+.menu-drawer[data-state="open"] .menu-item {
+  animation: menu-item-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.menu-drawer[data-state="open"] .menu-item.d1 {
+  animation-delay: 0.06s;
+}
+
+.menu-drawer[data-state="open"] .menu-item.d2 {
+  animation-delay: 0.12s;
+}
+
+.menu-drawer[data-state="open"] .menu-item.d3 {
+  animation-delay: 0.18s;
+}
+
+.menu-drawer[data-state="open"] .menu-item.d4 {
+  animation-delay: 0.24s;
+}
+
+.menu-drawer[data-state="open"] .menu-item.d5 {
+  animation-delay: 0.3s;
+}
+
+.menu-drawer[data-state="closed"] .menu-item {
+  animation: menu-item-out 0.2s ease-in both;
+}
+
+/* Hero entrance: the copy lines rise in gently, staggered; the stage  */
+/* follows a breath later from the side. Runs once on page load.       */
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-stage-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.home-hero-copy > * {
+  animation: hero-copy-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero-copy > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.home-hero-copy > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.home-hero-copy > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.home-hero-stage {
+  animation: hero-stage-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+/* Homepage bands: a soft fade-and-rise as a band enters the viewport. */
+/* Pure CSS scroll-driven animation; where unsupported the band is    */
+/* simply visible, exactly as before. No JS involved.                 */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-up {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Reduced motion: the whole pack is off, everything at rest. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-slide-link::after {
+    transition: none;
+  }
+
+  .menu-drawer[data-state] .menu-item,
+  .home-hero-copy > *,
+  .home-hero-stage {
+    animation: none;
+  }
+}
