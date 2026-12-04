@@ -119,6 +119,20 @@ const WatercolorDetail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
+  const prevLabel = fromCatalog
+    ? lang === "zh"
+      ? `上一件 · ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Previous · ${seriesData?.englishName ?? "Watercolor"} catalog`
+    : lang === "zh"
+      ? "上一件"
+      : "Previous";
+  const nextLabel = fromCatalog
+    ? lang === "zh"
+      ? `下一件 · ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Next · ${seriesData?.englishName ?? "Watercolor"} catalog`
+    : lang === "zh"
+      ? "下一件"
+      : "Next";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "watercolor" && item.id === work.id
   );
@@ -190,19 +204,19 @@ const WatercolorDetail = () => {
                 <button
                   type="button"
                   onClick={() => navigate(prevItem.path, { state: location.state })}
-                  className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
                 >
                   <ArrowLeft className="h-4 w-4" />
-                  {lang === "zh" ? "上一件" : "Previous"}
+                  {prevLabel}
                 </button>
               )}
               {nextItem && (
                 <button
                   type="button"
                   onClick={() => navigate(nextItem.path, { state: location.state })}
-                  className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
                 >
-                  {lang === "zh" ? "下一件" : "Next"}
+                  {nextLabel}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}

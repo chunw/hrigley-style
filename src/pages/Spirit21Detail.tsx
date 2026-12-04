@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { spiritWorks, spiritMainImage } from "@/lib/21spirit";
+import { spiritWorks, spiritMainImage, catalogMeta } from "@/lib/21spirit";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { buyableNavigableItems, spiritCatalogNavigableItems } from "@/hooks/useProducts";
@@ -96,6 +96,20 @@ const Spirit21Detail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? spiritCatalogNavigableItems : buyableNavigableItems;
+  const prevLabel = fromCatalog
+    ? lang === "zh"
+      ? `上一件 · ${catalogMeta.zh}目录`
+      : `Previous · ${catalogMeta.en} catalog`
+    : lang === "zh"
+      ? "上一件"
+      : "Previous";
+  const nextLabel = fromCatalog
+    ? lang === "zh"
+      ? `下一件 · ${catalogMeta.zh}目录`
+      : `Next · ${catalogMeta.en} catalog`
+    : lang === "zh"
+      ? "下一件"
+      : "Next";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "spirit" && item.id === work.id
   );
@@ -147,18 +161,18 @@ const Spirit21Detail = () => {
             type="button"
             onClick={() => prevItem && navigate(prevItem.path, { state: location.state })}
             disabled={!prevItem}
-            className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors"
+            className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
           >
             <ArrowLeft className="h-4 w-4" />
-            {lang === "zh" ? "上一件" : "Previous"}
+            {prevLabel}
           </button>
           <button
             type="button"
             onClick={() => nextItem && navigate(nextItem.path, { state: location.state })}
             disabled={!nextItem}
-            className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors"
+            className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
           >
-            {lang === "zh" ? "下一件" : "Next"}
+            {nextLabel}
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
