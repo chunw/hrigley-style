@@ -87,6 +87,10 @@ export interface Watercolor {
       work's own recorded location in its description. */
   city?: string;
   cityZh?: string;
+  /** Also sold as a single 4x6 postcard print at this price, on top of
+      the work's regular print option (her call, 2026-12-04, for the two
+      Still Things works moved into Notes from the Road). */
+  postcardPrice?: number;
   series: string;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
@@ -717,9 +721,9 @@ to blow up my inhale.`,
  
   {
     id: "3",
-     title: "Residuals #3",
+     title: "Breakfast Inventory Analysis No. 2",
     highlight: true,
-    titleZh: "残留 其三",
+    titleZh: "早餐存量分析 其二",
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
@@ -734,8 +738,8 @@ to blow up my inhale.`,
   },
   {
     id: "2",
-    title: "Residuals #2",
-    titleZh: "残留 其二",
+    title: "Lingering Hot Pot",
+    titleZh: "火锅余韵",
     series: "I",
     includeInArtbox: false,
     printInCatalog: true,
@@ -781,8 +785,8 @@ to blow up my inhale.`,
 
 {
     id: "13",
-     title: "Residuals #7",
-    titleZh: "残留 其七",
+     title: "Oil, Vinegar, Soup",
+    titleZh: "油、醋、汤",
     series: "I",
     printInCatalog: false,
     showInStorefront: true,
@@ -991,6 +995,22 @@ to blow up my inhale.`,
     framedDimensions: "20 × 25 cm",
     framedDimensionsZh: "20 × 25 厘米",
   },
+{
+    id: "12",
+    title: "Still Things #7",
+    titleZh: "静物 其七",
+    series: "II",
+    printInCatalog: false,
+    showInStorefront: true,
+    year: "2025",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    soldOut: true,
+  },
 
   {
     id: "15",
@@ -1041,27 +1061,12 @@ to blow up my inhale.`,
     descriptionZh: "",
   },
   
-  {
-    id: "12",
-    title: "Still Things #7",
-    titleZh: "静物 其七",
-    series: "II",
-    printInCatalog: false,
-    showInStorefront: true,
-    year: "2025",
-    medium: "Watercolor on paper",
-    mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
-    soldOut: true,
-  },
-  {
+    {
     id: "18",
     title: "Still Things #12",
     titleZh: "静物 其十二",
-    series: "II",
+    series: "IV",
+    postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
     year: "2025",
@@ -1077,7 +1082,8 @@ to blow up my inhale.`,
     id: "19",
     title: "Still Things #13",
     titleZh: "静物 其十三",
-    series: "II",
+    series: "IV",
+    postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
     year: "2025",
@@ -1235,6 +1241,28 @@ to blow up my inhale.`,
   { id: "37", title: "Chun Wang Studio Card #10", titleZh: "王淳工作室卡片 #10", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "38", title: "Chun Wang Studio Card #11", titleZh: "王淳工作室卡片 #11", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "39", title: "Chun Wang Studio Card #12", titleZh: "王淳工作室卡片 #12", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
+
+  // Added 2026-12-04 on her call: a Still Things collage piece sold as a
+  // standalone 4 x 6 print at $4. printInCatalog false keeps it out of
+  // the book.
+  {
+    id: "65",
+    title: "Still Things #18",
+    titleZh: "静物 其十八",
+    series: "II",
+    printInCatalog: false,
+    showInStorefront: true,
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    printInfo: "10 × 15 cm print on matte fine art paper",
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
   ];
 
 export function getWatercolor(id: string): Watercolor | undefined {

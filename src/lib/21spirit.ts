@@ -34,6 +34,10 @@ export interface SpiritWork {
   price?: number;
   priceLabel?: string;
   paylink?: string;
+  /** Single-print works sold as the larger 23 × 30 cm print instead of
+   *  the standard 10 × 15 cm (the Alone Together poster, her call
+   *  2026-12-04). */
+  printSize?: "9x12";
   /** Background essay in spiritEssays.ts, shown on the detail page. */
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
@@ -216,6 +220,26 @@ export const spiritWorks: SpiritWork[] = [
     description: "",
     descriptionZh: "",
     price: 4,
+  },
+  {
+    // Poster version of work 1, added 2026-12-04 on her call as a
+    // standalone 9 x 12 poster print at $10 (her correction the same
+    // day: not a 4 x 6). Shop catalog only: printInCatalog false keeps
+    // it out of the book, and the spirit print packet's fixed gallery
+    // (works 1-4) does not include it.
+    id: "11",
+    title: "Alone Together (Poster)",
+    titleZh: "我们之间的距离（海报）",
+    printInCatalog: false,
+    year: "2021",
+    medium: "Mixed Media",
+    mediumZh: "综合媒材",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    price: 10,
+    printSize: "9x12",
   },
 ];
 

@@ -179,6 +179,17 @@ const WatercolorDetail = () => {
         ? "装裱印刷品"
         : (work.printInfoZh ?? (price === 4 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
     purchaseOptions = [{ key: "standard", labelEn, labelZh, price }];
+    // Works that also sell as a single postcard print (postcardPrice):
+    // the postcard stands first at its price, the regular option the
+    // page already offered stays untouched behind it. The label is
+    // the road postcards' own printInfo wording, so the option reads
+    // the same across the series.
+    if (work.postcardPrice) {
+      purchaseOptions = [
+        { key: "postcard", labelEn: "10 \u00d7 15 cm print on matte fine art paper", labelZh: "10 \u00d7 15 \u5398\u7c73\u54d1\u5149\u827a\u672f\u5fae\u55b7", price: work.postcardPrice },
+        ...purchaseOptions,
+      ];
+    }
   }
 
   // Shop display rule (2026-11-20): option labels carry inch conversions.
@@ -302,6 +313,20 @@ const WatercolorDetail = () => {
                   label; this line is the product detail. */}
               {work.series === "IV" && (
                 <p>{lang === "zh" ? "明信片，哑光艺术纸印制。" : "Postcard, printed on matte fine art paper."}</p>
+              )}
+              {/* Every printed work states its print paper in the
+                  details block (her call, 2026-12-04). Series IV's
+                  postcard line above already states it; original-only
+                  works sell no print, so they skip this line. */}
+              {work.series !== "IV" && !work.originalArt && (
+                <p>{lang === "zh" ? "哑光艺术纸印制。" : "Printed on matte fine art paper."}</p>
+              )}
+              {/* An original states clearly that it comes with a
+                  certificate of authenticity signed by the artist
+                  (her call, 2026-12-04). The same condition drives
+                  the Original Art chip above. */}
+              {(isMultiOption || work.originalArt) && (
+                <p>{lang === "zh" ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}</p>
               )}
             </div>
 

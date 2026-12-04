@@ -37,6 +37,28 @@ export function formatLengthCm(cmValue: number, zh: boolean): string {
   return zh ? `${num} 英寸` : `${num} in`;
 }
 
+/* Unit-selectable formatting for pages that let the visitor pick one
+   unit and use it everywhere (the room preview). Values are stored in
+   centimetres; inches convert at 2.54. */
+export type LengthUnit = "cm" | "in";
+
+function trimCm(cmValue: number): string {
+  const rounded = Math.round(cmValue * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+export function formatLengthUnit(cmValue: number, unit: LengthUnit, zh: boolean): string {
+  return unit === "cm"
+    ? `${trimCm(cmValue)}${zh ? " 厘米" : " cm"}`
+    : `${trim1(cmValue / 2.54)}${zh ? " 英寸" : " in"}`;
+}
+
+export function dimsTextUnit(widthCm: number, heightCm: number, unit: LengthUnit, zh: boolean): string {
+  return unit === "cm"
+    ? `${trimCm(widthCm)} × ${trimCm(heightCm)}${zh ? " 厘米" : " cm"}`
+    : `${trim1(widthCm / 2.54)} × ${trim1(heightCm / 2.54)}${zh ? " 英寸" : " in"}`;
+}
+
 export function applyPrintOptionsToScene(room: RoomScene, options: PrintOptions): void {
   room.applyPrintOptions(options);
 }
