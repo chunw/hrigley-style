@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { watercolors, seriesList, catalogMeta, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -31,12 +32,11 @@ export const WorkCard = ({ work }: { work: Watercolor }) => {
 
   return (
     <article>
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-xs">P{padded}{highlighted && <span className="ml-1 align-middle text-base leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>}</span>
-        <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-          {series ? `${lang === "zh" ? series.chineseName : series.englishName}` : `Series ${work.series}`}
-        </span>
-      </div>
+      <CatalogCardHeader
+        code={`P${padded}`}
+        highlighted={highlighted}
+        seriesName={series ? (lang === "zh" ? series.chineseName : series.englishName) : `Series ${work.series}`}
+      />
 
       <Link
         to={`/watercolors/${work.id}`}

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { photographyWorks, seriesList, catalogMeta, type PhotographyWork } from "@/lib/photography";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -81,22 +82,11 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
 
   return (
     <article>
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-xs">
-          PH{padded}
-          {work.highlight && (
-            <span className="text-base" style={{ color: "rgb(244, 114, 182)" }}>
-              {" "}
-              ★
-            </span>
-          )}
-        </span>
-        {series && (
-          <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-            {lang === "zh" ? series.chineseName : series.englishName}
-          </span>
-        )}
-      </div>
+      <CatalogCardHeader
+        code={`PH${padded}`}
+        highlighted={!!work.highlight}
+        seriesName={series ? (lang === "zh" ? series.chineseName : series.englishName) : undefined}
+      />
 
       <div
         ref={containerRef}
