@@ -23,6 +23,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
       <Link
         to={`/21spirit/${work.id}`}
+        state={{ navFrom: "catalog" }}
         className={`block relative overflow-hidden border border-border ${wrapperHoverClassName}`}
         style={{
           aspectRatio: "8.5/11",
@@ -38,7 +39,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
         <img
           ref={imgRef}
-          src={work.image ?? `/21spirit/${padded}/thumb.jpg`}
+          src={work.thumbImage ?? work.image ?? `/21spirit/${padded}/thumb.jpg`}
           alt={work.title}
           style={{
             position: "absolute",

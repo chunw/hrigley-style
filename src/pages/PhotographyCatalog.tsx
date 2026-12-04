@@ -77,7 +77,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       e.preventDefault();
       return;
     }
-    navigate(`/photography/${work.id}`);
+    navigate(`/photography/${work.id}`, { state: { navFrom: "catalog" } });
   };
 
   return (

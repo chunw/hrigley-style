@@ -19,6 +19,10 @@ export interface SpiritWork {
    *  original file stays untouched for the book data, which reads the
    *  conventional path. */
   image?: string;
+  /** Grid thumbnail override, when the standard thumb.jpg cannot be used
+   * (Air Strike: thumb.jpg carries the same white band as the uncropped
+   * main, so the grid uses a thumbnail made from the cropped main). */
+  thumbImage?: string;
   includeInArtbox?: boolean;
   year: string;
   medium: string;
@@ -188,6 +192,7 @@ export const spiritWorks: SpiritWork[] = [
     // 361px pure white band on its right edge (20.1% of its width). The
     // shop shows this cropped copy; the original file stays as is.
     image: "/21spirit/09/main-cropped-2026-12-04.jpg",
+    thumbImage: "/21spirit/09/thumb-cropped-2026-12-04.jpg",
     printInCatalog: false,
     year: "",
     medium: "",

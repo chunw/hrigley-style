@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { withInches } from "@/lib/dimensions";
-import { shopOrderNavigableItems } from "@/hooks/useProducts";
+import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -22,6 +22,7 @@ const WatercolorDetail = () => {
   const { t, lang } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -113,13 +114,32 @@ const WatercolorDetail = () => {
     });
   };
 
-  const currentIndex = shopOrderNavigableItems.findIndex(
+  // Prev/next follows the catalog list only when the visitor arrived from
+  // the catalog; otherwise it cycles the buyable works only.
+  const fromCatalog =
+    (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
+  const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
+  const prevLabel = fromCatalog
+    ? lang === "zh"
+      ? `上一件 · ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Previous · ${seriesData?.englishName ?? "Watercolor"} catalog`
+    : lang === "zh"
+      ? "上一件"
+      : "Previous";
+  const nextLabel = fromCatalog
+    ? lang === "zh"
+      ? `下一件 · ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Next · ${seriesData?.englishName ?? "Watercolor"} catalog`
+    : lang === "zh"
+      ? "下一件"
+      : "Next";
+  const currentIndex = navItems.findIndex(
     (item) => item.type === "watercolor" && item.id === work.id
   );
-  const prevItem = currentIndex > 0 ? shopOrderNavigableItems[currentIndex - 1] : undefined;
+  const prevItem = currentIndex > 0 ? navItems[currentIndex - 1] : undefined;
   const nextItem =
-    currentIndex >= 0 && currentIndex < shopOrderNavigableItems.length - 1
-      ? shopOrderNavigableItems[currentIndex + 1]
+    currentIndex >= 0 && currentIndex < navItems.length - 1
+      ? navItems[currentIndex + 1]
       : undefined;
 
   // Purchasable options for the cart. Works with a two-price label
@@ -183,20 +203,20 @@ const WatercolorDetail = () => {
               {prevItem && (
                 <button
                   type="button"
-                  onClick={() => navigate(prevItem.path)}
-                  className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  onClick={() => navigate(prevItem.path, { state: location.state })}
+                  className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
                 >
                   <ArrowLeft className="h-4 w-4" />
-                  {lang === "zh" ? "上一件" : "Previous"}
+                  {prevLabel}
                 </button>
               )}
               {nextItem && (
                 <button
                   type="button"
-                  onClick={() => navigate(nextItem.path)}
-                  className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  onClick={() => navigate(nextItem.path, { state: location.state })}
+                  className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
                 >
-                  {lang === "zh" ? "下一件" : "Next"}
+                  {nextLabel}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}

@@ -7,7 +7,7 @@ import { withInches } from "@/lib/dimensions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
-import { shopOrderNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
+import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -85,12 +85,12 @@ const ProductDetails = () => {
     );
   }
 
-  const currentShopIndex = shopOrderNavigableItems.findIndex(
+  const currentShopIndex = buyableNavigableItems.findIndex(
     (item) => item.type === "product" && item.id === id
   );
-  const prevItem = currentShopIndex > 0 ? shopOrderNavigableItems[currentShopIndex - 1] : undefined;
-  const nextItem = currentShopIndex >= 0 && currentShopIndex < shopOrderNavigableItems.length - 1
-    ? shopOrderNavigableItems[currentShopIndex + 1]
+  const prevItem = currentShopIndex > 0 ? buyableNavigableItems[currentShopIndex - 1] : undefined;
+  const nextItem = currentShopIndex >= 0 && currentShopIndex < buyableNavigableItems.length - 1
+    ? buyableNavigableItems[currentShopIndex + 1]
     : undefined;
 
   const formatPrice = (price: number) => `$${price.toLocaleString()}`;
