@@ -1662,27 +1662,3 @@ All colors MUST be HSL.
   }
 }
 
-.home-hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2.5rem;
-  margin: 2.75rem 0 0;
-  padding-top: 1.75rem;
-  border-top: 1px solid hsl(var(--border));
-}
-
-.home-hero-stat-value {
-  font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
-  font-size: 1.75rem;
-  line-height: 1;
-  color: hsl(var(--foreground));
-}
-
-.home-hero-stat-label {
-  font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  margin: 0.6rem 0 0;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
-}
