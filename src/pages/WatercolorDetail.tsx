@@ -296,6 +296,13 @@ const WatercolorDetail = () => {
             <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
               {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
               <p>{work.year}</p>
+              {/* Notes from the Road prints state what they are in the
+                  details block (her call, 2026-12-04): a postcard on
+                  matte fine art paper. The Postcards chip above is the
+                  label; this line is the product detail. */}
+              {work.series === "IV" && (
+                <p>{lang === "zh" ? "明信片，哑光艺术纸印制。" : "Postcard, printed on matte fine art paper."}</p>
+              )}
             </div>
 
             <ArtworkPurchase
