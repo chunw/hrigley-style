@@ -183,6 +183,9 @@ const WATERCOLOR_TILE_COVER_OVERRIDES: Record<string, string> = {
   // Still Things fronts the red dog (watercolours id 12, the featured
   // Still Things #7), not the series' first visible work.
   "still-things": "/watercolors/12/main.jpg",
+  // Residuals fronts watercolours id 54 (Residuals #26), on her call
+  // (2026-12-03), not the series' first visible work.
+  "residuals": "/watercolors/54/main.jpg",
 };
 
 /**
