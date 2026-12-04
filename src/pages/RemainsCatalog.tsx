@@ -129,7 +129,7 @@ const RemainsCatalog = () => {
         {(lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
+              {lang === "zh" ? "缘起" : "Provenance"}
             </h2>
             <div
               className="description-html mt-6 text-base leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
