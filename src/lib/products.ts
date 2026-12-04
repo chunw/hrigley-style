@@ -12,7 +12,10 @@ const _allProductImages = import.meta.glob(
 // item's own image as a detail image so buyers can see what's inside.
 const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
   "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
-  "spirit-21-fine-art-print-packet": spiritWorks.filter((w) => !w.catalogOnly).map((w) => `/21spirit/${w.id.padStart(2, "0")}/main.jpg`),
+  // The Spirit packet holds a fixed set of four prints (works 1 to 4). The
+  // list is explicit so works added to the series later do not flow into
+  // the packet on their own (her rule, 2026-12-04).
+  "spirit-21-fine-art-print-packet": ["1", "2", "3", "4"].map((id) => `/21spirit/${id.padStart(2, "0")}/main.jpg`),
 }
 
 // Reference these when tagging a product as framed, to keep the name consistent.
