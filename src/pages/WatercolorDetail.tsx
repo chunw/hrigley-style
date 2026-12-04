@@ -179,6 +179,17 @@ const WatercolorDetail = () => {
         ? "装裱印刷品"
         : (work.printInfoZh ?? (price === 4 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
     purchaseOptions = [{ key: "standard", labelEn, labelZh, price }];
+    // Works that also sell as a single postcard print (postcardPrice):
+    // the postcard stands first at its price, the regular option the
+    // page already offered stays untouched behind it. The label is
+    // the road postcards' own printInfo wording, so the option reads
+    // the same across the series.
+    if (work.postcardPrice) {
+      purchaseOptions = [
+        { key: "postcard", labelEn: "10 \u00d7 15 cm print on matte fine art paper", labelZh: "10 \u00d7 15 \u5398\u7c73\u54d1\u5149\u827a\u672f\u5fae\u55b7", price: work.postcardPrice },
+        ...purchaseOptions,
+      ];
+    }
   }
 
   // Shop display rule (2026-11-20): option labels carry inch conversions.

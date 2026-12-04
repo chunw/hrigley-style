@@ -87,6 +87,10 @@ export interface Watercolor {
       work's own recorded location in its description. */
   city?: string;
   cityZh?: string;
+  /** Also sold as a single 4x6 postcard print at this price, on top of
+      the work's regular print option (her call, 2026-12-04, for the two
+      Still Things works moved into Notes from the Road). */
+  postcardPrice?: number;
   series: string;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
@@ -1062,6 +1066,7 @@ to blow up my inhale.`,
     title: "Still Things #12",
     titleZh: "静物 其十二",
     series: "IV",
+    postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
     year: "2025",
@@ -1078,6 +1083,7 @@ to blow up my inhale.`,
     title: "Still Things #13",
     titleZh: "静物 其十三",
     series: "IV",
+    postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
     year: "2025",
