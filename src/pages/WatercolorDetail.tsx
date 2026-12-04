@@ -13,7 +13,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
-import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH } from "@/lib/products";
+import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
 const MAX_DETAIL_IMAGES = 20;
@@ -189,6 +189,10 @@ const WatercolorDetail = () => {
 
   const detailChips: { en: string; zh: string }[] = [
     work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
+    // Notes from the Road prints are also labelled Postcards (her
+    // call, 2026-12-04); the chip links to the Postcards category,
+    // which the grid composition in useProducts fills for series IV.
+    ...(work.series === "IV" ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
     ...(work.framed ? [{ en: FRAMED_ART_CATEGORY, zh: FRAMED_ART_CATEGORY_ZH }] : []),
     ...((isMultiOption || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
   ];

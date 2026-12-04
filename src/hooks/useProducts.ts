@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH } from "@/lib/products";
+import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
 import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
@@ -164,12 +164,14 @@ function buildCatalogProducts(showAll: boolean) {
         category_zh: baseCategoryZh,
         categories: (() => {
           const cats = [baseCategory];
+          if (w.series === "IV") cats.push(POSTCARD_CATEGORY);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
           if (w.originalArt || (w.priceLabel?.match(/\$/g) ?? []).length >= 2) cats.push(ORIGINAL_ART_CATEGORY);
           return cats.length > 1 ? cats : undefined;
         })(),
         categories_zh: (() => {
           const cats = [baseCategoryZh];
+          if (w.series === "IV") cats.push(POSTCARD_CATEGORY_ZH);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
           if (w.originalArt || (w.priceLabel?.match(/\$/g) ?? []).length >= 2) cats.push(ORIGINAL_ART_CATEGORY_ZH);
           return cats.length > 1 ? cats : undefined;
