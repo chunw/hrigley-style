@@ -40,7 +40,7 @@ Milan in the blue hour of morning, painting on a hostel roof. Crossing a river i
 Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
     introZh: `十年，我一直在路上。
 
-在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河，看它的城堡和湖泊。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。
+在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。
 
 旅程一次次散场。
 一段经历不会整段留下来，而总是以碎片的方式：
