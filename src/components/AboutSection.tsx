@@ -15,9 +15,9 @@ const AboutSection = () => {
           </>
         )}
 
-        {/* Row 1: studio photo + markets, two columns max (her layout call,
-            2026-11-24). The delivery GIF that used to sit above this was
-            removed the same evening. */}
+        {/* Row 1: studio photo + the studio gallery, two columns max (her
+            layout call, 2026-11-24). The delivery GIF that used to sit
+            above this was removed the same evening. */}
         <div className="about-columns">
           <div className="flex-[0_1_560px] max-w-[560px]">
             <img
@@ -27,20 +27,19 @@ const AboutSection = () => {
             />
           </div>
 
-          <MarketsSection />
+          <div className="min-w-0 flex-1">
+            <AboutGallery />
+          </div>
         </div>
 
-        {/* The Works Timeline banner comes before the studio gallery, on
-            top of it (her call, 2026-12-03). */}
+        {/* The Works Timeline banner sits between the two rows. */}
         <WorksTimelineBanner
           sectionClassName="mt-14 border-y border-white/25 text-left"
           innerClassName="flex items-center justify-between gap-6 py-8"
         />
 
-        {/* Row 2: bio + the studio gallery. The gallery takes the place of
-            the sticky note, which she removed from the About page entirely
-            (her call, 2026-12-03); the gallery no longer sits at the foot
-            of the page. */}
+        {/* Row 2: bio + markets & pop-ups. The pop-ups sit below the
+            studio gallery (her call, 2026-12-03). */}
         <div className="about-columns mt-14">
           <aside className="about-bio-column">
             <h2 className="about-bio-heading">{t.about.artistLabel}</h2>
@@ -50,9 +49,7 @@ const AboutSection = () => {
             />
           </aside>
 
-          <div className="min-w-0 flex-1">
-            <AboutGallery />
-          </div>
+          <MarketsSection />
         </div>
       </div>
     </section>
