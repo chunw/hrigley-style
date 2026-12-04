@@ -1222,7 +1222,7 @@ export const SPIRIT_NEW_PLATES: CatalogItem[] = [
   },
   {
     title: "Bubbles on Red",
-    titleZh: null,
+    titleZh: "红上的相位",
     metaLine: "2026 · Mixed media on paper",
     medium: "Mixed media on paper",
     mediumZh: "纸本综合媒材",
