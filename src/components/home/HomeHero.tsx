@@ -61,9 +61,9 @@ const HomeHero = () => {
             <a href="#products" className="home-btn home-btn-primary">
               {t.home.heroShopCta}
             </a>
-            <Link to="/catalogs" className="home-btn home-btn-ghost">
+            <a href="#series" className="home-btn home-btn-ghost">
               {t.home.heroSeriesCta}
-            </Link>
+            </a>
           </div>
 
           <dl className="home-hero-stats">
