@@ -9,9 +9,8 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
 
-const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeight: boolean }) => {
+const WorkCard = ({ work, uniformHeight, onOpen }: { work: PhotographyWork; uniformHeight: boolean; onOpen: () => void }) => {
   const { lang, t } = useLanguage();
-  const navigate = useNavigate();
   const padded = work.id.padStart(2, "0");
   const title = lang === "zh" ? work.titleZh : work.title;
   const series = seriesList.find((s) => s.id === work.series);
@@ -77,7 +76,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       e.preventDefault();
       return;
     }
-    navigate(`/photography/${work.id}`);
+    onOpen();
   };
 
   return (
@@ -158,12 +157,118 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
 };
 
 // ---------------------------------------------------------------------------
+// Lightbox (PLAN C PREVIEW, local only): clicking a card opens the work
+// large, in place; arrows walk the whole catalog, non-sale works included.
+// The product page is one deliberate step away, via the button inside.
+// ---------------------------------------------------------------------------
+
+const CatalogLightbox = ({
+  works,
+  index,
+  onClose,
+  onMove,
+}: {
+  works: PhotographyWork[];
+  index: number;
+  onClose: () => void;
+  onMove: (next: number) => void;
+}) => {
+  const { lang } = useLanguage();
+  const navigate = useNavigate();
+  const work = works[index];
+  const padded = work.id.padStart(2, "0");
+  const title = lang === "zh" ? work.titleZh : work.title;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") onMove((index - 1 + works.length) % works.length);
+      if (e.key === "ArrowRight") onMove((index + 1) % works.length);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [index, works.length, onClose, onMove]);
+
+  const arrowBtn =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xl text-white/80 transition-colors hover:bg-white/10 hover:text-white";
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col bg-black/95" role="dialog" aria-modal="true">
+      <div className="flex items-center justify-between px-5 py-4">
+        <span className="font-helvetica text-xs tracking-[0.2em] text-white/60">
+          {index + 1} / {works.length}
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div className="relative flex flex-1 items-center justify-center px-16 pb-4 min-h-0">
+        <button
+          type="button"
+          aria-label="Previous"
+          onClick={() => onMove((index - 1 + works.length) % works.length)}
+          className={`${arrowBtn} absolute left-4 top-1/2 -translate-y-1/2`}
+        >
+          ←
+        </button>
+        <img
+          src={work.coverImage ?? `/photography/${padded}/main.jpg`}
+          alt={work.title}
+          className="max-h-full max-w-full object-contain"
+        />
+        <button
+          type="button"
+          aria-label="Next"
+          onClick={() => onMove((index + 1) % works.length)}
+          className={`${arrowBtn} absolute right-4 top-1/2 -translate-y-1/2`}
+        >
+          →
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 pb-7">
+        <div className="text-center">
+          <p className="product-title text-lg text-white">{title}</p>
+          {work.year && <p className="mt-0.5 text-xs text-white/50">{work.year}</p>}
+        </div>
+        {work.notForSale && (
+          <span className="inline-block border border-white/50 px-2.5 py-1 font-helvetica text-[10px] uppercase tracking-[0.15em] text-white">
+            {lang === "zh" ? "非卖品" : "NOT FOR SALE"}
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() => navigate(`/photography/${work.id}`)}
+          className="border border-white px-4 py-2 font-helvetica text-[11px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-white hover:text-black"
+        >
+          {lang === "zh" ? "查看产品页" : "View product page"}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
 // Page component
 // ---------------------------------------------------------------------------
 
 const PhotographyCatalog = () => {
   const { lang, t } = useLanguage();
   const [uniformHeight, setUniformHeight] = useState(true);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const orderedWorks = [...photographyWorks].sort(
+    (a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false),
+  );
 
   usePageMeta({
     title: lang === "zh" ? catalogMeta.zh : `${catalogMeta.en} - Fine Art Photography Prints`,
@@ -255,17 +360,23 @@ const PhotographyCatalog = () => {
             </button>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-            {[...photographyWorks]
-              .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
-              .map((work) => (
-                <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} />
-              ))}
+            {orderedWorks.map((work, i) => (
+              <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} onOpen={() => setLightboxIndex(i)} />
+            ))}
           </div>
         </section>
 
       </main>
 
       <Footer />
+      {lightboxIndex !== null && (
+        <CatalogLightbox
+          works={orderedWorks}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onMove={setLightboxIndex}
+        />
+      )}
     </div>
   );
 };
