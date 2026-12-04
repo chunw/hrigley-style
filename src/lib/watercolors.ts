@@ -56,8 +56,12 @@ Journeys end, one after another. An experience is never left whole, only in frag
     slug: "residuals",
     englishName: "Residuals",
     chineseName: "残留",
-    description: `I keep what the world calls disposable.<br /><br />A stain is never staged, and decay never lies. What remains is the entropy of human activity, made visible: slow, one-way, everywhere, unwatched.<br /><br />To decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.`,
-    descriptionZh: `我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。`,
+    intro: `I keep what the world calls disposable.
+
+A stain is never staged, and decay never lies. What remains is the entropy of human activity, made visible: slow, one-way, everywhere, unwatched.
+
+To decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.`,
+    introZh: `我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。`,
   },
   {
     id: "II",
