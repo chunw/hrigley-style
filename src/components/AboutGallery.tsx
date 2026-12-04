@@ -19,6 +19,10 @@ interface GalleryPhoto {
   /** When the photo shows her wearing a shop product, the caption says so
    *  and links straight to that product (her call, 2026-12-03). */
   wearing?: { path: string; nameEn: string; nameZh: string };
+  /** When set, the caption text itself is a link to this path (used when a
+   *  photo of a product, rather than of her wearing it, points back to the
+   *  product page). */
+  captionLink?: string;
 }
 
 const PHOTOS: GalleryPhoto[] = [
@@ -52,10 +56,12 @@ const PHOTOS: GalleryPhoto[] = [
   },
   {
     // The shortcake four-panel strip, moved here from the choker's product
-    // gallery on her call (2026-12-03). Caption is hers to write.
+    // gallery on her call (2026-12-03). Its caption is the product's name,
+    // linking back to the product page, as she asked the same evening.
     src: "/about/gallery-6.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "Spiked Strawberry Shortcake Choker",
+    captionZh: "尖钉草莓奶油蛋糕挂坠项圈",
+    captionLink: "/product/spiked-strawberry-shortcake-choker",
   },
 ];
 
@@ -189,11 +195,18 @@ const AboutGallery = () => {
                 )}
               </figcaption>
             ) : (
-              caption && (
+              caption &&
+              (current.captionLink ? (
+                <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
+                  <a href={current.captionLink} className="underline underline-offset-2">
+                    {caption}
+                  </a>
+                </figcaption>
+              ) : (
                 <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
                   {caption}
                 </figcaption>
-              )
+              ))
             )}
             <div className="mt-4 text-right text-[0.72rem] tracking-[0.14em] text-neutral-500">
               {open !== null ? open + 1 : ""}
