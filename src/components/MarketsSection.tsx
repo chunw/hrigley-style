@@ -28,8 +28,9 @@ const linked = (text: string, url?: string, part?: string): ReactNode => {
   );
 };
 
-/** Markets & pop-ups: the first column of the About page's column layout
- * (leftmost on desktop, first on mobile). Where the studio sets up a booth.
+/** Markets & pop-ups: the last block on the About page, below the bio,
+ * the timeline banner, the studio photo and the gallery (her call,
+ * 2026-12-04). Where the studio sets up a booth.
  * New dates are announced here, upcoming dates come first with a badge,
  * then past dates newest first. Data lives in src/lib/markets.ts.
  * Cards are styled as little taped-up paper flyers. */
