@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { photographyWorks, catalogMeta } from "@/lib/photography";
+import { photographyWorks, catalogMeta, seriesList } from "@/lib/photography";
 import { withInches } from "@/lib/dimensions";
 import { PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { shopOrderNavigableItems } from "@/hooks/useProducts";
@@ -136,6 +136,12 @@ const PhotographyDetail = () => {
   });
 
   const title = lang === "zh" ? work.titleZh : work.title;
+
+  // Series conceptual background, shown on every work detail page of the
+  // series (same mechanism as the watercolor series background fields).
+  const seriesData = seriesList.find((s) => s.id === work.series);
+  const seriesBackground = seriesData?.background;
+  const seriesBackgroundZh = seriesData?.backgroundZh;
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 · 限量版号" }];
 
@@ -276,6 +282,23 @@ const PhotographyDetail = () => {
             />
           </div>
         </div>
+
+        {(lang === "zh" ? seriesBackgroundZh : seriesBackground) && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "作品背景" : "Background"}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ?? "")
+                .split("\n\n")
+                .map((para, i) => (
+                  <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
+                    {para}
+                  </p>
+                ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />
