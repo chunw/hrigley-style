@@ -117,7 +117,7 @@ function buildCatalogProducts(showAll: boolean) {
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
       currency: "USD",
-      image_url: `/21spirit/${paddedId}/thumb.jpg`,
+      image_url: w.thumbImage ?? `/21spirit/${paddedId}/thumb.jpg`,
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
       category: "Fine Art Prints",
       category_zh: "版画 · 限量版号",
