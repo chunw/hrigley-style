@@ -150,7 +150,7 @@ export const BOOK_SERIES: BookSeries[] = [
     // the matching sentences from the original ZH, verbatim, with
     // 塞尔维亚 changed to 塞维利亚 to follow EN Serbia -> Seville).
     textEn: "For ten years, I have been on the road.\n\nMilan in the blue hour of morning, painting on a hostel roof. Crossing a river inside a Slovenian cave that felt like the edge of the sky. Iceland, where the blue was so pure it made me cry. Cooking with a chef in Rome. Cobblestones in Seville, on my way to learn flamenco guitar. The green and the fog of the Quiraing, highland cattle standing surreal in it. Bangkok, city of temples. Stepping onto a stage in Lucerne.\n\nJourneys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.",
-    textZh: "十年，我一直在路上。\n\n在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河，看它的城堡和湖泊。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么 --<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
+    textZh: "十年，我一直在路上。\n\n在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么 --<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
     mergedInto: "watercolor-split",
   },
   {
