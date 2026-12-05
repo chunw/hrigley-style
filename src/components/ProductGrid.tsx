@@ -6,6 +6,7 @@ import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProd
 import { withInches } from "@/lib/dimensions";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { getCollectionCatalogLink } from "@/lib/collectionLinks";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -14,6 +15,18 @@ import { useLanguage } from "@/contexts/LanguageContext";
 // rather than derived from product array order. Anything not listed here falls in
 // after these, in whatever order it's first encountered.
 const COLLECTION_ORDER = ["Slightly Useful Object", "Remains"];
+
+// One shared treatment for every filter item in the sidebar (categories,
+// the Highlighted toggle, print sizes, collections), so the selected state
+// reads the same everywhere: the site pink (bg-primary, the highlight
+// star's pink) as a flat background with black text, the pairing
+// .shop-btn-primary and the purchase option buttons already use (owner
+// request, 2026-12-04: the old underline/border state was too easy to
+// miss). The selected state's extra horizontal padding is cancelled by
+// its negative margin, so selecting an item never shifts its text.
+const FILTER_BUTTON_BASE = "category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+const FILTER_BUTTON_IDLE = "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
+const FILTER_BUTTON_ACTIVE = "bg-primary text-primary-foreground border-transparent px-2 -ml-2 lg:ml-0";
 
 interface ProductGridProps {
   searchQuery?: string;
@@ -294,6 +307,20 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
               </button>
 
               <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8`}>
+                {showHighlightFilter && highlightedCount > 0 && (
+                  <nav className="flex flex-col items-start gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setHighlightOnly((prev) => !prev)}
+                      aria-pressed={highlightOnly}
+                      className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                    >
+                      <span className="mr-1 align-middle leading-none" style={{ color: highlightOnly ? "hsl(var(--primary-foreground))" : "rgb(244,114,182)" }}>★</span>
+                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
+                    </button>
+                  </nav>
+                )}
+
                 <nav className="flex flex-col items-start gap-3">
                   {collections.length > 0 && (
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
@@ -304,34 +331,16 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     <button
                       key={category}
                       onClick={() => handleFilterSelect(category)}
-                      className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
+                      className={`${FILTER_BUTTON_BASE} ${
                         selectedCategory === category
-                          ? "border-foreground text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
+                          ? FILTER_BUTTON_ACTIVE
+                          : FILTER_BUTTON_IDLE
                       }`}
                     >
                       {categoryLabel(category)}
                     </button>
                   ))}
                 </nav>
-
-                {showHighlightFilter && highlightedCount > 0 && (
-                  <nav className="flex flex-col items-start gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setHighlightOnly((prev) => !prev)}
-                      aria-pressed={highlightOnly}
-                      className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
-                        highlightOnly
-                          ? "border-foreground text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <span className="mr-1 align-middle leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>
-                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
-                    </button>
-                  </nav>
-                )}
 
                 {selectedCategory === "Fine Art Prints" && sizeOptions.length > 0 && (
                   <nav className="flex flex-col items-start gap-3">
@@ -340,10 +349,10 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     </p>
                     <button
                       onClick={() => setSelectedSize(null)}
-                      className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
+                      className={`${FILTER_BUTTON_BASE} ${
                         selectedSize === null
-                          ? "border-foreground text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
+                          ? FILTER_BUTTON_ACTIVE
+                          : FILTER_BUTTON_IDLE
                       }`}
                     >
                       {t.productGrid.sizeAll} <span className="font-helvetica">({fineArtProducts.length})</span>
@@ -352,10 +361,10 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       <button
                         key={size}
                         onClick={() => setSelectedSize(size === selectedSize ? null : size)}
-                        className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
+                        className={`${FILTER_BUTTON_BASE} ${
                           selectedSize === size
-                            ? "border-foreground text-foreground"
-                            : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
+                            ? FILTER_BUTTON_ACTIVE
+                            : FILTER_BUTTON_IDLE
                         }`}
                       >
                         {zh ? withInches(`${size} 厘米`, "zh") : withInches(`${size} cm`, "en")} <span className="font-helvetica">({count})</span>
@@ -372,15 +381,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {collections.map((collection) => (
                       <button
                         key={collection}
-                        onClick={() =>
-                          collection === "Slightly Useful Object"
-                            ? navigate("/slightlyusefulobject")
-                            : handleFilterSelect(collection)
-                        }
-                        className={`category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors ${
+                        onClick={() => {
+                          // Every collection with a catalog page of its own
+                          // links out to it (shared map in
+                          // lib/collectionLinks); one without a page keeps
+                          // the in-place filter.
+                          const catalogLink = getCollectionCatalogLink(collection);
+                          if (catalogLink) navigate(catalogLink);
+                          else handleFilterSelect(collection);
+                        }}
+                        className={`${FILTER_BUTTON_BASE} ${
                           selectedCategory === collection
-                            ? "border-foreground text-foreground"
-                            : "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground"
+                            ? FILTER_BUTTON_ACTIVE
+                            : FILTER_BUTTON_IDLE
                         }`}
                       >
                         {collectionLabel(collection)}
