@@ -1,7 +1,7 @@
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
-import { watercolors, seriesList } from "./watercolors";
+import { watercolors, seriesList, watercolorMainImage } from "./watercolors";
 
 /**
  * Homepage curation only: which existing works open the site, and which image
@@ -226,7 +226,7 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
   .filter((s) => !s.hidden)
   .map((s) => {
     const works = watercolors.filter((w) => w.series === s.id && !w.hidden);
-    const img = (w: (typeof works)[number]) => `/watercolors/${w.id.padStart(2, "0")}/main.jpg`;
+    const img = (w: (typeof works)[number]) => watercolorMainImage(w);
     return {
       to: `/watercolor-catalog/${s.slug}`,
       catalog: "watercolorCatalog" as CatalogKey,

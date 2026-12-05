@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage } from "@/lib/watercolors";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -34,7 +34,7 @@ const WatercolorDetail = () => {
   usePageMeta({
     title: work ? work.title : "Watercolor",
     description: work?.description || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
-    image: work ? `/watercolors/${paddedId}/main.jpg` : undefined,
+    image: work ? watercolorMainImage(work) : undefined,
     path: `/watercolors/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -42,7 +42,7 @@ const WatercolorDetail = () => {
           title: work.title,
           medium: work.medium ?? "Watercolor",
           year: work.year,
-          image: `/watercolors/${paddedId}/main.jpg`,
+          image: watercolorMainImage(work),
           description: work.description,
           price: work.price ?? work.printPrice,
           soldOut: work.soldOut,
@@ -55,6 +55,7 @@ const WatercolorDetail = () => {
     setSelectedIndex(0);
 
     const candidates = [
+      ...(work?.cardImage ? [work.cardImage] : []),
       `/watercolors/${paddedId}/main.jpg`,
       ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
     ];
@@ -344,7 +345,7 @@ const WatercolorDetail = () => {
             <ArtworkPurchase
               baseId={`watercolor-${work.id}`}
               title={work.title}
-              imageUrl={`/watercolors/${paddedId}/main.jpg`}
+              imageUrl={watercolorMainImage(work)}
               options={purchaseOptions}
               soldOut={work.soldOut}
             />

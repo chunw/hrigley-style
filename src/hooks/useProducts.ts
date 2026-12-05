@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
-import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
+import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImage } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
 import { spiritWorks } from "@/lib/21spirit";
@@ -158,7 +158,7 @@ function buildCatalogProducts(showAll: boolean) {
         printSizes,
         priceLabel: w.priceLabel,
         currency: "USD",
-        image_url: `/watercolors/${paddedId}/thumb.jpg`,
+        image_url: watercolorThumbImage(w),
         secondImageUrl: `/watercolors/${paddedId}/1.jpg`,
         category: baseCategory,
         category_zh: baseCategoryZh,

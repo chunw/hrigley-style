@@ -1,5 +1,5 @@
 import { products, PRINT_PACKET_SERIES_IMAGES } from "@/lib/products";
-import { watercolors } from "@/lib/watercolors";
+import { watercolors, watercolorMainImage, watercolorThumbImage } from "@/lib/watercolors";
 import { photographyWorks, type PhotographyWork } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
 import { spiritWorks } from "@/lib/21spirit";
@@ -108,7 +108,7 @@ function productContents(productId: string, fallbackTitle: string, fallbackTitle
     return watercolors
       .filter((w) => w.series === "IV")
       .map((w) => ({
-        textureUrl: `/watercolors/${pad(String(w.id))}/main.jpg`,
+        textureUrl: watercolorMainImage(w),
         title: w.title,
         titleZh: w.titleZh,
       }));
@@ -226,8 +226,8 @@ function buildRecords(): PrintRecord[] {
         printInfoZh: w.printInfoZh,
         statedSizeCm: sizesCm[0],
         sizesCm,
-        imageUrl: `/watercolors/${pad(w.id)}/thumb.jpg`,
-        textureUrl: `/watercolors/${pad(w.id)}/main.jpg`,
+        imageUrl: watercolorThumbImage(w),
+        textureUrl: watercolorMainImage(w),
         detailPath: `/watercolors/${w.id}`,
         soldOut: w.soldOut,
       };

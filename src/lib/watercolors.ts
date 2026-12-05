@@ -25,6 +25,11 @@ export interface WatercolorSeries {
   /** Background text (Notes from the Road travel notes), shown on the detail page. */
   background?: string;
   backgroundZh?: string;
+  // Printed postcard front for this work (the physical card, with its
+  // location text), uploaded by the artist 2026-12-04. Shop surfaces
+  // (catalog cards, detail hero, the postcard packet, room preview) show
+  // it instead of the painting scan; the book keeps main.jpg.
+  cardImage?: string;
 }
 
 export const seriesList: WatercolorSeries[] = [
@@ -197,6 +202,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/45/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -241,6 +247,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/46/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -285,6 +292,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/47/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -325,6 +333,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "麦德林",
     country: "Colombia",
     countryZh: "哥伦比亚",
+    cardImage: "/watercolors/49/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -349,6 +358,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/50/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -373,6 +383,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/51/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -413,6 +424,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "麦德林",
     country: "Colombia",
     countryZh: "哥伦比亚",
+    cardImage: "/watercolors/52/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -435,6 +447,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "瓦哈卡",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/53/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -457,6 +470,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "纽约市",
     country: "United States",
     countryZh: "美国",
+    cardImage: "/watercolors/55/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -489,6 +503,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     cityZh: "罗弗敦群岛",
     country: "Norway",
     countryZh: "挪威",
+    cardImage: "/watercolors/56/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -513,6 +528,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/57/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -551,6 +567,7 @@ to blow up my inhale.`,
     cityZh: "曼努埃尔安东尼奥国家公园",
     country: "Costa Rica",
     countryZh: "哥斯达黎加",
+    cardImage: "/watercolors/58/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -573,6 +590,7 @@ to blow up my inhale.`,
     cityZh: "墨西哥城",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/59/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -597,6 +615,7 @@ to blow up my inhale.`,
     cityZh: "北京",
     country: "China",
     countryZh: "中国",
+    cardImage: "/watercolors/60/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -1315,6 +1334,14 @@ to blow up my inhale.`,
   { id: "39", title: "Chun Wang Studio Card #12", titleZh: "王淳工作室卡片 #12", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
 
   ];
+
+export function watercolorMainImage(work: Watercolor): string {
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`;
+}
+
+export function watercolorThumbImage(work: Watercolor): string {
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
+}
 
 export function getWatercolor(id: string): Watercolor | undefined {
   return watercolors.find((w) => w.id === id);

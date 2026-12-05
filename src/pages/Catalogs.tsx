@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildCombinedPrintHTML, buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { watercolors, seriesList } from "@/lib/watercolors";
+import { watercolors, seriesList, watercolorThumbImage } from "@/lib/watercolors";
 
 // Each /catalogs tile shows exactly ONE cover image (her 2026-12-03 rule:
 // one image per series tile on this page, no second image, no hover swap).
@@ -105,7 +105,7 @@ const Catalogs = () => {
     const firstWork = watercolors.find((w) => w.series === s.id);
     return {
       to: `/watercolor-catalog/${s.slug}`,
-      image: firstWork ? `/watercolors/${firstWork.id.padStart(2, "0")}/thumb.jpg` : "",
+      image: firstWork ? watercolorThumbImage(firstWork) : "",
       label: lang === "zh" ? s.chineseName : s.englishName,
     };
   });
