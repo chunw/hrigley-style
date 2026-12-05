@@ -155,8 +155,14 @@ export const BOOK_SERIES: BookSeries[] = [
     // her new text (8 sentences, EN verbatim from her; ZH keeps only
     // the matching sentences from the original ZH, verbatim, with
     // 塞尔维亚 changed to 塞维利亚 to follow EN Serbia -> Seville).
-    textEn: "For ten years, I have been on the road.\n\nMilan in the blue hour of morning, painting on a hostel roof. Crossing a river inside a Slovenian cave that felt like the edge of the sky. Iceland, where the blue was so pure it made me cry. Cooking with a chef in Rome. Cobblestones in Seville, on my way to learn flamenco guitar. The green and the fog of the Quiraing, highland cattle standing surreal in it. Bangkok, city of temples. Stepping onto a stage in Lucerne.\n\nJourneys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.",
-    textZh: "十年，我一直在路上。\n\n在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么 --<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
+    // 2026-12-04: the first two paragraphs replaced again with her
+    // new final EN text (the place list folded into two flowing
+    // paragraphs; the stage sentence removed in both languages). ZH rearranged
+    // to match, reusing her original sentences verbatim with only
+    // punctuation reworked at the joins (draft translation, pending
+    // her review). Third paragraph unchanged in both languages.
+    textEn: "For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; standing in Iceland where the blue was so pure it made me cry.\n\nI have cooked with a chef in Rome and walked the cobblestones of Seville on my way to learn flamenco guitar. I have watched the Quiraing turn green in the fog, highland cattle standing in it unreal and still, and moved through Bangkok, city of temples.\n\nJourneys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.",
+    textZh: "十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；被冰岛的冰蓝色纯净到哭。\n\n在罗马，和大厨一起做饭，在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实；曼谷，佛寺之城。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么 --<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
     mergedInto: "watercolor-split",
   },
   {
