@@ -13,8 +13,8 @@ export const FRAME_MATERIALS: FrameMaterial[] = [
   { id: "oak", en: "Oak", zh: "橡木", hex: "#d2b48c" },
 ];
 
-export const DEFAULT_FRAME_ID = "black";
-export const DEFAULT_MAT_WIDTH_CM = 5;
+export const DEFAULT_FRAME_ID = "white";
+export const DEFAULT_MAT_WIDTH_CM = 0.5;
 /* Mirrors FRAME_WIDTH in room.ts: frame moulding width on each side. */
 export const FRAME_WIDTH_M = 0.019;
 
