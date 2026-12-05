@@ -3,6 +3,7 @@ import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
 import WorksTimelineBanner from "@/components/WorksTimelineBanner";
+import { DELIVERY_TIERS } from "@/components/DeliveryEstimateTable";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
@@ -54,6 +55,32 @@ const AboutSection = () => {
           <div className="min-w-0 flex-1">
             <AboutGallery />
           </div>
+        </div>
+
+        {/* Shipping & delivery (her call, 2026-12-04): the two settled
+            USPS tiers, at the end of the page just above Markets. The
+            tier data is shared with the cart's delivery table. */}
+        <div className="mt-14 max-w-3xl">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            {lang === "zh" ? "寄送与送达" : "Shipping & delivery"}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            {lang === "zh"
+              ? "订单自纽约市经 USPS 寄出。预计送达："
+              : "Orders ship from New York City via USPS. Estimated arrival:"}
+          </p>
+          <div className="mt-3 space-y-1.5">
+            {DELIVERY_TIERS.map((row) => (
+              <p key={row.en} className="font-helvetica text-sm text-muted-foreground">
+                {lang === "zh" ? row.zh : row.en} — {lang === "zh" ? row.daysZh : row.daysEn}
+              </p>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "国际送达时间不含海关清关。"
+              : "International estimates do not include customs clearance."}
+          </p>
         </div>
 
         {/* Markets & pop-ups close the page (her call, 2026-12-04): the

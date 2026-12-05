@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 // 2026-12-04: USPS, labels via Pirate Ship). Her final call, 2026-12-04:
 // two tiers only, superseding the earlier four-tier table. International
 // windows do not include customs clearance time.
-const ROWS: { en: string; zh: string; daysEn: string; daysZh: string }[] = [
+export const DELIVERY_TIERS: { en: string; zh: string; daysEn: string; daysZh: string }[] = [
   { en: "United States", zh: "美国境内", daysEn: "5–7 business days", daysZh: "5–7 个工作日" },
   { en: "Outside the United States", zh: "美国以外", daysEn: "7–14 business days", daysZh: "7–14 个工作日" },
 ];
@@ -19,7 +19,7 @@ export default function DeliveryEstimateTable() {
         {zh ? "各地区预计送达" : "Estimated arrival by region"}
       </p>
       <div className="space-y-1.5">
-        {ROWS.map((row) => (
+        {DELIVERY_TIERS.map((row) => (
           <div key={row.en} className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
             <span className="text-muted-foreground">{zh ? row.zh : row.en}</span>
             <span className="tracking-wide text-right">{zh ? row.daysZh : row.daysEn}</span>
