@@ -38,14 +38,10 @@ export const seriesList: WatercolorSeries[] = [
     slug: "notes-from-the-road",
     englishName: "Notes from the Road",
     chineseName: "行旅拾记",
-    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; standing in Iceland where the blue was so pure it made me cry.
-
-I have cooked with a chef in Rome and walked the cobblestones of Seville on my way to learn flamenco guitar. I have watched the Quiraing turn green in the fog, highland cattle standing in it unreal and still, and moved through Bangkok, city of temples.
+    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; standing in Iceland where the blue was so pure it made me cry. I have cooked with a chef in Rome and walked the cobblestones of Seville on my way to learn flamenco guitar. I have watched the Quiraing turn green in the fog, highland cattle standing in it unreal and still, and moved through Bangkok, city of temples.
 
 Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
-    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；站在冰岛，被那里的蓝纯净到哭。
-
-在罗马，和大厨一起做饭；在塞维利亚，踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里转绿，高山牦牛站在里面，超现实，一动不动；穿过曼谷，佛寺之城。
+    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；站在冰岛，被那里的蓝纯净到哭。 在罗马，和大厨一起做饭；在塞维利亚，踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里转绿，高山牦牛站在里面，超现实，一动不动；穿过曼谷，佛寺之城。
 
 旅程一次次散场。
 一段经历不会整段留下来，而总是以碎片的方式：
