@@ -54,11 +54,16 @@ const WatercolorDetail = () => {
     if (!paddedId) return;
     setSelectedIndex(0);
 
-    const candidates = [
-      ...(work?.cardImage ? [work.cardImage] : []),
-      `/watercolors/${paddedId}/main.jpg`,
-      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
-    ];
+    // Works with a printed postcard front (Notes from the Road) show that
+    // single updated image only, not the painting scan as well (her call,
+    // 2026-12-04: "there should be just 1, true for all items in this
+    // series").
+    const candidates = work?.cardImage
+      ? [work.cardImage]
+      : [
+          `/watercolors/${paddedId}/main.jpg`,
+          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+        ];
 
     Promise.all(
       candidates.map(
@@ -366,6 +371,11 @@ const WatercolorDetail = () => {
                   ? "作品背景"
                   : "Background"}
             </h2>
+            {(lang === "zh" ? work.noteDateZh : work.noteDate) && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                {lang === "zh" ? work.noteDateZh : work.noteDate}
+              </p>
+            )}
             <div className="mt-6 space-y-4">
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
                 .split("\n\n")

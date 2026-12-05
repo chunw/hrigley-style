@@ -6,8 +6,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 // two tiers only, superseding the earlier four-tier table. International
 // windows do not include customs clearance time.
 const ROWS: { en: string; zh: string; daysEn: string; daysZh: string }[] = [
-  { en: "United States", zh: "美国境内", daysEn: "7–10 business days", daysZh: "7–10 个工作日" },
-  { en: "Outside the United States", zh: "美国以外", daysEn: "10–15 business days", daysZh: "10–15 个工作日" },
+  { en: "United States", zh: "美国境内", daysEn: "5–7 business days", daysZh: "5–7 个工作日" },
+  { en: "Outside the United States", zh: "美国以外", daysEn: "7–14 business days", daysZh: "7–14 个工作日" },
 ];
 
 export default function DeliveryEstimateTable() {
