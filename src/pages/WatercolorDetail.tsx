@@ -8,6 +8,7 @@ import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/u
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import { SeriesLine } from "@/components/SeriesLine";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -198,6 +199,8 @@ const WatercolorDetail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  const seriesEntry = seriesList.find((s) => s.id === work.series);
+
   const detailChips: { en: string; zh: string }[] = [
     work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
     // Notes from the Road prints are also labelled Postcards (her
@@ -307,6 +310,9 @@ const WatercolorDetail = () => {
             <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
               {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
               <p>{work.year}</p>
+              {seriesEntry && (
+                <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
+              )}
               {/* Notes from the Road prints state what they are in the
                   details block (her call, 2026-12-04): a postcard on
                   matte fine art paper. The Postcards chip above is the

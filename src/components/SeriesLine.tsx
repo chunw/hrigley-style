@@ -1,0 +1,42 @@
+import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+/**
+ * "Part of the X collection" line for detail pages: states which
+ * series a work belongs to and links back to that series' catalog
+ * (her call, 2026-12-04: a product says which series it belongs to).
+ * The wording is the shop's existing one (translations
+ * productDetails.partOfCollectionPrefix/Suffix, first used for the
+ * Slightly Useful Object line on product pages), shared here so every
+ * detail page states series membership the same way.
+ */
+export const SeriesLine = ({
+  nameEn,
+  nameZh,
+  path,
+  className,
+}: {
+  nameEn: string;
+  nameZh: string;
+  path: string;
+  className?: string;
+}) => {
+  const { lang, t } = useLanguage();
+  const zh = lang === "zh";
+  return (
+    <p className={className}>
+      {t.productDetails.partOfCollectionPrefix}{" "}
+      <Link to={path} className="text-foreground font-semibold">
+        {zh ? nameZh : nameEn}
+      </Link>{" "}
+      {t.productDetails.partOfCollectionSuffix}
+    </p>
+  );
+};
+
+/* Product collections that have a catalog page of their own, with the
+   collection's Chinese name (products.ts records carry English only). */
+export const COLLECTION_CATALOGS: Record<string, { path: string; nameZh: string }> = {
+  "Slightly Useful Object": { path: "/slightlyusefulobject", nameZh: "微用之物" },
+  Remains: { path: "/remains-catalog", nameZh: "遗迹" },
+};

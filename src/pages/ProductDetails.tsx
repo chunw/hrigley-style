@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
 import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY } from "@/lib/products";
+import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -119,6 +120,7 @@ const ProductDetails = () => {
   const displayCategories = zh ? getProductCategoriesZh(product) : englishCategories;
   const englishCollections = getProductCollections(product);
   const displayCollections = zh ? getProductCollectionsZh(product) : englishCollections;
+  const seriesCollection = englishCollections.find((name) => COLLECTION_CATALOGS[name]);
   const displayDescription = zh ? product.description_zh : product.description;
   const displayDetailedHtml = zh ? product.detailed_description_html_zh : product.detailed_description_html;
   const displayContextHtml = zh ? (product as { context_html_zh?: string }).context_html_zh : (product as { context_html?: string }).context_html;
@@ -227,14 +229,13 @@ const ProductDetails = () => {
                 </div>
               )}
 
-              {englishCollections.includes("Slightly Useful Object") && (
-                <p className="text-sm text-muted-foreground font-helvetica mt-3">
-                  {t.productDetails.partOfCollectionPrefix}{" "}
-                  <Link to="/slightlyusefulobject" className="text-foreground font-semibold">
-                    {zh ? "微用之物" : "Slightly Useful Object"}
-                  </Link>{" "}
-                  {t.productDetails.partOfCollectionSuffix}
-                </p>
+              {seriesCollection && (
+                <SeriesLine
+                  nameEn={seriesCollection}
+                  nameZh={COLLECTION_CATALOGS[seriesCollection].nameZh}
+                  path={COLLECTION_CATALOGS[seriesCollection].path}
+                  className="text-sm text-muted-foreground font-helvetica mt-3"
+                />
               )}
             </div>
 
