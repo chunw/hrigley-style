@@ -3,6 +3,7 @@ import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SeriesLine } from "@/components/SeriesLine";
+import { RoomPreviewLink } from "@/components/RoomPreviewLink";
 import { spiritWorks, spiritMainImage, catalogMeta } from "@/lib/21spirit";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
@@ -260,6 +261,7 @@ const Spirit21Detail = () => {
               )}
               {work.year && <p>{work.year}</p>}
               <SeriesLine nameEn="In the Spirit of the 21st Century" nameZh="21世纪精神" path="/21spirit-catalog" />
+              <RoomPreviewLink recordId={`spirit-${work.id}`} />
               {!work.catalogOnly && (
               <p>{withInches(work.paylink
                 ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)

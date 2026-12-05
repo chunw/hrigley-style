@@ -14,6 +14,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import { catalogMeta } from "@/lib/remains";
 import { SeriesLine } from "@/components/SeriesLine";
+import { RoomPreviewLink } from "@/components/RoomPreviewLink";
 import ArtworkPurchase from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
@@ -221,6 +222,10 @@ const RemainsDetail = () => {
               )}
               {work.year && <p>{work.year}</p>}
               <SeriesLine nameEn={catalogMeta.en} nameZh={catalogMeta.zh} path="/remains-catalog" />
+              {/* Individual Remains prints are not room records of their
+                  own; they hang in the room as the print packet's pieces,
+                  so the preview link preselects the packet. */}
+              <RoomPreviewLink recordId="remains-fine-art-print-packet" />
               {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
                 <p>{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
               )}
