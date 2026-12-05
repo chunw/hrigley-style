@@ -1459,50 +1459,14 @@ All colors MUST be HSL.
   color: hsl(var(--muted-foreground));
 }
 
-.home-about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 1024px) {
-  .home-about {
-    /* The portrait is a small round avatar (as on her personal site's
-       About page), so the media column hugs it and the copy takes
-       the rest of the band. */
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 3.5rem;
-  }
-}
-
-/* Below that breakpoint the band keeps its two-column shape with a
-   smaller photo beside the copy (her mobile layout call, 2026-12-04),
-   instead of stacking one full-width image over the text. The copy
-   shrinks a step to fit the narrower column. */
+/* Meet the artist used to be a band of its own here; it now lives in
+   the hero's middle column (see .home-hero-artist with the hero styles
+   below). The shared portrait still shrinks a step on small screens,
+   in the hero and on the About page alike. */
 @media (max-width: 1023px) {
-  .home-about {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: start;
-  }
   .artist-portrait {
     width: 104px;
     height: 104px;
-  }
-  .home-about .home-section-title {
-    font-size: 1.375rem;
-  }
-  .home-about .home-section-intro {
-    font-size: 0.875rem;
-    line-height: 1.65;
-    margin-top: 0.75rem;
-  }
-  /* The band's buttons keep their labels on one line inside the
-     narrower copy column. */
-  .home-about .home-btn {
-    padding-inline: 0.85rem;
-    font-size: 0.625rem;
   }
 }
 
@@ -1608,21 +1572,16 @@ All colors MUST be HSL.
   color: hsl(var(--background));
 }
 
-/* Artist band actions: no border on the story button, no underline on the
-   Instagram link (her call, 2026-12-03). Scoped to the band so the same
-   classes keep their lines elsewhere. */
-.home-about .home-btn-ghost {
+/* Artist block actions: no border on the story button, no underline on the
+   Instagram link (her call, 2026-12-03). Scoped to the artist block so the
+   same classes keep their lines elsewhere. */
+.home-hero-artist .home-btn-ghost {
   border-color: transparent;
 }
 
-.home-about .home-btn-ghost:hover,
-.home-about .home-btn-ghost:focus-visible {
+.home-hero-artist .home-btn-ghost:hover,
+.home-hero-artist .home-btn-ghost:focus-visible {
   border-color: transparent;
-}
-
-.home-about .home-inline-link {
-  border-bottom: none;
-  padding-bottom: 0;
 }
 
 .home-inline-link {
@@ -1675,6 +1634,70 @@ All colors MUST be HSL.
     gap: 4.5rem;
     padding-block: 4.5rem 6rem;
     min-height: calc(100vh - 7rem); /* header is h-28 */
+  }
+}
+
+/* Meet the artist sits between the hero copy and the stage (her call,
+   2026-12-04: "in the top section middle column"). The compact row is
+   the base, as the block's old band behaved on small screens: the
+   small portrait beside the copy. While the hero is two columns the
+   block spans the row under them, portrait beside the copy at full
+   size; once the hero goes three columns it becomes the narrow middle
+   column itself, portrait over copy, links stacked. */
+.home-hero-artist {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  animation: hero-stage-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@media (max-width: 1023px) {
+  .home-hero-artist .home-section-title {
+    font-size: 1.375rem;
+  }
+  .home-hero-artist .home-section-intro {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin-top: 0.75rem;
+  }
+  /* The block's buttons keep their labels on one line inside the
+     narrower copy column. */
+  .home-hero-artist .home-btn {
+    padding-inline: 0.85rem;
+    font-size: 0.625rem;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .home-hero-artist {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .home-hero-stage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 5.2fr) minmax(0, 3.1fr) minmax(0, 5.7fr);
+    gap: 3rem;
+  }
+  .home-hero-artist {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .home-hero-artist .home-section-title {
+    font-size: 1.75rem;
+  }
+  .home-hero-artist .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 1.5rem;
   }
 }
 
@@ -1869,6 +1892,7 @@ All colors MUST be HSL.
 
   .menu-drawer[data-state] .menu-item,
   .home-hero-copy > *,
+  .home-hero-artist,
   .home-hero-stage {
     animation: none;
   }
