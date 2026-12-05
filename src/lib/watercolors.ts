@@ -1352,6 +1352,31 @@ export function watercolorMainImage(work: Watercolor): string {
   return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`;
 }
 
+/** The description to show for one language. The shop renders one
+    language at a time (her rule, 2026-11-19: no mixing, no fallback to
+    the other language). The road records' `description` is the book's
+    combined place line ("English<br />Chinese"), which the book's
+    capPlaceOf parses for its bilingual captions, so the data stays
+    combined; the shop picks only the current language's segment.
+    Ordinary single-language descriptions pass through untouched: the
+    segment picking applies only when every <br /> segment is purely
+    one script and both scripts are present. */
+export function descriptionForLang(work: Watercolor, lang: "en" | "zh"): string | undefined {
+  const raw = (lang === "zh" ? work.descriptionZh : work.description) ?? undefined;
+  if (!raw) return raw;
+  const segs = raw.split(/<br\s*\/?>/i).filter((s) => s.trim());
+  if (segs.length < 2) return raw;
+  const hasCjk = (s: string) => /[\u3400-\u9fff]/.test(s);
+  const hasLatin = (s: string) => /[A-Za-z]/.test(s);
+  const bilingualPlaceLine =
+    segs.every((s) => !(hasCjk(s) && hasLatin(s))) &&
+    segs.some((s) => hasCjk(s)) &&
+    segs.some((s) => hasLatin(s));
+  if (!bilingualPlaceLine) return raw;
+  const picked = segs.filter((s) => (lang === "zh" ? hasCjk(s) : !hasCjk(s)));
+  return picked.length ? picked.join("<br />") : raw;
+}
+
 export function watercolorThumbImage(work: Watercolor): string {
   return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
 }

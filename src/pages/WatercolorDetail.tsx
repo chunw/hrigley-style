@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang } from "@/lib/watercolors";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -30,10 +30,11 @@ const WatercolorDetail = () => {
 
   const work = id ? getWatercolor(id) : undefined;
   const paddedId = id?.padStart(2, "0") ?? "";
+  const desc = work ? descriptionForLang(work, lang) : undefined;
 
   usePageMeta({
     title: work ? work.title : "Watercolor",
-    description: work?.description || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
+    description: desc || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
     image: work ? watercolorMainImage(work) : undefined,
     path: `/watercolors/${id ?? ""}`,
     type: "product",
@@ -43,7 +44,7 @@ const WatercolorDetail = () => {
           medium: work.medium ?? "Watercolor",
           year: work.year,
           image: watercolorMainImage(work),
-          description: work.description,
+          description: desc,
           price: work.price ?? work.printPrice,
           soldOut: work.soldOut,
         })
@@ -307,10 +308,10 @@ const WatercolorDetail = () => {
               ))}
             </div>
 
-            {(lang === "zh" ? work.descriptionZh : work.description) && (
+            {desc && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: withInches((lang === "zh" ? work.descriptionZh : work.description) ?? "", lang) }}
+                dangerouslySetInnerHTML={{ __html: withInches(desc, lang) }}
               />
             )}
 
