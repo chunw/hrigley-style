@@ -104,6 +104,7 @@ export const translations = {
     footer: {
       copyright: "All rights reserved.",
       locationShipping: "All works are designed & shipped from New York City. Ships worldwide.",
+      deliveryEstimate: "Estimated arrival: United States 5–7 business days · Outside the United States 7–14 business days",
       exploreTitle: "Explore",
       contactTitle: "Contact",
       navShop: "Shop",
@@ -361,7 +362,7 @@ export const translations = {
         "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖摄影、绘画、艺术物件与网络项目。这家商店里的每一件作品，都由她在工作室里亲手设计制作，一次一件。",
       aboutCta: "关于艺术家",
       roomEyebrow: "房间预览",
-      roomTitle: "先看看它挂在你家墙上的样子",
+      roomTitle: "先看看它挂在墙上的样子",
       roomBlurb:
         "把一幅版画或整套图包按真实尺寸挂到虚拟墙面上，挪一挪位置，换一换画框和光线，再决定要不要让它寄到你家。",
       roomCta: "打开房间预览",
@@ -390,6 +391,7 @@ export const translations = {
     footer: {
       copyright: "版权所有。",
       locationShipping: "所有作品均在纽约市设计并发货，全球配送。",
+      deliveryEstimate: "预计送达：美国境内 5–7 个工作日 · 美国以外 7–14 个工作日",
       exploreTitle: "导航",
       contactTitle: "联系方式",
       navShop: "商店",

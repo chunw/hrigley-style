@@ -81,6 +81,9 @@ const Footer = () => {
             <p className="font-body max-w-[380px] text-[20px] italic leading-[1.15] tracking-[-0.03em] lg:text-[24px]">
               {t.footer.locationShipping}
             </p>
+            <p className="f-faint mt-4 max-w-[380px] text-[13px] leading-[1.55]">
+              {t.footer.deliveryEstimate}
+            </p>
           </div>
 
         </div>

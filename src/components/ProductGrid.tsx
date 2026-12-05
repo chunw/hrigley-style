@@ -19,14 +19,17 @@ const COLLECTION_ORDER = ["Slightly Useful Object", "Remains"];
 // One shared treatment for every filter item in the sidebar (categories,
 // the Highlighted toggle, print sizes, collections), so the selected state
 // reads the same everywhere: the site pink (bg-primary, the highlight
-// star's pink) as a flat background with black text, the pairing
-// .shop-btn-primary and the purchase option buttons already use (owner
-// request, 2026-12-04: the old underline/border state was too easy to
-// miss). The selected state's extra horizontal padding is cancelled by
-// its negative margin, so selecting an item never shifts its text.
-const FILTER_BUTTON_BASE = "category-label text-sm pb-1 border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
-const FILTER_BUTTON_IDLE = "border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
-const FILTER_BUTTON_ACTIVE = "bg-primary text-primary-foreground border-transparent px-2 -ml-2 lg:ml-0";
+// star's pink) as a flat background with white text and icons (owner's
+// final call, 2026-12-04, replacing the earlier black-text version). The
+// selected item is a proper button-shaped block: even padding on all four
+// sides, square corners like every other button on the site, its left
+// edge flush with the unselected rows, and a small negative vertical
+// margin so the taller block doesn't push its neighbours around. The
+// idle state's pb-1 lives in FILTER_BUTTON_IDLE so it never fights the
+// active state's py-2.
+const FILTER_BUTTON_BASE = "category-label text-sm border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+const FILTER_BUTTON_IDLE = "pb-1 border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
+const FILTER_BUTTON_ACTIVE = "bg-primary text-white border-transparent px-3 py-2 -my-1";
 
 interface ProductGridProps {
   searchQuery?: string;
@@ -315,7 +318,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       aria-pressed={highlightOnly}
                       className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
                     >
-                      <span className="mr-1 align-middle leading-none" style={{ color: highlightOnly ? "hsl(var(--primary-foreground))" : "rgb(244,114,182)" }}>★</span>
+                      <span className="mr-1 align-middle leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
                       {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
                     </button>
                   </nav>
