@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
-import { watercolors, seriesList, catalogMeta, type Watercolor } from "@/lib/watercolors";
+import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorThumbImage, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
@@ -67,7 +67,7 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
         </div>
 
         <img
-          src={`/watercolors/${padded}/thumb.jpg`}
+          src={watercolorThumbImage(work)}
           alt={work.title}
           style={{
             position: "absolute",
@@ -84,7 +84,7 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
           onError={(e) => {
             const img = e.target as HTMLImageElement;
             if (!img.src.endsWith("/main.jpg")) {
-              img.src = `/watercolors/${padded}/main.jpg`;
+              img.src = watercolorMainImage(work);
             } else {
               img.style.display = "none";
             }
@@ -110,7 +110,7 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
         <>
           <div className="fixed inset-0 z-40 bg-black/60 pointer-events-none" />
           <img
-            src={`/watercolors/${padded}/main.jpg`}
+            src={watercolorMainImage(work)}
             alt={work.title}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 pointer-events-none shadow-2xl"
             style={{ maxWidth: "92vw", maxHeight: "88vh", width: "auto", height: "auto" }}
@@ -188,7 +188,7 @@ const WatercolorCatalog = () => {
                   >
                     {cover && (
                       <img
-                        src={`/watercolors/${cover.id.padStart(2, "0")}/thumb.jpg`}
+                        src={watercolorThumbImage(cover)}
                         alt={lang === "zh" ? srs.chineseName : srs.englishName}
                         className="absolute inset-0 w-full h-full object-cover"
                         onError={(e) => {

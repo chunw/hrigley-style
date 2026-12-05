@@ -1,7 +1,7 @@
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
-import { watercolors, seriesList } from "./watercolors";
+import { watercolors, seriesList, watercolorMainImage } from "./watercolors";
 
 /**
  * Homepage curation only: which existing works open the site, and which image
@@ -144,10 +144,10 @@ const productFeaturedWorks: FeaturedWork[] = [
     key: "product-notes-from-the-road-postcard-packet",
     titleEn: "Notes from the Road: Postcard Packet (Set of 16)",
     titleZh: "《行旅拾记》明信片套装（16张一套）",
-    // Featured-stage image only: the series poster the artist picked for
-    // this slot, not the product's own main image (the product page keeps
-    // its Tierra Viva cover).
-    image: new URL("../assets/products/notes-postcard-packet/notes-postcard-packet-poster-20261203.webp", import.meta.url).href,
+    // Featured image follows the product cover (her call, 2026-12-04): the
+    // box photo she picked as the packet's cover, not the series poster
+    // this slot used before.
+    image: new URL("../assets/products/notes-postcard-packet/cover-box-20261204.jpg", import.meta.url).href,
     path: "/product/notes-from-the-road-postcard-packet",
     catalog: "watercolorCatalog",
     subtitleEn: "Notes from the Road",
@@ -226,7 +226,7 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
   .filter((s) => !s.hidden)
   .map((s) => {
     const works = watercolors.filter((w) => w.series === s.id && !w.hidden);
-    const img = (w: (typeof works)[number]) => `/watercolors/${w.id.padStart(2, "0")}/main.jpg`;
+    const img = (w: (typeof works)[number]) => watercolorMainImage(w);
     return {
       to: `/watercolor-catalog/${s.slug}`,
       catalog: "watercolorCatalog" as CatalogKey,

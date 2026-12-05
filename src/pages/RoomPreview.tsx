@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import * as THREE from "three";
 import { Move, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import Header from "@/components/Header";
@@ -92,6 +92,11 @@ export default function RoomPreview() {
   const { lang } = useLanguage();
   const zh = lang === "zh";
   const records = useMemo(() => roomPreviewRecords, []);
+  /* Deep link from a print or packet's detail page:
+     /room-preview?print=<record id> hangs that record on arrival
+     instead of the default pre-hang. */
+  const [searchParams] = useSearchParams();
+  const preselectIdRef = useRef<string | null>(searchParams.get("print"));
 
   const [wall, setWall] = useState<(string | null)[]>(() => Array<string | null>(SLOT_COUNT).fill(null));
   const [failedIds, setFailedIds] = useState<ReadonlySet<string>>(new Set());
@@ -249,16 +254,28 @@ export default function RoomPreview() {
     let disposed = false;
     const prehang = async () => {
       const next = [...wallRef.current];
-      for (let i = 0; i < Math.min(PREHANG_COUNT, list.length); i += 1) {
-        const record = list[i];
-        const pieceId = pieceIdsOf(record)[0];
+      /* A ?print= deep link replaces the default pre-hang: the linked
+         record goes up instead, a packet with every print inside it. */
+      const preselect = preselectIdRef.current
+        ? list.find((r) => r.id === preselectIdRef.current)
+        : undefined;
+      const toHang: { record: PrintRecord; pieceId: string; slot: number }[] = preselect
+        ? pieceIdsOf(preselect).map((pieceId, slot) => ({ record: preselect, pieceId, slot }))
+        : list
+            .slice(0, Math.min(PREHANG_COUNT, list.length))
+            .map((record, slot) => ({ record, pieceId: pieceIdsOf(record)[0], slot }));
+      if (preselect) {
+        room.ensureSlots(toHang.length);
+        while (next.length < toHang.length) next.push(null);
+      }
+      for (const { record, pieceId, slot } of toHang) {
         try {
           await room.setSlotArtwork(
-            i,
+            slot,
             { id: pieceId, image: pieceTextureOf(record, pieceId), ...statedSizeInches(record, 0) },
             false,
           );
-          if (!disposed) next[i] = pieceId;
+          if (!disposed) next[slot] = pieceId;
         } catch (error) {
           console.error("Room preview texture could not load", record.id, error);
           if (!disposed) {
@@ -269,6 +286,7 @@ export default function RoomPreview() {
       }
       if (!disposed) {
         setWallState(next);
+        if (preselect) setFocusedSlot(0);
         setStatus("ready");
       }
     };

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { featuredWorksFor } from "@/lib/homeFeatured";
 import { SITE_URL } from "@/lib/constants";
+import HomeAbout from "@/components/home/HomeAbout";
 
 const ROTATE_MS = 6000;
 
@@ -12,8 +13,8 @@ const prefersReducedMotion = () =>
 
 /**
  * First screen: the brand, one sentence saying what this site sells, the two
- * things a visitor can do next, and a large stage showing real work from the
- * catalogs. The stage advances on its own so several pieces are seen without
+ * things a visitor can do next, the artist in the middle column, and a large
+ * stage showing real work from the catalogs. The stage advances on its own so several pieces are seen without
  * scrolling; it stops as soon as the visitor takes over, and never starts when
  * the system asks for reduced motion.
  */
@@ -76,6 +77,8 @@ const HomeHero = () => {
           </div>
 
         </div>
+
+        <HomeAbout />
 
         {current && (
           <div className="home-hero-stage">

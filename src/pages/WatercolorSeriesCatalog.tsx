@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { watercolors, seriesList, catalogMeta } from "@/lib/watercolors";
+import { watercolors, seriesList, catalogMeta, watercolorMainImage } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
@@ -31,7 +31,7 @@ const WatercolorSeriesCatalog = () => {
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
-    image: works[0] ? `/watercolors/${works[0].id.padStart(2, "0")}/main.jpg` : "/watercolors/01/main.jpg",
+    image: works[0] ? watercolorMainImage(works[0]) : "/watercolors/01/main.jpg",
     path: `/watercolor-catalog/${seriesSlug ?? ""}`,
   });
 

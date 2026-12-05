@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { estimatedDeliveryRange, formatDeliveryRange } from "@/lib/deliveryEstimate";
+import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -247,6 +248,7 @@ const Cart = () => {
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.estimatedDelivery}</span>
                       <span className="tracking-wide text-right">{formatDeliveryRange(estimatedDeliveryRange(), lang)}</span>
                     </div>
+                    <DeliveryEstimateTable />
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>

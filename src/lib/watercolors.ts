@@ -25,6 +25,11 @@ export interface WatercolorSeries {
   /** Background text (Notes from the Road travel notes), shown on the detail page. */
   background?: string;
   backgroundZh?: string;
+  // Printed postcard front for this work (the physical card, with its
+  // location text), uploaded by the artist 2026-12-04. Shop surfaces
+  // (catalog cards, detail hero, the postcard packet, room preview) show
+  // it instead of the painting scan; the book keeps main.jpg.
+  cardImage?: string;
 }
 
 export const seriesList: WatercolorSeries[] = [
@@ -33,14 +38,14 @@ export const seriesList: WatercolorSeries[] = [
     slug: "notes-from-the-road",
     englishName: "Notes from the Road",
     chineseName: "行旅拾记",
-    intro: `For ten years, I have been on the road.
+    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; standing in Iceland where the blue was so pure it made me cry.
 
-Milan in the blue hour of morning, painting on a hostel roof. Crossing a river inside a Slovenian cave that felt like the edge of the sky. Iceland, where the blue was so pure it made me cry. Cooking with a chef in Rome. Cobblestones in Seville, on my way to learn flamenco guitar. The green and the fog of the Quiraing, highland cattle standing surreal in it. Bangkok, city of temples. Stepping onto a stage in Lucerne.
+I have cooked with a chef in Rome and walked the cobblestones of Seville on my way to learn flamenco guitar. I have watched the Quiraing turn green in the fog, highland cattle standing in it unreal and still, and moved through Bangkok, city of temples.
 
 Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
-    introZh: `十年，我一直在路上。
+    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；站在冰岛，被那里的蓝纯净到哭。
 
-在米兰青色的清晨，青旅屋顶上画画。在斯洛文尼亚宛如天际的岩洞中过河。被冰岛的冰蓝色纯净到哭。在罗马，和大厨一起做饭。在塞维利亚，踏着石板路去学弗拉门戈吉他。Quiraing 的绿和雾，高山牦牛的超现实。曼谷，佛寺之城。在卢瑟恩，登上舞台。
+在罗马，和大厨一起做饭；在塞维利亚，踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里转绿，高山牦牛站在里面，超现实，一动不动；穿过曼谷，佛寺之城。
 
 旅程一次次散场。
 一段经历不会整段留下来，而总是以碎片的方式：
@@ -114,6 +119,13 @@ export interface Watercolor {
   dimensionsZh?: string;
   description?: string;
   descriptionZh?: string;
+  /** Travel-note text (Notes from the Road), shown on the detail page
+      under the series-name heading. */
+  background?: string;
+  backgroundZh?: string;
+  /** Printed postcard front image; shop surfaces prefer it over the
+      painting scan (see the note on the series interface). */
+  cardImage?: string;
   printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
@@ -197,6 +209,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/45/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -241,6 +254,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/46/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -285,6 +299,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/47/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -325,6 +340,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "麦德林",
     country: "Colombia",
     countryZh: "哥伦比亚",
+    cardImage: "/watercolors/49/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -349,6 +365,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/50/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -373,6 +390,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/51/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -413,6 +431,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "麦德林",
     country: "Colombia",
     countryZh: "哥伦比亚",
+    cardImage: "/watercolors/52/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -435,6 +454,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "瓦哈卡",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/53/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -445,6 +465,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     dimensionsZh: "",
     description: "Oaxaca, Mexico.<br />墨西哥，瓦哈卡。",
     descriptionZh: "墨西哥，瓦哈卡。",
+    background: `Thanks to the daily drizzle, the city's plants all look fresh and new, and even the climate refugees have a livelier glow. Mexico truly has too many beautiful things, objects, and people; any selective arrangement of paintings, photographs, and sentences can only be a crude dilution and framing. Its refinement is in its bones, grounded and masterful, only it often shows up low-key, within easy reach.`,
+    backgroundZh: `受惠于每日小雨，全城植物簇新，气候难民也面色活润起来。墨西哥好看的事、物、人，委实太多，画、照片、文句的选择性编排只能是粗鲁的稀释与框限 —- 它的精致其实是骨子里的、有底蕴的、高超的，只是常常以低调唾手可得之姿出现。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
@@ -457,6 +479,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     cityZh: "纽约市",
     country: "United States",
     countryZh: "美国",
+    cardImage: "/watercolors/55/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -467,6 +490,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     dimensionsZh: "",
     description: "New York City.<br />纽约市。",
     descriptionZh: "纽约市。",
+    background: `An ordinary weekend afternoon. On my way to play taiko, I happened upon a large Orthodox Jewish neighborhood, and on the subway back I talked the whole way with a new drumming partner, an Azerbaijani girl who plays the Turkish version of the zheng, about each other's folk music. Like this, every so often, I am quietly amazed by the feeling of New York as a melting pot. Seeing a way of life, wondering about a way of life, understanding a way of life: all of it seems to happen without my noticing, and it makes me feel I can dare to do a great many things.`,
+    backgroundZh: `一个普普通通的周末下午，去玩太鼓的路上偶遇一大片正统犹太教徒居民区，并在回程的地铁上与新结识的打鼓搭档 — 一位弹土耳其版’筝‘的阿塞拜疆姑娘 — 一路交流彼此的民族音乐。如此，不时被纽约文化熔炉的感觉小小惊艳。看见一种生活，好奇一种生活，理解一种生活，仿佛都在不经意间发生了，这让人觉得自己能斗胆去做很多事。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
@@ -489,6 +514,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     cityZh: "罗弗敦群岛",
     country: "Norway",
     countryZh: "挪威",
+    cardImage: "/watercolors/56/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -513,6 +539,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     cityZh: "清迈",
     country: "Thailand",
     countryZh: "泰国",
+    cardImage: "/watercolors/57/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -551,6 +578,7 @@ to blow up my inhale.`,
     cityZh: "曼努埃尔安东尼奥国家公园",
     country: "Costa Rica",
     countryZh: "哥斯达黎加",
+    cardImage: "/watercolors/58/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -573,6 +601,7 @@ to blow up my inhale.`,
     cityZh: "墨西哥城",
     country: "Mexico",
     countryZh: "墨西哥",
+    cardImage: "/watercolors/59/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -583,6 +612,8 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "Mexico City, Mexico.<br />墨西哥，墨西哥城。",
     descriptionZh: "墨西哥，墨西哥城。",
+    background: `Thanks to the daily drizzle, the city's plants all look fresh and new, and even the climate refugees have a livelier glow. Mexico truly has too many beautiful things, objects, and people; any selective arrangement of paintings, photographs, and sentences can only be a crude dilution and framing. Its refinement is in its bones, grounded and masterful, only it often shows up low-key, within easy reach.`,
+    backgroundZh: `受惠于每日小雨，全城植物簇新，气候难民也面色活润起来。墨西哥好看的事、物、人，委实太多，画、照片、文句的选择性编排只能是粗鲁的稀释与框限 —- 它的精致其实是骨子里的、有底蕴的、高超的，只是常常以低调唾手可得之姿出现。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
@@ -595,6 +626,7 @@ to blow up my inhale.`,
     cityZh: "北京",
     country: "China",
     countryZh: "中国",
+    cardImage: "/watercolors/60/card-front-20261204.jpg",
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -605,6 +637,8 @@ to blow up my inhale.`,
     dimensionsZh: "9 × 15 厘米",
     description: "Beijing, China.<br />中国，北京。",
     descriptionZh: "中国，北京。",
+    background: `Back in Beijing, I spent a few days living in seclusion in the midst of the human world. Postmodern culture, once meaning has dissolved, no longer tries to rebuild it. As Liang Qichao said of the mood of the Wei and Jin dynasties, this is dangerous: 'for once you have seen through everything, you still cannot find anywhere for the heart to settle and life to stand, and nine times out of ten you drift into decadence.' Whether it is the infinite universe or the sacred in religion, the predicament and absurdity that arise when an authority higher than an individual life presses down on a finite one are bound to accompany humanity through its whole course. A person whose self has awakened still has to look for a way out, even if only at the level of poetry. For me, playing with things for no purpose, trying out different instruments, is one of my ways of working through the crisis. Along the way I happened to meet the guqin. Honestly, it was the first time I had seen an instrument like it. What made me curious was not only its physical character, a deep sound with a long, slow resonance, or the fingertip craft of gou, ti, mo, tiao, yin, nao, dun and cuo, but also the unforced ease of the people who play it, unlike anyone else. Truth be told, I have been indifferent to classical Chinese culture and know little of it; my interest is recent (which of course has to do with how out of touch I am with life in China. Back here, talking with friends, I felt even more that distance makes beauty is a truth that never fails). Yet weariness with the world has flourished since the time of Confucius, and the anxiety of the crisis of existence was sung ten thousand times in ancient China. Searching here, I might find a useful way through.`,
+    backgroundZh: `回北京过了几天结庐人境的日子。后现代的文化，意义消解之后不再试图重建，可如梁启超（评两晋时风时）所言，是危险的，’因为万事看破了，实际上仍找不出个安心立命所在，十有八九便趋于颓废’ 。不论无限的宇宙还是宗教神圣，高于人的个体生命的权威之于有限人生的压迫所产生的困境与背谬注定要伴随人类的全部进程。个性觉醒了的人终归也还要寻找解脱方式，哪怕只是诗意层面上的。对我而言，进行无所为而为的玩索，比如体验不同的乐器，是化解危机的努力之一。这过程中刚好碰到古琴，老实讲，还是第一次见到这样的乐器：引人好奇的不仅是其本身音色深沉、余音悠远的物理特性，或者勾踢抹挑、吟猱顿挫的指尖功夫，更包括琴人身上异于旁人的洒落气质。说起来，我对于中国古典文化其实冷漠而无知，产生兴趣还算最近的事（这当然跟我与国内实况脱节有关 — 回国和朋友聊聊，更觉距离产生美是颠扑不破的真理）。然而厌世主义自孔子时代便有盛行，存在危机的焦虑在中国古代也早被吟咏了万遍，在这里寻寻或许能发现有用的解决之道。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
@@ -1034,6 +1068,27 @@ to blow up my inhale.`,
     framedDimensions: "20 × 25 cm",
     framedDimensionsZh: "20 × 25 厘米",
   },
+  // Added 2026-12-04 on her call: a Still Things collage piece sold as a
+  // standalone 4 x 6 print at $4. printInCatalog false keeps it out of
+  // the book.
+  {
+    id: "65",
+    title: "Still Things #18",
+    titleZh: "静物 其十八",
+    series: "II",
+    printInCatalog: false,
+    showInStorefront: true,
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    printInfo: "10 × 15 cm print on matte fine art paper",
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
 {
     id: "12",
     title: "Still Things #7",
@@ -1291,28 +1346,40 @@ to blow up my inhale.`,
   { id: "38", title: "Chun Wang Studio Card #11", titleZh: "王淳工作室卡片 #11", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "39", title: "Chun Wang Studio Card #12", titleZh: "王淳工作室卡片 #12", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
 
-  // Added 2026-12-04 on her call: a Still Things collage piece sold as a
-  // standalone 4 x 6 print at $4. printInCatalog false keeps it out of
-  // the book.
-  {
-    id: "65",
-    title: "Still Things #18",
-    titleZh: "静物 其十八",
-    series: "II",
-    printInCatalog: false,
-    showInStorefront: true,
-    year: "2026",
-    medium: "Watercolor on paper",
-    mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
-    printInfo: "10 × 15 cm print on matte fine art paper",
-    printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
-  },
   ];
+
+export function watercolorMainImage(work: Watercolor): string {
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`;
+}
+
+/** The description to show for one language. The shop renders one
+    language at a time (her rule, 2026-11-19: no mixing, no fallback to
+    the other language). The road records' `description` is the book's
+    combined place line ("English<br />Chinese"), which the book's
+    capPlaceOf parses for its bilingual captions, so the data stays
+    combined; the shop picks only the current language's segment.
+    Ordinary single-language descriptions pass through untouched: the
+    segment picking applies only when every <br /> segment is purely
+    one script and both scripts are present. */
+export function descriptionForLang(work: Watercolor, lang: "en" | "zh"): string | undefined {
+  const raw = (lang === "zh" ? work.descriptionZh : work.description) ?? undefined;
+  if (!raw) return raw;
+  const segs = raw.split(/<br\s*\/?>/i).filter((s) => s.trim());
+  if (segs.length < 2) return raw;
+  const hasCjk = (s: string) => /[\u3400-\u9fff]/.test(s);
+  const hasLatin = (s: string) => /[A-Za-z]/.test(s);
+  const bilingualPlaceLine =
+    segs.every((s) => !(hasCjk(s) && hasLatin(s))) &&
+    segs.some((s) => hasCjk(s)) &&
+    segs.some((s) => hasLatin(s));
+  if (!bilingualPlaceLine) return raw;
+  const picked = segs.filter((s) => (lang === "zh" ? hasCjk(s) : !hasCjk(s)));
+  return picked.length ? picked.join("<br />") : raw;
+}
+
+export function watercolorThumbImage(work: Watercolor): string {
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
+}
 
 export function getWatercolor(id: string): Watercolor | undefined {
   return watercolors.find((w) => w.id === id);

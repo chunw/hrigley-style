@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import { Switch } from "@/components/ui/switch";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { getWatercolor, seriesList } from "@/lib/watercolors";
+import { getWatercolor, seriesList, watercolorMainImage } from "@/lib/watercolors";
 
 // ---------------------------------------------------------------------------
 // Scale system: 1 three.js unit = 1 metre everywhere. Every dimension below
@@ -387,7 +387,7 @@ export default function WallPreview() {
       ARTWORK_IDS.map((id) => {
         const work = getWatercolor(id);
         const series = seriesList.find((s) => s.id === work?.series);
-        return { id, work, series, src: `/watercolors/${id.padStart(2, "0")}/main.jpg` };
+        return { id, work, series, src: work ? watercolorMainImage(work) : `/watercolors/${id.padStart(2, "0")}/main.jpg` };
       }).filter((a) => a.work),
     []
   );
@@ -523,7 +523,8 @@ export default function WallPreview() {
 
     const rebuild = () => {
       const st = stateRef.current;
-      const src = `/watercolors/${st.artworkId.padStart(2, "0")}/main.jpg`;
+      const stWork = getWatercolor(st.artworkId);
+      const src = stWork ? watercolorMainImage(stWork) : `/watercolors/${st.artworkId.padStart(2, "0")}/main.jpg`;
       const hit = cache.get(src);
       const swap = (tex: THREE.Texture, aspect: number) => {
         if (disposed) return;

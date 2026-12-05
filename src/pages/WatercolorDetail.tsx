@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang } from "@/lib/watercolors";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import { SeriesLine } from "@/components/SeriesLine";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -28,11 +29,12 @@ const WatercolorDetail = () => {
 
   const work = id ? getWatercolor(id) : undefined;
   const paddedId = id?.padStart(2, "0") ?? "";
+  const desc = work ? descriptionForLang(work, lang) : undefined;
 
   usePageMeta({
     title: work ? work.title : "Watercolor",
-    description: work?.description || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
-    image: work ? `/watercolors/${paddedId}/main.jpg` : undefined,
+    description: desc || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
+    image: work ? watercolorMainImage(work) : undefined,
     path: `/watercolors/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -40,8 +42,8 @@ const WatercolorDetail = () => {
           title: work.title,
           medium: work.medium ?? "Watercolor",
           year: work.year,
-          image: `/watercolors/${paddedId}/main.jpg`,
-          description: work.description,
+          image: watercolorMainImage(work),
+          description: desc,
           price: work.price ?? work.printPrice,
           soldOut: work.soldOut,
         })
@@ -52,10 +54,16 @@ const WatercolorDetail = () => {
     if (!paddedId) return;
     setSelectedIndex(0);
 
-    const candidates = [
-      `/watercolors/${paddedId}/main.jpg`,
-      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
-    ];
+    // Works with a printed postcard front (Notes from the Road) show that
+    // single updated image only, not the painting scan as well (her call,
+    // 2026-12-04: "there should be just 1, true for all items in this
+    // series").
+    const candidates = work?.cardImage
+      ? [work.cardImage]
+      : [
+          `/watercolors/${paddedId}/main.jpg`,
+          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+        ];
 
     Promise.all(
       candidates.map(
@@ -198,6 +206,8 @@ const WatercolorDetail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  const seriesEntry = seriesList.find((s) => s.id === work.series);
+
   const detailChips: { en: string; zh: string }[] = [
     work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
     // Notes from the Road prints are also labelled Postcards (her
@@ -297,16 +307,19 @@ const WatercolorDetail = () => {
               ))}
             </div>
 
-            {(lang === "zh" ? work.descriptionZh : work.description) && (
+            {desc && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: withInches((lang === "zh" ? work.descriptionZh : work.description) ?? "", lang) }}
+                dangerouslySetInnerHTML={{ __html: withInches(desc, lang) }}
               />
             )}
 
             <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
               {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
               <p>{work.year}</p>
+              {seriesEntry && (
+                <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
+              )}
               {/* Notes from the Road prints state what they are in the
                   details block (her call, 2026-12-04): a postcard on
                   matte fine art paper. The Postcards chip above is the
@@ -333,7 +346,7 @@ const WatercolorDetail = () => {
             <ArtworkPurchase
               baseId={`watercolor-${work.id}`}
               title={work.title}
-              imageUrl={`/watercolors/${paddedId}/main.jpg`}
+              imageUrl={watercolorMainImage(work)}
               options={purchaseOptions}
               soldOut={work.soldOut}
             />
@@ -354,6 +367,11 @@ const WatercolorDetail = () => {
                   ? "作品背景"
                   : "Background"}
             </h2>
+            {(lang === "zh" ? work.noteDateZh : work.noteDate) && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                {lang === "zh" ? work.noteDateZh : work.noteDate}
+              </p>
+            )}
             <div className="mt-6 space-y-4">
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
                 .split("\n\n")

@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import ProductGrid from "@/components/ProductGrid";
 import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
-import HomeAbout from "@/components/home/HomeAbout";
 import HomeSeries from "@/components/home/HomeSeries";
 import HomeRoomPreview from "@/components/home/HomeRoomPreview";
 import { SITE_URL, SHOP_URL, INSTAGRAM_URL } from "@/lib/constants";
@@ -12,8 +11,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 /**
- * Homepage, in the order a visitor needs it: the work itself, the
- * series, the artist, everything for sale.
+ * Homepage, in the order a visitor needs it: the work itself (with
+ * the artist beside it in the hero's middle column), the series,
+ * the room, everything for sale.
  * The shop is still ProductGrid whole — same search, same category and
  * collection filters, same cards, same deep links — it simply no longer
  * has to introduce the studio on its own.
@@ -76,8 +76,8 @@ const Index = () => {
   // finishes rendering the section, so deep links like /#products need a
   // manual scroll on mount. A ?category= arrival needs one too: detail
   // pages link their category chips to /?category=... with no hash, and
-  // those filtered results now sit below the hero, the series and the
-  // artist band, so landing at the top would hide what was asked for.
+  // those filtered results now sit below the hero and the series,
+  // so landing at the top would hide what was asked for.
   useEffect(() => {
     const { hash, search } = arrival.current;
     const target = hash
@@ -118,8 +118,6 @@ const Index = () => {
         <HomeSeries />
 
         <HomeRoomPreview />
-
-        <HomeAbout />
 
         <section id="products" className="reveal-up border-t border-border">
           <div className="home-container home-section-top">

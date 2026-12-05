@@ -3,12 +3,37 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { remainsWorks, catalogMeta, type RemainsWork } from "@/lib/remains";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { products } from "@/lib/products";
+import { products, getProductCollections } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
-const printPacket = products.find((p) => p.id === "remains-fine-art-print-packet");
+/* Every product in the Remains collection lives under this catalog
+   too (her call, 2026-12-04): the tote, the bath mat, the print
+   packet, the tee and the sticker packet. Membership is the
+   product's own collections field; the order below is the order she
+   pointed at in the shop grid, and any later Remains product joins
+   after them in file order. None of this touches the packet's
+   contents or the book. */
+const REMAINS_PRODUCT_ORDER = [
+  "tote",
+  "every-flush-bath-mat",
+  "remains-fine-art-print-packet",
+  "remain-tshirt",
+  "remains-sticker-packet",
+];
+const remainsProducts = products
+  .filter(
+    (p) =>
+      p.is_active &&
+      p.showInStorefront !== false &&
+      getProductCollections(p).includes("Remains"),
+  )
+  .sort((a, b) => {
+    const ia = REMAINS_PRODUCT_ORDER.indexOf(a.id);
+    const ib = REMAINS_PRODUCT_ORDER.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
 
 const WorkCard = ({ work }: { work: RemainsWork }) => {
   const { lang } = useLanguage();
@@ -138,24 +163,29 @@ const RemainsCatalog = () => {
           </section>
         )}
 
-        {/* Print packet */}
-        {printPacket && (
-          <section className="mt-12 max-w-xs">
-            <ProductCard
-              id={printPacket.id}
-              name={printPacket.name}
-              title={printPacket.title}
-              title_zh={printPacket.title_zh}
-              description={printPacket.description}
-              description_zh={printPacket.description_zh}
-              price={printPacket.price}
-              currency={printPacket.currency}
-              image_url={printPacket.image_url}
-              category={printPacket.category}
-              category_zh={printPacket.category_zh}
-              paylink={printPacket.paylink}
-              is_active={printPacket.is_active}
-            />
+        {/* Collection products */}
+        {remainsProducts.length > 0 && (
+          <section className="mt-12">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+              {remainsProducts.map((p) => (
+                <ProductCard
+                  key={p.id}
+                  id={p.id}
+                  name={p.name}
+                  title={p.title}
+                  title_zh={p.title_zh}
+                  description={p.description}
+                  description_zh={p.description_zh}
+                  price={p.price}
+                  currency={p.currency}
+                  image_url={p.image_url}
+                  category={p.category}
+                  category_zh={p.category_zh}
+                  paylink={p.paylink}
+                  is_active={p.is_active}
+                />
+              ))}
+            </div>
           </section>
         )}
 
