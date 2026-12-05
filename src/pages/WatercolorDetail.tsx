@@ -9,7 +9,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { SeriesLine } from "@/components/SeriesLine";
-import { RoomPreviewLink } from "@/components/RoomPreviewLink";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -321,10 +320,6 @@ const WatercolorDetail = () => {
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
               )}
-              <RoomPreviewLink
-                recordId={`watercolor-${work.id}`}
-                fallbackId={work.series === "IV" ? "notes-from-the-road-postcard-packet" : undefined}
-              />
               {/* Notes from the Road prints state what they are in the
                   details block (her call, 2026-12-04): a postcard on
                   matte fine art paper. The Postcards chip above is the

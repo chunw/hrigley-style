@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { photographyWorks, catalogMeta, seriesList } from "@/lib/photography";
 import { SeriesLine } from "@/components/SeriesLine";
-import { RoomPreviewLink } from "@/components/RoomPreviewLink";
 import { withInches } from "@/lib/dimensions";
 import { PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { buyableNavigableItems, photographyCatalogNavigableItems } from "@/hooks/useProducts";
@@ -297,7 +296,6 @@ const PhotographyDetail = () => {
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path="/photography-catalog" />
               )}
-              <RoomPreviewLink recordId={`photography-${work.id}`} />
               {!work.notForSale && (
                 <p>{withInches(lang === "zh" ? `现提供${work.printInfoZh ?? '23 × 30 厘米精细艺术哑光纸印刷品'}` : `Available as ${work.printInfo ?? '23 × 30 cm fine art matte paper print'}`, lang)}</p>
               )}

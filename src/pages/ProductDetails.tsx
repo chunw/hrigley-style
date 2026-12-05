@@ -10,7 +10,6 @@ import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
 import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY } from "@/lib/products";
 import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
-import { RoomPreviewLink } from "@/components/RoomPreviewLink";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -238,10 +237,6 @@ const ProductDetails = () => {
                   className="text-sm text-muted-foreground font-helvetica mt-3"
                 />
               )}
-              <RoomPreviewLink
-                recordId={product.id}
-                className="text-sm text-muted-foreground font-helvetica mt-3"
-              />
             </div>
 
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
