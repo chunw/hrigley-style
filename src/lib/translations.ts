@@ -123,6 +123,11 @@ export const translations = {
       subscribeSuccess: "You're in. Welcome to the studio.",
       subscribeError: "That email looks off. Try again?",
     },
+    search: {
+      title: "Search",
+      placeholder: "Search by title or description…",
+      prompt: "Search every product in the shop, by title or description.",
+    },
     productGrid: {
       loading: "LOADING REALLY GOOD STUFF...",
       error: "SOMETHING WENT WRONG",
@@ -409,6 +414,11 @@ export const translations = {
       subscribeJoin: "加入",
       subscribeSuccess: "订阅好了，欢迎来到工作室。",
       subscribeError: "邮箱好像不对，再试一次？",
+    },
+    search: {
+      title: "搜索",
+      placeholder: "按标题或描述搜索…",
+      prompt: "输入关键词，搜全店产品的标题和描述。",
     },
     productGrid: {
       loading: "好东西加载中……",

@@ -7,6 +7,13 @@ export interface ArtworkCartOption {
   labelEn: string;
   labelZh: string;
   price: number;
+  // Per-option facts shown under the option selector (e.g. the print's
+  // paper, the original's certificate line), and a per-option sold-out
+  // state: a sold-out option stays visible and selectable so its note can
+  // be read, but it cannot be added to the cart.
+  noteEn?: string;
+  noteZh?: string;
+  soldOut?: boolean;
 }
 
 interface ArtworkPurchaseProps {
@@ -26,7 +33,10 @@ interface ArtworkPurchaseProps {
 const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkPurchaseProps) => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(() => {
+    const firstOpen = options.findIndex((o) => !o.soldOut);
+    return firstOpen === -1 ? 0 : firstOpen;
+  });
   const zh = lang === "zh";
 
   const selected = options[selectedIndex] ?? options[0];
@@ -64,12 +74,19 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
                 i === selectedIndex
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-transparent text-foreground border-border hover:border-primary"
-              }`}
+              } ${option.soldOut ? "opacity-60" : ""}`}
             >
               {optionLabel(option)} · ${option.price}
+              {option.soldOut ? ` · ${t.productDetails.soldOut}` : ""}
             </button>
           ))}
         </div>
+      )}
+
+      {(selected.noteEn || selected.noteZh) && (
+        <p className="text-sm text-muted-foreground">
+          {zh ? selected.noteZh ?? selected.noteEn : selected.noteEn}
+        </p>
       )}
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -78,11 +95,11 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
       </div>
 
       <button
-        onClick={soldOut ? undefined : handleAddToCart}
-        disabled={soldOut}
-        className={`shop-btn-primary w-full ${soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+        onClick={soldOut || selected.soldOut ? undefined : handleAddToCart}
+        disabled={soldOut || selected.soldOut}
+        className={`shop-btn-primary w-full ${soldOut || selected.soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
       >
-        {soldOut ? t.productDetails.soldOut : zh ? "加入购物车" : "Add to Cart"}
+        {soldOut || selected.soldOut ? t.productDetails.soldOut : zh ? "加入购物车" : "Add to Cart"}
       </button>
 
     </div>

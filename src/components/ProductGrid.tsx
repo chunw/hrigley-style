@@ -66,8 +66,11 @@ const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
 // edge flush with the unselected rows, and a small negative vertical
 // margin so the taller block doesn't push its neighbours around. The
 // idle state's pb-1 lives in FILTER_BUTTON_IDLE so it never fights the
-// active state's py-2.
-const FILTER_BUTTON_BASE = "category-label text-sm border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+// active state's py-2. The text-left matters: a button's UA default is
+// text-align center, which centred any label long enough to wrap (the
+// Spirit collection entry) instead of keeping every row on the same
+// left edge.
+const FILTER_BUTTON_BASE = "category-label text-sm text-left border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
 const FILTER_BUTTON_IDLE = "pb-1 border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
 const FILTER_BUTTON_ACTIVE = "bg-primary text-white border-transparent px-3 py-2 -my-1";
 

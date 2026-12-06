@@ -29,6 +29,7 @@ import PhotographyPhotobook from "./pages/PhotographyPhotobook";
 import Catalogs from "./pages/Catalogs";
 import CatalogBook from "./pages/CatalogBook";
 import AllItems from "./pages/AllItems";
+import SearchPage from "./pages/Search";
 import HiddenItems from "./pages/HiddenItems";
 import WallPreview from "./pages/WallPreview";
 import RoomPreview from "./pages/RoomPreview";
@@ -67,6 +68,7 @@ const App = () => (
             <Route path="/room-preview" element={<RoomPreview />} />
             <Route path="/catalogs/book" element={<CatalogBook />} />
               <Route path="/all-items" element={<AllItems />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/hidden-items" element={<HiddenItems />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
