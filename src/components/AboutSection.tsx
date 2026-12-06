@@ -2,7 +2,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
-import WorksTimelineBanner from "@/components/WorksTimelineBanner";
+import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { DELIVERY_TIERS } from "@/components/DeliveryEstimateTable";
 
 const AboutSection = () => {
@@ -34,11 +34,10 @@ const AboutSection = () => {
           </aside>
         </div>
 
-        {/* The Works Timeline banner sits between the two rows. */}
-        <WorksTimelineBanner
-          sectionClassName="mt-14 border-y border-white/25 text-left"
-          innerClassName="flex items-center justify-between gap-6 py-8"
-        />
+        {/* The Works Timeline sits between the two rows: the full
+            chart, drawn to her spec (2026-12-06). The link-out banner
+            it replaces still serves the homepage. */}
+        <AboutWorksTimeline />
 
         {/* Row 2: studio photo + the studio gallery, two columns max (her
             layout call, 2026-11-24). The delivery GIF that used to sit
