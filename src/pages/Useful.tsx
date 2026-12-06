@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProductGrid from "@/components/ProductGrid";
+import LeakyBoundariesBackground from "@/components/LeakyBoundariesBackground";
 import Footer from "@/components/Footer";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -77,6 +78,8 @@ const Useful = () => {
           lockedCategory="Slightly Useful Object"
         />
       </section>
+
+      <LeakyBoundariesBackground />
 
 
       {/* <section className="border-t border-border">
