@@ -953,7 +953,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
-  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg"],
+  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp"],
