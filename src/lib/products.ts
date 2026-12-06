@@ -405,14 +405,16 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Chun Wang Studio Magnetic Bookmark",
     name: "Chun Wang Studio Magnetic Bookmark",
     title_zh: "王淳工作室磁性书签",
-    description_zh: "磁性书签，稳稳夹住你的进度，不折页，不迷路。",
-    detailed_description_html_zh: `<p>磁性书签，轻轻一夹，页码分毫不差，毕竟，折页是对书籍的犯罪。</p><p>纤薄坚固，扔进包里也不怕变形。轻松夹上，稳稳固定，取下也干净利落。</p><p><a href="https://www.instagram.com/stories/highlights/17937609768273298/" target="_blank">Instagram</a> 上看实物展示。</p>`,
+    description_zh: "静物系列作品的双面设计",
+    detailed_description_html_zh: ``,
     category_zh: "文具",
+    collections: ["Still Things"],
+    collections_zh: ["静物"],
     edition_info_zh: "",
-    price: 5,
+    price: 9,
     currency: "USD",
-    description: "A magnetic bookmark that holds your place, no dog-eared betrayals, no lost pages.",
-    detailed_description_html: `<p>A magnetic bookmark that clips your place without creasing a single page.</p><p>Slides on, stays put, comes off clean.</p>`,
+    description: "A double-sided design from the Still Things series.",
+    detailed_description_html: ``,
     dimensions: "",
     dimensions_zh: "",
     edition_info: null,
@@ -951,6 +953,9 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
+  // The lit front/back photographs: she looked and preferred the un-lit
+  // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
+  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp"],
@@ -967,6 +972,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her two faces first after the cover: the approved front-and-back
+  // composite, then the front and back photographs (2026-12-06).
+  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
@@ -981,6 +989,26 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+}
+
+// Per-image gallery captions, keyed by product id then image filename
+// (matched on the filename stem, so hashed build URLs still match).
+export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "studio-magnetic-bookmark": {
+    "doublesided-20261206.jpg": { en: "Front and back", zh: "正面与背面" },
+    "front-20261206.jpg": { en: "Front", zh: "正面" },
+    "back-20261206.jpg": { en: "Back", zh: "背面" },
+  },
+};
+
+export function productImageCaption(productId: string, imageUrl: string, lang: "en" | "zh"): string | null {
+  const captions = PRODUCT_IMAGE_CAPTIONS[productId];
+  if (!captions) return null;
+  for (const [filename, caption] of Object.entries(captions)) {
+    const stem = filename.replace(/\.[a-z0-9]+$/i, "");
+    if (imageUrl.includes(stem)) return lang === "zh" ? caption.zh : caption.en;
+  }
+  return null;
 }
 
 // Auto-generated from each product's imageFolder, no manual entries needed.

@@ -15,7 +15,7 @@ import { BOOK_SERIES, RESIDUALS_HILL_REVIEW } from "@/lib/bookSeries";
 import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, SAHARA_SHEET_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SPIRIT_NEW_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
-import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
+import { EXHIBITIONS, PART_PUBLICATIONS, PART_WEBSITES } from "@/lib/exhibitions";
 import { watercolors } from "@/lib/watercolors";
 import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
 
@@ -884,13 +884,13 @@ const MEXICO_NOTE = {
 
 /**
  * Her Paris post (October 20, 2021), the archive text for the Paris
- * photograph in the Theater series — Theater #3 (photography id 11,
- * whose record reads "Paris, 2019."; Theater #1 is Buenos Aires,
- * #2 New Orleans). She directed the text into the book on
+ * photograph in the Theater series — Theater No. 2 (photography id 11,
+ * whose record reads "Paris, 2019."; Theater No. 1 is Buenos Aires,
+ * #3 New Orleans). She directed the text into the book on
  * 2026-12-01, to stand beside the Paris plate in the Theater
  * chapter: like the Colombia diary, the passage is held back from
  * the chapter's leading essay and paginated inside the plate run,
- * right after the Theater #3 plate (see Chapter.essayAfterPlate,
+ * right after the Theater No. 2 plate (see Chapter.essayAfterPlate,
  * set where the theater essay chunks are built). The Chinese is her
  * text, verbatim, exactly as posted; no source-platform label is
  * printed, per the book's rule for her posts. The record heading
@@ -906,13 +906,13 @@ const PARIS_THEATER_NOTE = {
 
 /**
  * Her Buenos Aires post (August 20, 2023), the archive text for the
- * Buenos Aires photograph in the Theater series — Theater #1
+ * Buenos Aires photograph in the Theater series — Theater No. 1
  * (photography id 9, whose record reads "Buenos Aires, 2023.").
  * She directed the text into the book on 2026-12-01, to stand
  * beside the Buenos Aires plate in the Theater chapter: like the
  * Paris note, the passage is held back from the chapter's leading
  * essay and paginated inside the plate run, right after the
- * Theater #1 plate (see Chapter.essayAfterPlates, set where the
+ * Theater No. 1 plate (see Chapter.essayAfterPlates, set where the
  * theater essay chunks are built). The Chinese is her text,
  * verbatim, exactly as posted — one long paragraph and its
  * footnote, the Spanish words (cafés y bars notable, corpus
@@ -1190,6 +1190,11 @@ const CANONICAL_SECTION_TITLE: Record<string, { en: string; zh?: string }> = {
  * moves up into the eyebrow as the attribution. */
 const CREDITS_TITLE = { en: "Exhibitions and Awards", zh: "展览与奖项" };
 
+/** Head of the publications group at a part's end (her direction,
+ * 2026-12-06: publication lines stand in a column of their own under
+ * this head, after the exhibition and award groups). */
+const PUBLICATIONS_TITLE = { en: "Publications", zh: "出版物" };
+
 /** A credits entry; website lines carry `url` + `nameKey` instead of the
  * en/zh pair (their printed name follows the named section's title). */
 type ExhibitionChunkEntry = { en: string; zh: string; url?: string; nameKey?: string; nameEn?: string; nameZh?: string };
@@ -1216,6 +1221,13 @@ function partExhibitionChunks(part: number): ExhibitionGroupChunk[][] {
   const groups: { key: string; entries: ExhibitionChunkEntry[] }[] = (PART_SECTIONS[part] ?? [])
     .filter((k) => EXHIBITIONS[k]?.length)
     .map((k) => ({ key: k, entries: EXHIBITIONS[k] }));
+  // The part's publication lines stand as their own group after the
+  // exhibition and award groups, under a Publications head (her
+  // direction, 2026-12-06); the website lines stay last.
+  const pubs = PART_PUBLICATIONS[part] ?? [];
+  if (pubs.length) {
+    groups.push({ key: "__publications__", entries: pubs });
+  }
   // The part's website lines stand as the credits list's last group,
   // after every exhibition and award entry (her direction, 2026-11-09);
   // the chunker flows the group to the next page when it no longer fits.
@@ -5396,6 +5408,16 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   <h4 className="bk-exhibitions-subhead shop-title">
                     {ctx.capLang === "en" ? "Online Archives" : ctx.capLang === "zh" ? "线上查阅" : "线上查阅 Online Archives"}
                   </h4>
+                ) : g.key === "__publications__" ? (
+                  // The Publications head takes the exhibition group
+                  // heads' own setting — the two languages stacked, not
+                  // run together on one line — so the column's vertical
+                  // rhythm matches the exhibitions column above it
+                  // (her note, 2026-12-06: the line spacing read wrong
+                  // against the stacked group heads).
+                  <h4 className="bk-exhibitions-subhead shop-title">
+                    {stackedPair(PUBLICATIONS_TITLE.en, PUBLICATIONS_TITLE.zh, ctx.capLang)}
+                  </h4>
                 ) : (
                   <h4 className="bk-exhibitions-subhead shop-title">{groupTitle(g.key)}</h4>
                 )}
@@ -6225,7 +6247,7 @@ function useBookModel(args: {
     // landscape statement, then each series stands as its own section with
     // its own text: Death Valley, Sahara, Scottish Highlands, Theater, and
     // El Otro, El Mismo (the old mixed photography chapter) closing the part.
-    // Sahara and Theater #2/#3 are printInCatalog=false on the site, so they
+    // Sahara and Theater No. 2/#3 are printInCatalog=false on the site, so they
     // never reached the book through the catalog sections; they are added
     // here directly from the photography data.
     const photoParent = catalogChapters.find((ch) => ch.key === "photography");
@@ -6265,11 +6287,12 @@ function useBookModel(args: {
     const hgItems = photoItems.filter((p) => titleHas(p, "Highland", "高地"));
     const thKnown = photoItems.filter((p) => titleHas(p, "Theater", "死亡的戏剧"));
     // Her direction (2026-12-01): the chapter's last four plates are
-    // removed — Theater #2 (photography id 10, the New Orleans
-    // drummer) and the three extra plates that closed the chapter
+    // removed — Theater No. 3 (photography id 10, the New Orleans
+    // drummer; titled "Theater No. 2" until the 2026-12-06 swap) and
+    // the three extra plates that closed the chapter
     // (the two balcony photographs and the placeholder festival
     // photograph). The Angkor plate, the known Theater photographs
-    // and Theater #3 (id 11) stand.
+    // and Theater No. 2 (id 11) stand.
     const thItems = [...THEATER_ANGKOR_PLATE.map((item) => ({ item, plate: 0 })), ...thKnown, ...["11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 }))];
     const saharaItem = mkPhotoItem("7");
     const usedPhoto = new Set([...dvItems, ...hgItems, ...thKnown]);
@@ -6290,22 +6313,23 @@ function useBookModel(args: {
           // both travel with their plate.
           { key: "sahara", number: 0, title: "Sahara from 6 to 10: An Archive 撒哈拉晚六时至早十时", titleEn: "Sahara from 6 to 10: An Archive", titleZh: "撒哈拉晚六时至早十时", descriptionHtml: "", years: saharaItem?.year ?? "", items: [...SAHARA_EXTRA_PLATES.map((item) => ({ item, plate: 0 })), ...(saharaItem ? [{ item: saharaItem, plate: 0 }] : []), ...SAHARA_SHEET_PLATES.map((item) => ({ item, plate: 0 }))], seriesTextId: "sahara" },
           { key: "highlands", number: 0, title: "Scottish Highlands - Heroism of the Vista 苏格兰高地：视域的英雄主义", titleEn: "Scottish Highlands - Heroism of the Vista", titleZh: "苏格兰高地：视域的英雄主义", descriptionHtml: "", years: yrOf(hgItems), items: hgItems, seriesTextId: "highlands" },
-          { key: "theater", number: 0, title: "Theater 登场", titleEn: "Theater", titleZh: "登场", descriptionHtml: "", years: yrOf(thItems), items: thItems, seriesTextId: "theater" },
+          { key: "theater", number: 0, title: "Theater 剧院", titleEn: "Theater", titleZh: "剧院", descriptionHtml: "", years: yrOf(thItems), items: thItems, seriesTextId: "theater" },
           { ...photoParent, title: "El Otro, El Mismo 另一个，同一个", titleEn: "El Otro, El Mismo", titleZh: "另一个，同一个", descriptionHtml: "", years: yrOf(elOtroItems), items: elOtroItems },
         ]
       : [];
     // Her direction (2026-11-10): in the Theater section, the
-    // Theater #3 plate moves to immediately after Theater #1, so the
-    // run starts #1, #3, then the remaining plates in their current
+    // Paris plate (photography id 11, titled "Theater No. 2" since the
+    // 2026-12-06 #2/#3 title swap) moves to immediately after
+    // Theater No. 1, so the run starts #1, #2, then the remaining plates in their current
     // relative order. Caption and background key travel with the work
     // (backgrounds key on the image path, not the sequence).
     const theaterChapter = photoChapters.find((ch) => ch.key === "theater");
     if (theaterChapter) {
-      const t3 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #3");
-      const t1 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #1");
-      if (t3 >= 0 && t1 >= 0 && t3 !== t1 + 1) {
-        const [moved] = theaterChapter.items.splice(t3, 1);
-        const t1After = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #1");
+      const t2 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 2");
+      const t1 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 1");
+      if (t2 >= 0 && t1 >= 0 && t2 !== t1 + 1) {
+        const [moved] = theaterChapter.items.splice(t2, 1);
+        const t1After = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 1");
         theaterChapter.items.splice(t1After + 1, 0, moved);
       }
     }
@@ -6783,9 +6807,9 @@ function useBookModel(args: {
           // their chunks are appended after the chapter essay's
           // chunks, in plate-run order, and held back by paginate(),
           // which emits each inside the plate run right after its
-          // plate — the Buenos Aires passage after the Theater #1
+          // plate — the Buenos Aires passage after the Theater No. 1
           // plate (/photography/09/), the Paris passage after the
-          // Theater #3 plate (/photography/11/).
+          // Theater No. 2 plate (/photography/11/).
           const noteItems = (label: string, text: string): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             indentItem({ html: `<p>${text}</p>` }, true),

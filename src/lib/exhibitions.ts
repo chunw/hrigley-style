@@ -23,12 +23,10 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, New York, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，纽约，2026年5月13 – 17日" },
   ],
   "photography": [
-    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 图录奖得主" },
     { en: "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary, March 10 – April 2, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022年3月10日 – 4月2日" },
     { en: "Monochrome, PH21 Gallery, Budapest, Hungary, May 5 – 28, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，匈牙利，2022年5月5 – 28日" },
     { en: "Personality: Contemporary Portrait (Hours, Minutes), PH21 Photography Gallery, Budapest, Hungary, June 1 – 25, 2024", zh: "《个性：当代肖像》（《时，分》），PH21 Photography Gallery，布达佩斯，匈牙利，2024年6月1 – 25日" },
     { en: "Significant Colour, PH21 Photography Gallery, Budapest, Hungary, May 31 – June 24, 2025", zh: "《重要的色彩》，PH21 Photography Gallery，布达佩斯，匈牙利，2025年5月31日 – 6月24日" },
-    { en: "5x7 Photobook Vol. 1 & Vol. 2, Artsin Square, distributed worldwide, 2025 – 2026", zh: "《5x7 摄影书》第 1、2 卷，Artsin Square 出版，全球发行，2025 – 2026" },
     { en: "London International Creative Competition (LICC), Official Selection, Photo/Video: The Other, The Same, 2021", zh: "伦敦国际创意大赛（LICC），官方入选，摄影/视频类，《另一个，同一个》，2021年" },
     { en: "London International Creative Competition (LICC), Finalist, Create/Art: In The Spirit Of The 21st Century, 2021", zh: "伦敦国际创意大赛（LICC），决赛入围，艺术创作类，《21世纪精神》，2021年" },
     { en: "International Photography Awards (IPA), Official Selection: In The Lonely Hour, 2022", zh: "国际摄影奖（IPA），官方入选，《孤独时刻》，2022年" },
@@ -110,6 +108,27 @@ export const PART_WEBSITES: Record<number, { key: string; url: string; nameEn?: 
     // work; its line stands in this archives group under the work's
     // name, in the same form as the lines above.
     { key: "series:negotiated", url: "instagram.com/p/DE-iZHuuM9C", nameEn: "In the Spirit of the 21st Century (Video)", nameZh: "21世纪精神（视频）" },
+  ],
+};
+
+/** Publication lines printed at the end of a part, in their own group
+ * under a Publications head, after the exhibition and award credits and
+ * before the website lines (her direction, 2026-12-06: publications
+ * stand in a column of their own, not inside the exhibitions list, and
+ * every line carries the same shape — year, title, publisher, worldwide
+ * distribution). Keyed by book part, like PART_WEBSITES. The two 5×7
+ * Photo Book lines moved here out of the photography exhibition group,
+ * where they previously stood as one combined line plus the two
+ * per-volume lines from the product records. The Passepartout
+ * catalogue line stands first (her direction, 2026-12-06: the column
+ * holds three lines; the catalogue the prize produced is a
+ * publication, so its line moved here out of the photography
+ * exhibition group, its wording unchanged). */
+export const PART_PUBLICATIONS: Record<number, { en: string; zh: string }[]> = {
+  2: [
+    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 图录奖得主" },
+    { en: "5×7 Photo Book Volume I, Artsin Square, distributed worldwide, 2025", zh: "2025 《5×7 Photo Book Volume I》，Artsin Square 出版，全球发行" },
+    { en: "5×7 Photo Book Volume II, Artsin Square, distributed worldwide, 2026", zh: "2026 《5×7 Photo Book Volume II》，Artsin Square 出版，全球发行" },
   ],
 };
 

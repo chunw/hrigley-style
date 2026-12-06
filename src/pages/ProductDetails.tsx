@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
 import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
-import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY } from "@/lib/products";
+import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY, productImageCaption } from "@/lib/products";
 import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
@@ -185,21 +185,31 @@ const ProductDetails = () => {
               </div>
             )}
 
-            <div className="flex-1 bg-[#f7f6f3]">
-              {allImages.length > 0 ? (
-                <ZoomableImage
-                  src={allImages[selectedIndex]?.image_url || "/placeholder.svg"}
-                  alt={`${product.name} view ${selectedIndex + 1}`}
-                  imgClassName="w-full h-auto object-contain block"
-                  images={allImages.map((img) => img.image_url)}
-                  startIndex={selectedIndex}
-                  onNavigate={setSelectedIndex}
-                />
-              ) : (
-                <div className="aspect-[4/5] bg-[#f7f6f3] flex items-center justify-center text-xs uppercase tracking-[0.2em] text-muted-foreground/60">
-                  {t.productDetails.noImage}
-                </div>
-              )}
+            <div className="flex-1">
+              <div className="bg-[#f7f6f3]">
+                {allImages.length > 0 ? (
+                  <ZoomableImage
+                    src={allImages[selectedIndex]?.image_url || "/placeholder.svg"}
+                    alt={`${product.name} view ${selectedIndex + 1}`}
+                    imgClassName="w-full h-auto object-contain block"
+                    images={allImages.map((img) => img.image_url)}
+                    startIndex={selectedIndex}
+                    onNavigate={setSelectedIndex}
+                  />
+                ) : (
+                  <div className="aspect-[4/5] bg-[#f7f6f3] flex items-center justify-center text-xs uppercase tracking-[0.2em] text-muted-foreground/60">
+                    {t.productDetails.noImage}
+                  </div>
+                )}
+              </div>
+              {(() => {
+                const caption = product && allImages[selectedIndex]
+                  ? productImageCaption(product.id, allImages[selectedIndex].image_url, zh ? "zh" : "en")
+                  : null;
+                return caption ? (
+                  <p className="mt-2 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">{caption}</p>
+                ) : null;
+              })()}
             </div>
           </div>
 

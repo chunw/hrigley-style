@@ -8,6 +8,11 @@ import { WorkCard } from "@/pages/WatercolorCatalog";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 
+const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
+  "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
+  "still-things": ["studio-magnetic-bookmark"],
+};
+
 const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
@@ -23,7 +28,13 @@ const WatercolorSeriesCatalog = () => {
     : [];
 
   const isRoad = series?.slug === "notes-from-the-road";
-  const packet = isRoad ? products.find((p) => p.id === "notes-from-the-road-postcard-packet") : undefined;
+  // Shop products that belong to a series sit on its catalog page too
+  // (the road packet; the Still Things magnetic bookmark, her call 2026-12-06).
+  const extraProducts = series
+    ? (SERIES_EXTRA_PRODUCTS[series.slug] ?? [])
+        .map((pid) => products.find((p) => p.id === pid))
+        .filter((p): p is NonNullable<typeof p> => !!p)
+    : [];
   // Series intro, rendered as the black overview block (same presentation as
   // the catalog pages' catalogMeta overview). Any series with intro text
   // gets the block; currently Notes from the Road and Residuals have one.
@@ -89,23 +100,26 @@ const WatercolorSeriesCatalog = () => {
           )}
         </header>
 
-        {isRoad && packet && (
+        {extraProducts.length > 0 && (
           <section className="mt-12 max-w-xs">
-            <ProductCard
-              id={packet.id}
-              name={packet.name}
-              title={packet.title}
-              title_zh={packet.title_zh}
-              description={packet.description}
-              description_zh={packet.description_zh}
-              price={packet.price}
-              currency={packet.currency}
-              image_url={packet.image_url}
-              category={packet.category}
-              category_zh={packet.category_zh}
-              paylink={packet.paylink}
-              is_active={packet.is_active}
-            />
+            {extraProducts.map((packet) => (
+              <ProductCard
+                key={packet.id}
+                id={packet.id}
+                name={packet.name}
+                title={packet.title}
+                title_zh={packet.title_zh}
+                description={packet.description}
+                description_zh={packet.description_zh}
+                price={packet.price}
+                currency={packet.currency}
+                image_url={packet.image_url}
+                category={packet.category}
+                category_zh={packet.category_zh}
+                paylink={packet.paylink}
+                is_active={packet.is_active}
+              />
+            ))}
           </section>
         )}
 
