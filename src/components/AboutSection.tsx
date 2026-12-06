@@ -59,7 +59,7 @@ const AboutSection = () => {
         {/* Shipping & delivery (her call, 2026-12-04): the two settled
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
-        <div className="mt-14 max-w-3xl">
+        <div className="mx-auto mt-14 max-w-3xl text-center">
           <h2 className="small-title text-2xl text-white sm:text-3xl">
             {lang === "zh" ? "寄送与送达" : "Shipping & delivery"}
           </h2>
@@ -86,6 +86,11 @@ const AboutSection = () => {
             {lang === "zh"
               ? "国际送达时间不含海关清关。"
               : "International estimates do not include customs clearance."}
+          </p>
+          {/* Who to contact with questions (her ask, 2026-12-06): her
+              settled contact line, the same wording as the footer's. */}
+          <p className="mt-4 text-sm leading-relaxed text-white/75">
+            {t.footer.emailPopup}
           </p>
         </div>
 
