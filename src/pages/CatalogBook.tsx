@@ -884,13 +884,13 @@ const MEXICO_NOTE = {
 
 /**
  * Her Paris post (October 20, 2021), the archive text for the Paris
- * photograph in the Theater series — Theater #3 (photography id 11,
+ * photograph in the Theater series — Theater #2 (photography id 11,
  * whose record reads "Paris, 2019."; Theater #1 is Buenos Aires,
- * #2 New Orleans). She directed the text into the book on
+ * #3 New Orleans). She directed the text into the book on
  * 2026-12-01, to stand beside the Paris plate in the Theater
  * chapter: like the Colombia diary, the passage is held back from
  * the chapter's leading essay and paginated inside the plate run,
- * right after the Theater #3 plate (see Chapter.essayAfterPlate,
+ * right after the Theater #2 plate (see Chapter.essayAfterPlate,
  * set where the theater essay chunks are built). The Chinese is her
  * text, verbatim, exactly as posted; no source-platform label is
  * printed, per the book's rule for her posts. The record heading
@@ -6265,11 +6265,12 @@ function useBookModel(args: {
     const hgItems = photoItems.filter((p) => titleHas(p, "Highland", "高地"));
     const thKnown = photoItems.filter((p) => titleHas(p, "Theater", "死亡的戏剧"));
     // Her direction (2026-12-01): the chapter's last four plates are
-    // removed — Theater #2 (photography id 10, the New Orleans
-    // drummer) and the three extra plates that closed the chapter
+    // removed — Theater #3 (photography id 10, the New Orleans
+    // drummer; titled "Theater #2" until the 2026-12-06 swap) and
+    // the three extra plates that closed the chapter
     // (the two balcony photographs and the placeholder festival
     // photograph). The Angkor plate, the known Theater photographs
-    // and Theater #3 (id 11) stand.
+    // and Theater #2 (id 11) stand.
     const thItems = [...THEATER_ANGKOR_PLATE.map((item) => ({ item, plate: 0 })), ...thKnown, ...["11"].map(mkPhotoItem).filter((x): x is CatalogItem => !!x).map((item) => ({ item, plate: 0 }))];
     const saharaItem = mkPhotoItem("7");
     const usedPhoto = new Set([...dvItems, ...hgItems, ...thKnown]);
@@ -6295,16 +6296,17 @@ function useBookModel(args: {
         ]
       : [];
     // Her direction (2026-11-10): in the Theater section, the
-    // Theater #3 plate moves to immediately after Theater #1, so the
-    // run starts #1, #3, then the remaining plates in their current
+    // Paris plate (photography id 11, titled "Theater #2" since the
+    // 2026-12-06 #2/#3 title swap) moves to immediately after
+    // Theater #1, so the run starts #1, #2, then the remaining plates in their current
     // relative order. Caption and background key travel with the work
     // (backgrounds key on the image path, not the sequence).
     const theaterChapter = photoChapters.find((ch) => ch.key === "theater");
     if (theaterChapter) {
-      const t3 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #3");
+      const t2 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #2");
       const t1 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #1");
-      if (t3 >= 0 && t1 >= 0 && t3 !== t1 + 1) {
-        const [moved] = theaterChapter.items.splice(t3, 1);
+      if (t2 >= 0 && t1 >= 0 && t2 !== t1 + 1) {
+        const [moved] = theaterChapter.items.splice(t2, 1);
         const t1After = theaterChapter.items.findIndex(({ item }) => item.title === "Theater #1");
         theaterChapter.items.splice(t1After + 1, 0, moved);
       }
@@ -6785,7 +6787,7 @@ function useBookModel(args: {
           // which emits each inside the plate run right after its
           // plate — the Buenos Aires passage after the Theater #1
           // plate (/photography/09/), the Paris passage after the
-          // Theater #3 plate (/photography/11/).
+          // Theater #2 plate (/photography/11/).
           const noteItems = (label: string, text: string): EssayItem[] => [
             indentItem({ html: `<p><span class="bk-credit">${label}</span></p>` }),
             indentItem({ html: `<p>${text}</p>` }, true),
