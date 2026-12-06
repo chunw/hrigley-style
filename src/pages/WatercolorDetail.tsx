@@ -58,9 +58,17 @@ const WatercolorDetail = () => {
     // Works with a printed postcard front (Notes from the Road) show that
     // single updated image only, not the painting scan as well (her call,
     // 2026-12-04: "there should be just 1, true for all items in this
-    // series").
+    // series"). Any other series' cardImage is a cover photograph (the
+    // framed Two Guitars photo, 2026-12-06): it leads the gallery and the
+    // painting scans follow.
     const candidates = work?.cardImage
-      ? [work.cardImage]
+      ? work.series === "IV"
+        ? [work.cardImage]
+        : [
+            work.cardImage,
+            `/watercolors/${paddedId}/main.jpg`,
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+          ]
       : [
           `/watercolors/${paddedId}/main.jpg`,
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
