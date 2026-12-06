@@ -284,7 +284,7 @@ const Spirit21Detail = () => {
         {(lang === "zh" ? work.backgroundZh : work.background) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "概念背景" : "Conceptual Background"}
+              {lang === "zh" ? "作品背景" : "Conceptual Background"}
             </h2>
             {((lang === "zh" ? work.backgroundZh : work.background) ?? "").split("\n\n").map((para, i) => (
               <p key={i} className="mt-4 text-base leading-relaxed text-muted-foreground">
