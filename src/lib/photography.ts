@@ -254,9 +254,9 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a> · <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
     printInfo: 'Matted mini print packet · 4 × 6 in mat, 3 × 3 in window',
-    printInfoZh: '带卡纸装裱迷你照片包 · 外框 4 × 6 英寸，窗口 3 × 3 英寸',
+    printInfoZh: '带卡纸装裱迷你艺术微喷包 · 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
-    packetLabelZh: '带卡纸装裱迷你照片包（4 × 6 英寸，窗口 3 × 3 英寸）',
+    packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
     packetPrice: 12,
     coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
@@ -279,9 +279,9 @@ export const photographyWorks: PhotographyWork[] = [
     medium: "Photography",
     mediumZh: "摄影作品",
     printInfo: 'Mini print packet · 4 × 6 in prints',
-    printInfoZh: '迷你照片包 · 4 × 6 英寸',
+    printInfoZh: '迷你艺术微喷包 · 4 × 6 英寸',
     packetLabelEn: 'Mini print packet (4 × 6 in)',
-    packetLabelZh: '迷你照片包（4 × 6 英寸）',
+    packetLabelZh: '迷你艺术微喷包（4 × 6 英寸）',
     packetPrice: 15,
     coverImage: "/photography/07/cover-collage-20261204.jpg",
     galleryImages: [

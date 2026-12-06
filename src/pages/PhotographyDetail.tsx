@@ -128,7 +128,7 @@ const PhotographyDetail = () => {
         {
           key: "packet",
           labelEn: work.packetLabelEn ?? work.printInfo ?? "Print packet",
-          labelZh: work.packetLabelZh ?? work.printInfoZh ?? "照片包",
+          labelZh: work.packetLabelZh ?? work.printInfoZh ?? "艺术微喷包",
           price: work.packetPrice,
         },
       ]
