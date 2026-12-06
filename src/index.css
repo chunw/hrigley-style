@@ -592,6 +592,28 @@ All colors MUST be HSL.
   letter-spacing: 0.02em;
 }
 
+/* Slightly Useful Object page hero (owner pick A, 2026-12-06): the shared
+   .cargo-hero shrunk to a ~180px banner on this page only, same photo and
+   layout, title on one line, products right below. The shared hero rules
+   above stay untouched for the other pages using them. */
+.useful-page .cargo-hero {
+  min-height: 0;
+  padding: 3.5rem 1rem 3rem;
+}
+
+.useful-page .cargo-hero-title {
+  font-size: clamp(42px, 7.5vw, 76px);
+  margin-bottom: 0;
+}
+
+/* On phones the hero title is hidden, so the band needs its own height
+   to keep the photo from collapsing into a slit. */
+@media (max-width: 639px) {
+  .useful-page .cargo-hero {
+    min-height: 46vh;
+  }
+}
+
 /* Hero "Chun Wang" line: same font as the header logo (.gloria-title, Gloria
    Hallelujah) in both languages, and upright like the logo instead of the hero
    title's italic. The lines below it keep the italic Fangsong look. */
@@ -1524,6 +1546,24 @@ All colors MUST be HSL.
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Filter sidebar (ProductGrid): on desktop the aside is sticky, so when
+   its content is taller than the viewport it scrolls internally (the
+   lg:max-h / lg:overflow-y-auto utilities live on the aside itself).
+   Keep that scrollbar thin and quiet so it does not fight the layout. */
+.filter-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent;
+}
+.filter-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.filter-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.filter-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.45);
 }
 
 /* Homepage buttons and action rows (ported from the homepage redesign).
