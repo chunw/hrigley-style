@@ -16,7 +16,7 @@ export const translations = {
       shopCta: "View Collection",
     },
     markets: {
-      title: "Markets & Pop-ups",
+      title: "In-Person Markets & Pop-ups",
       upcoming: "Upcoming",
     },
     about: {
@@ -73,7 +73,12 @@ export const translations = {
       aboutTitle: "Meet the artist",
       aboutBlurb:
         "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across photography, painting, art objects and web-based projects. Every piece in this shop is designed and made by hand in her studio, one at a time.",
-      aboutCta: "About the artist",
+      aboutCta: "About the shop",
+      roomEyebrow: "Preview Room",
+      roomTitle: "Try it on a wall",
+      roomBlurb:
+        "Hang a print or a whole packet on a virtual wall at true size, move it around, change the frame and the light, before it ships to you.",
+      roomCta: "Open the Preview Room",
       allCatalogs: "All catalogs",
       paintingGroup: "Paintings & prints",
       photoObjectsGroup: "Photography & objects",
@@ -107,7 +112,7 @@ export const translations = {
       navCart: "Cart",
       navPreviewRoom: "Preview Room",
       emailLabel: "Email",
-      emailPopup: "Questions, or say hi. Please reach me by email at chunwang.me@gmail.com.",
+      emailPopup: "Questions, or say hi? Please reach me by email at chunwang.me@gmail.com (expect a reply within 1 business day)",
       instagramLabel: "Instagram",
       linkedinLabel: "LinkedIn",
       artistSiteLabel: "chunwang.art",
@@ -329,7 +334,7 @@ export const translations = {
     home: {
       heroEyebrow: "纽约工作室 · 全球配送",
       heroStatement:
-        "一切都始于那些微小、古怪的日常小事，我总忍不住留意它们、想得太多，然后它们被做成俏皮的手工小物件，你可以拿来用、送人，或者只是盯着看，带着一种存在主义式的好奇。",
+        "一切都始于那些微小、古怪的日常小事，我总忍不住留意它们、想得太多，然后它们被做成俏皮的手工小物件，你可以拿来用、送人，或者只是带着一种存在主义式的好奇观察它。",
       heroShopCta: "选购全部作品",
       heroSeriesCta: "浏览作品系列",
       statPieces: "件在售作品",
@@ -352,10 +357,15 @@ export const translations = {
       seriesIntro: "每个系列都是一组独立的作品。先打开一个系列看全部作品，再到下面选购版画、原作或物件。",
       seriesAction: "查看系列",
       aboutEyebrow: "关于艺术家",
-      aboutTitle: "认识艺术家",
+      aboutTitle: "关于艺术家",
       aboutBlurb:
         "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖摄影、绘画、艺术物件与网络项目。这家商店里的每一件作品，都由她在工作室里亲手设计制作，一次一件。",
-      aboutCta: "关于艺术家",
+      aboutCta: "关于商店",
+      roomEyebrow: "房间预览",
+      roomTitle: "先看看它挂在墙上的样子",
+      roomBlurb:
+        "把一幅版画或整套图包按真实尺寸挂到虚拟墙面上，挪一挪位置，换一换画框和光线，再决定要不要让它寄到你家。",
+      roomCta: "打开房间预览",
       allCatalogs: "全部目录",
       paintingGroup: "绘画与版画",
       photoObjectsGroup: "摄影与物件",
@@ -389,7 +399,7 @@ export const translations = {
       navCart: "购物车",
       navPreviewRoom: "房间预览",
       emailLabel: "邮件",
-      emailPopup: "有问题，或打个招呼，请发邮件至 chunwang.me@gmail.com。",
+      emailPopup: "有问题，或者打个招呼？发邮件给我：chunwang.me@gmail.com。预计 1 个工作日内回复。",
       instagramLabel: "Instagram",
       linkedinLabel: "LinkedIn",
       artistSiteLabel: "chunwang.art",

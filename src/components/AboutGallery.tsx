@@ -1,12 +1,15 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
- * Studio photo gallery at the bottom of the About page, laid out the way
- * chunwang.art/photos.html lays out its photographs: an overview grid of
- * numbered cells, and clicking a cell opens the photo large on a book
- * page (paper surface, folio number in the corner).
+ * Studio photo gallery at the bottom of the About page: an overview grid
+ * of numbered cells, and clicking a cell opens the photos in a BOOK,
+ * the way chunwang.art/photos.html opens hers (her call, 2026-12-06):
+ * on wide screens a two-page spread with a spine down the middle and
+ * leaves that turn with a 3D flip; on small screens one page at a time,
+ * sliding. Each page carries its photo, its caption and its folio
+ * number in the corner.
  *
  * Captions are hers to write: a photo's caption renders only once its
  * text exists here, in the current language only, never substituted
@@ -26,6 +29,15 @@ interface GalleryPhoto {
 }
 
 const PHOTOS: GalleryPhoto[] = [
+  {
+    // Her photo (2026-12-06) of the framed Oil, Vinegar, Soup print with
+    // its Residuals certificate (CW-RESIDUALS-013) on magenta cloth. The
+    // caption is the work's title, linking to its page, as she asked.
+    src: "/about/gallery-framed-residuals-20261206.webp",
+    captionEn: "Oil, Vinegar, Soup",
+    captionZh: "油、醋、汤",
+    captionLink: "/watercolors/13",
+  },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
     // cleaned here: status bar, date header and black bands cropped off,
@@ -82,20 +94,148 @@ const PHOTOS: GalleryPhoto[] = [
   },
 ];
 
+const LEAVES = Math.ceil(PHOTOS.length / 2);
+const MAX_SPREAD = LEAVES - 1;
+const FLIP_MS = 850;
+
+/** One photo's caption, in the current language only (existing rules:
+ *  a wearing photo names and links the product; a captionLink photo's
+ *  caption text is itself the link; otherwise plain text). */
+const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
+  const caption = (zh ? photo.captionZh : photo.captionEn).trim();
+  if (photo.wearing) {
+    return (
+      <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+        {zh ? (
+          <>
+            Chun Wang 戴着
+            <a href={photo.wearing.path} className="underline underline-offset-2">
+              {photo.wearing.nameZh}
+            </a>
+          </>
+        ) : (
+          <>
+            Chun Wang wearing the{" "}
+            <a href={photo.wearing.path} className="underline underline-offset-2">
+              {photo.wearing.nameEn}
+            </a>
+          </>
+        )}
+      </div>
+    );
+  }
+  if (!caption) return null;
+  return (
+    <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+      {photo.captionLink ? (
+        <a href={photo.captionLink} className="underline underline-offset-2">
+          {caption}
+        </a>
+      ) : (
+        caption
+      )}
+    </div>
+  );
+};
+
+/** The content of one book page: photo centred, caption along the
+ *  bottom, folio number in the outer corner. `side` is the page's side
+ *  of the spread, which sets the spine shading and the folio corner. */
+const PageFace = ({
+  index,
+  side,
+  zh,
+}: {
+  index: number;
+  side: "left" | "right";
+  zh: boolean;
+}) => {
+  const photo = PHOTOS[index];
+  const spineShade =
+    side === "right"
+      ? "linear-gradient(to right, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)"
+      : "linear-gradient(to left, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)";
+  return (
+    <div
+      className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#f5f2ea]"
+      style={{ backgroundImage: spineShade }}
+    >
+      {photo && (
+        <>
+          <img
+            src={photo.src}
+            alt=""
+            className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+          />
+          <div className="absolute inset-x-0 bottom-7 flex justify-center px-6">
+            <Caption photo={photo} zh={zh} />
+          </div>
+          <div
+            className={`absolute bottom-3 text-[0.68rem] tracking-[0.16em] text-neutral-500 ${
+              side === "right" ? "right-4" : "left-4"
+            }`}
+          >
+            {index + 1}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
 const AboutGallery = () => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
-  const [open, setOpen] = useState<number | null>(null);
+  const [openAt, setOpenAt] = useState<number | null>(null);
+  const [spread, setSpread] = useState(0);
+  const [page, setPage] = useState(0);
+  const [flipping, setFlipping] = useState<number | null>(null);
+  const flipTimer = useRef<number | null>(null);
 
-  const close = useCallback(() => setOpen(null), []);
+  const close = useCallback(() => setOpenAt(null), []);
+
+  const openPhoto = useCallback((i: number) => {
+    setOpenAt(i);
+    setPage(i);
+    setSpread(Math.floor((i + 1) / 2));
+    setFlipping(null);
+  }, []);
+
+  const stepSpread = useCallback(
+    (delta: number) => {
+      const ns = Math.min(MAX_SPREAD, Math.max(0, spread + delta));
+      if (ns === spread) return;
+      setFlipping(delta > 0 ? spread : ns);
+      setSpread(ns);
+      setPage(delta > 0 ? Math.min(2 * ns - 1, PHOTOS.length - 1) : Math.min(2 * ns, PHOTOS.length - 1));
+      if (flipTimer.current) window.clearTimeout(flipTimer.current);
+      flipTimer.current = window.setTimeout(() => setFlipping(null), FLIP_MS + 40);
+    },
+    [spread]
+  );
+
+  const stepPage = useCallback(
+    (delta: number) => {
+      const np = Math.min(PHOTOS.length - 1, Math.max(0, page + delta));
+      if (np === page) return;
+      setPage(np);
+      setSpread(Math.floor((np + 1) / 2));
+    },
+    [page]
+  );
+
+  /** Arrows and keys: one photo at a time on small screens, one spread
+   *  at a time on wide ones (decided at press time, like the layout). */
   const step = useCallback(
-    (delta: number) =>
-      setOpen((i) => (i === null ? i : (i + delta + PHOTOS.length) % PHOTOS.length)),
-    []
+    (delta: number) => {
+      if (window.innerWidth < 768) stepPage(delta);
+      else stepSpread(delta);
+    },
+    [stepPage, stepSpread]
   );
 
   useEffect(() => {
-    if (open === null) return;
+    if (openAt === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") step(-1);
@@ -103,22 +243,27 @@ const AboutGallery = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, close, step]);
+  }, [openAt, close, step]);
 
-  const current = open !== null ? PHOTOS[open] : null;
-  const caption = current ? (zh ? current.captionZh : current.captionEn).trim() : "";
+  const leftIndex = 2 * spread - 1;
+  const rightIndex = 2 * spread;
 
   return (
     <div>
-      <h2 className="small-title mb-7 text-2xl text-white sm:text-3xl">
-        {t.about.galleryLabel}
-      </h2>
+      <div className="mb-7 flex items-baseline justify-between gap-4">
+        <h2 className="small-title text-2xl text-white sm:text-3xl">
+          {t.about.galleryLabel}
+        </h2>
+        <p className="shrink-0 text-xs tracking-wide text-white/45">
+          {t.about.galleryHint}
+        </p>
+      </div>
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {PHOTOS.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
-            onClick={() => setOpen(i)}
+            onClick={() => openPhoto(i)}
             className="rounded-md border border-white/20 bg-white/5 p-[0.7rem] pb-[0.55rem] text-left transition duration-200 hover:-translate-y-[3px] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
           >
             <span className="flex aspect-[4/3.4] items-center justify-center overflow-hidden">
@@ -135,13 +280,10 @@ const AboutGallery = () => {
           </button>
         ))}
       </div>
-      <p className="mt-5 text-center text-xs tracking-wide text-white/45">
-        {t.about.galleryHint}
-      </p>
 
-      {current && (
+      {openAt !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4"
           onClick={close}
           role="dialog"
           aria-modal="true"
@@ -150,85 +292,117 @@ const AboutGallery = () => {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 p-2 text-white/60 transition-colors hover:text-primary"
+            className="absolute right-4 top-4 z-20 p-2 text-white/60 transition-colors hover:text-primary"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
 
-          {PHOTOS.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="Previous"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  step(-1);
-                }}
-                className="absolute left-2 top-1/2 z-10 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
-              >
-                <ChevronLeft className="h-8 w-8" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  step(1);
-                }}
-                className="absolute right-2 top-1/2 z-10 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
-              >
-                <ChevronRight className="h-8 w-8" aria-hidden="true" />
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            aria-label="Previous"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(-1);
+            }}
+            className="absolute left-2 top-1/2 z-20 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+          >
+            <ChevronLeft className="h-8 w-8" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(1);
+            }}
+            className="absolute right-2 top-1/2 z-20 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+          >
+            <ChevronRight className="h-8 w-8" aria-hidden="true" />
+          </button>
 
-          {/* The book page: paper surface, the photo, its caption when
-              she has written one, and the folio number in the corner. */}
-          <figure
-            className="w-full max-w-[min(92vw,560px)] bg-[#f5f2ea] p-5 text-neutral-900 shadow-2xl sm:p-8"
+          {/* Spread (wide screens): two paper pages, a spine down the
+              middle, and leaves that turn around the spine. */}
+          <div
+            className="relative hidden md:block"
+            style={{ width: "min(1180px, 94vw)", height: "min(80vh, 760px)", perspective: "2400px" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={current.src}
-              alt=""
-              className="mx-auto block max-h-[72vh] w-auto max-w-full object-contain"
+            <div className="absolute left-0 top-0 h-full w-1/2 rounded-l-sm bg-[#f5f2ea]" />
+            <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#f5f2ea]" />
+            {Array.from({ length: LEAVES }, (_, k) => {
+              const flipped = k < spread;
+              const z = flipping === k ? 999 : flipped ? k + 1 : 2 * LEAVES - k;
+              return (
+                <div
+                  key={k}
+                  className="absolute right-0 top-0 h-full w-1/2"
+                  style={{
+                    transformStyle: "preserve-3d",
+                    transformOrigin: "left center",
+                    transform: flipped ? "rotateY(-180deg)" : "rotateY(0deg)",
+                    transition: `transform ${FLIP_MS}ms cubic-bezier(0.3, 0.55, 0.3, 1)`,
+                    zIndex: z,
+                  }}
+                >
+                  <div
+                    className="absolute inset-0"
+                    style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+                  >
+                    <PageFace index={2 * k} side="right" zh={zh} />
+                  </div>
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      transform: "rotateY(180deg)",
+                    }}
+                  >
+                    <PageFace index={2 * k + 1} side="left" zh={zh} />
+                  </div>
+                </div>
+              );
+            })}
+            <div
+              className="pointer-events-none absolute left-1/2 top-0 z-[90] h-full w-[46px] -translate-x-1/2"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(60,45,20,0.28) 46%, rgba(255,255,255,0.35) 50%, rgba(60,45,20,0.28) 54%, rgba(0,0,0,0) 100%)",
+              }}
             />
-            {current?.wearing ? (
-              <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
-                {zh ? (
-                  <>
-                    Chun Wang 戴着
-                    <a href={current.wearing.path} className="underline underline-offset-2">
-                      {current.wearing.nameZh}
-                    </a>
-                  </>
-                ) : (
-                  <>
-                    Chun Wang wearing the{" "}
-                    <a href={current.wearing.path} className="underline underline-offset-2">
-                      {current.wearing.nameEn}
-                    </a>
-                  </>
-                )}
-              </figcaption>
-            ) : (
-              caption &&
-              (current.captionLink ? (
-                <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
-                  <a href={current.captionLink} className="underline underline-offset-2">
-                    {caption}
-                  </a>
-                </figcaption>
-              ) : (
-                <figcaption className="mt-5 text-center text-sm leading-relaxed text-neutral-700">
-                  {caption}
-                </figcaption>
-              ))
-            )}
-            <div className="mt-4 text-right text-[0.72rem] tracking-[0.14em] text-neutral-500">
-              {open !== null ? open + 1 : ""}
-            </div>
-          </figure>
+          </div>
+
+          {/* Single page (small screens): one page at a time, sliding. */}
+          <div
+            className="relative md:hidden"
+            style={{ width: "min(94vw, 560px)", height: "min(78vh, 700px)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {PHOTOS.map((photo, i) => (
+              <div
+                key={photo.src}
+                className="absolute inset-0 overflow-hidden rounded-sm bg-[#f5f2ea] shadow-2xl"
+                style={{
+                  opacity: i === page ? 1 : 0,
+                  transform: i === page ? "translateX(0)" : i < page ? "translateX(-26px)" : "translateX(26px)",
+                  transition: "opacity 0.45s ease, transform 0.45s ease",
+                  pointerEvents: i === page ? "auto" : "none",
+                }}
+              >
+                <PageFace index={i} side="right" zh={zh} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 text-xs tracking-[0.18em] text-white/55">
+            <span className="hidden md:inline">
+              {leftIndex >= 0 ? `${leftIndex + 1} · ` : ""}
+              {rightIndex + 1} / {PHOTOS.length}
+            </span>
+            <span className="md:hidden">
+              {page + 1} / {PHOTOS.length}
+            </span>
+          </div>
         </div>
       )}
     </div>

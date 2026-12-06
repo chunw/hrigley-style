@@ -2,7 +2,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
-import WorksTimelineBanner from "@/components/WorksTimelineBanner";
+import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { DELIVERY_TIERS } from "@/components/DeliveryEstimateTable";
 
 const AboutSection = () => {
@@ -34,11 +34,10 @@ const AboutSection = () => {
           </aside>
         </div>
 
-        {/* The Works Timeline banner sits between the two rows. */}
-        <WorksTimelineBanner
-          sectionClassName="mt-14 border-y border-white/25 text-left"
-          innerClassName="flex items-center justify-between gap-6 py-8"
-        />
+        {/* The Works Timeline sits between the two rows: the full
+            chart, drawn to her spec (2026-12-06). The link-out banner
+            it replaces still serves the homepage. */}
+        <AboutWorksTimeline />
 
         {/* Row 2: studio photo + the studio gallery, two columns max (her
             layout call, 2026-11-24). The delivery GIF that used to sit
@@ -61,22 +60,29 @@ const AboutSection = () => {
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
         <div className="mt-14 max-w-3xl">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          <h2 className="small-title text-2xl text-white sm:text-3xl">
             {lang === "zh" ? "寄送与送达" : "Shipping & delivery"}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed text-white/75">
             {lang === "zh"
               ? "订单自纽约市经 USPS 寄出。预计送达："
               : "Orders ship from New York City via USPS. Estimated arrival:"}
           </p>
-          <div className="mt-3 space-y-1.5">
-            {DELIVERY_TIERS.map((row) => (
-              <p key={row.en} className="font-helvetica text-sm text-muted-foreground">
-                {lang === "zh" ? row.zh : row.en} — {lang === "zh" ? row.daysZh : row.daysEn}
-              </p>
-            ))}
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <table className="mt-6 w-full border-collapse font-helvetica">
+            <tbody>
+              {DELIVERY_TIERS.map((row) => (
+                <tr key={row.en}>
+                  <td className="border border-white/25 px-5 py-4 text-left text-sm text-white/75">
+                    {lang === "zh" ? row.zh : row.en}
+                  </td>
+                  <td className="border border-white/25 px-5 py-4 text-left text-base font-semibold text-white">
+                    {lang === "zh" ? row.daysZh : row.daysEn}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-xs leading-relaxed text-white/45">
             {lang === "zh"
               ? "国际送达时间不含海关清关。"
               : "International estimates do not include customs clearance."}
