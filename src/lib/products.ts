@@ -236,7 +236,7 @@ One size.</p>
     name: "Black Mirrors",
     title_zh: "黑镜",
     description_zh: "一组原创油画，布面。",
-    detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米<br>共两幅，原创画作。</p>`,
+    detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米</p>`,
     category_zh: "原作",
     edition_info_zh: "",
     price: 600,
@@ -245,8 +245,7 @@ One size.</p>
     currency: "USD",
     description: "Set of 2 original oil paintings. Oil and used smartphone on canvas.",
     detailed_description_html: `<p><i>Black Mirror</i>, Oil and Smartphone on canvas.<br>
-Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm<br>
-Set of 2 original paintings.</p>`.trim(),
+Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p>`.trim(),
     // dimensions: `Large: 12″ × 36″ · Small: 9″ × 12″`,
     // dimensions_zh: `大幅：12″ × 36″ · 小幅：9″ × 12″`,
     edition_info: null,
