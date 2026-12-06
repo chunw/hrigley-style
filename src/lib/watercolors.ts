@@ -125,6 +125,7 @@ export interface Watercolor {
   /** Printed postcard front image; shop surfaces prefer it over the
       painting scan (see the note on the series interface). */
   cardImage?: string;
+  printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
   // works (defaults to the 23 × 30 cm print label in WatercolorDetail).
