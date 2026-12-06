@@ -61,22 +61,41 @@ const AboutSection = () => {
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
         <div className="mt-14 max-w-3xl">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          <h2 className="small-title text-2xl text-white sm:text-3xl">
             {lang === "zh" ? "寄送与送达" : "Shipping & delivery"}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed text-white/75">
             {lang === "zh"
               ? "订单自纽约市经 USPS 寄出。预计送达："
               : "Orders ship from New York City via USPS. Estimated arrival:"}
           </p>
-          <div className="mt-3 space-y-1.5">
-            {DELIVERY_TIERS.map((row) => (
-              <p key={row.en} className="font-helvetica text-sm text-muted-foreground">
-                {lang === "zh" ? row.zh : row.en} — {lang === "zh" ? row.daysZh : row.daysEn}
-              </p>
-            ))}
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {DELIVERY_TIERS.map((row) => {
+              const days = lang === "zh" ? row.daysZh : row.daysEn;
+              const split = days.match(/^([\d\u2013-]+)\s*(.*)$/);
+              const num = split ? split[1] : days;
+              const unit = split ? split[2] : "";
+              return (
+                <div
+                  key={row.en}
+                  className="rounded-md border border-white/20 bg-white/5 px-6 py-5"
+                >
+                  <p className="text-xs uppercase tracking-[0.18em] text-white/50">
+                    {lang === "zh" ? row.zh : row.en}
+                  </p>
+                  <p className="mt-3 flex items-baseline gap-2 text-white">
+                    <span className="gloria-title text-4xl leading-none sm:text-5xl">
+                      {num}
+                    </span>
+                    <span className="font-helvetica text-sm text-white/75">
+                      {unit}
+                    </span>
+                  </p>
+                </div>
+              );
+            })}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mt-4 text-xs leading-relaxed text-white/45">
             {lang === "zh"
               ? "国际送达时间不含海关清关。"
               : "International estimates do not include customs clearance."}
