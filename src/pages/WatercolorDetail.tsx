@@ -214,6 +214,13 @@ const WatercolorDetail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  // Per-option sold-out state, from real sales data only (watercolors
+  // .soldOutOptions): a sold-out option stays visible and selectable so
+  // its note can be read, but it cannot be added to the cart.
+  for (const o of purchaseOptions) {
+    if (work.soldOutOptions?.includes(o.key)) o.soldOut = true;
+  }
+
   // Multi-option works (her design, approved 2026-12-06 after the
   // watercolor 7 prototype): each option carries its own facts under the
   // selector instead of stacking them in the info block - a print option

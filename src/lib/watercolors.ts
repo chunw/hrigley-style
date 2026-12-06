@@ -144,6 +144,10 @@ export interface Watercolor {
   // Two-price works whose second price is a larger print, not an original
   // (her call, 2026-12-06: Still Things #14 sells as 4x6 + 9x12 prints only).
   printOnlyOptions?: boolean;
+  // Option keys (as in ArtworkCartOption, e.g. "framed-original") that are
+  // sold out on their own - set only from real sales data (her call,
+  // 2026-12-06). Other options on the same work keep selling.
+  soldOutOptions?: string[];
   paylink?: string;
   framed?: boolean;
   // Adds the Original Art category label (shop grid filter + detail-page
@@ -749,6 +753,7 @@ to blow up my inhale.`,
     description: `Exhibited in Forms Before Dissolving, Apsara Studio Gallery, London UK, 2026.`,
     descriptionZh: `曾在英国伦敦 Apsara Studio Gallery 的《Forms Before Dissolving》展览中展出（2026）。`,
     price: 10,
+    soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     priceLabel: "$10 / $100",
     paylink: PRINT_9X12_PAYLINK,
     printInfo: `Also available as framed print 20 × 25 cm, $10`,
@@ -853,6 +858,7 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
+    soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     priceLabel: "$10 / $35",
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
