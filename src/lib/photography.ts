@@ -31,7 +31,7 @@ export const seriesList: PhotographySeries[] = [
   {
     id: "II",
     englishName: "Theater",
-    chineseName: "登场",
+    chineseName: "剧院",
   },
   {
     id: "III",

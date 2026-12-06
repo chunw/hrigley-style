@@ -50,7 +50,7 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   { chapterKey: "deathvalley", part: 2, en: "Reflections in the Death Valley", zh: "死亡谷倒影", start: 2017, end: 2017 },
   { chapterKey: "sahara", part: 2, en: "Sahara from 6 to 10: An Archive", zh: "撒哈拉晚六时至早十时", start: 2021, end: 2021 },
   { chapterKey: "highlands", part: 2, en: "Scottish Highlands - Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义", start: 2024, end: 2025 },
-  { chapterKey: "theater", part: 2, en: "Theater", zh: "登场", start: 2019, end: 2026, ongoing: true },
+  { chapterKey: "theater", part: 2, en: "Theater", zh: "剧院", start: 2019, end: 2026, ongoing: true },
   // Part 3 — The Unfinished Archive
   { chapterKey: "series:unfinished", part: 3, en: "Unfinished Archive", zh: "未完成的档案", start: 2023, end: 2023 },
   { chapterKey: "series:google", part: 3, en: "Google Searches", zh: "谷歌搜索", start: 2019, end: 2022 },
