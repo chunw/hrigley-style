@@ -148,6 +148,11 @@ export interface Watercolor {
   // sold out on their own - set only from real sales data (her call,
   // 2026-12-06). Other options on the same work keep selling.
   soldOutOptions?: string[];
+  // Explicit purchase options for works whose offers do not fit the
+  // two-price template (her call, 2026-12-06 for watercolors/3: four
+  // print offers). When set, the detail page sells exactly these, in
+  // this order, each with its own per-option note.
+  purchaseOptions?: { key: string; labelEn: string; labelZh: string; price: number }[];
   paylink?: string;
   framed?: boolean;
   // Adds the Original Art category label (shop grid filter + detail-page
@@ -739,9 +744,9 @@ to blow up my inhale.`,
     descriptionZh: "",
   }, {
     id: "1",
-    title: "Breakfast Residuals",
+    title: "Breakfast Residuals No. 1",
     highlight: true,
-    titleZh: "早餐残留",
+    titleZh: "早餐残留 其一",
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
@@ -802,9 +807,9 @@ to blow up my inhale.`,
  
   {
     id: "3",
-     title: "Breakfast Inventory Analysis No. 2",
+     title: "Breakfast Residuals No. 2",
     highlight: true,
-    titleZh: "早餐存量分析 其二",
+    titleZh: "早餐残留 其二",
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
@@ -816,6 +821,15 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     framed: true,
+    // Her four offers, in her order (2026-12-06). Unframed prices are
+    // the site rules ($10 / $4). The two framed prices are prices set by her
+    // 2026-12-06: framed 5x7 $12, framed 8x10 $35.
+    purchaseOptions: [
+      { key: "framed-print-5x7", labelEn: "13 \u00d7 18 cm framed art print", labelZh: "13 \u00d7 18 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 12 },
+      { key: "framed-print-8x10", labelEn: "20 \u00d7 25 cm framed art print", labelZh: "20 \u00d7 25 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 35 },
+      { key: "print-9x12", labelEn: "23 \u00d7 30 cm fine art print", labelZh: "23 \u00d7 30 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 10 },
+      { key: "print-4x6", labelEn: "10 \u00d7 15 cm fine art print", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 4 },
+    ],
   },
   {
     id: "2",
@@ -1244,8 +1258,8 @@ to blow up my inhale.`,
   // the Still Things sequence past #16.
   {
     id: "61",
-    title: "Breakfast Inventory Analysis No. 2",
-    titleZh: "早餐存量分析 其二",
+    title: "Breakfast Residuals No. 2",
+    titleZh: "早餐残留 其二",
     series: "I",
     printInCatalog: true,
     showInStorefront: false,

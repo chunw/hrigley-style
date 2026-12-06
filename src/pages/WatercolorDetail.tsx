@@ -160,7 +160,11 @@ const WatercolorDetail = () => {
     : [];
   const isMultiOption = Boolean(work.multiOptionsPaylink) || priceLabelPrices.length === 2;
   let purchaseOptions: ArtworkCartOption[];
-  if (isMultiOption) {
+  if (work.purchaseOptions?.length) {
+    // Explicit offer list (e.g. watercolors/3's four print offers):
+    // sell exactly these, in the record's order.
+    purchaseOptions = work.purchaseOptions.map((o) => ({ ...o }));
+  } else if (isMultiOption) {
     const [firstPrice, secondPrice] =
       priceLabelPrices.length === 2
         ? (priceLabelPrices as [number, number])
@@ -228,10 +232,10 @@ const WatercolorDetail = () => {
   // line. An option can also be sold out on its own via ArtworkCartOption
   // .soldOut (set from real sales data only). Series IV keeps its own
   // postcard lines and is excluded here.
-  const OPTION_NOTES = isMultiOption && work.series !== "IV";
+  const OPTION_NOTES = (isMultiOption || Boolean(work.purchaseOptions?.length)) && work.series !== "IV";
   if (OPTION_NOTES) {
     for (const o of purchaseOptions) {
-      if (o.key.startsWith("print")) {
+      if (o.key.startsWith("print") || o.key.startsWith("framed-print")) {
         o.noteEn = "Printed on matte fine art paper.";
         o.noteZh = "哑光艺术纸印制。";
       } else if (o.key === "framed-original") {

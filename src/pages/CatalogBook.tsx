@@ -1673,7 +1673,7 @@ const REVERSE_INDEX = {
       zh: "痕迹",
       en: "Traces",
       entries: [
-        { zh: "早餐过后，盘子上的污渍", en: "stains on a plate after breakfast", to: "早餐残留 Breakfast Residuals" },
+        { zh: "早餐过后，盘子上的污渍", en: "stains on a plate after breakfast", to: "早餐残留 其一 Breakfast Residuals No. 1" },
         { zh: "被清空之前的一小堆搜索记录", en: "a small heap of searches, about to be cleared", to: "谷歌搜索 Google Searches" },
         { zh: "一万份对疫情的回应", en: "ten thousand answers to a pandemic", to: "IMMEMORY" },
         { zh: "一张车票，一块石头", en: "a ticket stub, a stone", to: "前言 Preface" },
@@ -1700,7 +1700,7 @@ const REVERSE_INDEX = {
       zh: "没吃完的",
       en: "Left on the Plate",
       entries: [
-        { zh: "盘子被收走前的一顿早餐", en: "a breakfast, before the plate is taken away", to: "早餐残留 Breakfast Residuals" },
+        { zh: "盘子被收走前的一顿早餐", en: "a breakfast, before the plate is taken away", to: "早餐残留 其一 Breakfast Residuals No. 1" },
         { zh: "用陶重做的一顿早餐", en: "a breakfast, remade in clay", to: "Slightly Useful Objects" },
         { zh: "快要被扔掉、又被戴起来的东西", en: "things nearly thrown away, worn again", to: "Slightly Useful Objects" },
         { zh: "一块陶做的短蛋糕", en: "a shortcake, made of clay", to: "Slightly Useful Objects" },
@@ -2169,7 +2169,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         specs.push({
           kind: "plate",
           chapter: residualsChapter,
-          item: { ...inventory.item, title: "Breakfast Inventory Analysis", titleZh: "早餐存量分析" },
+          item: { ...inventory.item, title: "Breakfast Residuals No. 2", titleZh: "早餐残留 其二" },
           plate: inventory.plate,
         });
         // Her direction (2026-11-22): the fermented-tofu diptych
@@ -2535,7 +2535,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         const plateSeq = chapter.key === "residuals"
           ? (() => {
               const byTitle = (t: string) => chapter.items.find(({ item }) => item.title === t);
-              const first = byTitle("Breakfast Residuals");
+              const first = byTitle("Breakfast Residuals No. 1");
               const exhibition = chapter.items.find(({ item }) => item.image_url.includes("residuals-01-exhibition"));
               const last = byTitle("Residuals #26");
               // The Breakfast Inventory plate (watercolors/61) is
@@ -2543,7 +2543,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
               // facing spread immediately in front of the Still
               // Things title spread (see the stillthings head in
               // paginate below; her direction, 2026-11-17).
-              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals" && item.title !== "Residuals #26" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
+              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Residuals #26" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
               // mid ends with the appended book-only teapot plate;
               // the teapot and #26 lead the run as a pair (standing
               // between the facsimile front pages, split around them),
@@ -2610,7 +2610,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             if (!nextIsVerso()) specs.push({ kind: "blank" });
             specs.push({ kind: "canva", page: 14 });
           }
-          if (chapter.key === "residuals" && item.title === "Breakfast Residuals" && !item.image_url.includes("residuals-01-exhibition")) {
+          if (chapter.key === "residuals" && item.title === "Breakfast Residuals No. 1" && !item.image_url.includes("residuals-01-exhibition")) {
             // Her direction (2026-11-11): the painting and its
             // exhibition view face each other as one spread, the
             // painting on the verso. If the run would land the
@@ -5997,18 +5997,18 @@ function useBookModel(args: {
       // its catalog position ahead of the chapter's other plates.
       // The plate's place in the chapter (lead, closing pair with
       // its exhibition view) is unchanged.
-      const breakfastItem = (wcChapter?.items ?? []).find(({ item }) => item.title === "Breakfast Residuals");
+      const breakfastItem = (wcChapter?.items ?? []).find(({ item }) => item.title === "Breakfast Residuals No. 1");
       if (breakfastItem && !residualsChapter.items.includes(breakfastItem)) {
         residualsChapter.items = [breakfastItem, ...residualsChapter.items];
       }
       const kept = residualsChapter.items.filter(({ item }) => item.title !== "Residuals #2" && item.title !== "Residuals #3");
       const byTitle = (t: string) => kept.findIndex(({ item }) => item.title === t);
       const lead: typeof kept = [];
-      for (const t of ["Breakfast Residuals", "Residuals #26"]) {
+      for (const t of ["Breakfast Residuals No. 1", "Residuals #26"]) {
         const i = byTitle(t);
         if (i >= 0) lead.push(kept[i]);
       }
-      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Residuals #26" && item.title !== "Breakfast Residuals")];
+      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Residuals #26" && item.title !== "Breakfast Residuals No. 1")];
       // Her direction (2026-11-16): Three Pieces of Fermented Tofu
       // （三块腐乳） joins the chapter as a catalog plate, in the
       // consecutive group behind Residuals #5 (see the plate
@@ -6045,7 +6045,7 @@ function useBookModel(args: {
       // pagination notes). The split is book-only: the catalog work,
       // its shop image and its data stay untouched.
       residualsChapter.items = residualsChapter.items.flatMap((pair) => {
-        if (pair.item.title !== "Breakfast Residuals") return [pair];
+        if (pair.item.title !== "Breakfast Residuals No. 1") return [pair];
         const exhibitionPair = {
           ...pair,
           item: {
