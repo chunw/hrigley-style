@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import emptyCartImage from "@/assets/empty-cart-transparent-20261206.webp";
+import emptyCartImage from "@/assets/empty-cart-pink-handle-bright-20261206.webp";
 
 /**
  * The empty-cart block: the shopping-cart illustration above the standing
