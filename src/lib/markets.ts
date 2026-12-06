@@ -41,8 +41,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.thehighlinehotel.com/",
     venueLinkTextEn: "The High Line Hotel",
     venueLinkTextZh: "The High Line Hotel",
-    timeEn: "11am\u20133pm",
-    timeZh: "11:00\u201315:00",
+    timeEn: "11am\u20133pm ET",
+    timeZh: "11:00\u201315:00（纽约时间）",
   },
   {
     date: "2026-09-07",
@@ -57,8 +57,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.metmuseum.org/",
     venueLinkTextEn: "The Metropolitan Museum of Art",
     venueLinkTextZh: "大都会博物馆",
-    timeEn: "1\u20133pm",
-    timeZh: "13:00\u201315:00",
+    timeEn: "1\u20133pm ET",
+    timeZh: "13:00\u201315:00（纽约时间）",
   },
   {
     date: "2026-10-10",
@@ -72,8 +72,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.latelycafelic.com/",
     venueLinkTextEn: "Lately Cafe",
     venueLinkTextZh: "Lately Cafe",
-    timeEn: "2:30\u20136pm",
-    timeZh: "14:30\u201318:00",
+    timeEn: "2:30\u20136pm ET",
+    timeZh: "14:30\u201318:00（纽约时间）",
   },
   {
     date: "2026-12-05",
@@ -85,7 +85,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     nameLinkTextZh: "NYC Resistor",
     venueEn: "Brooklyn",
     venueZh: "布鲁克林",
-    timeEn: "11am - 7pm",
-    timeZh: "11:00\u201319:00",
+    timeEn: "11am - 7pm ET",
+    timeZh: "11:00\u201319:00（纽约时间）",
   },
 ];
