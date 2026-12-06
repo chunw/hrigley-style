@@ -9,6 +9,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { estimatedDeliveryRange, formatDeliveryRange } from "@/lib/deliveryEstimate";
 import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
+import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -118,9 +119,7 @@ const Cart = () => {
           <div className="max-w-2xl mx-auto text-center">
             <h1 className="cart-title font-bold uppercase tracking-[0.1em] leading-[0.9] text-3xl md:text-4xl mb-10">{t.cart.title}</h1>
             <div className="space-y-10">
-              <p className="font-helvetica text-lg text-foreground">
-                {lang === "zh" ? "你的购物车是空的，不过工作室是满的 👀" : "Your cart is empty, but the studio is full 👀"}
-              </p>
+              <EmptyCartMessage />
               <button
                 type="button"
                 onClick={() => navigate("/")}

@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import EmptyCartMessage from "@/components/EmptyCartMessage";
 
 /**
  * The cart side drawer, built on the site's existing Sheet (side panel)
@@ -54,7 +55,12 @@ const CartDrawer = () => {
         </SheetHeader>
 
         <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1">
-          {state.items.map((item) => (
+          {state.items.length === 0 ? (
+            <div className="flex h-full items-center justify-center py-8">
+              <EmptyCartMessage />
+            </div>
+          ) : (
+            state.items.map((item) => (
             <div key={item.id} className="flex items-center space-x-3">
               <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded bg-background">
                 <img
@@ -104,7 +110,8 @@ const CartDrawer = () => {
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
             </div>
-          ))}
+            ))
+          )}
         </div>
 
         <div className="space-y-3 border-t border-border pt-4">
