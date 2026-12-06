@@ -32,12 +32,15 @@ const AboutSection = () => {
               dangerouslySetInnerHTML={{ __html: t.about.bio }}
             />
           </aside>
-        </div>
 
-        {/* The Works Timeline sits between the two rows: the full
-            chart, drawn to her spec (2026-12-06). The link-out banner
-            it replaces still serves the homepage. */}
-        <AboutWorksTimeline />
+          {/* The Works Timeline stands as a side-by-side column with
+              the artist bio (her layout call, 2026-12-06; it used to
+              sit full-width between the two rows). The link-out banner
+              it replaced on this page still serves the homepage. */}
+          <div className="min-w-0 flex-1">
+            <AboutWorksTimeline />
+          </div>
+        </div>
 
         {/* Row 2: studio photo + the studio gallery, two columns max (her
             layout call, 2026-11-24). The delivery GIF that used to sit
@@ -88,9 +91,26 @@ const AboutSection = () => {
               : "International estimates do not include customs clearance."}
           </p>
           {/* Who to contact with questions (her ask, 2026-12-06): her
-              settled contact line, the same wording as the footer's. */}
+              settled contact wording, but the address itself is not
+              printed (her correction) - it sits behind the mailto link. */}
           <p className="mt-4 text-sm leading-relaxed text-white/75">
-            {t.footer.emailPopup}
+            {lang === "zh" ? (
+              <>
+                有问题，或者打个招呼？
+                <a className="underline underline-offset-4" href="mailto:chunwang.me@gmail.com">
+                  发邮件给我
+                </a>
+                。预计 1 个工作日内回复。
+              </>
+            ) : (
+              <>
+                Questions, or say hi? Please{" "}
+                <a className="underline underline-offset-4" href="mailto:chunwang.me@gmail.com">
+                  email me
+                </a>{" "}
+                (expect a reply within 1 business day).
+              </>
+            )}
           </p>
         </div>
 

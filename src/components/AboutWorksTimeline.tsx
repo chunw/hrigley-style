@@ -1,4 +1,3 @@
-import { ShoppingBag } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   TIMELINE_PARTS,
@@ -11,11 +10,13 @@ import {
  * The Works Timeline on the About page, drawn the way she specced it
  * (2026-12-06): a year axis 2017–2026 with dashed gridlines, one block
  * per book part (big numeral, part name, a dotted rule running across),
- * and one row per series — bag icon + name, the year span in brown
- * under it, and the span drawn on the axis as a brown dotted segment
- * with a dot at each end (ongoing series run off the right edge).
+ * and one row per series — a 🛍️ emoji + name on the series that can
+ * be bought (the same marker as the chunwang.art timeline component,
+ * her call, 2026-12-06), the year span in brown under it, and the span
+ * drawn on the axis as a brown dotted segment with a dot at each end
+ * (ongoing series run off the right edge).
  * Series and spans come from the settled timeline data (bookTimeline);
- * the bag links to the series' shop catalog where the shop has one.
+ * the emoji links to the series' shop catalog where the shop has one.
  * The About page used to carry only the link-out banner here; the
  * banner itself is unchanged and still serves the homepage.
  */
@@ -53,7 +54,7 @@ const SeriesRow = ({ s, zh }: { s: TimelineSeries; zh: boolean }) => {
             href={link}
             className="group inline-flex items-center gap-2 text-[15px] font-semibold text-white"
           >
-            <ShoppingBag className="h-4 w-4 shrink-0" style={{ color: BROWN }} aria-hidden="true" />
+            <span className="shrink-0 text-[15px] leading-none" aria-hidden="true">🛍️</span>
             <span className="group-hover:underline group-hover:underline-offset-4">{name}</span>
           </a>
         ) : (
@@ -95,7 +96,7 @@ const AboutWorksTimeline = () => {
   const zh = lang === "zh";
   const years = Array.from({ length: YEAR_COUNT }, (_, i) => TIMELINE_YEARS.first + i);
   return (
-    <section className="mt-14 border-y border-white/25 py-10 text-left">
+    <section className="border-y border-white/25 py-6 text-left">
       <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
         {zh ? "作品时间线" : "Works Timeline"}
       </h2>

@@ -737,7 +737,8 @@ All colors MUST be HSL.
    (see .about-bio-heading) so the About page's subtitles are consistent;
    only the spacing above the cards stays specific to this block. */
 .about-markets-heading {
-  text-align: left;
+  text-align: center;
+  margin-top: 3.5rem;
   margin-bottom: 1.6rem;
 }
 /* Markets & pop-ups close the About page as a block of their own
