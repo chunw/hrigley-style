@@ -347,10 +347,9 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "13",
-    title: "SFMOMA",
-    titleZh: "SFMOMA",
+    title: "Pre-iPhone Era",
+    titleZh: "Pre-iPhone Era",
     highlight: true,
-    series: "II",
     showInStorefront: true,
     printInCatalog: false,
     year: "2018",

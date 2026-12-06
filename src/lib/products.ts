@@ -92,7 +92,7 @@ const rawProducts = [
     image_url: new URL("../assets/products/book/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Books",
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/YXJ36FNDULK5L",
