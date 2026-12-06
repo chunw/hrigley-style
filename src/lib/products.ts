@@ -236,7 +236,7 @@ One size.</p>
     name: "Black Mirrors",
     title_zh: "黑镜",
     description_zh: "一组原创油画，布面。",
-    detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米</p>`,
+    detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米</p><p>《日光》（《黑镜》），Lodger Gallery，线上，2022年3月30日</p><p>《我们很抱歉地通知您》（《黑镜》），LAPSUS，蒂米什瓦拉，罗马尼亚，及 New Art City，2022年8 – 9月</p>`,
     category_zh: "原作",
     edition_info_zh: "",
     price: 600,
@@ -245,7 +245,7 @@ One size.</p>
     currency: "USD",
     description: "Set of 2 original oil paintings. Oil and used smartphone on canvas.",
     detailed_description_html: `<p><i>Black Mirror</i>, Oil and Smartphone on canvas.<br>
-Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p>`.trim(),
+Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mirror), Lodger Gallery, digital, March 30, 2022</p><p>We Are Sorry To Inform You That (Black Mirror), LAPSUS, Timișoara, Romania, and New Art City, August – September 2022</p>`.trim(),
     // dimensions: `Large: 12″ × 36″ · Small: 9″ × 12″`,
     // dimensions_zh: `大幅：12″ × 36″ · 小幅：9″ × 12″`,
     edition_info: null,
@@ -967,6 +967,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  "black-mirrors": ["main.jpg", "detail-left-20261206.png"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
