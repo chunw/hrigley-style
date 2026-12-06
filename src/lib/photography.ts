@@ -311,7 +311,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "9",
-    title: "Theater #1",
+    title: "Theater No. 1",
     titleZh: "剧院 其一",
     series: "II",
     showInStorefront: true,
@@ -326,7 +326,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "10",
-     title: "Theater #3",
+     title: "Theater No. 3",
     titleZh: "剧院 其三",
     series: "II",
     showInStorefront: false,
@@ -340,7 +340,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "11",
-     title: "Theater #2",
+     title: "Theater No. 2",
     titleZh: "剧院 其二",
     series: "II",
     showInStorefront: true,
