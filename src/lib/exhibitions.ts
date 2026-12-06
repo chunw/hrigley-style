@@ -28,9 +28,6 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Monochrome, PH21 Gallery, Budapest, Hungary, May 5 – 28, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，匈牙利，2022年5月5 – 28日" },
     { en: "Personality: Contemporary Portrait (Hours, Minutes), PH21 Photography Gallery, Budapest, Hungary, June 1 – 25, 2024", zh: "《个性：当代肖像》（《时，分》），PH21 Photography Gallery，布达佩斯，匈牙利，2024年6月1 – 25日" },
     { en: "Significant Colour, PH21 Photography Gallery, Budapest, Hungary, May 31 – June 24, 2025", zh: "《重要的色彩》，PH21 Photography Gallery，布达佩斯，匈牙利，2025年5月31日 – 6月24日" },
-    { en: "5x7 Photobook Vol. 1 & Vol. 2, Artsin Square, distributed worldwide, 2025 – 2026", zh: "《5x7 摄影书》第 1、2 卷，Artsin Square 出版，全球发行，2025 – 2026" },
-    { en: "Published in the 5×7 Photo Book Volume I by Artsin Square", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume I》" },
-    { en: "Published in the 5×7 Photo Book Volume II by Artsin Square.", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume II》。" },
     { en: "London International Creative Competition (LICC), Official Selection, Photo/Video: The Other, The Same, 2021", zh: "伦敦国际创意大赛（LICC），官方入选，摄影/视频类，《另一个，同一个》，2021年" },
     { en: "London International Creative Competition (LICC), Finalist, Create/Art: In The Spirit Of The 21st Century, 2021", zh: "伦敦国际创意大赛（LICC），决赛入围，艺术创作类，《21世纪精神》，2021年" },
     { en: "International Photography Awards (IPA), Official Selection: In The Lonely Hour, 2022", zh: "国际摄影奖（IPA），官方入选，《孤独时刻》，2022年" },
@@ -112,6 +109,22 @@ export const PART_WEBSITES: Record<number, { key: string; url: string; nameEn?: 
     // work; its line stands in this archives group under the work's
     // name, in the same form as the lines above.
     { key: "series:negotiated", url: "instagram.com/p/DE-iZHuuM9C", nameEn: "In the Spirit of the 21st Century (Video)", nameZh: "21世纪精神（视频）" },
+  ],
+};
+
+/** Publication lines printed at the end of a part, in their own group
+ * under a Publications head, after the exhibition and award credits and
+ * before the website lines (her direction, 2026-12-06: publications
+ * stand in a column of their own, not inside the exhibitions list, and
+ * every line carries the same shape — year, title, publisher, worldwide
+ * distribution). Keyed by book part, like PART_WEBSITES. The two 5×7
+ * Photo Book lines moved here out of the photography exhibition group,
+ * where they previously stood as one combined line plus the two
+ * per-volume lines from the product records. */
+export const PART_PUBLICATIONS: Record<number, { en: string; zh: string }[]> = {
+  2: [
+    { en: "5×7 Photo Book Volume I, Artsin Square, distributed worldwide, 2025", zh: "2025 《5×7 Photo Book Volume I》，Artsin Square 出版，全球发行" },
+    { en: "5×7 Photo Book Volume II, Artsin Square, distributed worldwide, 2026", zh: "2026 《5×7 Photo Book Volume II》，Artsin Square 出版，全球发行" },
   ],
 };
 

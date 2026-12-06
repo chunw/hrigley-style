@@ -15,7 +15,7 @@ import { BOOK_SERIES, RESIDUALS_HILL_REVIEW } from "@/lib/bookSeries";
 import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_ZH, REMAINS_LIMO_TEXT, DEATH_VALLEY_PLATES, SAHARA_EXTRA_PLATES, SAHARA_SHEET_PLATES, RESIDUALS_EXTRA_PLATES, RESIDUALS_TOFU_DIPTYCH, EL_OTRO_EXTRA_PLATES, THEATER_ANGKOR_PLATE, ROAD_EXTRA_PLATES, ROAD_MEXICO_PLATES, ICELAND_PLATES, REMAINS_ORIGIN_PLATES, REMAINS_PROVENANCE_PLATES, PRE_IPHONE_ERA_PLATE, ROAD_THAILAND_SPREAD_PLATE, SPIRIT_EXHIBITION_PLATES, SPIRIT_NEW_PLATES, SUO_INTRO_EN, SUO_INTRO_ZH, SUO_LEAD_PLATE } from "@/lib/seriesPlates";
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
-import { EXHIBITIONS, PART_WEBSITES } from "@/lib/exhibitions";
+import { EXHIBITIONS, PART_PUBLICATIONS, PART_WEBSITES } from "@/lib/exhibitions";
 import { watercolors } from "@/lib/watercolors";
 import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
 
@@ -1190,6 +1190,11 @@ const CANONICAL_SECTION_TITLE: Record<string, { en: string; zh?: string }> = {
  * moves up into the eyebrow as the attribution. */
 const CREDITS_TITLE = { en: "Exhibitions and Awards", zh: "展览与奖项" };
 
+/** Head of the publications group at a part's end (her direction,
+ * 2026-12-06: publication lines stand in a column of their own under
+ * this head, after the exhibition and award groups). */
+const PUBLICATIONS_TITLE = { en: "Publications", zh: "出版物" };
+
 /** A credits entry; website lines carry `url` + `nameKey` instead of the
  * en/zh pair (their printed name follows the named section's title). */
 type ExhibitionChunkEntry = { en: string; zh: string; url?: string; nameKey?: string; nameEn?: string; nameZh?: string };
@@ -1216,6 +1221,13 @@ function partExhibitionChunks(part: number): ExhibitionGroupChunk[][] {
   const groups: { key: string; entries: ExhibitionChunkEntry[] }[] = (PART_SECTIONS[part] ?? [])
     .filter((k) => EXHIBITIONS[k]?.length)
     .map((k) => ({ key: k, entries: EXHIBITIONS[k] }));
+  // The part's publication lines stand as their own group after the
+  // exhibition and award groups, under a Publications head (her
+  // direction, 2026-12-06); the website lines stay last.
+  const pubs = PART_PUBLICATIONS[part] ?? [];
+  if (pubs.length) {
+    groups.push({ key: "__publications__", entries: pubs });
+  }
   // The part's website lines stand as the credits list's last group,
   // after every exhibition and award entry (her direction, 2026-11-09);
   // the chunker flows the group to the next page when it no longer fits.
@@ -5395,6 +5407,10 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 {g.key === "__websites__" ? (
                   <h4 className="bk-exhibitions-subhead shop-title">
                     {ctx.capLang === "en" ? "Online Archives" : ctx.capLang === "zh" ? "线上查阅" : "线上查阅 Online Archives"}
+                  </h4>
+                ) : g.key === "__publications__" ? (
+                  <h4 className="bk-exhibitions-subhead shop-title">
+                    {ctx.capLang === "en" ? PUBLICATIONS_TITLE.en : ctx.capLang === "zh" ? PUBLICATIONS_TITLE.zh : `${PUBLICATIONS_TITLE.zh} ${PUBLICATIONS_TITLE.en}`}
                   </h4>
                 ) : (
                   <h4 className="bk-exhibitions-subhead shop-title">{groupTitle(g.key)}</h4>
