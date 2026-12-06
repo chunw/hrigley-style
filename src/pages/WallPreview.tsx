@@ -666,8 +666,8 @@ export default function WallPreview() {
             </div>
             <p className="text-xs text-muted-foreground">
               {title}
-              {seriesName ? ` · ${seriesName}` : ""}
-              {work ? ` · ${work.year}` : ""}
+              {seriesName ? ` ${seriesName}` : ""}
+              {work ? ` ${work.year}` : ""}
             </p>
           </div>
         </div>
@@ -727,7 +727,7 @@ export default function WallPreview() {
               className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] px-3 py-2 pointer-events-none"
             >
               <Move className="h-3.5 w-3.5" />
-              {zh ? "拖动换视角 · 滚轮远近" : "Drag to look around · Scroll to move closer"}
+              {zh ? "拖动换视角 滚轮远近" : "Drag to look around Scroll to move closer"}
             </p>
           </div>
           <p className="text-[11px] text-muted-foreground mt-2">
@@ -852,7 +852,7 @@ export default function WallPreview() {
                 <div className="h-2 bg-foreground/30 w-full" />
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
-                {zh ? "上：含框宽度 · 下：沙发宽度" : "Top: framed width · Bottom: sofa width"}
+                {zh ? "上：含框宽度 下：沙发宽度" : "Top: framed width Bottom: sofa width"}
               </p>
               {work && (
                 <Link

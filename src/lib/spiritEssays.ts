@@ -20,7 +20,7 @@ export interface SpiritEssay {
 export const SPIRIT_ESSAYS: SpiritEssay[] = [
   {
     id: "climate",
-    creditEn: "Text by Felicity Lawrence, David Pegg and Rob Evans · The Guardian, Oct 10, 2019",
+    creditEn: "Text by Felicity Lawrence, David Pegg and Rob Evans The Guardian, Oct 10, 2019",
     creditZh: "文字：Felicity Lawrence、David Pegg 与 Rob Evans，《卫报》，2019 年 10 月 10 日",
     paras: [
       "In 1998 a public relations consultant called Joe Walker wrote to the American Petroleum Institute (API), a trade association representing major fossil fuel companies, with a proposed solution to a big problem.",
@@ -66,8 +66,8 @@ export const SPIRIT_ESSAYS: SpiritEssay[] = [
   },
   {
     id: "alonetogether",
-    creditEn: "From the book description of Alone Together by Sherry Turkle · PsycINFO Database Record (c) 2016 APA",
-    creditZh: "摘自 Sherry Turkle《相伴独处》（Alone Together）一书简介 · PsycINFO 数据库记录 (c) 2016 APA",
+    creditEn: "From the book description of Alone Together by Sherry Turkle PsycINFO Database Record (c) 2016 APA",
+    creditZh: "摘自 Sherry Turkle《相伴独处》（Alone Together）一书简介 PsycINFO 数据库记录 (c) 2016 APA",
     paras: [
       "Facebook. Twitter. Second Life. “Smart” phones. Robot pets. Robot lovers. Thirty years ago we asked what we would use computers for. Now the question is what don't we use them for. Now, through technology, we create, navigate, and carry out our emotional lives. We shape our buildings, Winston Churchill argued, then they shape us. The same is true of our digital technologies. Technology has become the architect of our intimacies. Online, we face a moment of temptation. Drawn by the illusion of companionship without the demands of intimacy, we conduct “risk free” affairs on Second Life and confuse the scattershot postings on a Facebook wall with authentic communication. And now, we are promised “sociable robots” that will marry companionship with convenience. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. We begin to feel overwhelmed and depleted by the lives technology makes possible. We may be free to work from anywhere, but we are also prone to being lonely everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void, but as technology ramps up, our emotional lives ramp down. Alone Together is the result of MIT technology and society specialist Sherry Turkle's nearly fifteen-year exploration of our lives on the digital terrain. Based on interviews with hundreds of children and adults, it describes new, unsettling relationships between friends, lovers, parents, and children, and new instabilities in how we understand privacy and community, intimacy and solitude. It is a story of emotional dislocation, of risks taken unknowingly. But it is also a story of hope, for even in the places where digital saturation is greatest, there are people-especially the young-who are asking the hard questions about costs, about checks and balances, about returning to what is most sustaining about direct human connection. At the threshold of what Turkle calls “the robotic moment,” our devices prompt us to recall that we have human purposes and, perhaps, to rediscover what they are. (PsycINFO Database Record (c) 2016 APA)",
     ],
@@ -77,7 +77,7 @@ export const SPIRIT_ESSAYS: SpiritEssay[] = [
   },
   {
     id: "surveillance",
-    creditEn: "Text by John Naughton · The Guardian, a review of The Age of Surveillance Capitalism by Shoshana Zuboff",
+    creditEn: "Text by John Naughton The Guardian, a review of The Age of Surveillance Capitalism by Shoshana Zuboff",
     creditZh: "文字：John Naughton，《卫报》，评 Shoshana Zuboff《监控资本主义时代》",
     paras: [
       "In 1988, as one of the first female professors at Harvard Business School to hold an endowed chair she published a landmark book, The Age of the Smart Machine: The Future of Work and Power, which changed the way we thought about the impact of computerization on organisations and on work. It provided the most insightful account up to that time of how digital technology was changing the work of both managers and workers. And then Zuboff appeared to go quiet, though she was clearly incubating something bigger. The first hint of what was to come was a pair of startling essays – one in an academic journal in 2015, the other in a German newspaper in 2016. What these revealed was that she had come up with a new lens through which to view what Google, Facebook et al were doing – nothing less than spawning a new variant of capitalism. Those essays promised a more comprehensive expansion of this Big Idea.",
@@ -94,7 +94,7 @@ export const SPIRIT_ESSAYS: SpiritEssay[] = [
   },
   {
     id: "blackmirror",
-    creditEn: "Text by Janna Anderson · Pew Research Center, April 17, 2018",
+    creditEn: "Text by Janna Anderson Pew Research Center, April 17, 2018",
     creditZh: "文字：Janna Anderson，皮尤研究中心，2018 年 4 月 17 日",
     paras: [
       "The initial hurdle in all such challenges will be to overcome technological determinism. This is the modern-day religion of acquiescence that stifles reason, choice and freedom.",
@@ -109,7 +109,7 @@ export const SPIRIT_ESSAYS: SpiritEssay[] = [
   },
   {
     id: "consumerism",
-    creditEn: "Text by Hillary Mayell · National Geographic, January 12, 2004",
+    creditEn: "Text by Hillary Mayell National Geographic, January 12, 2004",
     creditZh: "文字：Hillary Mayell，《国家地理》，2004 年 1 月 12 日",
     paras: [
       "Americans and Western Europeans have had a lock on unsustainable over-consumption for decades. But now developing countries are catching up rapidly, to the detriment of the environment, health, and happiness, according to the Worldwatch Institute in its annual report, State of the World 2004.",
@@ -153,7 +153,7 @@ export const SPIRIT_ESSAYS: SpiritEssay[] = [
   },
   {
     id: "covid",
-    creditEn: "Text by Alfred Saad-Filho · Critical Sociology, May 29, 2020",
+    creditEn: "Text by Alfred Saad-Filho Critical Sociology, May 29, 2020",
     creditZh: "文字：Alfred Saad-Filho，《批判社会学》（Critical Sociology），2020 年 5 月 29 日",
     paras: [
       "The COVID-19 pandemic triggered the sharpest and deepest economic contraction in the history of capitalism. To paraphrase The Communist Manifesto, all that was solid melted into air: ‘globalization’ went into reverse; long supply chains, that were previously the only ‘rational’ way to organize production, collapsed and hard borders returned; trade declined drastically; and international travel was severely constrained. In a matter of days, tens of millions of workers became unemployed and millions of businesses lost their employees, customers, suppliers and credit lines.",

@@ -539,7 +539,7 @@ export interface CatalogSection {
 export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): CatalogSection[] {
   const isZh = lang === "zh";
 
-  const artMetaLine = (year: string, medium?: string | null): string => `${year}${medium ? ` · ${medium}` : ""}`;
+  const artMetaLine = (year: string, medium?: string | null): string => `${year}${medium ? ` ${medium}` : ""}`;
 
   interface ArtWork {
     id: string;
@@ -632,7 +632,7 @@ export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme:
     isZh,
     bioIntro,
     isZh ? "完整<br/>目录" : "COMPLETE<br/>CATALOG",
-    isZh ? "绘画 · 摄影 · 器物" : "PAINTINGS · PHOTOGRAPHY · OBJECTS",
+    isZh ? "绘画 摄影 器物" : "PAINTINGS PHOTOGRAPHY OBJECTS",
     heroImage,
     totalItems,
     pageCounter,

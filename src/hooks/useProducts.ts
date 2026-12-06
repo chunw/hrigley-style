@@ -9,9 +9,14 @@ const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
 const DEFAULT_PRINT_PRICE = 10;
 
+// Card text joins fragments without the middle dot (her call,
+// 2026-12-06: no "·" anywhere). A base that ends a Chinese sentence
+// takes the next fragment directly; anything else joins with a space.
+const fragmentJoiner = (base: string) => (/[。！？]$/.test(base) ? "" : " ");
+
 const buildDescription = (desc: string | undefined | null, printInfo: string) => {
   const base = desc?.trim();
-  return base ? `${base} · ${printInfo}` : printInfo;
+  return base ? `${base}${fragmentJoiner(base)}${printInfo}` : printInfo;
 };
 
 const DIMENSION_RE = /\d+\s*[×x]\s*\d+\s*(cm|厘米)/;
@@ -39,7 +44,7 @@ const buildMultiDescription = (desc: string | undefined | null, segment: string)
   const base = desc?.trim();
   // A base that itself states dimensions is an availability note, not a
   // description; the generated segment replaces it.
-  if (base && !DIMENSION_RE.test(base)) return `${base} · ${segment}`;
+  if (base && !DIMENSION_RE.test(base)) return `${base}${fragmentJoiner(base)}${segment}`;
   return segment;
 };
 
@@ -66,7 +71,7 @@ function buildCatalogProducts(showAll: boolean) {
         image_url: p.coverImage ?? `/photography/${paddedId}/thumb.jpg`,
         secondImageUrl: p.galleryImages?.[1] ?? `/photography/${paddedId}/1.jpg`,
         category: "Fine Art Prints",
-        category_zh: "版画 · 限量版号",
+        category_zh: "版画 限量版号",
         paylink: p.paylink ?? PRINT_9X12_PAYLINK,
         showInStorefront: p.showInStorefront !== false,
         notForSale: p.notForSale === true,
@@ -93,7 +98,7 @@ function buildCatalogProducts(showAll: boolean) {
       image_url: `/remains/${paddedId}/thumb.jpg`,
       secondImageUrl: `/remains/${paddedId}/1.jpg`,
       category: "Fine Art Prints",
-      category_zh: "版画 · 限量版号",
+      category_zh: "版画 限量版号",
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -120,7 +125,7 @@ function buildCatalogProducts(showAll: boolean) {
       image_url: w.thumbImage ?? `/21spirit/${paddedId}/thumb.jpg`,
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
       category: "Fine Art Prints",
-      category_zh: "版画 · 限量版号",
+      category_zh: "版画 限量版号",
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -146,7 +151,7 @@ function buildCatalogProducts(showAll: boolean) {
         : (w.printInfo ?? (((w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE) === 4) ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
       const printSizes = w.printOnlyOptions ? ["10 × 15", "23 × 30"] : sizeFromText(printLabelEn);
       const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
-      const baseCategoryZh = w.series === "III" ? "卡片" : "版画 · 限量版号";
+      const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
         name: w.title,

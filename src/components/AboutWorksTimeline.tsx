@@ -42,7 +42,7 @@ const yearCentre = (year: number) =>
 
 const SeriesRow = ({ s, zh }: { s: TimelineSeries; zh: boolean }) => {
   const name = zh ? s.zh ?? s.en : s.en;
-  const span = `${s.start} – ${s.end}${s.ongoing ? (zh ? " · 进行中" : " · ongoing") : ""}`;
+  const span = `${s.start} – ${s.end}${s.ongoing ? (zh ? " 进行中" : " ongoing") : ""}`;
   const link = CATALOG_LINKS[s.chapterKey];
   const from = yearCentre(s.start);
   const to = s.ongoing ? 100 : yearCentre(s.end);

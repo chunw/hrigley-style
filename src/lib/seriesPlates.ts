@@ -109,7 +109,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/orange-blue-detail.jpg",
     ),
     plate(
-      "Art.empath.io at SFMOMA", "2018 · SFMOMA, San Francisco", "2018",
+      "Art.empath.io at SFMOMA", "2018 SFMOMA, San Francisco", "2018",
       "Installation view, in front of Rothko's No.14, May 6, 2018.",
       "展览现场，罗斯科《No.14》前，2018 年 5 月 6 日。",
       "/book/artempath/sfmoma-bench.jpg",
@@ -121,85 +121,85 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/printer.jpg",
     ),
     plate(
-      "The printer, from the front", "2018 · SFMOMA, San Francisco", "2018",
+      "The printer, from the front", "2018 SFMOMA, San Francisco", "2018",
       "Close-up of the thermal printer; a printed response is coming out.",
       "热敏打印机正面特写，一张打印出的回应正从机器里出来。",
       "/book/artempath/printer-front.jpg",
     ),
     plate(
-      "Interacting at SFMOMA", "2018 · SFMOMA, San Francisco", "2018",
+      "Interacting at SFMOMA", "2018 SFMOMA, San Francisco", "2018",
       "Installation view, in front of Rothko's No.14.",
       "展览现场，罗斯科《No.14》前。",
       "/book/artempath/interface-sf.jpg",
     ),
     plate(
-      "A visitor at the bench", "2018 · SFMOMA, San Francisco", "2018",
+      "A visitor at the bench", "2018 SFMOMA, San Francisco", "2018",
       "Installation view; a visitor seated at the system, in front of Rothko's No.14.",
       "展览现场，一位观众坐在系统前，身后是罗斯科的《No.14》。",
       "/book/artempath/sfmoma-visitor.jpg",
     ),
     plate(
-      "Field documentation, SFMOMA", "2018 · SFMOMA, San Francisco", "2018",
+      "Field documentation, SFMOMA", "2018 SFMOMA, San Francisco", "2018",
       "Installation view, May 6, 2018.",
       "展览现场，2018 年 5 月 6 日。",
       "/book/artempath/sfmoma-grid.jpg",
     ),
     plate(
-      "Viewer responses, No.14", "2018 · SFMOMA, San Francisco", "2018",
+      "Viewer responses, No.14", "2018 SFMOMA, San Francisco", "2018",
       "Sample viewer responses gathered for Rothko's No.14, shown in the system's virtual printer.",
       "为罗斯科《No.14》收集的观众回应样本，显示在系统的虚拟打印机中。",
       "/book/artempath/responses-rothko.jpg",
     ),
     plate(
-      "Art.empath.io at the Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "Art.empath.io at the Anderson Collection", "2018 Anderson Collection, Stanford University", "2018",
       "Installation view, in front of Joan Mitchell's Begin, Again IV (1985), May 11, 2018.",
       "展览现场，琼·米切尔《Begin, Again IV》（1985）前，2018 年 5 月 11 日。",
       "/book/artempath/anderson-wide.jpg",
     ),
     plate(
-      "The gallery, Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "The gallery, Anderson Collection", "2018 Anderson Collection, Stanford University", "2018",
       "Wide installation view; the system standing in the gallery, May 11, 2018.",
       "展览现场全景，系统立在展厅里，2018 年 5 月 11 日。",
       "/book/artempath/anderson-gallery.jpg",
     ),
     plate(
-      "Interacting at the Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "Interacting at the Anderson Collection", "2018 Anderson Collection, Stanford University", "2018",
       "Installation view, in front of Mitchell's painting.",
       "展览现场，米切尔的画前。",
       "/book/artempath/interface-and.jpg",
     ),
     plate(
-      "The system at the Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "The system at the Anderson Collection", "2018 Anderson Collection, Stanford University", "2018",
       "The terminal from the front: screen, keyboard, printer and the project label beside it.",
       "终端正面：屏幕、键盘、打印机，旁边是项目说明牌。",
       "/book/artempath/anderson-system.jpg",
     ),
     plate(
-      "Begin, Again IV, the bench and the system", "2018 · Anderson Collection, Stanford University", "2018",
+      "Begin, Again IV, the bench and the system", "2018 Anderson Collection, Stanford University", "2018",
       "Installation view; the painting, the bench and the system in one frame.",
       "展览现场，画、长椅与系统同框。",
       "/book/artempath/mitchell-bench.jpg",
     ),
     plate(
-      "Artist statement and response database", "2018 · Anderson Collection, Stanford University", "2018",
+      "Artist statement and response database", "2018 Anderson Collection, Stanford University", "2018",
       "Visualization of the artist statement and viewer response database for Begin, Again IV.",
       "《Begin, Again IV》的艺术家陈述与观众回应数据库可视化。",
       "/book/artempath/responses-mitchell.jpg",
     ),
     plate(
-      "Taking the printout away", "2018 · Anderson Collection, Stanford University", "2018",
+      "Taking the printout away", "2018 Anderson Collection, Stanford University", "2018",
       "Installation view; a visitor collects the printed response.",
       "展览现场，一位观众取走打印出的回应。",
       "/book/artempath/visualization.jpg",
     ),
     plate(
-      "Collecting the printout", "2018 · Anderson Collection, Stanford University", "2018",
+      "Collecting the printout", "2018 Anderson Collection, Stanford University", "2018",
       "A visitor collects the printed response at the Anderson Collection.",
       "一位观众在安德森收藏馆取走打印出的回应。",
       "/book/artempath/anderson-printout.jpg",
     ),
     plate(
-      "Field documentation, Anderson Collection", "2018 · Anderson Collection, Stanford University", "2018",
+      "Field documentation, Anderson Collection", "2018 Anderson Collection, Stanford University", "2018",
       "Installation view, May 11, 2018.",
       "展览现场，2018 年 5 月 11 日。",
       "/book/artempath/anderson-grid.jpg",
@@ -213,145 +213,145 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/immemory/open-call.jpg",
     ),
     plate(
-      "The 25th Webby Awards nominees", "2021 · The Webby Awards", "2021",
+      "The 25th Webby Awards nominees", "2021 The Webby Awards", "2021",
       "IMMEMORY was one of the five official nominees for the 2021 Webby Awards in the Cultural Websites category.",
       "IMMEMORY 是 2021 年威比奖文化网站类的五位官方提名者之一。",
       "/book/immemory/webby-nominees.jpg",
     ),
     plate(
-      "Viewing Room One: Discourse", "2020 · covid-immemory.com", "2020",
+      "Viewing Room One: Discourse", "2020 covid-immemory.com", "2020",
       "Viewing Room One of the IMMEMORY website, 'Discourse', screenshot, captured 2026.",
       "IMMEMORY 网站第一展厅「话语」，页面截图，2026 年截取。",
       "/book/immemory/site-room1.jpg",
     ),
     plate(
-      "Drawings by Federico Alcaro", "2020 · Venice, Italy", "2020",
+      "Drawings by Federico Alcaro", "2020 Venice, Italy", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Federico Alcaro's drawings, shown in Viewing Room One.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Federico Alcaro 的素描，展于第一展厅。",
       "/book/immemory/site-work-alcaro.jpg",
     ),
     plate(
-      "Juanita Rea's Poems", "2020 · Durban, South Africa", "2020",
+      "Juanita Rea's Poems", "2020 Durban, South Africa", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Three poems by Juanita Rea, shown in Viewing Room One.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Juanita Rea 的三首诗，展于第一展厅。",
       "/book/immemory/site-work-juanita-rea.jpg",
     ),
     plate(
-      "My Name Is Sami", "2020 · Berlin, Germany", "2020",
+      "My Name Is Sami", "2020 Berlin, Germany", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Daniela Lucato's short film (HD colour, 3 minutes 45 seconds), shown in Viewing Room One.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Daniela Lucato 的短片（高清彩色，3 分 45 秒），展于第一展厅。",
       "/book/immemory/site-work-sami.jpg",
     ),
     plate(
-      "Viewing Room Two: Diaries", "2020 · covid-immemory.com", "2020",
+      "Viewing Room Two: Diaries", "2020 covid-immemory.com", "2020",
       "Viewing Room Two of the IMMEMORY website, 'Diaries', screenshot, captured 2026.",
       "IMMEMORY 网站第二展厅「日记」，页面截图，2026 年截取。",
       "/book/immemory/site-room2.jpg",
     ),
     plate(
-      "Paintings by Kate Bortsova", "2020 · Ukraine", "2020",
+      "Paintings by Kate Bortsova", "2020 Ukraine", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Kate Bortsova's painting Dance of Life (acrylic on canvas, 150 x 250 cm, March 2020), shown in Viewing Room Two.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Kate Bortsova 的绘画《Dance of Life》（布面丙烯，150 x 250 cm，2020 年 3 月），展于第二展厅。",
       "/book/immemory/site-work-bortsova.jpg",
     ),
     plate(
-      "Creative Face Masks", "2020 · Sintra, Portugal", "2020",
+      "Creative Face Masks", "2020 Sintra, Portugal", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Cristina Rodo's felt face masks, shown in Viewing Room Two.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Cristina Rodo 的毛毡面具作品，展于第二展厅。",
       "/book/immemory/site-work-face-masks.jpg",
     ),
     plate(
-      "Sonnet Corona", "2020 · New York, United States", "2020",
+      "Sonnet Corona", "2020 New York, United States", "2020",
       "The work's page on the IMMEMORY website, screenshot, captured 2026. Nick Montfort's computer-generated sonnets, shown in Viewing Room Two.",
       "IMMEMORY 网站上的作品页截图，2026 年截取。Nick Montfort 的计算机生成十四行诗，展于第二展厅。",
       "/book/immemory/site-work-sonnet-corona.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-01.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-02.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-03.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-04.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-05.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-06.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-07.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-10.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-13.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-14.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-15.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-16.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-17.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-18.jpg",
     ),
     plate(
-      "From the pandemic journal page", "2020 · chunwang.me", "2020",
+      "From the pandemic journal page", "2020 chunwang.me", "2020",
       "An image from the artist's pandemic journal page (February 24, 2020), included here as a placeholder plate.",
       "疫情日志页配图（2020 年 2 月 24 日），此处为占位图版。",
       "/book/immemory/journal-19.jpg",
@@ -359,7 +359,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
   ],
   negotiated: [
     plate(
-      "The pavilion's opening screen", "2025 · The Wrong Biennale, 7th Edition", "2025",
+      "The pavilion's opening screen", "2025 The Wrong Biennale, 7th Edition", "2025",
       "The opening screen of the Negotiated Intelligence website: a robotic arm at work in the 3D archive, beneath the words 'I am human'.",
       "《协商智能》网站的首屏：3D 档案空间里，机械臂正在工作，上方是「I am human」的字样。",
       "/book/negotiated/pavilion-entrance.jpg",
@@ -371,43 +371,43 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/negotiated/diary-page.jpg",
     ),
     plate(
-      "Elsewhere Gallery", "Daria Belkina · The Wrong Biennale, 7th Edition", "2025",
+      "Elsewhere Gallery", "Daria Belkina The Wrong Biennale, 7th Edition", "2025",
       "Elsewhere Gallery by Daria Belkina: the tiled gallery interior that holds her moving-image work, as the pavilion's 3D archive presents it.",
       "Daria Belkina 的《Elsewhere Gallery》：一间瓷砖画廊的内部，陈列着艺术家的影像作品，是它在展亭 3D 档案中的样子。",
       "/book/negotiated/work-elsewhere.jpg",
     ),
     plate(
-      "Ave Maria", "Marie Le Moigne · The Wrong Biennale, 7th Edition", "2025",
+      "Ave Maria", "Marie Le Moigne The Wrong Biennale, 7th Edition", "2025",
       "Ave Maria by Marie Le Moigne: the work's process layers in the archive, from self-portrait and AI prompt to print and embroidery.",
       "Marie Le Moigne 的《Ave Maria》：作品在档案中的流程图层，从自拍、AI 提示词，一路到打印与刺绣。",
       "/book/negotiated/work-ave-maria.jpg",
     ),
     plate(
-      "Fractured Star Projections", "Aaron Oldenburg · The Wrong Biennale, 7th Edition", "2025",
+      "Fractured Star Projections", "Aaron Oldenburg The Wrong Biennale, 7th Edition", "2025",
       "Fractured Star Projections by Aaron Oldenburg: the artist's handwritten notes and star-projection diagrams, layered in the archive.",
       "Aaron Oldenburg 的《Fractured Star Projections》：艺术家的手写笔记与星图投影，在档案里层层叠放。",
       "/book/negotiated/work-fractured-star.jpg",
     ),
     plate(
-      "Silence is not the Absence of Speech", "Margarita Wenzel · The Wrong Biennale, 7th Edition", "2025",
+      "Silence is not the Absence of Speech", "Margarita Wenzel The Wrong Biennale, 7th Edition", "2025",
       "Silence is not the Absence of Speech by Margarita Wenzel: a one-channel soundpiece performed by a designed voice, its phrases radiating across the archive layer.",
       "Margarita Wenzel 的《Silence is not the Absence of Speech》：一件由设计出的声音演绎的单声道声音作品，语句在档案图层上放射开来。",
       "/book/negotiated/work-silence.jpg",
     ),
     plate(
-      "Chimera Haiku", "Marcie Begleiter · The Wrong Biennale, 7th Edition", "2025",
+      "Chimera Haiku", "Marcie Begleiter The Wrong Biennale, 7th Edition", "2025",
       "Chimera Haiku by Marcie Begleiter: the work's dated haiku journal pages and images, layered in the archive.",
       "Marcie Begleiter 的《Chimera Haiku》：作品里带日期的俳句日志页与影像，在档案中层层展开。",
       "/book/negotiated/work-chimera-haiku.jpg",
     ),
     plate(
-      "Dierenleven", "Vero Szűcs and Max Noichl · The Wrong Biennale, 7th Edition", "2025",
+      "Dierenleven", "Vero Szűcs and Max Noichl The Wrong Biennale, 7th Edition", "2025",
       "Dierenleven by Vero Szűcs and Max Noichl: the vintage animal book Dierenleven in Artis, set beside the work's prompt layers in the archive.",
       "Vero Szűcs 与 Max Noichl 的《Dierenleven》：老动物图鉴《Dierenleven in Artis》的原书，与作品的提示词层并置在档案里。",
       "/book/negotiated/work-dierenleven.jpg",
     ),
     plate(
-      "Mythology", "Slitrobo · The Wrong Biennale, 7th Edition", "2025",
+      "Mythology", "Slitrobo The Wrong Biennale, 7th Edition", "2025",
       "Mythology by Slitrobo: thirty audiovisual pieces arranged as a wheel of spherical specimens, the robot artist's work as it sits in the archive.",
       "Slitrobo 的《Mythology》：30 件视听作品排成一圈球体标本，这位机器人艺术家的作品在档案中的样子。",
       "/book/negotiated/work-mythology.jpg",
@@ -471,17 +471,17 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       },
     ),
     plate(
-      "In the Spirit of the 21st Century", "Chun Wang · Video stills (from single-channel video), 2024", "2024",
+      "In the Spirit of the 21st Century", "Chun Wang Video stills (from single-channel video), 2024", "2024",
       "",
       "",
       "/book/negotiated/spirit-21st-century-stills.jpg",
       "21世纪精神",
-      "王淳 · 视频静帧（选自单频视频）, 2024",
+      "王淳 视频静帧（选自单频视频）, 2024",
       {
         below:
           "<p><strong>Further Readings 延伸阅读</strong></p><p>Christian Boltanski, <em>Les Archives de C.B.</em> (1989)<br />The Atlas Group (Walid Raad), <em>Hostage: The Bachar Tapes</em> (2001)<br />Harun Farocki, <em>Workers Leaving the Factory in Eleven Decades</em> (2006)<br />Hito Steyerl, <em>How Not to Be Seen</em> (2013)<br />Trevor Paglen, <em>Machine Visions</em> (2016)<br />Kate Crawford, <em>Atlas of AI</em> (2021)</p>",
       },
-      "Chun Wang 王淳 · Video stills (from single-channel video) 视频静帧（选自单频视频）, 2024",
+      "Chun Wang 王淳 Video stills (from single-channel video) 视频静帧（选自单频视频）, 2024",
     ),
   ],
   feedscanner: [
@@ -511,7 +511,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/feedscanner/interface-3.jpg",
     ),
     plate(
-      "Feed Scanner installed", "2018 · Stanford", "2018",
+      "Feed Scanner installed", "2018 Stanford", "2018",
       "Installation view: the live feed on one screen, the reading interface on the other.",
       "展览现场：一个屏幕是实时信息流，另一个是阅读界面。",
       "/book/feedscanner/installation.jpg",
@@ -575,31 +575,31 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
   // formal title is on record the plate keeps the series name.
   shop: [
     plate(
-      "Slightly Useful Objects", "2026 · Video still · 视频截图", "2026",
+      "Slightly Useful Objects", "2026 Video still 视频截图", "2026",
       "A melting clock drapes over the counter of a miniature café, hand-built in polymer clay. Video still from the artist's Instagram reel, September 29, 2026.",
       "一只融化的钟搭在聚合物粘土手工捏制的微型咖啡馆柜台上。视频截图，取自艺术家的 Instagram 短片，2026 年 9 月 29 日。",
       "/book/suo/clock-frame.jpg",
     ),
     plate(
-      "Slightly Useful Objects", "2026 · Photograph · 照片", "2026",
+      "Slightly Useful Objects", "2026 Photograph 照片", "2026",
       "A strawberry shortcake earring from the Slightly Useful Objects series, worn. Hand-sculpted polymer clay. Photograph from the artist's Instagram post, October 10, 2026.",
       "Slightly Useful Objects 系列的草莓短蛋糕耳环佩戴图，手工捏制的聚合物粘土。照片取自艺术家的 Instagram 帖子，2026 年 10 月 10 日。",
       "/book/suo/earring.jpg",
     ),
     plate(
-      "Slightly Useful Objects", "2026 · Photograph · 照片", "2026",
+      "Slightly Useful Objects", "2026 Photograph 照片", "2026",
       "Two hand-sculpted polymer clay rings, worn: a bacon-and-egg ring and a strawberry shortcake ring. From the post that introduced the Slightly Useful Objects series, September 12, 2026.",
       "两枚手工捏制的聚合物粘土戒指，佩戴中：一枚培根蛋，一枚草莓短蛋糕。出自介绍 Slightly Useful Objects 系列的那条帖子，2026 年 9 月 12 日。",
       "/book/suo/hands.jpg",
     ),
     plate(
-      "Slightly Useful Objects", "2026 · Video still · 视频截图", "2026",
+      "Slightly Useful Objects", "2026 Video still 视频截图", "2026",
       "Strawberry shortcake earrings resting on oyster shells at the artist's stall, Lately Cafe local market near Court Square station, October 10, 2026. Video still from the artist's Instagram reel.",
       "草莓短蛋糕耳环放在牡蛎壳上，在艺术家的摊位上。Lately Cafe 本地市集（Court Square 站附近），2026 年 10 月 10 日。视频截图，取自艺术家的 Instagram 短片。",
       "/book/suo/market-still.jpg",
     ),
     plate(
-      "Leaky Boundaries: After Hours Altar 渗漏的边界：下班后的祭坛", "2026 · Stoneware · 炻器", "2026",
+      "Leaky Boundaries: After Hours Altar 渗漏的边界：下班后的祭坛", "2026 Stoneware 炻器", "2026",
       "A tiny worker asleep beside his computer, beneath a leaning pink candle. Hand-built stoneware with glaze, candle, dried grass and miniature figures, approx. 13 × 20 × 46 cm. Exhibited in Leaky Boundaries, the ceramics group exhibition of the 13th LIC Open Art Festival, New York. Photograph from the artist's Instagram post, September 24, 2026.",
       "一个小职员在电脑旁睡去，头顶斜倚着一支粉色蜡烛。手建炻器，施釉，配蜡烛、干草与微型人偶，约 13 × 20 × 46 厘米。曾展于纽约第 13 届 LIC Open Art Festival 的陶瓷群展《Leaky Boundaries》。照片取自艺术家的 Instagram 帖子，2026 年 9 月 24 日。",
       "/book/suo/candle.jpg",
@@ -616,7 +616,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
 export const DEATH_VALLEY_PLATES: CatalogItem[] = [1, 2, 3].map((n) => ({
   title: "Reflections in the Death Valley",
   titleZh: "死亡谷的倒影",
-  metaLine: "2017 · SFMOMA Submission Friday",
+  metaLine: "2017 SFMOMA Submission Friday",
   mediumZh: "摄影作品",
   year: "2017",
   description:
@@ -644,7 +644,7 @@ export const SAHARA_EXTRA_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Marrakech, Morocco.<br />摩洛哥马拉喀什。",
@@ -668,7 +668,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -679,7 +679,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -690,7 +690,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -701,7 +701,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -712,7 +712,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -723,7 +723,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -734,7 +734,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -745,7 +745,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -756,7 +756,7 @@ export const SAHARA_SHEET_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Photography",
+    metaLine: "2022 Photography",
     mediumZh: "摄影作品",
     year: "2022",
     description: "Sahara, Morocco.<br />摩洛哥撒哈拉。",
@@ -836,7 +836,7 @@ export const REMAINS_PROVENANCE_PLATES: CatalogItem[] = [
  */
 export const REMAINS_ORIGIN_PLATES: CatalogItem[] = [
   plate(
-    "谋杀情人节", "2018 · Ink and watercolor on paper", "2018",
+    "谋杀情人节", "2018 Ink and watercolor on paper", "2018",
     "",
     "",
     "/book/remains/collage-2018.jpg",
@@ -850,15 +850,18 @@ export const REMAINS_ORIGIN_PLATES: CatalogItem[] = [
  * works, printed across two pages with no margins. The photograph is
  * the used-electronics flat lay from her project site (titled there
  * Pre-iPhone Days); she asked for the spread to be built with this
- * image and will confirm the identification on the PR.
+ * image and will confirm the identification on the PR. She supplied
+ * the Chinese title 《前 iPhone 时代》 on 2026-12-06; until then the
+ * record carried no titleZh and the Chinese caption printed no
+ * title line.
  */
 export const PRE_IPHONE_ERA_PLATE: CatalogItem = plate(
-  "Pre-iPhone Era", "2018 · Photography · Featured by SFMOMA", "2018",
+  "Pre-iPhone Era", "2018 Photography Featured by SFMOMA", "2018",
   "Used electronics, photographed from above: a cassette Walkman, an iPod shuffle, a red compact camera, an electronic dictionary, a keypad phone, a watch and a USB drive, with a black mask at the center, joined by unspooled cassette tape.",
   "旧电子设备，俯拍：磁带随身听、iPod shuffle、红色卡片相机、电子词典、按键手机、手表和 U 盘，中间一张黑面具，被抽出的磁带连在一起。",
   "/book/sfmoma/pre-iphone-era.jpg",
-  undefined,
-  "2018 · 摄影作品 · SFMOMA 专题推荐",
+  "前 iPhone 时代",
+  "2018 摄影作品 SFMOMA 专题推荐",
 );
 
 /**
@@ -899,7 +902,7 @@ export const THEATER_ANGKOR_PLATE: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Angkor, 2024.",
@@ -930,7 +933,7 @@ export const RESIDUALS_EXTRA_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2026 · Watercolor on paper",
+    metaLine: "2026 Watercolor on paper",
     mediumZh: "纸本水彩",
     year: "2026",
     category: "Watercolor",
@@ -965,9 +968,9 @@ export const RESIDUALS_EXTRA_PLATES: CatalogItem[] = [
 export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
   title: "Three Pieces of Fermented Tofu",
   titleZh: "三块腐乳",
-  metaLine: "Chun Wang · Watercolor on paper (from life), 2025",
-  metaZh: "王淳 · 水彩纸本（写生）, 2025",
-  metaBoth: "Chun Wang 王淳 · 水彩纸本（写生） Watercolor on paper (from life), 2025",
+  metaLine: "Chun Wang Watercolor on paper (from life), 2025",
+  metaZh: "王淳 水彩纸本（写生）, 2025",
+  metaBoth: "Chun Wang 王淳 水彩纸本（写生） Watercolor on paper (from life), 2025",
   year: "2025",
   category: "Watercolor",
   image_url: "/book/residuals/residuals-tofu-diptych.jpg",
@@ -1006,7 +1009,7 @@ export const ROAD_EXTRA_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 · Watercolor on paper",
+    metaLine: "2022 Watercolor on paper",
     mediumZh: "纸本水彩",
     year: "2022",
     dimensions: "15 × 18 cm",
@@ -1045,7 +1048,7 @@ export const ICELAND_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2023 · Photography",
+    metaLine: "2023 Photography",
     mediumZh: "摄影作品",
     year: "2023",
     description: "Iceland.<br />冰岛。",
@@ -1056,7 +1059,7 @@ export const ICELAND_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2023 · Photography",
+    metaLine: "2023 Photography",
     mediumZh: "摄影作品",
     year: "2023",
     description: "Iceland.<br />冰岛。",
@@ -1099,7 +1102,7 @@ export const ROAD_MEXICO_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Cenote Dos Ojos, Mexico.<br />玛雅洞穴，墨西哥。",
@@ -1110,7 +1113,7 @@ export const ROAD_MEXICO_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
@@ -1121,7 +1124,7 @@ export const ROAD_MEXICO_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
@@ -1132,7 +1135,7 @@ export const ROAD_MEXICO_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
@@ -1143,7 +1146,7 @@ export const ROAD_MEXICO_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2024 · Photography",
+    metaLine: "2024 Photography",
     mediumZh: "摄影作品",
     year: "2024",
     description: "Tulum, Mexico.<br />图卢姆，墨西哥。",
@@ -1223,7 +1226,7 @@ export const SPIRIT_NEW_PLATES: CatalogItem[] = [
   {
     title: "Bubbles on Red",
     titleZh: "红上的相位",
-    metaLine: "2026 · Mixed media on paper",
+    metaLine: "2026 Mixed media on paper",
     medium: "Mixed media on paper",
     mediumZh: "纸本综合媒材",
     year: "2026",

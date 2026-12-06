@@ -706,11 +706,11 @@ export default function RoomPreview() {
   };
   const readout = size.stated
     ? zh
-      ? `装裱后：${dimsTextUnit(framedCm.w, framedCm.h, unit, true)} · 印刷：${dimsTextUnit(printCm.w, printCm.h, unit, true)} · ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
-      : `Framed: ${dimsTextUnit(framedCm.w, framedCm.h, unit, false)} · Print: ${dimsTextUnit(printCm.w, printCm.h, unit, false)} · ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`
+      ? `装裱后：${dimsTextUnit(framedCm.w, framedCm.h, unit, true)} 印刷：${dimsTextUnit(printCm.w, printCm.h, unit, true)} ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
+      : `Framed: ${dimsTextUnit(framedCm.w, framedCm.h, unit, false)} Print: ${dimsTextUnit(printCm.w, printCm.h, unit, false)} ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`
     : zh
-      ? `装裱（预览）：按图片比例 · 未注明印刷尺寸 · ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
-      : `Framed (preview): follows the loaded image's proportions · Print size not stated for this work · ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`;
+      ? `装裱（预览）：按图片比例 未注明印刷尺寸 ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
+      : `Framed (preview): follows the loaded image's proportions Print size not stated for this work ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`;
   const selectedTitle = selected ? recordTitle(selected, zh) : "";
   const selectedPrintInfo = selected ? (zh ? (selected.printInfoZh ?? selected.printInfo) : selected.printInfo) : undefined;
 
@@ -738,8 +738,8 @@ export default function RoomPreview() {
             </div>
             {selected && (
               <p className="text-xs text-muted-foreground">
-                {selectedTitle} · ${selected.price}
-                {selected.soldOut ? (zh ? " · 已售罄" : " · Sold out") : ""}
+                {selectedTitle} ${selected.price}
+                {selected.soldOut ? (zh ? " 已售罄" : " Sold out") : ""}
               </p>
             )}
           </div>
@@ -864,7 +864,7 @@ export default function RoomPreview() {
                   className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] px-3 py-2 pointer-events-none"
                 >
                   <Move className="h-3.5 w-3.5" />
-                  {zh ? "拖动换视角 · 双指捏合或滚轮缩放 · 拖动画框移动" : "Drag to look around · Pinch or scroll to zoom · Drag a frame to move it"}
+                  {zh ? "拖动换视角 双指捏合或滚轮缩放 拖动画框移动" : "Drag to look around Pinch or scroll to zoom Drag a frame to move it"}
                 </p>
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
@@ -898,7 +898,7 @@ export default function RoomPreview() {
                       )}
                       <span className="block text-xs text-muted-foreground mt-1">
                         ${record.price}
-                        {record.soldOut ? (zh ? " · 已售罄" : " · Sold out") : ""}
+                        {record.soldOut ? (zh ? " 已售罄" : " Sold out") : ""}
                       </span>
                     </Link>
                   ))}
@@ -910,7 +910,7 @@ export default function RoomPreview() {
                   <div className="space-y-8">
                     <section>
                       <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                        {zh ? "版画" : "Prints"} · {hungCount}
+                        {zh ? "版画" : "Prints"} {hungCount}
                       </h2>
                       <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8" role="group" aria-label={zh ? "选择版画" : "Choose prints"}>
                         {records.map((record) => {

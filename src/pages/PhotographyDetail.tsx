@@ -100,15 +100,15 @@ const PhotographyDetail = () => {
   const navItems = fromCatalog ? photographyCatalogNavigableItems : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 · ${catalogMeta.zh}目录`
-      : `Previous · ${catalogMeta.en} catalog`
+      ? `上一件 ${catalogMeta.zh}目录`
+      : `Previous ${catalogMeta.en} catalog`
     : lang === "zh"
       ? "上一件"
       : "Previous";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 · ${catalogMeta.zh}目录`
-      : `Next · ${catalogMeta.en} catalog`
+      ? `下一件 ${catalogMeta.zh}目录`
+      : `Next ${catalogMeta.en} catalog`
     : lang === "zh"
       ? "下一件"
       : "Next";
@@ -128,7 +128,7 @@ const PhotographyDetail = () => {
         {
           key: "packet",
           labelEn: work.packetLabelEn ?? work.printInfo ?? "Print packet",
-          labelZh: work.packetLabelZh ?? work.printInfoZh ?? "照片包",
+          labelZh: work.packetLabelZh ?? work.printInfoZh ?? "艺术微喷包",
           price: work.packetPrice,
         },
       ]
@@ -165,7 +165,7 @@ const PhotographyDetail = () => {
   const seriesBackground = seriesData?.background;
   const seriesBackgroundZh = seriesData?.backgroundZh;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 · 限量版号" }];
+  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

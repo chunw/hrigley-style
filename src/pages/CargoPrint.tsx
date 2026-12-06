@@ -71,7 +71,7 @@ function SeriesPage({ series }: { series: SeriesData }) {
         </p>
         {title && (
           <p style={{ fontFamily: "monospace", fontSize: 11, color: "#333", margin: "2px 0 0", letterSpacing: "0.05em" }}>
-            {title}{year ? ` · ${year}` : ""}
+            {title}{year ? ` ${year}` : ""}
           </p>
         )}
       </div>
@@ -186,7 +186,7 @@ export default function CargoPrint() {
           ← Catalog
         </Link>
         <span style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: "#aaa" }}>
-          {loading ? "Loading…" : `${allSeries.length} series · ${spreads.length} spreads`}
+          {loading ? "Loading…" : `${allSeries.length} series ${spreads.length} spreads`}
         </span>
         <button
           onClick={() => window.print()}

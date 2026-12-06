@@ -96,7 +96,7 @@ const Footer = () => {
       </div>
 
       <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[14px]">
-        © Chun Wang Studio 2026 · {t.footer.copyright}
+        © Chun Wang Studio 2026 {t.footer.copyright}
       </div>
 
       {showEmail && (

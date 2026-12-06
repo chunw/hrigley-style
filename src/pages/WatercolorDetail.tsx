@@ -130,15 +130,15 @@ const WatercolorDetail = () => {
   const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 · ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Previous · ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `上一件 ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Previous ${seriesData?.englishName ?? "Watercolor"} catalog`
     : lang === "zh"
       ? "上一件"
       : "Previous";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 · ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Next · ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `下一件 ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Next ${seriesData?.englishName ?? "Watercolor"} catalog`
     : lang === "zh"
       ? "下一件"
       : "Next";
@@ -160,7 +160,11 @@ const WatercolorDetail = () => {
     : [];
   const isMultiOption = Boolean(work.multiOptionsPaylink) || priceLabelPrices.length === 2;
   let purchaseOptions: ArtworkCartOption[];
-  if (isMultiOption) {
+  if (work.purchaseOptions?.length) {
+    // Explicit offer list (e.g. watercolors/3's four print offers):
+    // sell exactly these, in the record's order.
+    purchaseOptions = work.purchaseOptions.map((o) => ({ ...o }));
+  } else if (isMultiOption) {
     const [firstPrice, secondPrice] =
       priceLabelPrices.length === 2
         ? (priceLabelPrices as [number, number])
@@ -228,10 +232,10 @@ const WatercolorDetail = () => {
   // line. An option can also be sold out on its own via ArtworkCartOption
   // .soldOut (set from real sales data only). Series IV keeps its own
   // postcard lines and is excluded here.
-  const OPTION_NOTES = isMultiOption && work.series !== "IV";
+  const OPTION_NOTES = (isMultiOption || Boolean(work.purchaseOptions?.length)) && work.series !== "IV";
   if (OPTION_NOTES) {
     for (const o of purchaseOptions) {
-      if (o.key.startsWith("print")) {
+      if (o.key.startsWith("print") || o.key.startsWith("framed-print")) {
         o.noteEn = "Printed on matte fine art paper.";
         o.noteZh = "哑光艺术纸印制。";
       } else if (o.key === "framed-original") {
@@ -244,7 +248,7 @@ const WatercolorDetail = () => {
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
   const detailChips: { en: string; zh: string }[] = [
-    work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
+    work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" },
     // Notes from the Road prints are also labelled Postcards (her
     // call, 2026-12-04); the chip links to the Postcards category,
     // which the grid composition in useProducts fills for series IV.

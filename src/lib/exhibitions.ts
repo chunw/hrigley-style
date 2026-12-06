@@ -23,7 +23,7 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, New York, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，纽约，2026年5月13 – 17日" },
   ],
   "photography": [
-    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 · Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 · 图录奖得主" },
+    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 图录奖得主" },
     { en: "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary, March 10 – April 2, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022年3月10日 – 4月2日" },
     { en: "Monochrome, PH21 Gallery, Budapest, Hungary, May 5 – 28, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，匈牙利，2022年5月5 – 28日" },
     { en: "Personality: Contemporary Portrait (Hours, Minutes), PH21 Photography Gallery, Budapest, Hungary, June 1 – 25, 2024", zh: "《个性：当代肖像》（《时，分》），PH21 Photography Gallery，布达佩斯，匈牙利，2024年6月1 – 25日" },
@@ -116,6 +116,6 @@ export const PART_WEBSITES: Record<number, { key: string; url: string; nameEn?: 
 /** The closing interview stands outside the five parts; its website line
  * follows its own credits page, under the same 线上查阅 · Online Archives heading. */
 export const INTERVIEW_WEBSITE = {
-  name: "Artist Interview · 艺术家访谈",
+  name: "Artist Interview 艺术家访谈",
   url: "shoutoutatlanta.com/meet-chun-wang-artist",
 };

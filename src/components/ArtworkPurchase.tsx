@@ -76,8 +76,8 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
                   : "bg-transparent text-foreground border-border hover:border-primary"
               } ${option.soldOut ? "opacity-60" : ""}`}
             >
-              {optionLabel(option)} · ${option.price}
-              {option.soldOut ? ` · ${t.productDetails.soldOut}` : ""}
+              {optionLabel(option)} ${option.price}
+              {option.soldOut ? ` ${t.productDetails.soldOut}` : ""}
             </button>
           ))}
         </div>
