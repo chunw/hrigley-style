@@ -986,6 +986,26 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
 }
 
+// Per-image gallery captions, keyed by product id then image filename
+// (matched on the filename stem, so hashed build URLs still match).
+export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "studio-magnetic-bookmark": {
+    "doublesided-20261206.jpg": { en: "Front and back", zh: "正面与背面" },
+    "front-20261206.jpg": { en: "Front", zh: "正面" },
+    "back-20261206.jpg": { en: "Back", zh: "背面" },
+  },
+};
+
+export function productImageCaption(productId: string, imageUrl: string, lang: "en" | "zh"): string | null {
+  const captions = PRODUCT_IMAGE_CAPTIONS[productId];
+  if (!captions) return null;
+  for (const [filename, caption] of Object.entries(captions)) {
+    const stem = filename.replace(/\.[a-z0-9]+$/i, "");
+    if (imageUrl.includes(stem)) return lang === "zh" ? caption.zh : caption.en;
+  }
+  return null;
+}
+
 // Auto-generated from each product's imageFolder, no manual entries needed.
 // To add images, drop files into src/assets/products/<imageFolder>/.
 // The cover image (image_url) is always sorted first, and the rest of the
