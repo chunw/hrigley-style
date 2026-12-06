@@ -38,11 +38,14 @@ const MarketsSection = () => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const parsed = MARKET_EVENTS.map((e) => ({ ...e, d: new Date(`${e.date}T12:00:00`) }));
-  const upcoming = parsed.filter((e) => e.d >= today).sort((a, b) => +a.d - +b.d);
-  const past = parsed.filter((e) => e.d < today).sort((a, b) => +b.d - +a.d);
+  const now = new Date();
+  const parsed = MARKET_EVENTS.map((e) => ({
+    ...e,
+    d: new Date(`${e.date}T12:00:00`),
+    end: new Date(`${e.date}T${e.endTime ?? "23:59"}:00`),
+  }));
+  const upcoming = parsed.filter((e) => e.end >= now).sort((a, b) => +a.d - +b.d);
+  const past = parsed.filter((e) => e.end < now).sort((a, b) => +b.d - +a.d);
   const ordered = [
     ...upcoming.map((e) => ({ ...e, up: true })),
     ...past.map((e) => ({ ...e, up: false })),

@@ -1,10 +1,16 @@
 /** Studio market & pop-up dates for the About page section.
  * To announce a new date, add an entry (and drop a photo in later when the
  * section gains images). Entries with a date >= today are shown first and
- * badged "Upcoming"; past dates follow, newest first. */
+ * badged "Upcoming" until its end time; past dates follow, newest first.
+ * An event stops being "Upcoming" when it ends, not at midnight (her
+ * call, 2026-12-05). */
 export interface MarketEvent {
   /** ISO date, yyyy-mm-dd */
   date: string;
+  /** Local end time "HH:MM" (24h) on that date; the "Upcoming" badge and
+   * the upcoming group apply only before this moment. Defaults to the
+   * end of the day when unset. */
+  endTime?: string;
   nameEn: string;
   nameZh: string;
   venueEn: string;
@@ -26,6 +32,7 @@ export interface MarketEvent {
 export const MARKET_EVENTS: MarketEvent[] = [
   {
     date: "2026-07-11",
+    endTime: "15:00",
     nameEn: "PopUp Gallery",
     nameZh: "PopUp Gallery",
     nameUrl: "https://popupgallerymarket.com/",
@@ -39,6 +46,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
   },
   {
     date: "2026-09-07",
+    endTime: "15:00",
     nameEn: "Outside The Met",
     nameZh: "大都会博物馆前",
     nameUrl: "https://www.metmuseum.org/",
@@ -54,6 +62,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
   },
   {
     date: "2026-10-10",
+    endTime: "18:00",
     nameEn: "Lately Market",
     nameZh: "Lately Cafe 本地市集",
     venueEn: "Lately Cafe, Long Island City",
@@ -68,6 +77,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
   },
   {
     date: "2026-12-05",
+    endTime: "19:00",
     nameEn: "NYC Resistor Holiday Market",
     nameZh: "NYC Resistor 假日市集",
     nameUrl: "https://www.instagram.com/p/DfpPC8_pg8b/",
