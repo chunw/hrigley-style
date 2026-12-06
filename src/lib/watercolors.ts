@@ -119,6 +119,9 @@ export interface Watercolor {
       under the series-name heading. */
   background?: string;
   backgroundZh?: string;
+  /** Instagram post embedded in the detail page's context section
+   * (official embed). */
+  instagramPost?: string;
   /** Printed postcard front image; shop surfaces prefer it over the
       painting scan (see the note on the series interface). */
   cardImage?: string;
@@ -751,6 +754,7 @@ to blow up my inhale.`,
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
     framed: true,
+    instagramPost: "https://www.instagram.com/p/DX92uGmOLEm/",
   },
   
 
@@ -946,8 +950,6 @@ to blow up my inhale.`,
     printInfo: "10 × 15 cm print",
     printInfoZh: "10 × 15 厘米印刷品",
     price: 4,
-    priceLabel: "$4 / $100",
-    printPrice: 100,
     printOptionLabel: "10 × 15 cm fine art print",
     printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
   },

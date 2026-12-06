@@ -348,7 +348,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
         <div className="lg:flex lg:items-start lg:gap-14 pb-20 lg:pb-28">
           {/* Filters, left sidebar on desktop, collapsible panel on mobile */}
           {!lockedCategory && (
-            <aside className="mb-6 lg:mb-0 lg:w-56 lg:shrink-0 lg:sticky lg:top-24">
+            <aside className="filter-sidebar-scroll mb-6 lg:mb-0 lg:w-56 lg:shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setFiltersOpen((prev) => !prev)}
@@ -361,7 +361,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                 <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
               </button>
 
-              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8`}>
+              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 pb-2`}>
                 {showHighlightFilter && highlightedCount > 0 && (
                   <nav className="flex flex-col items-start gap-3">
                     <button

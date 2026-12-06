@@ -1525,6 +1525,24 @@ All colors MUST be HSL.
   object-fit: cover;
 }
 
+/* Filter sidebar (ProductGrid): on desktop the aside is sticky, so when
+   its content is taller than the viewport it scrolls internally (the
+   lg:max-h / lg:overflow-y-auto utilities live on the aside itself).
+   Keep that scrollbar thin and quiet so it does not fight the layout. */
+.filter-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent;
+}
+.filter-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.filter-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.filter-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
+
 /* Homepage buttons and action rows (ported from the homepage redesign).
    The primary treatment is shared site-wide as .shop-btn-primary: one
    definition, so every main pink action button (homepage SHOP ALL WORK,

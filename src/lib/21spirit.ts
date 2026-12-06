@@ -38,6 +38,12 @@ export interface SpiritWork {
    *  the standard 10 × 15 cm (the Alone Together poster, her call
    *  2026-12-04). */
   printSize?: "9x12";
+  /** Standalone Conceptual Background text on the detail page, under
+   * its own heading (the poster record; her text, 2026-12-06). */
+  background?: string;
+  backgroundZh?: string;
+  /** Instagram post embedded on the detail page (official embed). */
+  instagramPost?: string;
   /** Background essay in spiritEssays.ts, shown on the detail page. */
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
@@ -220,6 +226,8 @@ export const spiritWorks: SpiritWork[] = [
     description: "",
     descriptionZh: "",
     price: 4,
+     background: "On Friday [quote needed for the precise date] the market got crushed as the Nvidia accounting scandal kept growing. Over the weekend, Trump forced the board to bring Jensen Huang back. On Monday it was done. Huang was reinstated, and the stock jumped more than 30% in a day. Nobody is even bothering to hide the manipulation.\n\nI work in AI. Honestly, this technology is just hard to make money with. That is not to say it is useless. Generative AI is a step forward in productivity tools. But the gains stay local, while the bill is global: an arms race of heavy building, burning through the Earth's resources. Whether the real economic gains justify a cost this large is, more than anything, a question of capital misallocation. The circular financing exists for essentially the same reason. It is a bad trick, but without it things would not look prosperous. AI industry observers have called this musical chairs for a long time. The music stops sooner or later. Everyone knows it, and everyone is scared. That is why, on the way down, everyone lines up so fast to pop the bubble together. It was always going to end this way.\n\nOn Friday Trump saw how fragile people's faith in this AI based economy has been and made the call.",
+    backgroundZh: "周五[此处待补确切日期的引用]，市场大跌，辉达的会计丑闻越滚越大。周末，特朗普逼董事会把黄仁勋请回来。周一，事情办成。黄仁勋复职，股价一天涨了 30% 多。操纵摆在明面上，没人装了。\n\n我在 AI 行业工作。说实话，这项技术就是难赚钱。不是说它没用。生成式 AI 是生产力工具往前走的一步。但收益是局部的，账单是全球的：一场重资产军备竞赛，烧地球的资源。真实的经济收益值不值这么大的代价，说到底，是资本错配的问题。循环融资的存在，本质上是同一个原因。把戏是坏把戏，但没有它，场面撑不起这份繁荣。AI 行业里的人早就管这叫抢椅子。音乐迟早停。人人知道，人人怕。所以往下走的时候，所有人排队排得那么快，一起把泡沫戳破。结局一开始就定了。\n\n周五，特朗普看清了：人们对这个 AI 经济的信心，原来这么脆弱。他打了那个电话。",
   },
   {
     // Poster version of work 1, added 2026-12-04 on her call as a
@@ -240,6 +248,9 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "",
     price: 10,
     printSize: "9x12",
+    background: "Thirty years ago we asked what we would use computers for. Now the question is what don’t we use them for. Online, we face moments of temptation. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void.",
+    instagramPost: "https://www.instagram.com/p/C_HcZjkMBOb/",
+    backgroundZh: "三十年前，我们问电脑能用来做什么。现在的问题是，还有什么不是用电脑做的。在网上，我们不断面对诱惑的时刻。技术许诺让我们能随地、和任何人、做任何事。但当我们想在每个地方做完每一件事时，它也把我们耗尽。出人意料的是，不停的连接带来了一种新的孤独。我们又转向新技术，去填这个空。",
   },
 ];
 

@@ -3,6 +3,7 @@ import { useParams, useNavigate, useLocation, Link, Navigate } from "react-route
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang } from "@/lib/watercolors";
+import InstagramEmbed from "@/components/InstagramEmbed";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -353,7 +354,7 @@ const WatercolorDetail = () => {
           </div>
         </div>
 
-        {(lang === "zh" ? work.backgroundZh : work.background) && (
+        {((lang === "zh" ? work.backgroundZh : work.background) || work.instagramPost) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {/* Notes from the Road works carry the series name as this
@@ -372,6 +373,7 @@ const WatercolorDetail = () => {
                 {lang === "zh" ? work.noteDateZh : work.noteDate}
               </p>
             )}
+            {(lang === "zh" ? work.backgroundZh : work.background) && (
             <div className="mt-6 space-y-4">
               {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
                 .split("\n\n")
@@ -381,6 +383,12 @@ const WatercolorDetail = () => {
                   </p>
                 ))}
             </div>
+            )}
+            {work.instagramPost && (
+              <div className="mt-8">
+                <InstagramEmbed url={work.instagramPost} />
+              </div>
+            )}
           </section>
         )}
       </main>
