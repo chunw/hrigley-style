@@ -409,7 +409,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>磁性书签，轻轻一夹，页码分毫不差，毕竟，折页是对书籍的犯罪。</p><p>纤薄坚固，扔进包里也不怕变形。轻松夹上，稳稳固定，取下也干净利落。</p><p><a href="https://www.instagram.com/stories/highlights/17937609768273298/" target="_blank">Instagram</a> 上看实物展示。</p>`,
     category_zh: "文具",
     edition_info_zh: "",
-    price: 5,
+    price: 9,
     currency: "USD",
     description: "A double-sided design from the Still Things series.",
     detailed_description_html: `<p>A magnetic bookmark that clips your place without creasing a single page.</p><p>Slides on, stays put, comes off clean.</p>`,
