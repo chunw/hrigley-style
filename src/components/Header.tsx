@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Sun, Moon, User, Menu, ShoppingBag } from "lucide-react";
+import { Sun, Moon, User, Menu, ShoppingBag, Search } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useCart } from "@/contexts/CartContext";
@@ -95,6 +95,19 @@ const Header = () => {
 
             <Tooltip>
               <TooltipTrigger asChild>
+                <Link
+                  to="/search"
+                  aria-label={t.search.title}
+                  className={`transition-colors text-sm px-2 py-1 hover:text-primary ${controlColor}`}
+                >
+                  <Search className={`h-4 w-4 ${controlColor}`} />
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>{t.search.title}</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
                 <button
                   type="button"
                   onClick={toggleTheme}
@@ -134,6 +147,13 @@ const Header = () => {
 
           {/* Mobile - show compact drawer trigger */}
           <div className="absolute inset-y-0 right-0 flex items-center gap-1 md:hidden">
+            <Link
+              to="/search"
+              aria-label={t.search.title}
+              className={`transition-colors p-2 hover:text-primary ${controlColor}`}
+            >
+              <Search className={`h-5 w-5 ${controlColor}`} />
+            </Link>
             <button
               type="button"
               onClick={toggleTheme}
