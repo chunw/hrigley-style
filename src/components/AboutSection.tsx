@@ -69,32 +69,20 @@ const AboutSection = () => {
               ? "订单自纽约市经 USPS 寄出。预计送达："
               : "Orders ship from New York City via USPS. Estimated arrival:"}
           </p>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {DELIVERY_TIERS.map((row) => {
-              const days = lang === "zh" ? row.daysZh : row.daysEn;
-              const split = days.match(/^([\d\u2013-]+)\s*(.*)$/);
-              const num = split ? split[1] : days;
-              const unit = split ? split[2] : "";
-              return (
-                <div
-                  key={row.en}
-                  className="rounded-md border border-white/20 bg-white/5 px-6 py-5"
-                >
-                  <p className="text-xs uppercase tracking-[0.18em] text-white/50">
+          <table className="mt-6 w-full border-collapse font-helvetica">
+            <tbody>
+              {DELIVERY_TIERS.map((row) => (
+                <tr key={row.en}>
+                  <td className="border border-white/25 px-5 py-4 text-left text-sm text-white/75">
                     {lang === "zh" ? row.zh : row.en}
-                  </p>
-                  <p className="mt-3 flex items-baseline gap-2 text-white">
-                    <span className="gloria-title text-4xl leading-none sm:text-5xl">
-                      {num}
-                    </span>
-                    <span className="font-helvetica text-sm text-white/75">
-                      {unit}
-                    </span>
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+                  </td>
+                  <td className="border border-white/25 px-5 py-4 text-left text-base font-semibold text-white">
+                    {lang === "zh" ? row.daysZh : row.daysEn}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <p className="mt-4 text-xs leading-relaxed text-white/45">
             {lang === "zh"
               ? "国际送达时间不含海关清关。"
