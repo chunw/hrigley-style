@@ -72,7 +72,7 @@ export const translations = {
       aboutEyebrow: "The artist",
       aboutTitle: "Meet the artist",
       aboutBlurb:
-        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across photography, painting, art objects and web-based projects. Every piece in this shop is designed and made by hand in her studio, one at a time.",
+        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across photography, painting, art objects and web-based projects. All works and designs are original, made one at a time.",
       aboutCta: "About the shop",
       roomEyebrow: "Preview Room",
       roomTitle: "Try it on a wall",
