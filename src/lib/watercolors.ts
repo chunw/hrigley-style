@@ -936,6 +936,14 @@ to blow up my inhale.`,
   
   {
     id: "54",
+    // Her call (2026-12-06): this work sells as a 4x6 print only, at
+    // the site-wide $4 for a single 4x6 print; every other offer is off.
+    purchaseOptions: [
+      { key: "print-4x6", labelEn: "10 × 15 cm fine art print", labelZh: "10 × 15 厘米艺术微喷印刷品", price: 4 },
+    ],
+    price: 4,
+    printInfo: "10 × 15 cm fine art print",
+    printInfoZh: "10 × 15 厘米艺术微喷",
     title: "Residuals #26",
     titleZh: "残留 其二十六",
     series: "I",
