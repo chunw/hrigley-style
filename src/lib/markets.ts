@@ -1,10 +1,16 @@
 /** Studio market & pop-up dates for the About page section.
  * To announce a new date, add an entry (and drop a photo in later when the
  * section gains images). Entries with a date >= today are shown first and
- * badged "Upcoming"; past dates follow, newest first. */
+ * badged "Upcoming" until its end time; past dates follow, newest first.
+ * An event stops being "Upcoming" when it ends, not at midnight (her
+ * call, 2026-12-05). */
 export interface MarketEvent {
   /** ISO date, yyyy-mm-dd */
   date: string;
+  /** Local end time "HH:MM" (24h) on that date; the "Upcoming" badge and
+   * the upcoming group apply only before this moment. Defaults to the
+   * end of the day when unset. */
+  endTime?: string;
   nameEn: string;
   nameZh: string;
   venueEn: string;
@@ -26,6 +32,7 @@ export interface MarketEvent {
 export const MARKET_EVENTS: MarketEvent[] = [
   {
     date: "2026-07-11",
+    endTime: "15:00",
     nameEn: "PopUp Gallery",
     nameZh: "PopUp Gallery",
     nameUrl: "https://popupgallerymarket.com/",
@@ -34,11 +41,12 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.thehighlinehotel.com/",
     venueLinkTextEn: "The High Line Hotel",
     venueLinkTextZh: "The High Line Hotel",
-    timeEn: "11am\u20133pm",
-    timeZh: "11:00\u201315:00",
+    timeEn: "11am\u20133pm ET",
+    timeZh: "11:00\u201315:00（纽约时间）",
   },
   {
     date: "2026-09-07",
+    endTime: "15:00",
     nameEn: "Outside The Met",
     nameZh: "大都会博物馆前",
     nameUrl: "https://www.metmuseum.org/",
@@ -49,11 +57,12 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.metmuseum.org/",
     venueLinkTextEn: "The Metropolitan Museum of Art",
     venueLinkTextZh: "大都会博物馆",
-    timeEn: "1\u20133pm",
-    timeZh: "13:00\u201315:00",
+    timeEn: "1\u20133pm ET",
+    timeZh: "13:00\u201315:00（纽约时间）",
   },
   {
     date: "2026-10-10",
+    endTime: "18:00",
     nameEn: "Lately Market",
     nameZh: "Lately Cafe 本地市集",
     venueEn: "Lately Cafe, Long Island City",
@@ -63,11 +72,12 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueUrl: "https://www.latelycafelic.com/",
     venueLinkTextEn: "Lately Cafe",
     venueLinkTextZh: "Lately Cafe",
-    timeEn: "2:30\u20136pm",
-    timeZh: "14:30\u201318:00",
+    timeEn: "2:30\u20136pm ET",
+    timeZh: "14:30\u201318:00（纽约时间）",
   },
   {
     date: "2026-12-05",
+    endTime: "19:00",
     nameEn: "NYC Resistor Holiday Market",
     nameZh: "NYC Resistor 假日市集",
     nameUrl: "https://www.instagram.com/p/DfpPC8_pg8b/",
@@ -75,7 +85,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     nameLinkTextZh: "NYC Resistor",
     venueEn: "Brooklyn",
     venueZh: "布鲁克林",
-    timeEn: "11am - 7pm",
-    timeZh: "11:00\u201319:00",
+    timeEn: "11am - 7pm ET",
+    timeZh: "11:00\u201319:00（纽约时间）",
   },
 ];
