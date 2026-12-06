@@ -130,15 +130,15 @@ const WatercolorDetail = () => {
   const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 · ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Previous · ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `上一件 ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Previous ${seriesData?.englishName ?? "Watercolor"} catalog`
     : lang === "zh"
       ? "上一件"
       : "Previous";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 · ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Next · ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `下一件 ${seriesData?.chineseName ?? "水彩"}目录`
+      : `Next ${seriesData?.englishName ?? "Watercolor"} catalog`
     : lang === "zh"
       ? "下一件"
       : "Next";
@@ -248,7 +248,7 @@ const WatercolorDetail = () => {
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
   const detailChips: { en: string; zh: string }[] = [
-    work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 · 限量版号" },
+    work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" },
     // Notes from the Road prints are also labelled Postcards (her
     // call, 2026-12-04); the chip links to the Postcards category,
     // which the grid composition in useProducts fills for series IV.

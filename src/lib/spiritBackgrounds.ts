@@ -24,7 +24,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "climate",
     titleEn: "Climate Collapse & The War Against Powered Interests",
     titleZh: "气候崩塌与强势利益之战",
-    credit: "Text by Felicity Lawrence, David Pegg and Rob Evans · The Guardian, Oct 10, 2019",
+    credit: "Text by Felicity Lawrence, David Pegg and Rob Evans The Guardian, Oct 10, 2019",
     paras: [
       "In 1998 a public relations consultant called Joe Walker wrote to the American Petroleum Institute (API), a trade association representing major fossil fuel companies, with a proposed solution to a big problem.",
       "In December the previous year, the UN had adopted the Kyoto protocol, an international treaty that committed signatory countries to reducing their greenhouse gas emissions in order to avert catastrophic climate breakdown.",
@@ -42,7 +42,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "consumerism",
     titleEn: "Consumerism",
     titleZh: "消费主义",
-    credit: "Text by Hillary Mayell · National Geographic, January 12, 2004 · Excerpt",
+    credit: "Text by Hillary Mayell National Geographic, January 12, 2004 Excerpt",
     paras: [
       "Americans and Western Europeans have had a lock on unsustainable over-consumption for decades. But now developing countries are catching up rapidly, to the detriment of the environment, health, and happiness, according to the Worldwatch Institute in its annual report, State of the World 2004.",
       "Perfectly timed after the excesses of the holiday season, the report put out by the Washington, D.C.-based research organization focuses this year on consumerism run amuck.",
@@ -64,7 +64,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "attention",
     titleEn: "The Attention Economy",
     titleZh: "注意力经济",
-    credit: "Nielsen Norman Group · Excerpt",
+    credit: "Nielsen Norman Group Excerpt",
     paras: [
       "Attention is one of the most valuable resources of the digital age. For most of human history, access to information was limited. Centuries ago many people could not read and education was a luxury. Today we have access to information on a massive scale. Facts, literature, and art are available (often for free) to anyone with an internet connection.",
       "We are presented with a wealth of information, but we have the same amount of mental processing power as we have always had. The number of minutes has also stayed exactly the same in every day. Today attention, not information, is the limiting factor.",
@@ -86,7 +86,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "alonetogether",
     titleEn: "Digital Life & Being Alone Together",
     titleZh: "数字生活与相伴独处",
-    credit: "From the book description of Alone Together by Sherry Turkle · PsycINFO Database Record (c) 2016 APA",
+    credit: "From the book description of Alone Together by Sherry Turkle PsycINFO Database Record (c) 2016 APA",
     paras: [
       "Facebook. Twitter. Second Life. \"Smart\" phones. Robot pets. Robot lovers. Thirty years ago we asked what we would use computers for. Now the question is what don't we use them for. Now, through technology, we create, navigate, and carry out our emotional lives. We shape our buildings, Winston Churchill argued, then they shape us. The same is true of our digital technologies. Technology has become the architect of our intimacies. Online, we face a moment of temptation. Drawn by the illusion of companionship without the demands of intimacy, we conduct \"risk free\" affairs on Second Life and confuse the scattershot postings on a Facebook wall with authentic communication. And now, we are promised \"sociable robots\" that will marry companionship with convenience. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. We begin to feel overwhelmed and depleted by the lives technology makes possible. We may be free to work from anywhere, but we are also prone to being lonely everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void, but as technology ramps up, our emotional lives ramp down. Alone Together is the result of MIT technology and society specialist Sherry Turkle's nearly fifteen-year exploration of our lives on the digital terrain. Based on interviews with hundreds of children and adults, it describes new, unsettling relationships between friends, lovers, parents, and children, and new instabilities in how we understand privacy and community, intimacy and solitude. It is a story of emotional dislocation, of risks taken unknowingly. But it is also a story of hope, for even in the places where digital saturation is greatest, there are people-especially the young-who are asking the hard questions about costs, about checks and balances, about returning to what is most sustaining about direct human connection. At the threshold of what Turkle calls \"the robotic moment,\" our devices prompt us to recall that we have human purposes and, perhaps, to rediscover what they are. (PsycINFO Database Record (c) 2016 APA)",
     ],
@@ -98,7 +98,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "blackmirror",
     titleEn: "Black Mirror",
     titleZh: "黑镜",
-    credit: "Text by Janna Anderson · Pew Research Center, April 17, 2018",
+    credit: "Text by Janna Anderson Pew Research Center, April 17, 2018",
     paras: [
       "The initial hurdle in all such challenges will be to overcome technological determinism. This is the modern-day religion of acquiescence that stifles reason, choice and freedom.",
       "-- MARC ROTENBERG",
@@ -132,7 +132,7 @@ export const SPIRIT_BACKGROUNDS: SpiritBackground[] = [
     id: "covid",
     titleEn: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
-    credit: "Text by Alfred Saad-Filho · Critical Sociology, May 29, 2020 · Excerpt",
+    credit: "Text by Alfred Saad-Filho Critical Sociology, May 29, 2020 Excerpt",
     paras: [
       "The COVID-19 pandemic triggered the sharpest and deepest economic contraction in the history of capitalism. To paraphrase The Communist Manifesto, all that was solid melted into air: 'globalization' went into reverse; long supply chains, that were previously the only 'rational' way to organize production, collapsed and hard borders returned; trade declined drastically; and international travel was severely constrained. In a matter of days, tens of millions of workers became unemployed and millions of businesses lost their employees, customers, suppliers and credit lines.",
       "The political implications of COVID-19 will continue to unfold for months, perhaps even years. Ideologically, neoliberal proclamations about the imperative of 'fiscal austerity' and the limitations of public policy vanished faster than one could spell 'bankruptcy'. Intransigent Austrians and neoliberals of every hue hastily retreated into a half-baked Keynesianism, as they tend to do when economies tank: no one is enamoured of negative externalities or the downside of the 'free market'; in a crisis the first to grab the capacious teats of the Treasury wins the big prize and at the hour of economic need, state intervention is questioned only for what it has not yet done. The private sector and the media begged for government spending and portentous preachers of the 'free market' rushed to the TV screens to plead for unlimited public spending in order to save private initiative. No doubt they will get back to their more familiar perorations when circumstances change and memories fade. At that point, the state will become 'bad' again and public services will be declared ready for another round of culling.",

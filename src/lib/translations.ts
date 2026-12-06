@@ -8,7 +8,7 @@ export const translations = {
       contactEmailCopyFailedDescription: "Please copy manually:",
     },
     hero: {
-      description: "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.",
+      description: "Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.",
       dialogTitle: "Handmade & One of a kind",
       smallStudioPrefix: "designed and made entirely by hand, one at a time, in ",
       smallStudioLinkText: "a small NYC studio",
@@ -21,7 +21,7 @@ export const translations = {
     },
     about: {
       title: "About",
-      body: "\n\n<blockquote class=\"about-quote\">Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.\n\nEach piece is one of a kind, intentional and different by design, designed and made by hand in my NYC studio, small everyday objects that enrich daily life through their form and function. Ships worldwide.</blockquote>\n\n- Chun",
+      body: "\n\n<blockquote class=\"about-quote\">Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.\n\nEach piece is one of a kind, intentional and different by design, designed and made by hand in my NYC studio, small everyday objects that enrich daily life through their form and function. Ships worldwide.</blockquote>\n\n- Chun",
       bio: "<a href=\"https://www.chunwang.art\" target=\"_blank\" rel=\"noreferrer\" style=\"color: hsl(var(--primary))\">Chun Wang</a> is a <a href=\"https://www.linkedin.com/in/chun-wang/\" target=\"_blank\" rel=\"noreferrer\">multidisciplinary artist, technologist, and curator</a> based in New York City, working across photography, painting, art objects, and web-based projects. Her practice focuses on the entanglement of technology, power structures, and lived experience, exploring how individuals perceive, record, and negotiate systemic forces. Through <em><a href=\"https://chunwangshop.com\" target=\"_blank\" rel=\"noreferrer\">Chun Wang Studio SHOP</a></em>, her work brings art into daily life: objects of form and function you can hold, wear, use, and stare at in existential curiosity.\n\nShe is the curator and developer of <em><a href=\"https://negotiated-intelligence.org/\" target=\"_blank\" rel=\"noreferrer\">Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation</a></em>, an official pavilion of the 2025-2026 <a href=\"https://thewrong.org/\" target=\"_blank\" rel=\"noreferrer\">Wrong Biennale</a> and a Silver Award winner in the Arts &amp; Culture Websites category at the <a href=\"https://www.w3award.com/\" target=\"_blank\" rel=\"noreferrer\">21st Annual w3 Awards</a>, and <em><a href=\"https://covid-immemory.com/\" target=\"_blank\" rel=\"noreferrer\">IMMEMORY: On COVID-19</a></em>, <a href=\"https://winners.webbyawards.com/2021/websites-and-mobile-sites/general-websites-and-mobile-sites/cultural-blogwebsite/177796/immemory-on-covid19\" target=\"_blank\" rel=\"noreferrer\">an Official Nominee for Best Cultural Website at the 2021 Webby Awards</a>. Her curatorial work consistently centers on individuals in the midst of the upheavals of their time, tracing how they comprehend, absorb, and transform the disruption around them. She was previously Lead Creative Technologist and Strategy Researcher at <a href=\"https://camlab.fas.harvard.edu/about/\" target=\"_blank\" rel=\"noreferrer\">Harvard University’s FAS CAMLab</a>.\n\nHer work has been exhibited internationally at venues including <a href=\"https://visit.un.org/\" target=\"_blank\" rel=\"noreferrer\">the United Nations Headquarters in New York</a>, <a href=\"https://www.sfmoma.org/\" target=\"_blank\" rel=\"noreferrer\">the San Francisco Museum of Modern Art</a>, <a href=\"https://anderson.stanford.edu/\" target=\"_blank\" rel=\"noreferrer\">the Anderson Collection at Stanford University</a>, <a href=\"https://camlab.fas.harvard.edu/about/\" target=\"_blank\" rel=\"noreferrer\">the CAMLab CAVE immersive lab at Harvard University</a>, and <a href=\"https://www.ph21gallery.com/\" target=\"_blank\" rel=\"noreferrer\">PH21 Gallery in Budapest</a>, and has received international recognition including the <a href=\"https://www.photoawards.com/\" target=\"_blank\" rel=\"noreferrer\">International Photography Awards</a>, <a href=\"https://licc.uk/\" target=\"_blank\" rel=\"noreferrer\">London International Creative Competition</a>, <a href=\"https://www.sienawards.com/en/sipa\" target=\"_blank\" rel=\"noreferrer\">Siena International Photo Awards</a>, <a href=\"https://www.colorawards.com/\" target=\"_blank\" rel=\"noreferrer\">International Color Awards</a>, and <a href=\"https://www.moscowfotoawards.com/\" target=\"_blank\" rel=\"noreferrer\">Moscow International Foto Awards</a>. Her work has also been featured in print, including <a href=\"https://artsinsquare.com/\" target=\"_blank\" rel=\"noreferrer\">Artsin Square’s <em>5x7 Photobook</em></a> (<a href=\"https://artsinsquare.com/photo-book-1\" target=\"_blank\" rel=\"noreferrer\">Vol. 1</a>, 2025; <a href=\"https://artsinsquare.com/photo-book-2\" target=\"_blank\" rel=\"noreferrer\">Vol. 2</a>, 2026) and the <a href=\"https://www.passepartoutprize.com/fourth-edition-winners/\" target=\"_blank\" rel=\"noreferrer\">Passepartout Photo Prize Catalogue</a>.",
       artistLabel: "About the Artist",
       backToShop: "Back to Shop",
@@ -45,7 +45,7 @@ export const translations = {
     // Every string has a counterpart in the other language below; nothing
     // here falls back to the other language.
     home: {
-      heroEyebrow: "New York studio · ships worldwide",
+      heroEyebrow: "New York studio ships worldwide",
       heroStatement:
         "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.",
       heroShopCta: "Shop all work",
@@ -96,7 +96,7 @@ export const translations = {
       shopIntro: "Prints, originals, objects, apparel and stationery. Search, or filter by category.",
       artistEyebrow: "The artist",
       artistTitle: "About Chun Wang",
-      artistQuote: "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.",
+      artistQuote: "Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.",
       artistBody: "Chun Wang is a multidisciplinary artist based in New York City, working across photography, painting, art objects and web-based projects. Her work has been exhibited at the United Nations Headquarters in New York, the San Francisco Museum of Modern Art and the Anderson Collection at Stanford University. Everything here is designed in her New York studio and shipped from New York City, worldwide.",
       artistCta: "Read about the artist",
       artistNote: "Biography, markets & pop-ups, and a note from the studio.",
@@ -178,23 +178,23 @@ export const translations = {
       noteLabel: "NOTE",
       noteText: "Watercolor remains a pursuit of materiality, especially now",
       artistStatement: "Artist Statement",
-      artistLocation: "CHUN WANG · NEW YORK",
+      artistLocation: "CHUN WANG NEW YORK",
       uploadImage: "Upload Image",
     },
     photographyCatalog: {
       subtitle: "Inner Wilderness",
       works: "works",
-      categoryLabel: "Photography · 摄影作品",
+      categoryLabel: "Photography 摄影作品",
     },
     remainsCatalog: {
       subtitle: "Remains",
       works: "works",
-      categoryLabel: "Remains · 遗迹",
+      categoryLabel: "Remains 遗迹",
     },
     spirit21Catalog: {
       subtitle: "In the Spirit of the 21st Century",
       works: "works",
-      categoryLabel: "In the Spirit of the 21st Century · 21世纪精神",
+      categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     usefulCatalog: {
       subtitle: "Slightly Useful Objects",
@@ -202,7 +202,7 @@ export const translations = {
     catalogBook: {
       cta: "Art Book",
       title: "Remains",
-      subtitle: "Paintings · Photography · Objects",
+      subtitle: "Paintings Photography Objects",
       publisher: "Chun Wang Studio",
       city: "New York",
       contents: "Contents",
@@ -251,7 +251,7 @@ export const translations = {
       bleed: "Bleed",
       creamPaper: "Cream Paper",
       savePdf: "Save as PDF",
-      downloadPdf: "Download PDF · 下载 PDF",
+      downloadPdf: "Download PDF 下载 PDF",
       preparing: "Preparing…",
       pagesShort: "pp",
       spine: "spine",
@@ -303,7 +303,7 @@ export const translations = {
       contactEmailCopyFailedDescription: "请手动复制：",
     },
     hero: {
-      description: "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
+      description: "一切始于那些微小古怪的日常小事，我总是忍不住多看一眼、多想一层，最终变成了那些奇趣的手工物件：可以用、可以送人，也可以静静摆在那里，供你生出一点存在主义式的好奇。",
       dialogTitle: "手工制作，独一无二。",
       smallStudioPrefix: "每一件都纯手工设计制作，诞生于",
       smallStudioLinkText: "纽约的一个小工作室",
@@ -316,7 +316,7 @@ export const translations = {
     },
     about: {
       title: "关于",
-      body: "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。\n\n每一件作品都独一无二，由我亲手在纽约工作室设计制作：有意为之，件件不同，以形式与功能丰富日常的小物件。全球发货。",
+      body: "一切始于那些微小古怪的日常小事，我总是忍不住多看一眼、多想一层，最终变成了那些奇趣的手工物件：可以用、可以送人，也可以静静摆在那里，供你生出一点存在主义式的好奇。\n\n每一件作品都独一无二，由我亲手在纽约工作室设计制作：有意为之，件件不同，以形式与功能丰富日常的小物件。全球发货。",
       bio: "<a href=\"https://www.chunwang.art\" target=\"_blank\" rel=\"noreferrer\" style=\"color: hsl(var(--primary))\">王淳 Chun Wang</a>是现居纽约的<a href=\"https://www.linkedin.com/in/chun-wang/\" target=\"_blank\" rel=\"noreferrer\">多学科艺术家、工程师与策展人</a>，创作涵盖摄影、绘画、艺术物件和网络项目。她的创作主要关注技术、权力结构与日常生活经验的交织，探讨个体如何在系统性力量中感知、记录与协商。她通过 <em><a href=\"https://chunwangshop.com\" target=\"_blank\" rel=\"noreferrer\">Chun Wang Studio SHOP</a></em>，把艺术带进日常：形式与功能兼备的物件，可以拿在手里、穿戴、使用，也可以带着存在的好奇凝视。\n\n她是《<em><a href=\"https://negotiated-intelligence.org/\" target=\"_blank\" rel=\"noreferrer\">Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation</a></em>》（2025–2026 <a href=\"https://thewrong.org/\" target=\"_blank\" rel=\"noreferrer\">The Wrong 双年展</a>的官方单元）与《<em><a href=\"https://covid-immemory.com/\" target=\"_blank\" rel=\"noreferrer\">IMMEMORY: On COVID-19</a></em>》的策展人兼开发者，后者获得<a href=\"https://winners.webbyawards.com/2021/websites-and-mobile-sites/general-websites-and-mobile-sites/cultural-blogwebsite/177796/immemory-on-covid19\" target=\"_blank\" rel=\"noreferrer\">2021年 Webby Awards 最佳文化网站官方提名</a>。她的策展工作始终以时代的动荡中的个体为核心，记录他们理解、吸纳并转化外部冲击的历程。她曾任<a href=\"https://camlab.fas.harvard.edu/about/\" target=\"_blank\" rel=\"noreferrer\">哈佛大学文理学院 CAMLab（FAS CAMLab）</a>首席创意技术专家与战略研究员。\n\n她的作品曾在国际范围内展出，展出机构包括<a href=\"https://visit.un.org/\" target=\"_blank\" rel=\"noreferrer\">联合国纽约总部</a>、<a href=\"https://www.sfmoma.org/\" target=\"_blank\" rel=\"noreferrer\">旧金山现代艺术博物馆</a>、<a href=\"https://anderson.stanford.edu/\" target=\"_blank\" rel=\"noreferrer\">斯坦福大学安德森收藏馆（Anderson Collection at Stanford University）</a>、<a href=\"https://camlab.fas.harvard.edu/about/\" target=\"_blank\" rel=\"noreferrer\">哈佛大学 CAMLab CAVE 沉浸式实验室</a>、<a href=\"https://www.ph21gallery.com/\" target=\"_blank\" rel=\"noreferrer\">布达佩斯 PH21 Gallery</a>，并获得多项国际荣誉，包括<a href=\"https://www.photoawards.com/\" target=\"_blank\" rel=\"noreferrer\">国际摄影奖</a>、<a href=\"https://licc.uk/\" target=\"_blank\" rel=\"noreferrer\">伦敦国际创意大赛</a>、<a href=\"https://www.sienawards.com/en/sipa\" target=\"_blank\" rel=\"noreferrer\">锡耶纳国际摄影奖</a>、<a href=\"https://www.colorawards.com/\" target=\"_blank\" rel=\"noreferrer\">国际彩色摄影奖</a>及<a href=\"https://www.moscowfotoawards.com/\" target=\"_blank\" rel=\"noreferrer\">莫斯科国际摄影奖</a>等。她的作品亦收录于多部出版物，包括 <a href=\"https://artsinsquare.com/\" target=\"_blank\" rel=\"noreferrer\">Artsin Square《5x7 Photobook》</a>（<a href=\"https://artsinsquare.com/photo-book-1\" target=\"_blank\" rel=\"noreferrer\">第一辑</a>，2025；<a href=\"https://artsinsquare.com/photo-book-2\" target=\"_blank\" rel=\"noreferrer\">第二辑</a>，2026）与《<a href=\"https://www.passepartoutprize.com/fourth-edition-winners/\" target=\"_blank\" rel=\"noreferrer\">Passepartout Photo Prize Catalogue</a>》。",
       artistLabel: "关于艺术家",
       backToShop: "返回商店",
@@ -337,7 +337,7 @@ export const translations = {
       ctaCatalog: "作品目录",
     },
     home: {
-      heroEyebrow: "纽约工作室 · 全球配送",
+      heroEyebrow: "纽约工作室 全球配送",
       heroStatement:
         "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
       heroShopCta: "选购全部作品",
@@ -388,7 +388,7 @@ export const translations = {
       shopIntro: "版画、原作、物件、服饰与文具。可以搜索，也可以按分类筛选。",
       artistEyebrow: "艺术家",
       artistTitle: "关于王淳",
-      artistQuote: "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
+      artistQuote: "一切始于那些微小古怪的日常小事，我总是忍不住多看一眼、多想一层，最终变成了那些奇趣的手工物件：可以用、可以送人，也可以静静摆在那里，供你生出一点存在主义式的好奇。",
       artistBody: "王淳是现居纽约的多学科艺术家，创作涵盖摄影、绘画、艺术物件和网络项目。她的作品曾在联合国纽约总部、旧金山现代艺术博物馆和斯坦福大学安德森收藏馆展出。这里的所有作品都在她的纽约工作室设计，并从纽约发货，全球配送。",
       artistCta: "了解艺术家",
       artistNote: "简历、线下市集与工作室手记。",
@@ -470,23 +470,23 @@ export const translations = {
       noteLabel: "注",
       noteText: "水彩依然是对物质性的追寻，尤其是在当下",
       artistStatement: "艺术家自述",
-      artistLocation: "王淳 · 纽约",
+      artistLocation: "王淳 纽约",
       uploadImage: "上传图片",
     },
     photographyCatalog: {
       subtitle: "内在荒原",
       works: "件作品",
-      categoryLabel: "Photography · 摄影作品",
+      categoryLabel: "Photography 摄影作品",
     },
     remainsCatalog: {
       subtitle: "遗迹",
       works: "件作品",
-      categoryLabel: "Remains · 遗迹",
+      categoryLabel: "Remains 遗迹",
     },
     spirit21Catalog: {
       subtitle: "21世纪精神",
       works: "件作品",
-      categoryLabel: "In the Spirit of the 21st Century · 21世纪精神",
+      categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     usefulCatalog: {
       subtitle: "微用之物",
@@ -494,7 +494,7 @@ export const translations = {
     catalogBook: {
       cta: "画册",
       title: "Remains",
-      subtitle: "绘画 · 摄影 · 器物",
+      subtitle: "绘画 摄影 器物",
       publisher: "王淳工作室",
       city: "纽约",
       contents: "目录",
@@ -543,7 +543,7 @@ export const translations = {
       bleed: "出血",
       creamPaper: "米色纸",
       savePdf: "保存为 PDF",
-      downloadPdf: "Download PDF · 下载 PDF",
+      downloadPdf: "Download PDF 下载 PDF",
       preparing: "准备中…",
       pagesShort: "页",
       spine: "书脊",

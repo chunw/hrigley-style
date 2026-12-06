@@ -46,7 +46,7 @@ function Guides({ n }: { n: number }) {
   return (
     <div className="book-guides" aria-hidden="true">
       <div className="g-trim" /><div className="g-safe" />
-      <span className="g-label">p.{pad2(n)} · trim 6×6in · safe 0.35in</span>
+      <span className="g-label">p.{pad2(n)} trim 6×6in safe 0.35in</span>
       <span className="g-crop tl" /><span className="g-crop tr" /><span className="g-crop bl" /><span className="g-crop br" />
     </div>
   );
@@ -82,7 +82,7 @@ function PlateCaption({ plate, lang, compact = false }: { plate: Plate; lang: La
         <h3 className="book-plate-title">{zh ? plate.titleZh : plate.titleEn}</h3>
       </div>
       <p className="book-caption mt-[1%]">
-        {[plate.year, zh ? plate.mediumZh : plate.mediumEn, zh ? plate.detailZh : plate.detailEn].filter(Boolean).join(" · ")}
+        {[plate.year, zh ? plate.mediumZh : plate.mediumEn, zh ? plate.detailZh : plate.detailEn].filter(Boolean).join(" ")}
       </p>
       {!compact && <p className="book-caption" style={{ opacity: 0.75 }}>{zh ? plate.titleEn : plate.titleZh}</p>}
     </div>
@@ -129,7 +129,7 @@ function frontPages(lang: Lang2): ReactNode[] {
       <div className="book-safe" style={{ zIndex: 30 }}>
         <div className="flex items-start justify-between gap-4">
           <Eyebrow>{zh ? "王淳工作室" : "Chun Wang Studio"}</Eyebrow>
-          <Eyebrow>{zh ? "绘画 · 水彩与综合媒材" : "Paintings · Watercolor & Mixed Media"}</Eyebrow>
+          <Eyebrow>{zh ? "绘画 水彩与综合媒材" : "Paintings Watercolor & Mixed Media"}</Eyebrow>
         </div>
         <div className="mt-auto">
           <p className="book-eyebrow mb-[3%]" style={{ color: "hsl(328 85% 72%)" }}>{BOOK.dateRange}</p>
@@ -138,7 +138,7 @@ function frontPages(lang: Lang2): ReactNode[] {
           </h1>
           <div className="mt-[5%] flex items-end justify-between gap-4 border-t border-white/20 pt-[4%]">
             <p className="book-caption" style={{ color: "rgba(255,255,255,0.65)" }}>
-              {zh ? "残留 · 静物 · 遗迹 · 21世纪精神" : "Residuals · Still Things · Remains · Spirit of the 21st Century"}
+              {zh ? "残留 静物 遗迹 21世纪精神" : "Residuals Still Things Remains Spirit of the 21st Century"}
             </p>
             <span className="book-caption shrink-0 border border-white/70 px-2 py-1 uppercase tracking-widest" style={{ color: "#fff" }}>
               {zh ? "第一版" : "First edition"}
@@ -173,7 +173,7 @@ function frontPages(lang: Lang2): ReactNode[] {
               </div>
             ))}
           </div>
-          <p className="book-caption mt-[7%]">{BOOK.trim} · {BOOK.extend} · {BOOK.binding}</p>
+          <p className="book-caption mt-[7%]">{BOOK.trim} {BOOK.extend} {BOOK.binding}</p>
         </div>
       </div>
     </Page>,
@@ -208,15 +208,15 @@ function frontPages(lang: Lang2): ReactNode[] {
           <Eyebrow>{zh ? "纽约" : "New York"}</Eyebrow>
         </div>
         <div className="mt-auto">
-          <p className="book-eyebrow mb-[4%]" style={{ color: "hsl(328 85% 62%)" }}>{BOOK.dateRange} · {zh ? BOOK.editionZh : BOOK.editionEn}</p>
+          <p className="book-eyebrow mb-[4%]" style={{ color: "hsl(328 85% 62%)" }}>{BOOK.dateRange} {zh ? BOOK.editionZh : BOOK.editionEn}</p>
           <h2 className="shop-title leading-none" style={{ fontSize: "calc(var(--book-page-w) * 0.108)" }}>
             {zh ? <>王淳<br />绘画集</> : <>Chun Wang<br />Paintings</>}
           </h2>
           <p className="book-body-serif mt-[6%] italic">
-            {zh ? "残留 · 静物 · 遗迹 · 21世纪精神" : "Residuals · Still Things · Remains · In the Spirit of the 21st Century"}
+            {zh ? "残留 静物 遗迹 21世纪精神" : "Residuals Still Things Remains In the Spirit of the 21st Century"}
           </p>
           <div className="book-rule mt-[8%] flex items-end justify-between pt-[4%]">
-            <p className="book-caption">{zh ? "绘画与文字 · 王淳" : "Paintings & texts · Chun Wang"}</p>
+            <p className="book-caption">{zh ? "绘画与文字 王淳" : "Paintings & texts Chun Wang"}</p>
             <p className="book-caption">chunwangshop.com</p>
           </div>
         </div>
@@ -230,9 +230,9 @@ function frontPages(lang: Lang2): ReactNode[] {
         <div className="book-caption mt-[8%] space-y-[5%] text-left" style={{ color: "var(--book-ink)" }}>
           <p><strong>{zh ? "王淳绘画集 2019–2026" : "Chun Wang Paintings 2019–2026"}</strong><br />{zh ? BOOK.editionZh : BOOK.editionEn}</p>
           <p>{zh ? "© 2026 王淳。保留所有权利。未经书面许可，不得复制或传播本书任何部分，评论中简短引用除外。" : "© 2026 Chun Wang. All rights reserved. No part of this book may be reproduced or transmitted without written permission, except for brief quotations in reviews."}</p>
-          <p>{zh ? "出版：王淳工作室，纽约。" : "Published by Chun Wang Studio, New York."}<br />{SHOP_URL.replace(/\/$/, "")} · {CONTACT_EMAIL}</p>
-          <p>{BOOK.isbn} · {zh ? "平装" : "Softcover"}</p>
-          <p>{BOOK.trim} · {BOOK.extend}<br />{BOOK.binding}</p>
+          <p>{zh ? "出版：王淳工作室，纽约。" : "Published by Chun Wang Studio, New York."}<br />{SHOP_URL.replace(/\/$/, "")} {CONTACT_EMAIL}</p>
+          <p>{BOOK.isbn} {zh ? "平装" : "Softcover"}</p>
+          <p>{BOOK.trim} {BOOK.extend}<br />{BOOK.binding}</p>
           <p>{zh ? "作品图片由艺术家提供。目录与在线阅读版见 /book；完整作品目录见 /catalogs。" : "All artwork images courtesy of the artist. Read this edition online at /book; browse the complete catalogs at /catalogs."}</p>
         </div>
         <div className="book-rule mt-auto flex items-center justify-between pt-[4%]">
@@ -256,7 +256,7 @@ function frontPages(lang: Lang2): ReactNode[] {
             </button>
           ))}
         </nav>
-        <p className="book-caption mt-auto">{zh ? "图版 01–24 · 完整清单见第 35 页。" : "Plates 01–24 · Full checklist on page 35."}</p>
+        <p className="book-caption mt-auto">{zh ? "图版 01–24 完整清单见第 35 页。" : "Plates 01–24 Full checklist on page 35."}</p>
       </div>
     </Page>,
 
@@ -333,7 +333,7 @@ function ChapterDivider({
           <h2 className="shop-title gloria-title mt-[4%] leading-none text-white" style={{ fontSize: "calc(var(--book-page-w) * 0.082)" }}>
             {zh ? titleZh : titleEn}
           </h2>
-          <p className="book-caption mt-[3%]" style={{ color: "rgba(255,255,255,0.6)" }}>{zh ? `${titleEn} · ${subZh}` : `${titleZh} · ${subEn}`}</p>
+          <p className="book-caption mt-[3%]" style={{ color: "rgba(255,255,255,0.6)" }}>{zh ? `${titleEn} ${subZh}` : `${titleZh} ${subEn}`}</p>
           <div className="mt-[5%] border-t border-white/20 pt-[3%]">
             <p className="book-eyebrow">{zh ? subZh : subEn}</p>
           </div>
@@ -387,16 +387,16 @@ function EssayPage({
 
 function chapterPages(lang: Lang2): ReactNode[] {
   const zh = lang === "zh";
-  const rhI = zh ? "I · 残留" : "I · Residuals";
-  const rhII = zh ? "II · 静物" : "II · Still Things";
-  const rhIII = zh ? "III · 遗迹" : "III · Remains";
-  const rhIV = zh ? "IV · 21世纪精神" : "IV · In the Spirit of the 21st Century";
+  const rhI = zh ? "I 残留" : "I Residuals";
+  const rhII = zh ? "II 静物" : "II Still Things";
+  const rhIII = zh ? "III 遗迹" : "III Remains";
+  const rhIV = zh ? "IV 21世纪精神" : "IV In the Spirit of the 21st Century";
   const R = residualsPlates, S = stillThingsPlates, M = remainsPlates, P = spiritPlates;
   return [
     /* I: Residuals (11–16) */
     <ChapterDivider key="p11" n={11} roman="I" lang={lang} titleEn="Residuals" titleZh="残留" subEn="Watercolor on paper" subZh="纸本水彩" left={R[1].src} right={R[2].src} plateRange="01–07" />,
-    <EssayPage key="p12" n={12} side="verso" runhead={rhI} eyebrow={zh ? "第一章 · 残留" : "Chapter I · Residuals"} title={zh ? "被使用之后" : "Just after use"}
-      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "图版 01（卷首）–07 · 纸本水彩" : "Plates 01 (frontispiece)–07 · Watercolor on paper"}</p>}>
+    <EssayPage key="p12" n={12} side="verso" runhead={rhI} eyebrow={zh ? "第一章 残留" : "Chapter I Residuals"} title={zh ? "被使用之后" : "Just after use"}
+      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "图版 01（卷首）–07 纸本水彩" : "Plates 01 (frontispiece)–07 Watercolor on paper"}</p>}>
       <p>{zh ? "《残留》捕捉日常在被用过之后、消失之前的样子：痕迹、余渍与未干的边缘。水彩的不可逆性正合题意，一旦落笔，纸就记住了。" : "Residuals catches the everyday just after it has been used, just before it disappears: traces, stains, and edges not yet dry. Watercolour's irreversibility suits the subject, once a mark lands, the paper remembers."}</p>
       <p>{zh ? "这些作品以 9×12 英寸档案哑光艺术纸印制版画与装裱原作形式发售，收于《王淳艺术礼盒 02》。阅读时请留意白色：那不是空白，而是被留下的光。" : "Works from this series are issued as 9×12 in archival matte fine-art prints and framed originals, gathered in Chun Wang Artbox 02. As you read, watch the whites: they are not empty: they are light, left behind."}</p>
     </EssayPage>,
@@ -408,8 +408,8 @@ function chapterPages(lang: Lang2): ReactNode[] {
 
     /* II: Still Things (17–22) */
     <ChapterDivider key="p17" n={17} roman="II" lang={lang} titleEn="Still Things" titleZh="静物" subEn="Watercolor on paper" subZh="纸本水彩" left={S[0].src} right={S[1].src} plateRange="08–14" />,
-    <EssayPage key="p18" n={18} side="verso" runhead={rhII} eyebrow={zh ? "第二章 · 静物" : "Chapter II · Still Things"} title={zh ? "静置之物" : "Objects at rest"}
-      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "图版 08–14 · 纸本水彩" : "Plates 08–14 · Watercolor on paper"}</p>}>
+    <EssayPage key="p18" n={18} side="verso" runhead={rhII} eyebrow={zh ? "第二章 静物" : "Chapter II Still Things"} title={zh ? "静置之物" : "Objects at rest"}
+      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "图版 08–14 纸本水彩" : "Plates 08–14 Watercolor on paper"}</p>}>
       <p>{zh ? "若《残留》看的是痕迹，《静物》看的是物本身在无人打扰时的状态。杯、器与日常小物不表演，只是在场，水彩以薄涂与留白让它们获得呼吸的空间。" : "Where Residuals looks at traces, Still Things looks at things themselves, undisturbed. Cups, vessels, and small daily objects do not perform; they are simply present: thin washes and reserved whites give them room to breathe."}</p>
       <p>{zh ? "静物画是最古老的耐心练习。在屏幕以秒计时的年代，把一页留给一件静物，本身就是一种主张。" : "Still life is the oldest exercise in patience. In an age timed in seconds, giving a full page to a single quiet object is itself a position."}</p>
     </EssayPage>,
@@ -420,9 +420,9 @@ function chapterPages(lang: Lang2): ReactNode[] {
       noteEn="End of Chapter II. Still things, made permanent." noteZh="第二章终。静物，由此留存。" />,
 
     /* III: Remains (23–28) */
-    <ChapterDivider key="p23" n={23} roman="III" lang={lang} titleEn="Remains" titleZh="遗迹" subEn="Mixed media · LICC Official Selection 2024" subZh="综合媒材 · 2024 LICC 官方入选" left={M[0].src} right={M[1].src} plateRange="15–20" />,
-    <EssayPage key="p24" n={24} side="verso" runhead={rhIII} eyebrow={zh ? "第三章 · 遗迹" : "Chapter III · Remains"} title={zh ? "办公室里的陶俑" : "Terracotta figures in the office"}
-      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "2024年伦敦国际创意大赛（LICC）官方入选 · 艺术创作类" : "2024 London International Creative Competition (LICC) Official Selection · Create/Art"}</p>}>
+    <ChapterDivider key="p23" n={23} roman="III" lang={lang} titleEn="Remains" titleZh="遗迹" subEn="Mixed media LICC Official Selection 2024" subZh="综合媒材 2024 LICC 官方入选" left={M[0].src} right={M[1].src} plateRange="15–20" />,
+    <EssayPage key="p24" n={24} side="verso" runhead={rhIII} eyebrow={zh ? "第三章 遗迹" : "Chapter III Remains"} title={zh ? "办公室里的陶俑" : "Terracotta figures in the office"}
+      footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "2024年伦敦国际创意大赛（LICC）官方入选 艺术创作类" : "2024 London International Creative Competition (LICC) Official Selection Create/Art"}</p>}>
       <p>{plain(zh ? remainsMeta.descriptionZh : remainsMeta.description)}</p>
       <p>{zh ? "这种隐喻双向延伸：从足够远的距离望去，企业日常生活与其他所有文明的日常生活并无二致；而当过去被拉近，它便显得超现实。" : "The implication runs in both directions: from a sufficient distance, corporate daily life looks very much like every other civilization's daily life; and the past, brought close, looks surreal."}</p>
     </EssayPage>,
@@ -447,12 +447,12 @@ function chapterPages(lang: Lang2): ReactNode[] {
     </Page>,
 
     /* IV: In the Spirit of the 21st Century (29–34) */
-    <ChapterDivider key="p29" n={29} roman="IV" lang={lang} titleEn="In the Spirit of the 21st Century" titleZh="21世纪精神" subEn="Mixed media · LICC Finalist 2021" subZh="综合媒材 · 2021 LICC 决赛入围" left={P[0].src} right={P[1].src} plateRange="21–24" />,
-    <EssayPage key="p30" n={30} side="verso" runhead={rhIV} eyebrow={zh ? "第四章 · 21世纪精神" : "Chapter IV · In the Spirit of the 21st Century"} title={zh ? "让看不见的被看见" : "Making the invisible visible"}
+    <ChapterDivider key="p29" n={29} roman="IV" lang={lang} titleEn="In the Spirit of the 21st Century" titleZh="21世纪精神" subEn="Mixed media LICC Finalist 2021" subZh="综合媒材 2021 LICC 决赛入围" left={P[0].src} right={P[1].src} plateRange="21–24" />,
+    <EssayPage key="p30" n={30} side="verso" runhead={rhIV} eyebrow={zh ? "第四章 21世纪精神" : "Chapter IV In the Spirit of the 21st Century"} title={zh ? "让看不见的被看见" : "Making the invisible visible"}
       footer={
         <div className="border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>
           <p className="book-eyebrow mb-[2%]">{zh ? "研究主题" : "Research themes"}</p>
-          <p className="book-caption">{spiritThemes[lang].join(" · ")}</p>
+          <p className="book-caption">{spiritThemes[lang].join(" ")}</p>
         </div>}>
       <p>{plain(zh ? spiritMeta.descriptionZh : spiritMeta.description).slice(0, 520)}{"…"}</p>
       <p>{zh ? "每件作品都建立在一项学术或新闻研究之上。图版之后的文字保持简短，论点已在画面里，页面请留给观看。" : "Each painting is built on a piece of academic or journalistic research. The texts that follow stay short: the argument is already in the image, and the page is left for looking."}</p>
@@ -475,7 +475,7 @@ function backPages(lang: Lang2): ReactNode[] {
   const bioText = plain(`${bio.intro}Negotiated Intelligence${bio.mid}IMMEMORY: On COVID-19${bio.outro}`);
   const specs: [string, string][] = zh
     ? [["成品尺寸", "6 × 6 英寸（152 × 152 毫米），方形"], ["出血", "四边各 0.125 英寸；含出血文件 6.25 × 6.25 英寸"], ["安全区", "文字距裁切边 ≥ 0.35 英寸；订口侧 ≥ 0.5 英寸"], ["页数", "40 页全彩（4 的倍数，适合骑马订/平装胶订）"], ["装订", "平装，封面覆哑膜软触感；书脊过窄不印字"], ["内页纸张", "建议哑光铜版纸，以还原水彩的哑光质感（请与印厂确认克重）"], ["色彩", "本页导出为 RGB；送印胶印前请转 CMYK 并打样校色"], ["字体", "标题：Gloria Hallelujah / 朱雀仿宋；正文：Cormorant Garamond；标注：Aileron"]]
-    : [["Trim", "6 × 6 in (152 × 152 mm), square"], ["Bleed", "0.125 in on all sides; file with bleed 6.25 × 6.25 in"], ["Safe zone", "Live text ≥ 0.35 in from trim; ≥ 0.5 in at the gutter"], ["Extent", "40 pages, full colour (multiple of 4 for saddle-stitch / perfect binding)"], ["Binding", "Softcover, soft-touch matte laminate; spine too narrow for spine text"], ["Text stock", "Matte coated stock recommended to match the watercolours (confirm weight with your printer)"], ["Colour", "This page exports RGB; convert to CMYK and proof before offset printing"], ["Fonts", "Titles: Gloria Hallelujah / Zhuque Fangsong · Text: Cormorant Garamond · Labels: Aileron"]];
+    : [["Trim", "6 × 6 in (152 × 152 mm), square"], ["Bleed", "0.125 in on all sides; file with bleed 6.25 × 6.25 in"], ["Safe zone", "Live text ≥ 0.35 in from trim; ≥ 0.5 in at the gutter"], ["Extent", "40 pages, full colour (multiple of 4 for saddle-stitch / perfect binding)"], ["Binding", "Softcover, soft-touch matte laminate; spine too narrow for spine text"], ["Text stock", "Matte coated stock recommended to match the watercolours (confirm weight with your printer)"], ["Colour", "This page exports RGB; convert to CMYK and proof before offset printing"], ["Fonts", "Titles: Gloria Hallelujah / Zhuque Fangsong Text: Cormorant Garamond Labels: Aileron"]];
   return [
     /* p.35: Checklist */
     <Page key="p35" n={35} side="recto" runhead={rh}>
@@ -490,7 +490,7 @@ function backPages(lang: Lang2): ReactNode[] {
                   <span className="book-eyebrow shrink-0">{p.n}</span>
                   <span className="min-w-0 text-left leading-snug" style={{ fontFamily: "'Zhuque Fangsong (technical preview)', serif", fontSize: "calc(var(--book-page-w) * 0.019)" }}>
                     {zh ? p.titleZh : p.titleEn}
-                    <span className="book-caption"> · {p.year}</span>
+                    <span className="book-caption"> {p.year}</span>
                   </span>
                   <span className="book-toc-leader" /><span className="book-caption shrink-0">{pad2(p.page)}</span>
                 </button>
@@ -507,11 +507,11 @@ function backPages(lang: Lang2): ReactNode[] {
       <div className="book-safe">
         <Eyebrow>{zh ? "关于艺术家" : "About the artist"}</Eyebrow>
         <h2 className="shop-title mt-[4%] leading-none" style={{ fontSize: "calc(var(--book-page-w) * 0.075)" }}>{zh ? "王淳" : "Chun Wang"}</h2>
-        <p className="book-caption mt-[2%]">{zh ? "Chun Wang · 纽约" : "王淳 · New York City"}</p>
+        <p className="book-caption mt-[2%]">{zh ? "Chun Wang 纽约" : "王淳 New York City"}</p>
         <p className="book-body-serif mt-[6%]">{bioText.slice(0, zh ? 420 : 640)}{bioText.length > 640 ? "…" : ""}</p>
         <div className="book-rule mt-auto pt-[4%]">
           <p className="book-eyebrow">{zh ? "联系方式" : "Contact"}</p>
-          <p className="book-caption mt-[2%]" style={{ color: "var(--book-ink)" }}>{CONTACT_EMAIL} · chunwang.art · chunwangshop.com</p>
+          <p className="book-caption mt-[2%]" style={{ color: "var(--book-ink)" }}>{CONTACT_EMAIL} chunwang.art chunwangshop.com</p>
         </div>
       </div>
     </Page>,
@@ -574,7 +574,7 @@ function backPages(lang: Lang2): ReactNode[] {
         </div>
         <div className="mt-auto border p-[4%]" style={{ borderColor: "var(--book-ink)" }}>
           <p className="book-eyebrow">{zh ? "购买印刷版" : "Buy the printed book"}</p>
-          <p className="book-body-serif mt-[2%]">{zh ? "《王淳绘画集 2019–2026》· 全彩 40 页 · 6×6 英寸 · 覆哑膜软触感平装 · US $40" : "Chun Wang Paintings 2019–2026 · Full colour, 40 pages · 6 × 6 in · Soft-touch matte softcover · US $40"}</p>
+          <p className="book-body-serif mt-[2%]">{zh ? "《王淳绘画集 2019–2026》 全彩 40 页 6×6 英寸 覆哑膜软触感平装 US $40" : "Chun Wang Paintings 2019–2026 Full colour, 40 pages 6 × 6 in Soft-touch matte softcover US $40"}</p>
           <p className="book-caption mt-[2%]">chunwangshop.com/product/book-paintings-2019-2026</p>
         </div>
       </div>
@@ -594,12 +594,12 @@ function backPages(lang: Lang2): ReactNode[] {
             {zh ? "“它们需要那种当代生活鲜少容许的凝视。”" : "“Demanding the kind of looking that contemporary life rarely permits.”"}
           </p>
           <p className="book-caption mt-[4%]" style={{ color: "rgba(255,255,255,0.65)" }}>
-            {zh ? "七年绘画，四个系列：残留 · 静物 · 遗迹 · 21世纪精神。《遗迹》2024 LICC 官方入选；《21世纪精神》2021 LICC 决赛入围。" : "Seven years of painting in four series: Residuals · Still Things · Remains · In the Spirit of the 21st Century. Remains: LICC Official Selection 2024. Spirit: LICC Finalist 2021."}
+            {zh ? "七年绘画，四个系列：残留 静物 遗迹 21世纪精神。《遗迹》2024 LICC 官方入选；《21世纪精神》2021 LICC 决赛入围。" : "Seven years of painting in four series: Residuals Still Things Remains In the Spirit of the 21st Century. Remains: LICC Official Selection 2024. Spirit: LICC Finalist 2021."}
           </p>
           <div className="mt-[6%] flex items-end justify-between gap-4 border-t border-white/20 pt-[4%]">
             <div>
               <p className="book-caption" style={{ color: "#fff" }}>chunwangshop.com/book</p>
-              <p className="book-caption" style={{ color: "rgba(255,255,255,0.55)" }}>{zh ? "于纽约设计并发货 · 全球配送" : "Designed & shipped from NYC · Ships worldwide"} · US $40</p>
+              <p className="book-caption" style={{ color: "rgba(255,255,255,0.55)" }}>{zh ? "于纽约设计并发货 全球配送" : "Designed & shipped from NYC Ships worldwide"} US $40</p>
             </div>
             <div className="shrink-0 bg-white px-2 py-1.5 text-right">
               <div className="flex h-5 items-stretch gap-[1.5px]" aria-hidden="true">
@@ -686,7 +686,7 @@ export default function Book() {
             <ArrowLeft className="h-3.5 w-3.5" /> {zh ? "作品目录" : "Catalogs"}
           </Link>
           <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/45 md:inline-flex">
-            <BookOpen className="h-3.5 w-3.5" /> {zh ? "王淳绘画集 2019–2026 · 40页 · 6×6英寸" : "Chun Wang Paintings 2019–2026 · 40 pp · 6×6 in"}
+            <BookOpen className="h-3.5 w-3.5" /> {zh ? "王淳绘画集 2019–2026 40页 6×6英寸" : "Chun Wang Paintings 2019–2026 40 pp 6×6 in"}
           </span>
           <div className="ms-auto flex flex-wrap items-center gap-2">
             <label className="sr-only" htmlFor="book-jump">{zh ? "跳到章节" : "Jump to section"}</label>
@@ -694,12 +694,12 @@ export default function Book() {
               onChange={(e) => { if (e.target.value) scrollToId(e.target.value); e.currentTarget.value = ""; }}>
               <option value="">{zh ? "跳到…" : "Jump to…"}</option>
               <option value="book-p1">{zh ? "封面" : "Cover"}</option>
-              {CONTENTS.map((c) => <option key={c.id} value={c.id}>{`${pad2(c.page)} · ${zh ? c.zh : c.en}`}</option>)}
+              {CONTENTS.map((c) => <option key={c.id} value={c.id}>{`${pad2(c.page)} ${zh ? c.zh : c.en}`}</option>)}
               <option value="book-p40">{zh ? "封底" : "Back cover"}</option>
             </select>
             <button type="button" className={btn} onClick={() => goSpread(spreadIdx - 1)} disabled={spreadIdx === 0} aria-label="Previous spread"><ChevronLeft className="h-3.5 w-3.5" /></button>
             <span className="min-w-[110px] text-center font-mono text-[10px] uppercase tracking-widest text-white/60" aria-live="polite">
-              {spreadIdx + 1}/{spreads.length} · {spreadLabel(spreadIdx)}
+              {spreadIdx + 1}/{spreads.length} {spreadLabel(spreadIdx)}
             </span>
             <button type="button" className={btn} onClick={() => goSpread(spreadIdx + 1)} disabled={spreadIdx === spreads.length - 1} aria-label="Next spread"><ChevronRight className="h-3.5 w-3.5" /></button>
             <button type="button" className={`${btn}${view === "spread" ? btnOn : ""}`} onClick={() => setView("spread")} aria-pressed={view === "spread"}>{zh ? "对页" : "Spreads"}</button>
@@ -728,12 +728,12 @@ export default function Book() {
           </summary>
           <ol className="grid gap-2 px-4 pb-4 font-mono text-[11px] leading-relaxed text-white/75 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
             {(zh
-              ? ["1 · 点右上角“打印 / 存为PDF”，目标选“另存为 PDF”。", "2 · 纸张选自定义 6 × 6 英寸；边距选“无”；缩放 100%。", "3 · 勾选“背景图形”，否则黑色封面与满版图不会印出。", "4 · 得到 40 页单页 PDF。送印厂时再按第 38 页规格加 0.125 英寸出血并转 CMYK 打样。"]
-              : ["1 · Press Print / Save PDF and choose “Save as PDF”.", "2 · Paper size: custom 6 × 6 in. Margins: None. Scale: 100%.", "3 · Tick “Background graphics”, without it, black covers won't print.", "4 · You get a 40-page single-page PDF. For press, add 0.125 in bleed and convert to CMYK per page 38, then proof."]
+              ? ["1 点右上角“打印 / 存为PDF”，目标选“另存为 PDF”。", "2 纸张选自定义 6 × 6 英寸；边距选“无”；缩放 100%。", "3 勾选“背景图形”，否则黑色封面与满版图不会印出。", "4 得到 40 页单页 PDF。送印厂时再按第 38 页规格加 0.125 英寸出血并转 CMYK 打样。"]
+              : ["1 Press Print / Save PDF and choose “Save as PDF”.", "2 Paper size: custom 6 × 6 in. Margins: None. Scale: 100%.", "3 Tick “Background graphics”, without it, black covers won't print.", "4 You get a 40-page single-page PDF. For press, add 0.125 in bleed and convert to CMYK per page 38, then proof."]
             ).map((s) => <li key={s} className="border border-white/15 px-3 py-2">{s}</li>)}
           </ol>
           <p className="px-4 pb-4 font-mono text-[10px] text-white/45 sm:px-6">
-            {zh ? "规格速览：6×6 英寸方形 · 40 页全彩 · 平装覆哑膜软触感 · 与商店在售实体书一致。也可" : "Spec at a glance: 6×6 in square · 40 pp full colour · soft-touch matte softcover · matches the physical book in the shop. You can also "}
+            {zh ? "规格速览：6×6 英寸方形 40 页全彩 平装覆哑膜软触感 与商店在售实体书一致。也可" : "Spec at a glance: 6×6 in square 40 pp full colour soft-touch matte softcover matches the physical book in the shop. You can also "}
             <Link to="/product/book-paintings-2019-2026" className="text-[hsl(328_85%_72%)] underline underline-offset-4">{zh ? "直接购买印刷版（$40）" : "buy the printed book ($40)"}</Link>
             {zh ? "，或在 " : ", browse "}
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-[hsl(328_85%_72%)] underline underline-offset-4">Instagram</a>
@@ -749,7 +749,7 @@ export default function Book() {
             {spreads.map((pair, i) => (
               <div key={i} id={`book-spread-${i}`} className="scroll-mt-32">
                 <p data-noprint className="mb-3 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
-                  {zh ? "跨页" : "Spread"} {pad2(i + 1)} · {spreadLabel(i)}
+                  {zh ? "跨页" : "Spread"} {pad2(i + 1)} {spreadLabel(i)}
                 </p>
                 <div className="book-spread">{pair}</div>
               </div>

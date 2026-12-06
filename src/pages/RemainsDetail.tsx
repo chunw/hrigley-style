@@ -98,15 +98,15 @@ const RemainsDetail = () => {
   const navItems = fromCatalog ? remainsCatalogNavigableItems : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 · ${catalogMeta.zh}目录`
-      : `Previous · ${catalogMeta.en} catalog`
+      ? `上一件 ${catalogMeta.zh}目录`
+      : `Previous ${catalogMeta.en} catalog`
     : lang === "zh"
       ? "上一件"
       : "Previous";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 · ${catalogMeta.zh}目录`
-      : `Next · ${catalogMeta.en} catalog`
+      ? `下一件 ${catalogMeta.zh}目录`
+      : `Next ${catalogMeta.en} catalog`
     : lang === "zh"
       ? "下一件"
       : "Next";
@@ -120,7 +120,7 @@ const RemainsDetail = () => {
 
   const title = lang === "zh" ? work.titleZh : work.title;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 · 限量版号" }];
+  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

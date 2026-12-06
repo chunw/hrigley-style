@@ -222,7 +222,7 @@ const capMetaParts = (item: CatalogItem, opts: { zhInBoth: boolean; dimInBoth: b
 const capYearOf = (item: CatalogItem): string | undefined => {
   const y = (item.year ?? "").trim();
   if (/^\d{4}$/.test(y)) return y;
-  const seg = (item.metaLine ?? "").split(" · ")[0]?.trim() ?? "";
+  const seg = (item.metaLine ?? "").split(" ")[0]?.trim() ?? "";
   return /^\d{4}$/.test(seg) ? seg : undefined;
 };
 /** A caption's dimensions line (her direction, 2026-11-15, second
@@ -311,7 +311,7 @@ const workCapVisible = (blocks: WorkCapBlock[], capLang: CapLang): WorkCapBlock[
       // Chinese only (the borrowed-title case in workCapBlocks)
       // would be left empty and keeps its string whole.
       const title = en.title && hasCjk(en.title) ? en.title.slice(0, en.title.search(/[\u4e00-\u9fff]/)).trim() || en.title : en.title;
-      const meta = en.meta ? en.meta.split(" · ").filter((s) => !hasCjk(s)).join(" · ") || en.meta : en.meta;
+      const meta = en.meta ? en.meta.split(" ").filter((s) => !hasCjk(s)).join(" ") || en.meta : en.meta;
       const out = { ...en, title, meta };
       return hasBody(out) ? [out] : [];
     }
@@ -321,7 +321,7 @@ const workCapVisible = (blocks: WorkCapBlock[], capLang: CapLang): WorkCapBlock[
       if (m) out.title = m[0].trim();
     }
     if (en?.meta) {
-      const zhSegs = en.meta.split(" · ").filter((s) => hasCjk(s));
+      const zhSegs = en.meta.split(" ").filter((s) => hasCjk(s));
       if (zhSegs.length && !(out.meta && zhSegs.every((s) => out.meta!.includes(s)))) {
         out.meta = [...zhSegs, out.meta].filter(Boolean).join(" ");
       }
@@ -534,7 +534,7 @@ const WorkCapLines = ({ blocks, capLang, joinKey }: { blocks: WorkCapBlock[]; ca
   );
 };
 /** Filters a caption description's HTML to the selected caption
-    language: segments are split at <br> and " · " boundaries and
+    language: segments are split at <br> and " " boundaries and
     classified by script (the book's descriptions run English first,
     Chinese after); a segment mixing both scripts stays visible in
     every view, as do bare numbers. */
@@ -551,7 +551,7 @@ const capDesc = (html: string, capLang: CapLang): string => {
   };
   return html
     .split(/(<br\s*\/?>)/gi)
-    .map((part) => (/^<br/i.test(part) ? part : part.split(/\s+·\s+/).filter(keep).join(" · ")))
+    .map((part) => (/^<br/i.test(part) ? part : part.split(/\s+·\s+/).filter(keep).join(" ")))
     .join("")
     .replace(/^\s*(<br\s*\/?>\s*)+/i, "")
     .replace(/(\s*<br\s*\/?>)+\s*$/i, "")
@@ -615,8 +615,8 @@ const indentItem = (item: EssayItem, end = false): EssayItem => ({
  * city). The English is Beignet's translation, pending her review.
  */
 const SAHARA_NOTE = {
-  labelEn: "November 24, 2022, Morocco · Marrakech",
-  labelZh: "2022 年 11 月 24 日，摩洛哥 · 马拉喀什",
+  labelEn: "November 24, 2022, Morocco Marrakech",
+  labelZh: "2022 年 11 月 24 日，摩洛哥 马拉喀什",
   textEn: "In the old city of Marrakech, Morocco, one narrative subject is the shops crammed with goods and the peddlers touting for business, the people gathered around televisions in the streets and alleys to watch the World Cup, the motorbikes speeding past each other and jangling your nerves without end. Right here, beside a street full of the smell of engine oil, you feast on the lamb stewed fresh and tender in the pointed clay pot the Amazigh people invented, and the acidity of pomegranate juice cuts the grease of the golden broth. In another branch of the sub-narrative, cool courtyards and mint tea settle you into stillness at once. The loudspeaker calling the prayer from the minaret sounds five times a day, as the rite prescribes, and sunlight cuts every rise and hollow of the carved patterns over the madrasa doorway into beautiful details of light and shade. No word is spoken, and everything is majestic in itself. The winding alleys built of pink mud brick lead toward who knows which branch of the narrative. The entrance to this labyrinth is Jemaa Square, where the magic flute winds on day and night, and the crowd that presses in and sits in a ring rises and falls with the drumbeats of a whole row of musicians, forming a temporary tribe: a living demo of the African music part of a world music composition class.",
   textZh: "在摩洛哥马拉喀什老城，一种叙事主体是货物盈盈的店铺和兜揽生意的游商，街头巷尾围绕电视观看世界杯的人们，相对驰过的摩托不断搅乱人的神经，就在这充满机油气味的街旁，大快朵颐 Amazigh 民族所发明的那种尖顶陶锅炖羊肉的鲜嫩，石榴汁的酸度中和了金黄肉汤的油腻。另一个亚叙事的分支里，清凉的院落和薄荷茶让人即刻入定，清真寺的宣礼塔呼唤礼拜的喇叭一天五次进行如仪，神学院门楣纹饰的每处凹凸被阳光切割为阴阳向背的美丽局部，一切不言自威。粉红色泥砖砌成的曲折小巷不知通往何种叙事分支，这个迷宫般地方的入口就是吉玛广场，那里魔笛缭绕不舍昼夜，挤进围坐的人群随一整排乐师的鼓点子高低起伏组成临时部落，世界音乐作曲课上非洲音乐部分活的 demo。",
 };
@@ -645,8 +645,8 @@ const SAHARA_NOTE = {
  * The English is Beignet's translation, pending her review.
  */
 const ANGKOR_NOTE = {
-  labelEn: "December 3, 2024, Cambodia · Angkor",
-  labelZh: "2024 年 12 月 3 日，柬埔寨 · 吴哥",
+  labelEn: "December 3, 2024, Cambodia Angkor",
+  labelZh: "2024 年 12 月 3 日，柬埔寨 吴哥",
   parasEn: [
     "At the end of my trip through the Indochina Peninsula, the ruins of Angkor completed their aesthetic ambush on me. They are not monotonous the way any other ruin I have seen is; rather than call the complex of buildings beautiful, I would say each of its places is unforgettable in its own way.",
     "Ta Prohm: heaps of pagodas, covered by dark green moss and the mold colors of countless rainy seasons, the intricate carving all over them worn round, thick and heavy like bronze ware. As the eye traces forward, time is suddenly strangled to a stop; the huge, fierce tree roots, as if they were a liquid still flowing, wind silently around the temple rooms and freeze into a permanent hijacking. That instant cannot be described.",
@@ -707,8 +707,8 @@ const REMAINS_FIGURINE_NOTE = {
  * pending her review.
  */
 const COLOMBIA_DIARY = {
-  labelEn: "March 21, 2026, Colombia · Medellín",
-  labelZh: "2026 年 3 月 21 日，哥伦比亚 · 麦德林",
+  labelEn: "March 21, 2026, Colombia Medellín",
+  labelZh: "2026 年 3 月 21 日，哥伦比亚 麦德林",
   parasEn: [
     "Travel is turning yourself into a transparent jellyfish clinging to the land under your feet. What falls on your body is not only the colors around you; there is pain, too.",
     "This is the newest paradise for digital nomads. Medellín. Cafés of every kind and spacious co-working spaces, finely decorated; the plants, thick and lush, grow with tropical brute force, vying to show off their dark emerald green. In the mountains the rain rests, and the wild fields look on wistfully. The citizens get about by a singular cable-car system; vast slopes extend upward to the peaks, innumerable roof tiles in rows like scales, homes spreading on and on. In the sunlight, reggaeton and street-dance rhythms pierce the ear, and life proceeds as ritual.",
@@ -753,8 +753,8 @@ const COLOMBIA_DIARY = {
  * text, as a divider, not as sentence punctuation.
  */
 const THAILAND_NOTE = {
-  labelEn: "November 16, 2024, Thailand · Bangkok",
-  labelZh: "2024 年 11 月 16 日，泰国 · 曼谷",
+  labelEn: "November 16, 2024, Thailand Bangkok",
+  labelZh: "2024 年 11 月 16 日，泰国 曼谷",
   parasEn: [
     "The flying eaves are peaks racing the moon, forever setting off, striking at the void. Wandering from tower to temple, I study the sculptures spread over the skins of the buildings. The yakshas look solemn; the monkey gods hold all seven emotions and six desires. My feelings about religion keep turning back on themselves, yet the murmured chanting from a roadside Hindu temple still takes hold of me: the immersion that multimedia art works so hard to seek turns out to be no more than this, four syllables, forever and ever. The temples of Bangkok are like fruit trees in lush growth; the more you pick, the more there are. Their forms and colours are all clear and keen, and they carry the air of having risen above the dust of the world.",
     "Walking through the heated air of the Bangkok streets, I find a thick nostalgia and an unfamiliar prosperity fitting together as one. I hear the city holds a reclining Buddha tens of metres long, and giant Buddhas of astonishing bulk between the buildings. I long to see them, yet I am in no hurry to seek them out. Before I pay my respects one by one, I let the feeling of this city of pagodas and drifting smoke, strange and dreamlike at once, steep in my chest. Perhaps this is a place for awakening to the truth of suffering. Perhaps it is only a place that, when a person needs rest, takes him in without reserve, and lets him receive the gift of forgetting amid the smoke and fire of daily life, watched over by kind brows and gentle eyes.",
@@ -790,8 +790,8 @@ const THAILAND_NOTE = {
  * The English is Beignet's translation, pending her review.
  */
 const COSTA_RICA_NOTE = {
-  labelEn: "April 9, 2024, Costa Rica · Puntarenas",
-  labelZh: "2024 年 4 月 9 日，哥斯达黎加 · 蓬塔雷纳斯",
+  labelEn: "April 9, 2024, Costa Rica Puntarenas",
+  labelZh: "2024 年 4 月 9 日，哥斯达黎加 蓬塔雷纳斯",
   parasEn: [
     "Two leaden legs sprawled on the bed, birdsong in long and short phrases.",
     "Head bowed, I look: the forest's trembling web of symbiosis, movement blind in the dark, leafcutter ants seeping out of the soil. Gazing far, the real scene turns unreal; a waterfall pounds; mist stirs the dense green, ring upon ring; among the traveler's palms, the boundless pool is fat rain weakening frame by frame.",
@@ -822,8 +822,8 @@ const COSTA_RICA_NOTE = {
  * The English is Beignet's translation, pending her review.
  */
 const ICELAND_NOTE = {
-  labelEn: "April 12, 2023, Iceland · Sandgerði",
-  labelZh: "2023 年 4 月 12 日，冰岛 · Sandgerði",
+  labelEn: "April 12, 2023, Iceland Sandgerði",
+  labelZh: "2023 年 4 月 12 日，冰岛 Sandgerði",
   parasEn: [
     "Iceland is a truly cold wonderland: a slow book of poems, a flame of light full of shadow, frighteningly beautiful and mad.",
     "The purest blue in the world. I cried out and ran over to see it, and my nose stung with it. On the way to rest at the lagoon, there was road before me and road behind, mountains going past with waterfalls lifted like floating gauze, mountains to the left and mountains to the right. Just when you begin to find it ordinary, find it plain, a sight that wakes wonder comes all at once, more beautiful than grandeur. It is like living a road movie: a person can face nature and the self with a bare face. As the imagined camera keeps pulling away, all the distances, between your greatness and my smallness, between joy and sorrow, shrink quickly away.",
@@ -865,8 +865,8 @@ const ICELAND_NOTE = {
  * pending her review.
  */
 const MEXICO_NOTE = {
-  labelEn: "January 2024, Mexico · Tulum",
-  labelZh: "2024 年 1 月，墨西哥 · 图卢姆",
+  labelEn: "January 2024, Mexico Tulum",
+  labelZh: "2024 年 1 月，墨西哥 图卢姆",
   parasEn: [
     "The temptation of distant travel sometimes rests on no more than a few words set side by side: a Maya civilization, once thronged with people and dazzling, vanished into the jungle.",
     "At the ruins of Chichén Itzá the city walls stand out clear and the pyramid looms in sight, stripped of jungle and of bloodstains; only one dense, massive edifice remains, and the visitor who does not know of the sacrificial blood once shed upon it feels only stillness and distance as he looks across. Crawling and diving in a cave, I came on the strangest sight I have ever seen. The Maya cave is a grand gesture unlike any other: dip your head a little below an ordinary surface of water and you find, all at once, a reef palace whose bottom cannot be seen, stalagmites and stone pillars standing in solemn array, stalactites great and small closing in on every side, a vast opening toward the centre of the earth keeping watch within and without. The cave's water is thin, moist and translucent, rising and falling; daylight comes down faintly from the high cave mouth; grand as the Pantheon in Rome, the palace takes a long time to give up the shapes of its dim, splendid structures and wall ornaments. It is a secret place to come to once in a lifetime.",
@@ -898,8 +898,8 @@ const MEXICO_NOTE = {
  * translation, pending her review.
  */
 const PARIS_THEATER_NOTE = {
-  labelEn: "October 20, 2021, France · Paris",
-  labelZh: "2021 年 10 月 20 日，法国 · 巴黎",
+  labelEn: "October 20, 2021, France Paris",
+  labelZh: "2021 年 10 月 20 日，法国 巴黎",
   textEn: "In Paris, the places you mean to check in at are usually only the lure; wherever you turn, there is always another chance encounter. The splendour of the “moveable feast” shows itself in its rich contingency: you do not know that the church you are passing happens to be holding a string quintet concert and you must hurry to buy a ticket; you do not know that the Pompidou can make up for the O'Keeffe and Stieglitz exhibition you never saw even in New Mexico, and that what is on show is so rich and so complete; you do not know that beneath the window at the café corner, with its white lace curtain drawn and its fine, delicate stone frame, a small plaque is nailed, and that it reads, simply: Voltaire died here on May 30, 1778. Broad avenues spreading wide, everything sheathed in marble, grey drapery, velvet and gold leaf, an art-soaked aesthetic experience seeps into every meal, gesture upon gesture, vivid and fragrant; it is too easy to delight in what you encounter, too easy to stray deep into the lotus flowers. Before such a city, the singer cannot but sing, the thinker cannot but think, the fighter cannot but fight.",
   textZh: "在巴黎，要去打卡的地方通常只是诱因，每旋转至一处，总有别的巧遇。“流动宴席”之盛表现在丰沛的偶然性上，你不知道路过的教堂恰逢一场弦乐五重奏演出必须赶快买票；不知道蓬皮杜能补上在新墨西哥都没看到的 O'Keeffe 和 Stieglitz 的展，且展品那么丰富那么完整；不知道咖啡馆转角那个拉着白色抽花窗帘、有着细细的精美石框的窗子下还钉着块小小铭牌，且上面简单地写着：伏尔泰，1778 年 5 月 30 日在这里去世。宽宽展展的大道，大理石、灰幔、丝绒和金箔饰物所包覆的一切，泛艺术的审美体验渗入每一盘餐饭，姿态复姿态，活色生香，于是太容易欣于所遇，太容易误入藕花深处。面对这样一座城市，歌颂者必然要歌颂，思想者必然要思想，斗争者必然要斗争。",
 };
@@ -923,8 +923,8 @@ const PARIS_THEATER_NOTE = {
  * pending her review.
  */
 const BUENOS_AIRES_THEATER_NOTE = {
-  labelEn: "August 20, 2023, Argentina · Buenos Aires",
-  labelZh: "2023 年 8 月 20 日，阿根廷 · 布宜诺斯艾利斯",
+  labelEn: "August 20, 2023, Argentina Buenos Aires",
+  labelZh: "2023 年 8 月 20 日，阿根廷 布宜诺斯艾利斯",
   parasEn: [
     "Palermo, which Borges described in Evaristo Carriego as “an obscure suburb of the twentieth century,” a place “full of poverty and indifference,” is the neighbourhood of our Airbnb this time. Palermo today is strikingly different from the Palermo in Borges's work: under the South American winter sun, cafés line the streets, and people are gentle and courteous. My thoughts keep following the few traces of an old-time mood in the cafés' décor back into the literary nostalgia of Carriego, chewing over an exploration of Argentina's “jianghu.” Palermo's history, like the café and the tango, has also passed through a transformation from the rough to the elegant. Buenos Aires at midnight: the instruments murmur, the dance floor lingers; everything I went through wove together with the descriptions in the book into a Borgesian experience, fiction and reality mixed, like playing a game about a book: read a book, then forget it, then rebuild it out of your own imagination. So, setting out from the inscription on a carriage, I came to an open ground to watch men fight with knives, danced tango without pause in the milonga bars, heard a drunk man sing coarse poems aloud, and at last sat down to taste the flavour of the coffee called “tears.” Language seemed to build an enormous palace; I drew one book out of it, and, opening it, entered a new day. [1]",
     "[1] “Purified by Paris, tango is now as commonplace as walking... its lyrics came from the hands of thousands of different people, uneven in quality, and after half a century they finally formed an almost inextricably tangled corpus poeticum (body of poetry).” (Carriego – A History of the Tango)",
@@ -1717,8 +1717,8 @@ const REVERSE_INDEX = {
  * page — but it must stay an index: dotted leaders, right-aligned
  * pointers, group heads with their hairlines. Breaks fall between groups. */
 const REVERSE_INDEX_CHUNKS: number[][] = [
-  [0, 1, 2], // 声音 · 温度 · 光
-  [3, 4, 5], // 痕迹 · 没说完的话 · 没吃完的
+  [0, 1, 2], // 声音 温度 光
+  [3, 4, 5], // 痕迹 没说完的话 没吃完的
 ];
 
 /** Print rule (her direction, 2026-11-06): no online-lookup lines and no
@@ -2813,7 +2813,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         // the 2018 Untitled (Collage) plate and the method essay stand
         // together after the part's last chapter, before its credits.
         if (sectionPart === 1) {
-          const collageChapter: Chapter = { key: "collage", number: 0, title: "Collage as Method · 作为方法的拼贴", titleEn: "Collage as Method", titleZh: "作为方法的拼贴", descriptionHtml: "", items: [], years: "2018" };
+          const collageChapter: Chapter = { key: "collage", number: 0, title: "Collage as Method 作为方法的拼贴", titleEn: "Collage as Method", titleZh: "作为方法的拼贴", descriptionHtml: "", items: [], years: "2018" };
           specs.push({ kind: "plate", chapter: collageChapter, item: REMAINS_ORIGIN_PLATES[0], plate: 0 });
           specs.push({ kind: "collage", chunk: 0 });
           // The Aristotle elaboration (approved by her, 2026-12-01)
@@ -3260,7 +3260,7 @@ function EdBookImage({ ctx, src, fallback, alt = "", className, style }: { ctx: 
                     style={{ cursor: cn.cursor }}
                     onPointerDown={(e) => onDragStart(e, cn.k)}
                     {...dragHandlers}
-                    title="拖动改大小 · Drag to resize"
+                    title="拖动改大小 Drag to resize"
                   />
                 ))}
             </div>
@@ -3479,7 +3479,7 @@ function ImgEditPanel({
   return (
     <div data-noprint className="bk-editor-panel bk-imgedit-panel">
       <div className="bk-editor-head">
-        <span className="sans-label">{zh ? "图片" : "Picture"} · {title || src}{sent && edit ? <span className="bk-sent-chip">已发送 Sent</span> : null}</span>
+        <span className="sans-label">{zh ? "图片" : "Picture"} {title || src}{sent && edit ? <span className="bk-sent-chip">已发送 Sent</span> : null}</span>
         <span className="bk-editor-hint">{edit?.full ? (zh ? "满版中：拖动图片调整取景位置；拖角退出满版改大小" : "Full bleed: drag the picture to reposition the crop; drag a corner to leave full bleed and resize") : zh ? "拖图片四个角改大小（对角不动）、拖图片本身移动；改动自动存到本机草稿" : "Drag a corner to resize (opposite corner stays), drag the picture to move — changes save to this browser automatically"}</span>
       </div>
       <div className="bk-imgedit-row">
@@ -3568,7 +3568,7 @@ function BgImagePanel({
     <div data-noprint className="bk-editor-panel bk-bgimg-panel">
       <div className="bk-editor-head">
         <span className="sans-label">
-          {zh ? "背景图" : "Background image"} · p.{info.leftNumber}
+          {zh ? "背景图" : "Background image"} p.{info.leftNumber}
           {info.rightNumber ? `–${info.rightNumber}` : ""}
         </span>
         <span className="bk-editor-hint">
@@ -3747,7 +3747,7 @@ function EyedropPanel({
     <div data-noprint className="bk-editor-panel bk-eyedrop-panel">
       <div className="bk-editor-head">
         <span className="sans-label">
-          {zh ? "取色" : "Eyedropper"} · p.{info.leftNumber}
+          {zh ? "取色" : "Eyedropper"} p.{info.leftNumber}
           {info.rightNumber ? `–${info.rightNumber}` : ""}
         </span>
         <span className="bk-editor-hint">{zh ? "选范围、点「应用」设为背景色，再点工具栏「保存内容修改」存好" : "Choose a scope, Apply as the background — then Save edits in the toolbar"}</span>
@@ -3988,7 +3988,7 @@ export function SpineFace({ ctx, width }: { ctx: BookContext; width: number }) {
   return (
     <div className="bk-spine">
       <div className="bk-spine-text">
-        <span className="shop-title gloria-title">Chun Wang · 王淳</span>
+        <span className="shop-title gloria-title">Chun Wang 王淳</span>
         <span className="bk-spine-dot">·</span>
         <span className="shop-title gloria-title">{translations.en.catalogBook.title} {"遗迹"}</span>
       </div>
@@ -4025,7 +4025,7 @@ function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"
   const oneLine = half === "single" && lang === "both";
   const rangeText = (s: TimelineSeries) => {
     const base = s.start === s.end ? `${s.start}` : `${s.start} – ${s.end}`;
-    return s.ongoing ? `${base}${lang === "zh" ? " · 进行中" : " · ongoing"}` : base;
+    return s.ongoing ? `${base}${lang === "zh" ? " 进行中" : " ongoing"}` : base;
   };
   const row = (s: TimelineSeries) => (
     <div className="bk-tl-row" key={s.en}>
@@ -4064,7 +4064,7 @@ function TimelineView({ half, lang, pages }: { half: "left" | "right" | "single"
         <div className="bk-tl-kicker bk-tl-kicker-blank" aria-hidden="true">&nbsp;</div>
       ) : (
         <div className="bk-tl-kicker">
-          {lang === "en" ? "Works Timeline" : lang === "zh" ? "作品时间线" : "Works Timeline · 作品时间线"}
+          {lang === "en" ? "Works Timeline" : lang === "zh" ? "作品时间线" : "Works Timeline 作品时间线"}
         </div>
       )}
       <div className="bk-tl-axis" aria-hidden="true">
@@ -4174,7 +4174,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 ? "A Ten-Year Anthology, 2017–2026"
                 : ctx.capLang === "zh"
                   ? "十年选集 2017–2026"
-                  : "十年选集 2017–2026 · A Ten-Year Anthology, 2017–2026"}
+                  : "十年选集 2017–2026 A Ten-Year Anthology, 2017–2026"}
             </div>
           </div>
         </Page>
@@ -4190,7 +4190,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 ? translations.en.catalogBook.title
                 : ctx.capLang === "zh"
                   ? "遗迹"
-                  : `${translations.en.catalogBook.title} · 遗迹`}
+                  : `${translations.en.catalogBook.title} 遗迹`}
             </p>
             {ctx.capLang !== "zh" && <p>© {year} Chun Wang. {translations.en.catalogBook.rights}</p>}
             {ctx.capLang !== "en" && <p>© {year} 王淳。{translations.zh.catalogBook.rights}</p>}
@@ -4199,16 +4199,16 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 ? `${translations.en.catalogBook.publisher}, ${translations.en.catalogBook.city}`
                 : ctx.capLang === "zh"
                   ? `${translations.zh.catalogBook.publisher}，${translations.zh.catalogBook.city}`
-                  : `${translations.en.catalogBook.publisher}, ${translations.en.catalogBook.city} · ${translations.zh.catalogBook.publisher}，${translations.zh.catalogBook.city}`}
+                  : `${translations.en.catalogBook.publisher}, ${translations.en.catalogBook.city} ${translations.zh.catalogBook.publisher}，${translations.zh.catalogBook.city}`}
               <br />
-              {SITE_URL.replace(/^https?:\/\/|\/$/g, "")} · {SHOP_URL.replace(/^https?:\/\/|\/$/g, "")}
+              {SITE_URL.replace(/^https?:\/\/|\/$/g, "")} {SHOP_URL.replace(/^https?:\/\/|\/$/g, "")}
             </p>
             <p>
               {ctx.capLang === "en"
                 ? `${translations.en.catalogBook.edition}, ${year}`
                 : ctx.capLang === "zh"
                   ? `${translations.zh.catalogBook.edition}，${year}`
-                  : `${translations.en.catalogBook.edition}, ${year} · ${translations.zh.catalogBook.edition}，${year}`}
+                  : `${translations.en.catalogBook.edition}, ${year} ${translations.zh.catalogBook.edition}，${year}`}
             </p>
           </div>
         </Page>
@@ -4355,7 +4355,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                       ? translations.en.catalogBook.contents
                       : ctx.capLang === "zh"
                         ? translations.zh.catalogBook.contents
-                        : `${translations.en.catalogBook.contents} · ${translations.zh.catalogBook.contents}`}
+                        : `${translations.en.catalogBook.contents} ${translations.zh.catalogBook.contents}`}
                   </div>
                   <div className="bk-tocmap-front">{front.map(renderSmall)}</div>
                 </div>
@@ -4403,14 +4403,14 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 <p
                   key={i}
                   className={ctx.editMode ? "bk-editable" : undefined}
-                  onDoubleClick={ctx.editMode ? () => ctx.openEditor(p.edit, `${b.preface} · ${spec.chunk + 1}-${i + 1}`, p.text) : undefined}
+                  onDoubleClick={ctx.editMode ? () => ctx.openEditor(p.edit, `${b.preface} ${spec.chunk + 1}-${i + 1}`, p.text) : undefined}
                 >
                   {p.text}
                 </p>
               ))}
             </div>
           </div>
-          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.preface} · ${translations.zh.catalogBook.preface}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.preface} tagZh={translations.zh.catalogBook.preface} />
+          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.preface} ${translations.zh.catalogBook.preface}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.preface} tagZh={translations.zh.catalogBook.preface} />
         </Page>
       );
     }
@@ -4426,14 +4426,14 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                 <p
                   key={i}
                   className={ctx.editMode ? "bk-editable" : undefined}
-                  onDoubleClick={ctx.editMode ? () => ctx.openEditor(p.edit, `${b.paintingIntro} · ${spec.chunk + 1}-${i + 1}`, p.text) : undefined}
+                  onDoubleClick={ctx.editMode ? () => ctx.openEditor(p.edit, `${b.paintingIntro} ${spec.chunk + 1}-${i + 1}`, p.text) : undefined}
                 >
                   {p.text}
                 </p>
               ))}
             </div>
           </div>
-          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.paintingIntro} · ${translations.zh.catalogBook.paintingIntro}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.paintingIntro} tagZh={translations.zh.catalogBook.paintingIntro} />
+          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.paintingIntro} ${translations.zh.catalogBook.paintingIntro}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.paintingIntro} tagZh={translations.zh.catalogBook.paintingIntro} />
         </Page>
       );
     }
@@ -4566,7 +4566,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
           </div>
           {roadWork && (
             <div className="bk-opener-credit bk-opener-credit-left">
-              <div className="bk-caption-meta">{capParts([{ lang: "both", text: roadWork.year }, { lang: "en", text: roadWork.medium }, { lang: "zh", text: roadWork.mediumZh }] as CapPart[], ctx.capLang).join(" · ")}</div>
+              <div className="bk-caption-meta">{capParts([{ lang: "both", text: roadWork.year }, { lang: "en", text: roadWork.medium }, { lang: "zh", text: roadWork.mediumZh }] as CapPart[], ctx.capLang).join(" ")}</div>
               {/* Production note for this spread, her wording (2026-11-09):
                   painted at a residence in Sugamo, Tokyo, during a Japan
                   trip. (It was first mis-filed to the Japanese Pottery
@@ -4574,7 +4574,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   Wording updated at her direction, 2026-11-17: the
                   residence is a temporary one — ZH 「临时住所」, and the
                   EN follows the ZH ("a temporary residence"). */}
-              <div className="bk-caption-meta">{capParts([{ lang: "en", text: "Painted during a trip to Japan, at a temporary residence in Sugamo, Tokyo" }, { lang: "zh", text: "绘于位于东京巢鸭的临时住所" }] as CapPart[], ctx.capLang).join(" · ")}</div>
+              <div className="bk-caption-meta">{capParts([{ lang: "en", text: "Painted during a trip to Japan, at a temporary residence in Sugamo, Tokyo" }, { lang: "zh", text: "绘于位于东京巢鸭的临时住所" }] as CapPart[], ctx.capLang).join(" ")}</div>
             </div>
           )}
         </Page>
@@ -4642,7 +4642,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                     capLang={ctx.capLang}
                     joinKey="aphorism:what-remains"
                   />
-                  <div className="bk-caption-meta">{capParts([{ lang: "en", text: "San Cristóbal de las Casas, Chiapas, Mexico" }, { lang: "zh", text: "墨西哥，恰帕斯州，圣克里斯托瓦尔-德拉斯卡萨斯" }] as CapPart[], ctx.capLang).join(" · ")}</div>
+                  <div className="bk-caption-meta">{capParts([{ lang: "en", text: "San Cristóbal de las Casas, Chiapas, Mexico" }, { lang: "zh", text: "墨西哥，恰帕斯州，圣克里斯托瓦尔-德拉斯卡萨斯" }] as CapPart[], ctx.capLang).join(" ")}</div>
                 </div>
               )}
             </>
@@ -4683,7 +4683,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   className={ctx.editMode ? "bk-editable" : undefined}
                   onDoubleClick={
                     ctx.editMode
-                      ? () => ctx.openEditor(it.edit, `${chapter.title} · ${chunk?.lang === "zh" ? "中文" : "EN"}`, ctx.fieldTexts[it.edit] ?? plainText(it.html))
+                      ? () => ctx.openEditor(it.edit, `${chapter.title} ${chunk?.lang === "zh" ? "中文" : "EN"}`, ctx.fieldTexts[it.edit] ?? plainText(it.html))
                       : undefined
                   }
                   dangerouslySetInnerHTML={{ __html: it.html.replace(/^<p[^>]*>/, "").replace(/<\/p>$/, "") }}
@@ -4926,7 +4926,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
           ctx.capLang === "both" && !CAP_DESC_JOIN_EXCLUDE.has(capItem.image_url) ? pairDescHtml(capDescRaw) : capDescRaw;
         return (
         <div className={facing ? "bk-caption-body bk-caption-facing" : "bk-caption-body"}>
-          {facing && <div className="bk-caption-facing-label">{ctx.capLang === "en" ? "LEFT" : ctx.capLang === "zh" ? "左图" : "LEFT · 左图"}</div>}
+          {facing && <div className="bk-caption-facing-label">{ctx.capLang === "en" ? "LEFT" : ctx.capLang === "zh" ? "左图" : "LEFT 左图"}</div>}
           <WorkCapLines blocks={blocks} capLang={ctx.capLang} joinKey={capItem.image_url} />
           {/* The Residuals #1 painting page prints no exhibition line:
               the line stands, emphasised, on its facing exhibition
@@ -5099,14 +5099,14 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       // .bk-bleed-flush in catalog-book.css and the leadCaptionItem
       // mechanism).
       const flushSpread = item.image_url === "/remains/01/main.jpg";
-      const spreadMeta = capParts(capMetaParts(item, { zhInBoth: true, dimInBoth: true }), ctx.capLang).join(" · ");
+      const spreadMeta = capParts(capMetaParts(item, { zhInBoth: true, dimInBoth: true }), ctx.capLang).join(" ");
       // Road spreads (her direction, 2026-11-15, third pass): the
       // place is the title, so it leads the corner caption under
       // the title rules and the meta line follows. In the Chinese
       // view the meta line is composed from the Chinese record so
       // its year survives (the standing fragment join dropped it).
       const roadPlace = roadSpread ? capPlaceOf(item) : null;
-      const roadMeta = ctx.capLang === "zh" ? [capZhMetaOf(item), compactDimOf(item)].filter(Boolean).join(" · ") : spreadMeta;
+      const roadMeta = ctx.capLang === "zh" ? [capZhMetaOf(item), compactDimOf(item)].filter(Boolean).join(" ") : spreadMeta;
       // The Thailand spread's composed lines fuse place and
       // medium in one line each; the place half now takes the
       // title line, the medium half stays as the meta line.
@@ -5157,9 +5157,9 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                     )}
                     {(thaiSegEn.length > 1 || thaiSegZh.length > 1) && (
                       <div className="bk-caption-meta bk-cap-line">
-                        {thaiSegEn.length > 1 && <span className="bk-cap-en">{thaiSegEn.slice(1).join(" · ")}</span>}
+                        {thaiSegEn.length > 1 && <span className="bk-cap-en">{thaiSegEn.slice(1).join(" ")}</span>}
                         {thaiSegEn.length > 1 && thaiSegZh.length > 1 && " "}
-                        {thaiSegZh.length > 1 && <span className="bk-cap-zh">{thaiSegZh.slice(1).join(" · ")}</span>}
+                        {thaiSegZh.length > 1 && <span className="bk-cap-zh">{thaiSegZh.slice(1).join(" ")}</span>}
                       </div>
                     )}
                   </>
@@ -5167,8 +5167,8 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   <>
                     {ctx.capLang !== "zh" && thaiSegEn[0] && <div className="bk-caption-title product-title"><em>{thaiSegEn[0]}</em></div>}
                     {ctx.capLang !== "en" && thaiSegZh[0] && <div className="bk-caption-title product-title">{`《${thaiSegZh[0]}》`}</div>}
-                    {ctx.capLang !== "zh" && thaiSegEn.length > 1 && <div className="bk-caption-meta">{thaiSegEn.slice(1).join(" · ")}</div>}
-                    {ctx.capLang !== "en" && thaiSegZh.length > 1 && <div className="bk-caption-meta">{thaiSegZh.slice(1).join(" · ")}</div>}
+                    {ctx.capLang !== "zh" && thaiSegEn.length > 1 && <div className="bk-caption-meta">{thaiSegEn.slice(1).join(" ")}</div>}
+                    {ctx.capLang !== "en" && thaiSegZh.length > 1 && <div className="bk-caption-meta">{thaiSegZh.slice(1).join(" ")}</div>}
                   </>
                 )}
               </div>
@@ -5254,7 +5254,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className="bk-essay-text bk-about-text description-html" dangerouslySetInnerHTML={{ __html: spec.chunk === 0 ? artistBioHTML("en", { birthYear: true }) : artistBioHTML("zh", { birthYear: true }) }} />
             )}
           </div>
-          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.aboutArtist} · ${translations.zh.catalogBook.aboutArtist}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.aboutArtist} tagZh={translations.zh.catalogBook.aboutArtist} />
+          <Folio number={number} tag={`${b.title} | ${translations.en.catalogBook.aboutArtist} ${translations.zh.catalogBook.aboutArtist}`} lang={ctx.capLang} tagEn={translations.en.catalogBook.aboutArtist} tagZh={translations.zh.catalogBook.aboutArtist} />
         </Page>
       );
 
@@ -5265,7 +5265,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             {spec.chunk === 0 && (
               <div className="bk-essay-head">
                 <div className="bk-essay-meta sans-label">
-                  {ctx.capLang === "en" ? "Collage as Method" : ctx.capLang === "zh" ? "作为方法的拼贴" : "Collage as Method · 作为方法的拼贴"}
+                  {ctx.capLang === "en" ? "Collage as Method" : ctx.capLang === "zh" ? "作为方法的拼贴" : "Collage as Method 作为方法的拼贴"}
                 </div>
                 <h2 className="bk-section-title bk-collage-method-title shop-title gloria-title">{stackedPair("Collage as Method", "作为方法的拼贴", ctx.capLang)}</h2>
               </div>
@@ -5298,7 +5298,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               </div>
             )}
           </div>
-          <Folio number={number} tag={`${b.title} | Collage as Method · 作为方法的拼贴`} lang={ctx.capLang} tagEn="Collage as Method" tagZh="作为方法的拼贴" />
+          <Folio number={number} tag={`${b.title} | Collage as Method 作为方法的拼贴`} lang={ctx.capLang} tagEn="Collage as Method" tagZh="作为方法的拼贴" />
         </Page>
       );
 
@@ -5312,7 +5312,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               : ctx.capLang === "zh"
                 ? [spec.chapter.titleZh]
                 : [spec.chapter.titleZh, spec.chapter.titleEn ?? spec.chapter.title]
-            ).filter(Boolean).join(" · ")}
+            ).filter(Boolean).join(" ")}
           </div>
           <div className="bk-exhibitions">
             <h3 className="bk-exhibitions-head shop-title">{stackedPair(CREDITS_TITLE.en, CREDITS_TITLE.zh, ctx.capLang)}</h3>
@@ -5369,7 +5369,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
         const ch = chapters.find((c) => c.key === key);
         return stackedPair(canon?.en ?? ch?.titleEn ?? ch?.title ?? key, canon?.zh ?? ch?.titleZh, ctx.capLang);
       };
-      /** One-line section name for the website lines: EN · 中文, from the
+      /** One-line section name for the website lines: EN 中文, from the
        * same canonical sources as the group heads above; a
        * single-language view keeps only its own language's name. */
       const sectionName = (key: string) => {
@@ -5379,12 +5379,12 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
         const zh = canon?.zh ?? ch?.titleZh;
         if (ctx.capLang === "en") return en;
         if (ctx.capLang === "zh") return zh ?? en;
-        return zh ? `${en} · ${zh}` : en;
+        return zh ? `${en} ${zh}` : en;
       };
       return (
         <Page id={pageId} side={side} bg={bg} ctl={ctl}>
           <div className="bk-eyebrow">
-            {(ctx.capLang === "en" ? [partTitle.en] : ctx.capLang === "zh" ? [partTitle.zh] : [partTitle.zh, partTitle.en]).filter(Boolean).join(" · ")}
+            {(ctx.capLang === "en" ? [partTitle.en] : ctx.capLang === "zh" ? [partTitle.zh] : [partTitle.zh, partTitle.en]).filter(Boolean).join(" ")}
           </div>
           <div className="bk-exhibitions">
             {spec.chunk === 0 && (
@@ -5394,7 +5394,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className={`bk-exhibitions-group${g.key === "__websites__" ? " bk-exhibitions-websites" : ""}`} key={`${g.key}${g.continued ? "-cont" : ""}`}>
                 {g.key === "__websites__" ? (
                   <h4 className="bk-exhibitions-subhead shop-title">
-                    {ctx.capLang === "en" ? "Online Archives" : ctx.capLang === "zh" ? "线上查阅" : "线上查阅 · Online Archives"}
+                    {ctx.capLang === "en" ? "Online Archives" : ctx.capLang === "zh" ? "线上查阅" : "线上查阅 Online Archives"}
                   </h4>
                 ) : (
                   <h4 className="bk-exhibitions-subhead shop-title">{groupTitle(g.key)}</h4>
@@ -5410,7 +5410,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                                 ? e.nameEn
                                 : ctx.capLang === "zh"
                                   ? (e.nameZh ?? e.nameEn)
-                                  : (<>{e.nameEn}{e.nameZh ? ` · ${e.nameZh}` : ""}</>)
+                                  : (<>{e.nameEn}{e.nameZh ? ` ${e.nameZh}` : ""}</>)
                               : sectionName(e.nameKey ?? "")}: {e.url}
                           </span>
                         </li>
@@ -5537,7 +5537,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   blocks={workCapBlocks({
                     title: lamianWork.title,
                     titleZh: lamianWork.titleZh ?? null,
-                    metaLine: [lamianWork.year, lamianWork.medium].filter(Boolean).join(" · "),
+                    metaLine: [lamianWork.year, lamianWork.medium].filter(Boolean).join(" "),
                     year: lamianWork.year,
                     medium: lamianWork.medium,
                     mediumZh: lamianWork.mediumZh ?? null,
@@ -5667,7 +5667,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               </section>
             ))}
           </div>
-          <Folio number={number} tag={`${b.title} | An Index of What Remains · 反向索引`} lang={ctx.capLang} tagEn="An Index of What Remains" tagZh="反向索引" />
+          <Folio number={number} tag={`${b.title} | An Index of What Remains 反向索引`} lang={ctx.capLang} tagEn="An Index of What Remains" tagZh="反向索引" />
         </Page>
       );
     }
@@ -5683,7 +5683,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
           <div className="bk-essay">
             <div className="bk-essay-head">
               <div className="bk-essay-meta sans-label">
-                {ctx.capLang === "en" ? "In the Spirit of the 21st Century" : ctx.capLang === "zh" ? "21世纪精神" : "In the Spirit of the 21st Century · 21世纪精神"}
+                {ctx.capLang === "en" ? "In the Spirit of the 21st Century" : ctx.capLang === "zh" ? "21世纪精神" : "In the Spirit of the 21st Century 21世纪精神"}
               </div>
               <h2 className="bk-section-title shop-title">{stackedPair("Research Sources", "研究来源", ctx.capLang)}</h2>
             </div>
@@ -5711,17 +5711,17 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-essay-head">
               <div className="bk-essay-meta sans-label">
                 {left
-                  ? ctx.capLang === "en" ? "The Research Question" : ctx.capLang === "zh" ? "研究问题" : "The Research Question · 研究问题"
-                  : ctx.capLang === "en" ? "References" : ctx.capLang === "zh" ? "参考文献" : "References · 参考文献"}
+                  ? ctx.capLang === "en" ? "The Research Question" : ctx.capLang === "zh" ? "研究问题" : "The Research Question 研究问题"
+                  : ctx.capLang === "en" ? "References" : ctx.capLang === "zh" ? "参考文献" : "References 参考文献"}
               </div>
               <h2 className="bk-section-title shop-title">{left ? stackedPair("The Research Question", "研究问题", ctx.capLang) : stackedPair("References", "参考文献", ctx.capLang)}</h2>
             </div>
             {left ? (
               <div className="bk-essay-text description-html">
                 {ctx.capLang !== "en" && <p className="bk-closing-question">{CLOSING_QUESTION.zh}</p>}
-                {ctx.capLang !== "en" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>· {d.zh}</p>)}
+                {ctx.capLang !== "en" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>{d.zh}</p>)}
                 {ctx.capLang !== "zh" && <p className="bk-closing-question">{CLOSING_QUESTION.en}</p>}
-                {ctx.capLang !== "zh" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>· {d.en}</p>)}
+                {ctx.capLang !== "zh" && CLOSING_DIALOGUE.map((d, i) => <p key={i}>{d.en}</p>)}
               </div>
             ) : (
               <div className="bk-essay-text description-html">
@@ -5730,7 +5730,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               </div>
             )}
           </div>
-          <Folio number={number} tag={`${b.title} | ${left ? "The Research Question · 研究问题" : "References · 参考文献"}`} lang={ctx.capLang} tagEn={left ? "The Research Question" : "References"} tagZh={left ? "研究问题" : "参考文献"} />
+          <Folio number={number} tag={`${b.title} | ${left ? "The Research Question 研究问题" : "References 参考文献"}`} lang={ctx.capLang} tagEn={left ? "The Research Question" : "References"} tagZh={left ? "研究问题" : "参考文献"} />
         </Page>
       );
     }
@@ -6249,7 +6249,7 @@ function useBookModel(args: {
       return {
         title: w.title,
         titleZh: w.titleZh ?? null,
-        metaLine: [w.year, w.medium].filter(Boolean).join(" · "),
+        metaLine: [w.year, w.medium].filter(Boolean).join(" "),
         year: w.year,
         medium: w.medium,
         mediumZh: w.mediumZh ?? null,
@@ -6631,8 +6631,8 @@ function useBookModel(args: {
         // the text, in the bk-credit style. Place per the post's own
         // location tag: Mexico · Azcapotzalco. No URL is printed, per her
         // rule for source lines in the book.
-        const noteEn: EssayItem = { html: "<p><span class=\"bk-credit\">July 12, 2023, Mexico · Azcapotzalco</span></p>" };
-        const noteZh: EssayItem = { html: "<p><span class=\"bk-credit\">2023 年 7 月 12 日，墨西哥 · Azcapotzalco</span></p>" };
+        const noteEn: EssayItem = { html: "<p><span class=\"bk-credit\">July 12, 2023, Mexico Azcapotzalco</span></p>" };
+        const noteZh: EssayItem = { html: "<p><span class=\"bk-credit\">2023 年 7 月 12 日，墨西哥 Azcapotzalco</span></p>" };
         // Her series statement from the Canva painting book follows the
         // Facebook-post text (her order, 2026-11-06: the Rivera text in
         // front, this statement after). The English is her own wording,
@@ -7944,7 +7944,7 @@ const CatalogBook = () => {
                 </button>
                 {sentStats.total > 0 && (
                   <span className="bk-sent-summary sans-label">
-                    {lang === "zh" ? `已发送 ${sentStats.sent} · 未发送 ${sentStats.total - sentStats.sent}` : `Sent ${sentStats.sent} · Unsent ${sentStats.total - sentStats.sent}`}
+                    {lang === "zh" ? `已发送 ${sentStats.sent} 未发送 ${sentStats.total - sentStats.sent}` : `Sent ${sentStats.sent} Unsent ${sentStats.total - sentStats.sent}`}
                   </span>
                 )}
               </>
@@ -7972,7 +7972,7 @@ const CatalogBook = () => {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex flex-wrap justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/60">
           <span>
-            {part === "cover" ? `${wrapW.toFixed(3)} × ${pageH.toFixed(3)} in` : `${pageW} × ${pageH} in`} · {pages.length} {b.pagesShort} · {b.spine}{" "}
+            {part === "cover" ? `${wrapW.toFixed(3)} × ${pageH.toFixed(3)} in` : `${pageW} × ${pageH} in`} {pages.length} {b.pagesShort} {b.spine}{" "}
             {spine.toFixed(3)} in
           </span>
           {/* The old printHint line ("set Margins to None…") was removed

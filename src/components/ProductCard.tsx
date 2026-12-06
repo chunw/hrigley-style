@@ -71,8 +71,8 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
     ? getProductCollectionsZh({ id, collections_zh })
     : getProductCollections({ id, collections });
   const displayCategory = displayCategoryList.length > 0
-    ? displayCategoryList.join(" · ")
-    : (displayCollectionList.length > 0 ? displayCollectionList.join(" · ") : null);
+    ? displayCategoryList.join(" ")
+    : (displayCollectionList.length > 0 ? displayCollectionList.join(" ") : null);
 
   const renderHighlightedText = (text: string) => {
     if (!highlightQuery?.trim()) {

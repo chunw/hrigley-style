@@ -271,7 +271,7 @@ function TableOfContents() {
                 )}
                 {works.length > 0 && (
                   <p className="font-mono text-[10px] text-white/20 mt-1">
-                    {works.join(" · ")}
+                    {works.join(" ")}
                   </p>
                 )}
               </div>
@@ -588,7 +588,7 @@ function Nostalgia() {
     <section id="nostalgia" className="pb-page bg-black py-20 md:py-28">
       <div className="px-10 md:px-20 mb-14">
         <p className="font-mono text-[10px] tracking-[0.4em] text-white/30 uppercase mb-5">
-          Chapter I · El Otro, El Mismo
+          Chapter I El Otro, El Mismo
         </p>
         <h2
           className="shop-title leading-none text-white"
@@ -629,47 +629,47 @@ function About() {
   const honors = [
     {
       year: "2025",
-      text: "18th International Color Awards Honorable Mention · Portrait · Hours, Minutes",
+      text: "18th International Color Awards Honorable Mention Portrait Hours, Minutes",
     },
     {
       year: "2024",
-      text: "London International Creative Competition (LICC) Shortlist · Photo/Video · Highland Scottlands: The heroism of the vista",
+      text: "London International Creative Competition (LICC) Shortlist Photo/Video Highland Scottlands: The heroism of the vista",
     },
     {
       year: "2023",
-      text: "16th International Color Awards Official Nominee · Portrait · In The Lonely Hour",
+      text: "16th International Color Awards Official Nominee Portrait In The Lonely Hour",
     },
     {
       year: "2022",
-      text: "International Photography Awards (IPA 2022) Official Selection · In The Lonely Hour",
+      text: "International Photography Awards (IPA 2022) Official Selection In The Lonely Hour",
     },
     {
       year: "2022",
-      text: "15th International Color Awards Winner & Honorable Mention · Portrait · Self Portrait",
+      text: "15th International Color Awards Winner & Honorable Mention Portrait Self Portrait",
     },
     {
       year: "2022",
-      text: "15th International Color Awards Official Nominee · Portrait · Metaphor",
+      text: "15th International Color Awards Official Nominee Portrait Metaphor",
     },
     {
       year: "2022",
-      text: "15th International Color Awards Official Nominee · Fine Art · Rebirth",
+      text: "15th International Color Awards Official Nominee Fine Art Rebirth",
     },
     {
       year: "2022",
-      text: "Moscow International Foto Award Honorable Mentions · Self Portrait, Polaroid Study",
+      text: "Moscow International Foto Award Honorable Mentions Self Portrait, Polaroid Study",
     },
     {
       year: "2022",
-      text: "Passepartout Photo Prize Winner of Catalogue Prize · The Other, The Same photo series",
+      text: "Passepartout Photo Prize Winner of Catalogue Prize The Other, The Same photo series",
     },
     {
       year: "2022",
-      text: "Siena International Photo Awards Finalist · Fascinating Faces And Characters · Self Portrait",
+      text: "Siena International Photo Awards Finalist Fascinating Faces And Characters Self Portrait",
     },
     {
       year: "2021",
-      text: "London International Creative Competition Official Selection · Photo/Video · The Other, The Same",
+      text: "London International Creative Competition Official Selection Photo/Video The Other, The Same",
     },
   ];
 
@@ -679,7 +679,7 @@ function About() {
       className="pb-page pb-full-page bg-black px-10 md:px-20 py-24 md:py-32 min-h-screen flex flex-col justify-center"
     >
       <p className="font-mono text-[10px] tracking-[0.4em] text-white/30 uppercase mb-12">
-        Chapter III · About
+        Chapter III About
       </p>
 
       <div className="max-w-prose">
@@ -823,7 +823,7 @@ export default function PhotographyPhotobook() {
         id="el-otro-header"
         number="I"
         title="El Otro, El Mismo"
-        subtitle="Portraits & Self-Portraits · 2021–2024"
+        subtitle="Portraits & Self-Portraits 2021–2024"
       />
 
       <ElOtroIntro />
@@ -832,7 +832,7 @@ export default function PhotographyPhotobook() {
         id="doppelganger"
         title="Doppelgänger"
         year="2022"
-        medium="Polaroid · giclée (archival pigment) print · 40 cm × 30.25 cm · Ed. 2 + AP"
+        medium="Polaroid giclée (archival pigment) print 40 cm × 30.25 cm Ed. 2 + AP"
         images={IMGS.doppelganger}
         layout="three-col"
         description={
@@ -859,7 +859,7 @@ export default function PhotographyPhotobook() {
       <WorkSection
         id="lonely-hour"
         title="In The Lonely Hour"
-        medium="Self Portrait · giclée (archival pigment) print · 70 × 50 cm · Ed. 2 + AP"
+        medium="Self Portrait giclée (archival pigment) print 70 × 50 cm Ed. 2 + AP"
         images={IMGS.lonelyHour}
         layout="large-with-three"
         description={
@@ -947,7 +947,7 @@ export default function PhotographyPhotobook() {
       <WorkSection
         id="rebirth"
         title="Rebirth"
-        medium="giclée (archival pigment) print · 50 × 70 cm · Ed. 2 + AP"
+        medium="giclée (archival pigment) print 50 × 70 cm Ed. 2 + AP"
         images={IMGS.rebirth}
         layout="strip"
         description={
@@ -990,7 +990,7 @@ export default function PhotographyPhotobook() {
         id="being-and-time"
         title="Being And Time"
         year="2024"
-        medium="Hours, Minutes · giclée (archival pigment) print · 46 × 65 cm · Ed. 2 + AP"
+        medium="Hours, Minutes giclée (archival pigment) print 46 × 65 cm Ed. 2 + AP"
         images={IMGS.beingAndTime}
         layout="grid"
         description={
@@ -1064,7 +1064,7 @@ export default function PhotographyPhotobook() {
         id="departures-header"
         number="II"
         title="All the world is a stage"
-        subtitle="Travel Monologue · 2017–2021"
+        subtitle="Travel Monologue 2017–2021"
       />
 
       <WorkSection
@@ -1125,7 +1125,7 @@ export default function PhotographyPhotobook() {
               >
                 SFMOMA
               </a>
-              {" · "}
+              {" "}
               <a
                 href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley"
                 target="_blank"

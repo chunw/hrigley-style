@@ -405,7 +405,7 @@ const AboutGallery = () => {
 
           <div className="mt-4 text-xs tracking-[0.18em] text-white/55">
             <span className="hidden md:inline">
-              {leftIndex >= 0 ? `${leftIndex + 1} · ` : ""}
+              {leftIndex >= 0 ? `${leftIndex + 1} ` : ""}
               {rightIndex + 1} / {PHOTOS.length}
             </span>
             <span className="md:hidden">
