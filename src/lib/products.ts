@@ -967,7 +967,6 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
-  "black-mirrors": ["main.jpg", "detail-left-20261206.png"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
