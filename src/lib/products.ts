@@ -277,7 +277,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Residuals #25, original watercolor, framed",
-    image_url: "/watercolors/25/main-nopencil-20261206.jpg",
+    image_url: "/watercolors/25/main.jpg",
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
