@@ -141,6 +141,9 @@ export interface Watercolor {
   // Shown instead of `price` on the product grid / vendor catalog when a piece
   // has more than one price (e.g. print vs. framed original), e.g. "$10 / $35".
   priceLabel?: string;
+  // Two-price works whose second price is a larger print, not an original
+  // (her call, 2026-12-06: Still Things #14 sells as 4x6 + 9x12 prints only).
+  printOnlyOptions?: boolean;
   paylink?: string;
   framed?: boolean;
   // Adds the Original Art category label (shop grid filter + detail-page
@@ -950,6 +953,9 @@ to blow up my inhale.`,
     printInfo: "10 × 15 cm print",
     printInfoZh: "10 × 15 厘米印刷品",
     price: 4,
+    priceLabel: "$4 / $10",
+    printPrice: 10,
+    printOnlyOptions: true,
     printOptionLabel: "10 × 15 cm fine art print",
     printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
   },

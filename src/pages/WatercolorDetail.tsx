@@ -166,13 +166,20 @@ const WatercolorDetail = () => {
         ? (priceLabelPrices as [number, number])
         : [work.price ?? 10, work.printPrice ?? 35];
     purchaseOptions = [
-      { key: "print-9x12", labelEn: work.printOptionLabel ?? '23 × 30 cm fine art print', labelZh: work.printOptionLabelZh ?? "23 × 30 厘米艺术微喷印刷品", price: firstPrice },
-      {
-        key: "framed-original",
-        labelEn: work.framedDimensions ? `Framed original ${work.framedDimensions}` : "Framed original",
-        labelZh: work.framedDimensionsZh ? `原作（已装裱）${work.framedDimensionsZh}` : "原作（已装裱）",
-        price: secondPrice,
-      },
+      { key: work.printOnlyOptions ? "print-4x6" : "print-9x12", labelEn: work.printOptionLabel ?? '23 × 30 cm fine art print', labelZh: work.printOptionLabelZh ?? "23 × 30 厘米艺术微喷印刷品", price: firstPrice },
+      work.printOnlyOptions
+        ? {
+            key: "print-9x12",
+            labelEn: '23 × 30 cm fine art print',
+            labelZh: "23 × 30 厘米艺术微喷印刷品",
+            price: secondPrice,
+          }
+        : {
+            key: "framed-original",
+            labelEn: work.framedDimensions ? `Framed original ${work.framedDimensions}` : "Framed original",
+            labelZh: work.framedDimensionsZh ? `原作（已装裱）${work.framedDimensionsZh}` : "原作（已装裱）",
+            price: secondPrice,
+          },
     ];
   } else {
     const price = work.price ?? work.printPrice ?? 10;
@@ -216,7 +223,7 @@ const WatercolorDetail = () => {
     // which the grid composition in useProducts fills for series IV.
     ...(work.series === "IV" ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
     ...(work.framed ? [{ en: FRAMED_ART_CATEGORY, zh: FRAMED_ART_CATEGORY_ZH }] : []),
-    ...((isMultiOption || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
+    ...(((isMultiOption && !work.printOnlyOptions) || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
   ];
 
   return (
@@ -339,7 +346,7 @@ const WatercolorDetail = () => {
                   certificate of authenticity signed by the artist
                   (her call, 2026-12-04). The same condition drives
                   the Original Art chip above. */}
-              {(isMultiOption || work.originalArt) && (
+              {((isMultiOption && !work.printOnlyOptions) || work.originalArt) && (
                 <p>{lang === "zh" ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}</p>
               )}
             </div>

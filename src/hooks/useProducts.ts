@@ -136,15 +136,15 @@ function buildCatalogProducts(showAll: boolean) {
       const printInfo = w.printInfo ?? DEFAULT_PRINT_INFO;
       const printInfoZh = w.printInfoZh ?? DEFAULT_PRINT_INFO_ZH;
       const isMultiOption = Boolean(w.multiOptionsPaylink) || (w.priceLabel?.match(/\$/g) ?? []).length === 2;
-      const multiSegEn = w.framedDimensions ? MULTI_FRAMED_EN : MULTI_ORIGINAL_EN;
-      const multiSegZh = w.framedDimensions ? MULTI_FRAMED_ZH : MULTI_ORIGINAL_ZH;
+      const multiSegEn = w.printOnlyOptions ? TWO_PRINTS_EN : w.framedDimensions ? MULTI_FRAMED_EN : MULTI_ORIGINAL_EN;
+      const multiSegZh = w.printOnlyOptions ? TWO_PRINTS_ZH : w.framedDimensions ? MULTI_FRAMED_ZH : MULTI_ORIGINAL_ZH;
       // The print size this work sells at, mirroring WatercolorDetail's
       // option labels: multi-option works use their print option label
       // (default 23 × 30), single-option works their printInfo (default by price).
       const printLabelEn = isMultiOption
         ? (w.printOptionLabel ?? '23 × 30 cm fine art print')
         : (w.printInfo ?? (((w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE) === 4) ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
-      const printSizes = sizeFromText(printLabelEn);
+      const printSizes = w.printOnlyOptions ? ["10 × 15", "23 × 30"] : sizeFromText(printLabelEn);
       const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
       const baseCategoryZh = w.series === "III" ? "卡片" : "版画 · 限量版号";
       return {
@@ -166,14 +166,14 @@ function buildCatalogProducts(showAll: boolean) {
           const cats = [baseCategory];
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
-          if (w.originalArt || (w.priceLabel?.match(/\$/g) ?? []).length >= 2) cats.push(ORIGINAL_ART_CATEGORY);
+          if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY);
           return cats.length > 1 ? cats : undefined;
         })(),
         categories_zh: (() => {
           const cats = [baseCategoryZh];
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY_ZH);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
-          if (w.originalArt || (w.priceLabel?.match(/\$/g) ?? []).length >= 2) cats.push(ORIGINAL_ART_CATEGORY_ZH);
+          if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY_ZH);
           return cats.length > 1 ? cats : undefined;
         })(),
         paylink: w.series === "III" ? studioCardPayLink(w.title) : (w.paylink ?? w.multiOptionsPaylink ?? PRINT_9X12_PAYLINK),
