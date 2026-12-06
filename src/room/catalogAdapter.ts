@@ -210,7 +210,7 @@ function buildRecords(): PrintRecord[] {
 
   // Works she keeps in the shop but out of the Room Preview
   // (三块腐乳 / Three Pieces of Fermented Tofu, her call 2026-12-06).
-  const ROOM_EXCLUDED_WATERCOLOR_IDS = new Set(["7", "16"]);
+  const ROOM_EXCLUDED_WATERCOLOR_IDS = new Set(["7"]);
 
   const watercolorRecords: PrintRecord[] = watercolors
     .filter((w) => w.showInStorefront && !w.hidden && !w.mergedInto && w.series !== "III" && !ROOM_EXCLUDED_WATERCOLOR_IDS.has(w.id))
