@@ -169,7 +169,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           />
           {soldOut && (
             <div className="absolute top-3 left-3 z-10 w-16 h-16 bg-red-600 rounded-full shadow-lg flex items-center justify-center p-1">
-              <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-white text-center leading-tight">{zh ? "售罄" : "Sold Out"}</span>
+              <span className={`font-helvetica uppercase text-white text-center leading-tight ${zh ? "text-[17px] tracking-[0.08em]" : "text-[13px] tracking-[0.12em]"}`}>{zh ? "售罄" : "Sold Out"}</span>
             </div>
           )}
           {!soldOut && notForSale && (
