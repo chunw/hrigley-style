@@ -30,6 +30,15 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
+    // Her photo (2026-12-06): 4x6 prints from the studio in their sleeves,
+    // the Boxes for Meaningless Work card standing behind them. Her
+    // caption; the Chinese is Beignet's rendering, pending her review.
+    // A mixed shot, so no product link.
+    src: "/about/gallery-prints-20261206.webp",
+    captionEn: "4x6 fine art prints from the studio",
+    captionZh: "来自工作室的 4×6 艺术微喷",
+  },
+  {
     // Her photo (2026-12-06) of the framed Breakfast Residuals No. 2 print with
     // its Residuals certificate (CW-RESIDUALS-013) on magenta cloth. The
     // caption is the work's title, linking to its page, as she asked.
