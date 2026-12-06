@@ -408,6 +408,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     description_zh: "静物系列作品的双面设计",
     detailed_description_html_zh: ``,
     category_zh: "文具",
+    collections: ["Still Things"],
+    collections_zh: ["静物"],
     edition_info_zh: "",
     price: 9,
     currency: "USD",

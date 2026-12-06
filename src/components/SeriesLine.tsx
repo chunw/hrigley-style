@@ -39,4 +39,5 @@ export const SeriesLine = ({
 export const COLLECTION_CATALOGS: Record<string, { path: string; nameZh: string }> = {
   "Slightly Useful Object": { path: "/slightlyusefulobject", nameZh: "微用之物" },
   Remains: { path: "/remains-catalog", nameZh: "遗迹" },
+  "Still Things": { path: "/watercolor-catalog/still-things", nameZh: "静物" },
 };
