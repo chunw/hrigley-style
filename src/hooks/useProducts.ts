@@ -9,9 +9,14 @@ const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
 const DEFAULT_PRINT_PRICE = 10;
 
+// Card text joins fragments with " · " only (her call, 2026-12-06):
+// a base that ends a sentence sheds its final punctuation first, so a
+// card never reads "。· …" or ". · …".
+const stripSentenceEnd = (text: string) => text.replace(/[。.]+$/, "").trimEnd();
+
 const buildDescription = (desc: string | undefined | null, printInfo: string) => {
   const base = desc?.trim();
-  return base ? `${base} · ${printInfo}` : printInfo;
+  return base ? `${stripSentenceEnd(base)} · ${printInfo}` : printInfo;
 };
 
 const DIMENSION_RE = /\d+\s*[×x]\s*\d+\s*(cm|厘米)/;
@@ -39,7 +44,7 @@ const buildMultiDescription = (desc: string | undefined | null, segment: string)
   const base = desc?.trim();
   // A base that itself states dimensions is an availability note, not a
   // description; the generated segment replaces it.
-  if (base && !DIMENSION_RE.test(base)) return `${base} · ${segment}`;
+  if (base && !DIMENSION_RE.test(base)) return `${stripSentenceEnd(base)} · ${segment}`;
   return segment;
 };
 
