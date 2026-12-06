@@ -405,13 +405,13 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Chun Wang Studio Magnetic Bookmark",
     name: "Chun Wang Studio Magnetic Bookmark",
     title_zh: "王淳工作室磁性书签",
-    description_zh: "磁性书签，稳稳夹住你的进度，不折页，不迷路。",
+    description_zh: "静物系列作品的双面设计",
     detailed_description_html_zh: `<p>磁性书签，轻轻一夹，页码分毫不差，毕竟，折页是对书籍的犯罪。</p><p>纤薄坚固，扔进包里也不怕变形。轻松夹上，稳稳固定，取下也干净利落。</p><p><a href="https://www.instagram.com/stories/highlights/17937609768273298/" target="_blank">Instagram</a> 上看实物展示。</p>`,
     category_zh: "文具",
     edition_info_zh: "",
     price: 5,
     currency: "USD",
-    description: "A magnetic bookmark that holds your place, no dog-eared betrayals, no lost pages.",
+    description: "A double-sided design from the Still Things series.",
     detailed_description_html: `<p>A magnetic bookmark that clips your place without creasing a single page.</p><p>Slides on, stays put, comes off clean.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -967,6 +967,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her two faces first after the cover: the approved front-and-back
+  // composite, then the front and back photographs (2026-12-06).
+  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
