@@ -269,7 +269,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "7",
-    title: "Sahara, from Six in the Evening to Ten in the Morning: An Archive",
+    title: "Sahara, from 6 to 10: An Archive",
     titleZh:  "撒哈拉晚六时至早十时：一份档案",
     series: "II",
     highlight: true,
@@ -347,10 +347,9 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "13",
-    title: "SFMOMA",
-    titleZh: "SFMOMA",
+    title: "Pre-iPhone Era",
+    titleZh: "Pre-iPhone Era",
     highlight: true,
-    series: "II",
     showInStorefront: true,
     printInCatalog: false,
     year: "2018",
