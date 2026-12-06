@@ -16,7 +16,7 @@ export const translations = {
       shopCta: "View Collection",
     },
     markets: {
-      title: "Markets & Pop-ups",
+      title: "In-Person Markets & Pop-ups",
       upcoming: "Upcoming",
     },
     about: {
