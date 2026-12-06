@@ -52,6 +52,8 @@ export interface PhotographyWork {
   notForSale?: boolean;
   /** Hidden from the shop entirely: no grid, no catalog, detail page redirects. Data and the book plate stay. */
   hidden?: boolean;
+  /** Option keys (ArtworkCartOption key) marked sold out on the detail page; other options stay on sale. */
+  soldOutOptions?: string[];
   printInCatalog?: boolean;
   includeInArtbox?: boolean;
   cropPosition?: { x: number; y: number };
@@ -100,6 +102,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
     printPrice: 10,
     printPrice12x18: 20,
+    soldOutOptions: ["print-12x18"],
     paylink12x18: "https://www.paypal.com/ncp/payment/CEBWTTHT6Y5K6",
   },
   {
@@ -309,7 +312,7 @@ export const photographyWorks: PhotographyWork[] = [
   {
     id: "9",
     title: "Theater #1",
-    titleZh: "登台 其一",
+    titleZh: "剧院 其一",
     series: "II",
     showInStorefront: true,
     printInCatalog: true,
@@ -323,8 +326,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "10",
-     title: "Theater #2",
-    titleZh: "登台 其二",
+     title: "Theater #3",
+    titleZh: "剧院 其三",
     series: "II",
     showInStorefront: false,
     notForSale: true,
@@ -337,8 +340,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "11",
-     title: "Theater #3",
-    titleZh: "登台 其三",
+     title: "Theater #2",
+    titleZh: "剧院 其二",
     series: "II",
     showInStorefront: true,
     printInCatalog: false,

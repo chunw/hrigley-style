@@ -159,6 +159,7 @@ const PhotographyDetail = () => {
   purchaseOptions.forEach((o) => {
     o.labelEn = withInches(o.labelEn, "en");
     o.labelZh = withInches(o.labelZh, "zh");
+    if (work.soldOutOptions?.includes(o.key)) o.soldOut = true;
   });
 
   const title = lang === "zh" ? work.titleZh : work.title;
