@@ -972,7 +972,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg"],
+  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
