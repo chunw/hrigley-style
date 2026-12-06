@@ -250,9 +250,14 @@ const AboutGallery = () => {
 
   return (
     <div>
-      <h2 className="small-title mb-7 text-2xl text-white sm:text-3xl">
-        {t.about.galleryLabel}
-      </h2>
+      <div className="mb-7 flex items-baseline justify-between gap-4">
+        <h2 className="small-title text-2xl text-white sm:text-3xl">
+          {t.about.galleryLabel}
+        </h2>
+        <p className="shrink-0 text-xs tracking-wide text-white/45">
+          {t.about.galleryHint}
+        </p>
+      </div>
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {PHOTOS.map((photo, i) => (
           <button
@@ -275,9 +280,6 @@ const AboutGallery = () => {
           </button>
         ))}
       </div>
-      <p className="mt-5 text-center text-xs tracking-wide text-white/45">
-        {t.about.galleryHint}
-      </p>
 
       {openAt !== null && (
         <div
