@@ -74,8 +74,12 @@ const WatercolorDetail = () => {
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
         ];
 
+    const visible = work?.hiddenGalleryImages?.length
+      ? candidates.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      : candidates;
+
     Promise.all(
-      candidates.map(
+      visible.map(
         (src) =>
           new Promise<string | null>((resolve) => {
             const img = new Image();

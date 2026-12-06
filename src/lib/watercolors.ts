@@ -125,6 +125,9 @@ export interface Watercolor {
   /** Printed postcard front image; shop surfaces prefer it over the
       painting scan (see the note on the series interface). */
   cardImage?: string;
+  /** Numbered gallery files to keep off the detail page (the file
+      itself stays in place). */
+  hiddenGalleryImages?: string[];
   printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
@@ -1160,6 +1163,7 @@ to blow up my inhale.`,
     title: "Two Guitars",
     titleZh: "双吉他",
     cardImage: "/watercolors/16/cover-framed-20261206.jpg",
+    hiddenGalleryImages: ["1.jpg"],
     series: "II",
     printInCatalog: false,
     showInStorefront: true,
