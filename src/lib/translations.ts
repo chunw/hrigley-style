@@ -389,7 +389,7 @@ export const translations = {
       navCart: "购物车",
       navPreviewRoom: "房间预览",
       emailLabel: "邮件",
-      emailPopup: "有问题，或者打个招呼？请发邮件到 chunwang.me@gmail.com（预计 1 个工作日内回复）",
+      emailPopup: "有问题，或者打个招呼？发邮件给我：chunwang.me@gmail.com。1 个工作日内回复。",
       instagramLabel: "Instagram",
       linkedinLabel: "LinkedIn",
       artistSiteLabel: "chunwang.art",
