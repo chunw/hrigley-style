@@ -29,6 +29,8 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Personality: Contemporary Portrait (Hours, Minutes), PH21 Photography Gallery, Budapest, Hungary, June 1 – 25, 2024", zh: "《个性：当代肖像》（《时，分》），PH21 Photography Gallery，布达佩斯，匈牙利，2024年6月1 – 25日" },
     { en: "Significant Colour, PH21 Photography Gallery, Budapest, Hungary, May 31 – June 24, 2025", zh: "《重要的色彩》，PH21 Photography Gallery，布达佩斯，匈牙利，2025年5月31日 – 6月24日" },
     { en: "5x7 Photobook Vol. 1 & Vol. 2, Artsin Square, distributed worldwide, 2025 – 2026", zh: "《5x7 摄影书》第 1、2 卷，Artsin Square 出版，全球发行，2025 – 2026" },
+    { en: "Published in the 5×7 Photo Book Volume I by Artsin Square", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume I》" },
+    { en: "Published in the 5×7 Photo Book Volume II by Artsin Square.", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume II》。" },
     { en: "London International Creative Competition (LICC), Official Selection, Photo/Video: The Other, The Same, 2021", zh: "伦敦国际创意大赛（LICC），官方入选，摄影/视频类，《另一个，同一个》，2021年" },
     { en: "London International Creative Competition (LICC), Finalist, Create/Art: In The Spirit Of The 21st Century, 2021", zh: "伦敦国际创意大赛（LICC），决赛入围，艺术创作类，《21世纪精神》，2021年" },
     { en: "International Photography Awards (IPA), Official Selection: In The Lonely Hour, 2022", zh: "国际摄影奖（IPA），官方入选，《孤独时刻》，2022年" },
