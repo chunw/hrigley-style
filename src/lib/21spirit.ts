@@ -42,6 +42,8 @@ export interface SpiritWork {
    * its own heading (the poster record; her text, 2026-12-06). */
   background?: string;
   backgroundZh?: string;
+  /** Instagram post embedded on the detail page (official embed). */
+  instagramPost?: string;
   /** Background essay in spiritEssays.ts, shown on the detail page. */
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
@@ -245,6 +247,7 @@ export const spiritWorks: SpiritWork[] = [
     price: 10,
     printSize: "9x12",
     background: "Thirty years ago we asked what we would use computers for. Now the question is what don’t we use them for. Online, we face moments of temptation. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void.",
+    instagramPost: "https://www.instagram.com/p/C_HcZjkMBOb/",
     backgroundZh: "三十年前，我们问电脑能用来做什么。现在的问题是，还有什么不是用电脑做的。在网上，我们不断面对诱惑的时刻。技术许诺让我们能随地、和任何人、做任何事。但当我们想在每个地方做完每一件事时，它也把我们耗尽。出人意料的是，不停的连接带来了一种新的孤独。我们又转向新技术，去填这个空。",
   },
 ];

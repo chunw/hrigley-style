@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import InstagramEmbed from "@/components/InstagramEmbed";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -288,6 +289,11 @@ const Spirit21Detail = () => {
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               {lang === "zh" ? work.backgroundZh : work.background}
             </p>
+            {work.instagramPost && (
+              <div className="mt-8">
+                <InstagramEmbed url={work.instagramPost} />
+              </div>
+            )}
           </section>
         )}
 
