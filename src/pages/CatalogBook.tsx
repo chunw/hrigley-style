@@ -5409,8 +5409,14 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                     {ctx.capLang === "en" ? "Online Archives" : ctx.capLang === "zh" ? "线上查阅" : "线上查阅 Online Archives"}
                   </h4>
                 ) : g.key === "__publications__" ? (
+                  // The Publications head takes the exhibition group
+                  // heads' own setting — the two languages stacked, not
+                  // run together on one line — so the column's vertical
+                  // rhythm matches the exhibitions column above it
+                  // (her note, 2026-12-06: the line spacing read wrong
+                  // against the stacked group heads).
                   <h4 className="bk-exhibitions-subhead shop-title">
-                    {ctx.capLang === "en" ? PUBLICATIONS_TITLE.en : ctx.capLang === "zh" ? PUBLICATIONS_TITLE.zh : `${PUBLICATIONS_TITLE.zh} ${PUBLICATIONS_TITLE.en}`}
+                    {stackedPair(PUBLICATIONS_TITLE.en, PUBLICATIONS_TITLE.zh, ctx.capLang)}
                   </h4>
                 ) : (
                   <h4 className="bk-exhibitions-subhead shop-title">{groupTitle(g.key)}</h4>

@@ -23,7 +23,6 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, New York, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，纽约，2026年5月13 – 17日" },
   ],
   "photography": [
-    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 图录奖得主" },
     { en: "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary, March 10 – April 2, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022年3月10日 – 4月2日" },
     { en: "Monochrome, PH21 Gallery, Budapest, Hungary, May 5 – 28, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，匈牙利，2022年5月5 – 28日" },
     { en: "Personality: Contemporary Portrait (Hours, Minutes), PH21 Photography Gallery, Budapest, Hungary, June 1 – 25, 2024", zh: "《个性：当代肖像》（《时，分》），PH21 Photography Gallery，布达佩斯，匈牙利，2024年6月1 – 25日" },
@@ -120,9 +119,14 @@ export const PART_WEBSITES: Record<number, { key: string; url: string; nameEn?: 
  * distribution). Keyed by book part, like PART_WEBSITES. The two 5×7
  * Photo Book lines moved here out of the photography exhibition group,
  * where they previously stood as one combined line plus the two
- * per-volume lines from the product records. */
+ * per-volume lines from the product records. The Passepartout
+ * catalogue line stands first (her direction, 2026-12-06: the column
+ * holds three lines; the catalogue the prize produced is a
+ * publication, so its line moved here out of the photography
+ * exhibition group, its wording unchanged). */
 export const PART_PUBLICATIONS: Record<number, { en: string; zh: string }[]> = {
   2: [
+    { en: "2021 Passepartout Photo Prize, Rome, Italy, March 2022 Winner of Catalogue Prize", zh: "2021 Passepartout 摄影奖，罗马，意大利，2022年3月 图录奖得主" },
     { en: "5×7 Photo Book Volume I, Artsin Square, distributed worldwide, 2025", zh: "2025 《5×7 Photo Book Volume I》，Artsin Square 出版，全球发行" },
     { en: "5×7 Photo Book Volume II, Artsin Square, distributed worldwide, 2026", zh: "2026 《5×7 Photo Book Volume II》，Artsin Square 出版，全球发行" },
   ],
