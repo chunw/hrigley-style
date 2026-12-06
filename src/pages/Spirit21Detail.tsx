@@ -280,6 +280,17 @@ const Spirit21Detail = () => {
           </div>
         </div>
 
+        {(lang === "zh" ? work.backgroundZh : work.background) && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "概念背景" : "Conceptual Background"}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {lang === "zh" ? work.backgroundZh : work.background}
+            </p>
+          </section>
+        )}
+
         {essay && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
