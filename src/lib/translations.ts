@@ -47,7 +47,7 @@ export const translations = {
     home: {
       heroEyebrow: "New York studio · ships worldwide",
       heroStatement:
-        "Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.",
+        "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.",
       heroShopCta: "Shop all work",
       heroSeriesCta: "Browse the series",
       statPieces: "works for sale",
@@ -339,7 +339,7 @@ export const translations = {
     home: {
       heroEyebrow: "纽约工作室 · 全球配送",
       heroStatement:
-        "一切都始于那些微小、古怪的日常小事，我总忍不住留意它们、想得太多，然后它们被做成俏皮的手工小物件，你可以拿来用、送人，或者只是带着一种存在主义式的好奇观察它。",
+        "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
       heroShopCta: "选购全部作品",
       heroSeriesCta: "浏览作品系列",
       statPieces: "件在售作品",
