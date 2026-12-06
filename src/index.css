@@ -724,6 +724,13 @@ All colors MUST be HSL.
    than the standard hero inner. */
 .about-hero .cargo-hero-inner {
   max-width: 1340px;
+  /* The inner is a flex item of .cargo-hero; without an explicit width
+     it sizes to its widest content (the Works Timeline's 760px floor)
+     and centres that overflow, clipping the whole About page on
+     phones. Pin it to the hero's width so wide children scroll inside
+     their own boxes instead (her report, 2026-12-06). */
+  width: 100%;
+  min-width: 0;
 }
 /* Markets & pop-ups block: the flex basis is its old column width, kept
    for the record; .about-markets-bottom below sets its standalone size. */
@@ -802,8 +809,22 @@ All colors MUST be HSL.
     flex-direction: column;
     align-items: center;
   }
+  .about-columns > * {
+    min-width: 0;
+    /* Stacked children take the column's width (capped by their own
+       max-widths), never their content's: the timeline's 760px floor
+       otherwise centres itself across the phone screen. */
+    width: 100%;
+  }
   .about-bio-column {
+    width: 100%;
     max-width: 600px;
+  }
+  /* Stacked layout: the portrait centres over the bio (her call,
+     2026-12-06, after the mobile page rendered wider than the phone
+     and shoved the profile off-centre). */
+  .about-bio-column .artist-portrait {
+    margin-inline: auto;
   }
   .about-markets-column {
     flex: none;
