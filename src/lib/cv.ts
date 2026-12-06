@@ -74,7 +74,7 @@ export const CV_SECTIONS: { heading: string; entries: { year: string; head: stri
     { year: "2026", head: "Artsin Square, 5x7 Photobook Vol. 2, Featured Artist", body: "ISBN: 978-1-0694811-1-5" },
     { year: "2025", head: "Artsin Square, 5x7 Photobook Vol. 1, Featured Artist", body: "ISBN: 978-1-0694811-0-8" },
     { year: "2022", head: "Passepartout Prize, 2021 Passepartout Photo Prize Catalogue, Catalogue Prize Winner", body: "ISBN: 978-88-942678-9-1" },
-    { year: "2016 - 2019", head: "San Francisco Museum of Modern Art (SFMOMA), Submission Friday series, 7-time Featured Artist Featured work: This World, The Untold Story II, The Global Warming, Feminism: A Contradiction, Reflections In The Death Valley, Pre-iPhone Era, Decay" },
+    { year: "2016 - 2019", head: "San Francisco Museum of Modern Art (SFMOMA), 7-time Featured Artist. Featured works: This World, The Untold Story II, The Global Warming, Feminism: A Contradiction, Reflections In The Death Valley, Pre-iPhone Era, Decay" },
     { year: "2018", head: "Stanford Women's Community Center, 2017-18 Feminist Narratives, Featured Artist" },
   ] },
   { heading: "Artist Residencies", entries: [
