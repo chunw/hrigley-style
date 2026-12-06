@@ -969,6 +969,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
   "tote": ["cover-2026-12-04.webp", "cover-prev-2026-12-04.jpg"],
+  // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
+  // the hands photo second, the fridge photo third.
+  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
 }
 
 // Auto-generated from each product's imageFolder, no manual entries needed.
