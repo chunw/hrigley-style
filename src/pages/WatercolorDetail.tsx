@@ -214,6 +214,26 @@ const WatercolorDetail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  // Multi-option works (her design, approved 2026-12-06 after the
+  // watercolor 7 prototype): each option carries its own facts under the
+  // selector instead of stacking them in the info block - a print option
+  // states its paper, the framed-original option states the certificate
+  // line. An option can also be sold out on its own via ArtworkCartOption
+  // .soldOut (set from real sales data only). Series IV keeps its own
+  // postcard lines and is excluded here.
+  const OPTION_NOTES = isMultiOption && work.series !== "IV";
+  if (OPTION_NOTES) {
+    for (const o of purchaseOptions) {
+      if (o.key.startsWith("print")) {
+        o.noteEn = "Printed on matte fine art paper.";
+        o.noteZh = "哑光艺术纸印制。";
+      } else if (o.key === "framed-original") {
+        o.noteEn = "Original artwork, framed and ready to hang, with a certificate of authenticity signed by the artist.";
+        o.noteZh = "原作，已装裱，随时可挂，附艺术家亲笔签名的真品证书。";
+      }
+    }
+  }
+
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
   const detailChips: { en: string; zh: string }[] = [
@@ -339,14 +359,14 @@ const WatercolorDetail = () => {
                   details block (her call, 2026-12-04). Series IV's
                   postcard line above already states it; original-only
                   works sell no print, so they skip this line. */}
-              {work.series !== "IV" && !work.originalArt && (
+              {work.series !== "IV" && !work.originalArt && !OPTION_NOTES && (
                 <p>{lang === "zh" ? "哑光艺术纸印制。" : "Printed on matte fine art paper."}</p>
               )}
               {/* An original states clearly that it comes with a
                   certificate of authenticity signed by the artist
                   (her call, 2026-12-04). The same condition drives
                   the Original Art chip above. */}
-              {((isMultiOption && !work.printOnlyOptions) || work.originalArt) && (
+              {(((isMultiOption && !work.printOnlyOptions) || work.originalArt) && !OPTION_NOTES) && (
                 <p>{lang === "zh" ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}</p>
               )}
             </div>

@@ -159,6 +159,14 @@ const Spirit21Detail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  // Every spirit purchase option is a print; state its paper under the
+  // selector (same per-option notes design as the watercolor pages,
+  // approved 2026-12-06).
+  for (const o of purchaseOptions) {
+    o.noteEn = "Printed on matte fine art paper.";
+    o.noteZh = "哑光艺术纸印制。";
+  }
+
   const title = lang === "zh" ? work.titleZh : work.title;
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
