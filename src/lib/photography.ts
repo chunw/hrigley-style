@@ -216,6 +216,8 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2022",
     medium: "Photography",
     mediumZh: "摄影作品",
+    description: `Catalogue Prize winner, 2021 Passepartout Photo Prize Catalogue.`,
+    descriptionZh: `2021 Passepartout 摄影奖图录奖得主。`,
   },
   {
     id: "12",
