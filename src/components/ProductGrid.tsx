@@ -7,14 +7,54 @@ import { withInches } from "@/lib/dimensions";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
 import { getCollectionCatalogLink } from "@/lib/collectionLinks";
+import { spiritWorks, catalogMeta as spiritCatalogMeta } from "@/lib/21spirit";
+import { photographyWorks, catalogMeta as photoCatalogMeta } from "@/lib/photography";
+import { watercolors, seriesList as watercolorSeriesList } from "@/lib/watercolors";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 
 // Fixed display order for the Collections sidebar section, deliberately curated
-// rather than derived from product array order. Anything not listed here falls in
-// after these, in whatever order it's first encountered.
-const COLLECTION_ORDER = ["Slightly Useful Object", "Remains"];
+// rather than derived from product array order: the site's series order, the
+// same order as the homepage series tiles (Remains first, Slightly Useful
+// Object last). Anything not listed here falls in after these, in whatever
+// order it's first encountered.
+const COLLECTION_ORDER = [
+  "Remains",
+  "Notes from the Road",
+  "Residuals",
+  "Still Things",
+  "In the Spirit of the 21st Century",
+  "Inner Wilderness",
+  "Slightly Useful Object",
+];
+
+// Series whose works live in the catalog data files, not in product
+// `collections` fields, so they never appear in the product-derived
+// Collections list on their own. The sidebar merges them in from their
+// catalog data (owner call, 2026-12-06: every series with a catalog page
+// belongs in the list). Each links out to its catalog via
+// lib/collectionLinks, like the product collections do. The count is the
+// number of works that series' own catalog page lists, the same number
+// printed on that page; the ZH label comes from the same data files.
+const watercolorSeriesCount = (seriesId: string) =>
+  watercolors.filter((w) => w.series === seriesId && !w.hidden).length;
+const watercolorSeriesZh = (englishName: string) =>
+  watercolorSeriesList.find((s) => s.englishName === englishName)?.chineseName;
+const SERIES_COLLECTION_COUNTS: Record<string, number> = {
+  "In the Spirit of the 21st Century": spiritWorks.length,
+  "Inner Wilderness": photographyWorks.length,
+  "Residuals": watercolorSeriesCount("I"),
+  "Still Things": watercolorSeriesCount("II"),
+  "Notes from the Road": watercolorSeriesCount("IV"),
+};
+const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
+  "In the Spirit of the 21st Century": spiritCatalogMeta.zh,
+  "Inner Wilderness": photoCatalogMeta.zh,
+  "Residuals": watercolorSeriesZh("Residuals"),
+  "Still Things": watercolorSeriesZh("Still Things"),
+  "Notes from the Road": watercolorSeriesZh("Notes from the Road"),
+};
 
 // One shared treatment for every filter item in the sidebar (categories,
 // the Highlighted toggle, print sizes, collections), so the selected state
@@ -131,7 +171,10 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     return storefrontMatch && notForSaleMatch && lockedCategoryMatch;
   });
   const categories = ["ALL", ...Array.from(new Set(visibleProducts?.flatMap(p => getProductCategories(p)) || [])).sort((a, b) => a.localeCompare(b))];
-  const collections = Array.from(new Set(visibleProducts?.flatMap(p => getProductCollections(p)) || [])).sort((a, b) => {
+  const collections = Array.from(new Set([
+    ...(visibleProducts?.flatMap(p => getProductCollections(p)) || []),
+    ...Object.keys(SERIES_COLLECTION_COUNTS),
+  ])).sort((a, b) => {
     const indexA = COLLECTION_ORDER.indexOf(a);
     const indexB = COLLECTION_ORDER.indexOf(b);
     if (indexA === -1 && indexB === -1) return 0;
@@ -175,7 +218,16 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     return <>{label} <span className="font-helvetica">({count})</span></>;
   };
   const categoryLabel = (cat: string) => tagLabel(cat, getProductCategories, getProductCategoriesZh, tagCount(cat, getProductCategories));
-  const collectionLabel = (col: string) => tagLabel(col, getProductCollections, getProductCollectionsZh, tagCount(col, getProductCollections));
+  const collectionLabel = (col: string) => {
+    // Catalog-data series carry their catalog page's work count and ZH
+    // series name; product collections keep the product-count label.
+    const seriesCount = SERIES_COLLECTION_COUNTS[col];
+    if (seriesCount !== undefined) {
+      const label = zh ? (SERIES_COLLECTION_ZH[col] ?? col) : col;
+      return <>{label} <span className="font-helvetica">({seriesCount})</span></>;
+    }
+    return tagLabel(col, getProductCollections, getProductCollectionsZh, tagCount(col, getProductCollections));
+  };
 
   // Print-size filter options for the Fine Art Prints view, generated from
   // the sizes those products actually sell at (smallest first, with counts).
