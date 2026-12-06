@@ -229,7 +229,7 @@ const PhotographyCatalog = () => {
         <section className="mt-10 border-y border-border">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
             {seriesList.map((s) => {
-              const count = photographyWorks.filter((w) => w.series === s.id).length;
+              const count = photographyWorks.filter((w) => w.series === s.id && !w.hidden).length;
               return (
                 <div key={s.id} className="py-6 px-1 md:px-6">
                   <span className="text-2xl leading-none">{lang === "zh" ? s.chineseName : s.englishName}</span>
@@ -256,6 +256,7 @@ const PhotographyCatalog = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {[...photographyWorks]
+              .filter((w) => !w.hidden)
               .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
               .map((work) => (
                 <WorkCard key={work.id} work={work} uniformHeight={uniformHeight} />

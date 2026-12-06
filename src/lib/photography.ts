@@ -50,6 +50,8 @@ export interface PhotographyWork {
   showInStorefront?: boolean;
   /** Not for sale: hidden from the shop grid, shown with a label in catalogs and on the detail page, with no purchase entry. */
   notForSale?: boolean;
+  /** Hidden from the shop entirely: no grid, no catalog, detail page redirects. Data and the book plate stay. */
+  hidden?: boolean;
   printInCatalog?: boolean;
   includeInArtbox?: boolean;
   cropPosition?: { x: number; y: number };
@@ -235,6 +237,7 @@ export const photographyWorks: PhotographyWork[] = [
     series: "I",
     showInStorefront: false,
     notForSale: true,
+    hidden: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",

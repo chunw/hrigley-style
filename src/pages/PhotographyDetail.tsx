@@ -28,6 +28,7 @@ const PhotographyDetail = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const work = id ? photographyWorks.find((w) => w.id === id) : undefined;
+  // Hidden works are out of the shop entirely (her call, 2026-12-06, PH08 first).
   const paddedId = id?.padStart(2, "0") ?? "";
   const seriesEntry = work ? seriesList.find((s) => s.id === work.series) : undefined;
 
@@ -73,6 +74,9 @@ const PhotographyDetail = () => {
     ).then((results) => setImages(results.filter(Boolean) as string[]));
   }, [paddedId]);
 
+  if (work?.hidden) {
+    return <Navigate to="/photography-catalog" replace />;
+  }
   if (!work) {
     return (
       <div className="min-h-screen bg-background">
