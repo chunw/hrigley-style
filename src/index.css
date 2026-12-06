@@ -728,14 +728,19 @@ All colors MUST be HSL.
 .about-markets-bottom .about-markets-column {
   flex: none;
   width: 100%;
-  max-width: 600px;
+  max-width: 880px;
   margin-inline: auto;
   padding-top: 0;
 }
 .about-markets-cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+}
+@media (max-width: 639px) {
+  .about-markets-cards {
+    grid-template-columns: 1fr;
+  }
 }
 .market-link {
   color: inherit;
