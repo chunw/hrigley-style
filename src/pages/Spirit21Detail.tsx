@@ -286,9 +286,11 @@ const Spirit21Detail = () => {
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {lang === "zh" ? "概念背景" : "Conceptual Background"}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              {lang === "zh" ? work.backgroundZh : work.background}
-            </p>
+            {((lang === "zh" ? work.backgroundZh : work.background) ?? "").split("\n\n").map((para, i) => (
+              <p key={i} className="mt-4 text-base leading-relaxed text-muted-foreground">
+                {para}
+              </p>
+            ))}
             {work.instagramPost && (
               <div className="mt-8">
                 <InstagramEmbed url={work.instagramPost} />
