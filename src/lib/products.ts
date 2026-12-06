@@ -951,9 +951,9 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
-  // The un-lit front/back photographs: replaced by the lit versions on
-  // her call (2026-12-06), files stay in the folder.
-  "studio-magnetic-bookmark": ["front-20261206.jpg", "back-20261206.jpg"],
+  // The lit front/back photographs: she looked and preferred the un-lit
+  // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
+  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp"],
@@ -972,7 +972,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg"],
+  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
@@ -994,8 +994,8 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
   "studio-magnetic-bookmark": {
     "doublesided-20261206.jpg": { en: "Front and back", zh: "正面与背面" },
-    "front-lit-20261206.jpg": { en: "Front", zh: "正面" },
-    "back-lit-20261206.jpg": { en: "Back", zh: "背面" },
+    "front-20261206.jpg": { en: "Front", zh: "正面" },
+    "back-20261206.jpg": { en: "Back", zh: "背面" },
   },
 };
 
