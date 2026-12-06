@@ -119,10 +119,12 @@ export interface Watercolor {
       under the series-name heading. */
   background?: string;
   backgroundZh?: string;
+  /** Instagram post embedded in the detail page's context section
+   * (official embed). */
+  instagramPost?: string;
   /** Printed postcard front image; shop surfaces prefer it over the
       painting scan (see the note on the series interface). */
   cardImage?: string;
-  printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
   // works (defaults to the 23 × 30 cm print label in WatercolorDetail).
@@ -751,6 +753,7 @@ to blow up my inhale.`,
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
     framed: true,
+    instagramPost: "https://www.instagram.com/p/DX92uGmOLEm/",
   },
   
 
