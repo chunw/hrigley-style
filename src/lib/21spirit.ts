@@ -191,9 +191,13 @@ export const spiritWorks: SpiritWork[] = [
     id: "8",
     title: "In the Cold Embrace of GenAI Art",
     titleZh: "在生成式 AI 艺术的冷拥抱中",
-    showInStorefront: false,
-    catalogOnly: true,
+    showInStorefront: true,
+    // Same-day sequence, 2026-12-07: hidden in the morning, revived at
+    // midday ("revive this listing") and put on sale as a 4x6 card at
+    // $4, then hidden again at her word that afternoon. The selling
+    // setup stays in place underneath; the hidden flag governs.
     hidden: true,
+    price: 4,
     essayId: "genai",
     extraMedia: [
       {
