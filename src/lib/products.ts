@@ -729,7 +729,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/alone-together-black-mirror-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: ""
@@ -799,7 +799,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/bubbles-on-red-meanwhile-humans-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: ""
