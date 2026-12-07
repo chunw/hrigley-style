@@ -192,11 +192,11 @@ export const spiritWorks: SpiritWork[] = [
     title: "In the Cold Embrace of GenAI Art",
     titleZh: "在生成式 AI 艺术的冷拥抱中",
     showInStorefront: true,
-    // Hidden on the morning of 2026-12-07, revived the same afternoon
-    // at her word ("revive this listing"): the hidden flag is off, the
-    // work is back in the catalog and its page renders again. She also
-    // put it on sale the same day: a single 4x6 card at the site-wide
-    // $4, so catalogOnly is off and the price is set.
+    // Same-day sequence, 2026-12-07: hidden in the morning, revived at
+    // midday ("revive this listing") and put on sale as a 4x6 card at
+    // $4, then hidden again at her word that afternoon. The selling
+    // setup stays in place underneath; the hidden flag governs.
+    hidden: true,
     price: 4,
     essayId: "genai",
     extraMedia: [
