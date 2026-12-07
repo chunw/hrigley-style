@@ -3,7 +3,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { roomPreviewRecords } from "@/room/catalogAdapter";
 
 /**
- * "Try it on a wall" deep link for detail pages (her call,
+ * "Preview on a wall" deep link for detail pages (her call,
  * 2026-12-04): lands on the Room Preview with this print or packet
  * already hung, via the ?print= preselection the room page reads.
  * Renders nothing when the work has no record in the room catalog,
@@ -36,7 +36,7 @@ export const RoomPreviewLink = ({
         to={`/room-preview?print=${encodeURIComponent(target)}`}
         className="text-foreground font-semibold"
       >
-        {zh ? "在墙上试试" : "Try it on a wall"}
+        {zh ? "在墙上试试" : "Preview on a wall"}
       </Link>
     </p>
   );

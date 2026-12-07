@@ -49,7 +49,7 @@ export const translations = {
       heroStatement:
         "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them too much, until I turn them into small handmade objects. You can use them, gift them, or just stare at them with existential curiosity.",
       heroShopCta: "Shop all work",
-      heroSeriesCta: "Browse the series",
+      heroSeriesCta: "Browse by series",
       statPieces: "works for sale",
       statSeries: "series",
       heroTitleA: "Small, weird everyday things,",
@@ -75,7 +75,7 @@ export const translations = {
         "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across photography, painting, art objects and web-based projects. All works and designs are original, made one at a time.",
       aboutCta: "About the shop",
       roomEyebrow: "Preview Room",
-      roomTitle: "Try it on a wall",
+      roomTitle: "Preview on a wall",
       roomBlurb:
         "Hang a print or a whole packet on a virtual wall at true size, move it around, change the frame and the light, before it ships to you.",
       roomCta: "Open the Preview Room",
