@@ -151,6 +151,9 @@ export interface Watercolor {
   // Two-price works whose second price is a larger print, not an original
   // (her call, 2026-12-06: Still Things #14 sells as 4x6 + 9x12 prints only).
   printOnlyOptions?: boolean;
+  // Suppress the "Fine Art Prints" chip on the detail page (her call,
+  // 2026-12-07 for watercolors/25, which sells as a framed original).
+  noPrintChip?: boolean;
   // Option keys (as in ArtworkCartOption, e.g. "framed-original") that are
   // sold out on their own - set only from real sales data (her call,
   // 2026-12-06). Other options on the same work keep selling.
@@ -743,6 +746,10 @@ to blow up my inhale.`,
   },
   {
     id: "25",
+    // Hidden 2026-12-07 (her call): this piece sells only as the
+    // residuals-25-original product listing ($100); the watercolor
+    // page for it is retired.
+    hidden: true,
      title: "Residuals #25",
     titleZh: "残留 其二十五",
     series: "I",
@@ -752,8 +759,8 @@ to blow up my inhale.`,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
+    dimensions: "13 × 18 cm",
+    dimensionsZh: "13 × 18 厘米",
     description: "",
     descriptionZh: "",
     printInfo: `13 × 18 cm framed print, white frame, matted to 10 × 15 cm`,
@@ -763,6 +770,7 @@ to blow up my inhale.`,
     price: 25,
     paylink: PRINT_FRAMED_PAYLINK,
     framed: true,
+    noPrintChip: true,
   },
   {
     id: "6",
@@ -912,10 +920,17 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
-    priceLabel: "$10 / $35",
+    // Her call (2026-12-07): the print option comes off this page. The
+    // framed original (already sold) is the only offer left, so the
+    // priceLabel pair and its paylink go, replaced by the single
+    // explicit option; noPrintChip drops the Fine Art Prints chip.
+    purchaseOptions: [
+      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 35 },
+    ],
+    originalArt: true,
+    noPrintChip: true,
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
-    multiOptionsPaylink: "https://www.paypal.com/ncp/payment/T259S58429CAL",
   },
 
 {
@@ -932,6 +947,15 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
+    // Her call (2026-12-07): add the original at $100, on the record 2/5
+    // pattern — the print the page already sells stays first, the framed
+    // original second (its option carries the signed-certificate note).
+    price: 10,
+    priceLabel: "$10 / $100",
+    printPrice: 100,
+    framed: true,
+    framedDimensions: "20 × 25 cm",
+    framedDimensionsZh: "20 × 25 厘米",
   },
 
 {

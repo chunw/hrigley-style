@@ -111,6 +111,7 @@ const SearchPage = () => {
                 <div key={item.id} className="h-full">
                   <ProductCard
                     {...item}
+                    highlighted={isHighlightedGridItem(item.id)}
                     highlightQuery={query.trim()}
                     artboxPrintCount={getArtboxPrintCount(item.id)}
                   />

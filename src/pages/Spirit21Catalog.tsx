@@ -5,6 +5,7 @@ import { spiritWorks, catalogMeta, spiritMainImage, type SpiritWork } from "@/li
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import { isHighlightedGridItem } from "@/lib/highlighted";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
@@ -139,6 +140,7 @@ const Spirit21Catalog = () => {
               category_zh={printPacket.category_zh}
               paylink={printPacket.paylink}
               is_active={printPacket.is_active}
+              highlighted={isHighlightedGridItem(printPacket.id)}
             />
           </section>
         )}

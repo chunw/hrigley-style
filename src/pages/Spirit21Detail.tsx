@@ -55,9 +55,16 @@ const Spirit21Detail = () => {
     if (!paddedId) return;
     setSelectedIndex(0);
 
+    // Cover first (a work's image override, e.g. the double-sided prints'
+    // front/back collage), then the conventional main.jpg when it differs,
+    // then the numbered gallery files. Deduped: without an override the
+    // first two are the same path.
     const candidates = [
-      work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
-      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
+      ...new Set([
+        work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
+        `/21spirit/${paddedId}/main.jpg`,
+        ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
+      ]),
     ];
 
     Promise.all(

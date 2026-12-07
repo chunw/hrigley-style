@@ -7,6 +7,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import { isHighlightedGridItem } from "@/lib/highlighted";
 
 const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
   "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
@@ -118,6 +119,7 @@ const WatercolorSeriesCatalog = () => {
                 category_zh={packet.category_zh}
                 paylink={packet.paylink}
                 is_active={packet.is_active}
+                highlighted={isHighlightedGridItem(packet.id)}
               />
             ))}
           </section>

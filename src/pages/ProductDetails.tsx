@@ -43,6 +43,8 @@ const ProductDetails = () => {
     setSelectedIndex(0);
   }, [id]);
 
+
+
   usePageMeta({
     title: product ? (product.title || product.name) : "Product",
     description: product?.description || product?.detailed_description_html,
@@ -85,6 +87,8 @@ const ProductDetails = () => {
       </div>
     );
   }
+
+
 
   const currentShopIndex = buyableNavigableItems.findIndex(
     (item) => item.type === "product" && item.id === id

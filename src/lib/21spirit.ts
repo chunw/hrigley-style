@@ -58,6 +58,7 @@ export interface SpiritWork {
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
   printNoteZh?: string;
+
   /** Highlighted works: pink star, sorted first in the catalog, part of the site-wide highlighted set. */
   highlight?: boolean;
   /** Extra media shown with the essay: a local GIF or an embedded video player. */
@@ -71,6 +72,8 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "我们之间的距离",
     printInCatalog: true,
     doubleSidedPrint: true,
+    image: "/21spirit/01/cover-collage-20261207.jpg",
+    thumbImage: "/21spirit/01/thumb.jpg",
     price: 6,
     year: "2021",
     medium: "Mixed Media",
@@ -170,6 +173,8 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "从新冠疫情到新自由主义的终结",
     showInStorefront: true,
     doubleSidedPrint: true,
+    image: "/21spirit/07/cover-collage-20261207.jpg",
+    thumbImage: "/21spirit/07/thumb.jpg",
     price: 6,
     essayId: "covid",
     year: "",
@@ -235,6 +240,7 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "红上的相位",
     printInCatalog: false,
     doubleSidedPrint: true,
+    image: "/21spirit/10/cover-collage-20261207.jpg",
     year: "2026",
     medium: "Mixed media on paper",
     mediumZh: "纸上综合媒材",
