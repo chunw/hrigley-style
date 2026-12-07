@@ -31,11 +31,13 @@ export function artistBioHTML(lang: "en" | "zh", opts?: { birthYear?: boolean })
   // The book's About the Author page carries her birth year (her
   // direction, 2026-12-02: "About the Author 写上生于哪年"). The other
   // surfaces that share this bio — the shop print catalogs — keep the
-  // year-less official text, so the year is opt-in per call site.
+  // year-less official text, so the year is opt-in per call site. The
+  // year goes right after the name, the position the book's back cover
+  // has always used.
   const intro = opts?.birthYear
     ? lang === "en"
       ? s.intro.replace(/^Chun Wang/, "Chun Wang (b. 1991)")
-      : s.intro.replace(/^王淳/, "王淳（1991年生）")
+      : s.intro.replace(/^王淳 Chun Wang/, "王淳 Chun Wang（1991年生）")
     : s.intro;
   return `${intro}<em>${p1}</em>${s.mid}<em>${p2}</em>${s.outro}`;
 }
