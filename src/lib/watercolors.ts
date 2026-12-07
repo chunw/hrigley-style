@@ -920,10 +920,17 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
-    priceLabel: "$10 / $35",
+    // Her call (2026-12-07): the print option comes off this page. The
+    // framed original (already sold) is the only offer left, so the
+    // priceLabel pair and its paylink go, replaced by the single
+    // explicit option; noPrintChip drops the Fine Art Prints chip.
+    purchaseOptions: [
+      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 35 },
+    ],
+    originalArt: true,
+    noPrintChip: true,
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
-    multiOptionsPaylink: "https://www.paypal.com/ncp/payment/T259S58429CAL",
   },
 
 {
