@@ -142,18 +142,18 @@ const WatercolorDetail = () => {
   const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Previous ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `${seriesData?.chineseName ?? "水彩"}的上一件`
+      : `Previous work in ${seriesData?.englishName ?? "Watercolor"}`
     : lang === "zh"
       ? "上一件"
-      : "Previous";
+      : "Previous work";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Next ${seriesData?.englishName ?? "Watercolor"} catalog`
+      ? `${seriesData?.chineseName ?? "水彩"}的下一件`
+      : `Next work in ${seriesData?.englishName ?? "Watercolor"}`
     : lang === "zh"
       ? "下一件"
-      : "Next";
+      : "Next work";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "watercolor" && item.id === work.id
   );

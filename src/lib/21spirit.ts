@@ -48,6 +48,16 @@ export interface SpiritWork {
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
   catalogOnly?: boolean;
+  /** Hidden works: removed from the shop, the catalog and navigation; the
+   * detail URL redirects to the catalog. Book data is untouched. */
+  hidden?: boolean;
+  /** Sold as the $6 double-sided 4 x 6 print (front and back states of the
+   * work on one card) instead of a single-sided print. */
+  doubleSidedPrint?: boolean;
+  /** Per-work purchase-option note (the double-sided prints describe their
+   * two sides); defaults to the standard paper note. */
+  printNoteEn?: string;
+  printNoteZh?: string;
   /** Highlighted works: pink star, sorted first in the catalog, part of the site-wide highlighted set. */
   highlight?: boolean;
   /** Extra media shown with the essay: a local GIF or an embedded video player. */
@@ -60,15 +70,17 @@ export const spiritWorks: SpiritWork[] = [
     title: "Alone Together",
     titleZh: "我们之间的距离",
     printInCatalog: true,
+    doubleSidedPrint: true,
+    price: 6,
     year: "2021",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
-    priceLabel: "$4 / $10",
-    paylink: "https://www.paypal.com/ncp/payment/KBERHU8XPCPAL",
+    description: "A double-sided 4 x 6 print: Alone Together on the front, Black Mirror on the back.",
+    descriptionZh: "一张双面 4 × 6 印刷品，正面是《我们之间的距离》，背面是《黑镜》。",
+    printNoteEn: "Front: Alone Together. Back: Black Mirror. Printed on matte fine art paper.",
+    printNoteZh: "正面是《我们之间的距离》，背面是《黑镜》。哑光艺术纸印制。",
     essayId: "alonetogether",
   },
   {
@@ -156,16 +168,19 @@ export const spiritWorks: SpiritWork[] = [
     id: "7",
     title: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
-    showInStorefront: false,
-    catalogOnly: true,
+    showInStorefront: true,
+    doubleSidedPrint: true,
+    price: 6,
     essayId: "covid",
     year: "",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: "A double-sided 4 x 6 print: the statue standing on the front, broken on the back.",
+    descriptionZh: "一张双面 4 × 6 印刷品，正面是圣母像完好的一版，背面是圣母像碎裂的一版。",
+    printNoteEn: "Front: the statue standing. Back: the statue broken. Printed on matte fine art paper.",
+    printNoteZh: "正面是圣母像完好的一版，背面是圣母像碎裂的一版。哑光艺术纸印制。",
   },
   {
     id: "8",
@@ -173,6 +188,7 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "在生成式 AI 艺术的冷拥抱中",
     showInStorefront: false,
     catalogOnly: true,
+    hidden: true,
     essayId: "genai",
     extraMedia: [
       {
@@ -218,14 +234,17 @@ export const spiritWorks: SpiritWork[] = [
     title: "Bubbles on Red",
     titleZh: "红上的相位",
     printInCatalog: false,
+    doubleSidedPrint: true,
     year: "2026",
     medium: "Mixed media on paper",
     mediumZh: "纸上综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
-    price: 4,
+    description: "A double-sided 4 x 6 print: Bubbles on Red on the front, a Meanwhile, Humans image on the back.",
+    descriptionZh: "一张双面 4 × 6 印刷品，正面是《红上的相位》，背面是 Meanwhile, Humans 系列的一张。",
+    printNoteEn: "Front: Bubbles on Red. Back: a Meanwhile, Humans image. Printed on matte fine art paper.",
+    printNoteZh: "正面是《红上的相位》，背面是 Meanwhile, Humans 系列的一张。哑光艺术纸印制。",
+    price: 6,
      background: "On Friday [quote needed for the precise date] the market got crushed as the Nvidia accounting scandal kept growing. Over the weekend, Trump forced the board to bring Jensen Huang back. On Monday it was done. Huang was reinstated, and the stock jumped more than 30% in a day. Nobody is even bothering to hide the manipulation.\n\nI work in AI. Honestly, this technology is just hard to make money with. That is not to say it is useless. Generative AI is a step forward in productivity tools. But the gains stay local, while the bill is global: an arms race of heavy building, burning through the Earth's resources. Whether the real economic gains justify a cost this large is, more than anything, a question of capital misallocation. The circular financing exists for essentially the same reason. It is a bad trick, but without it things would not look prosperous. AI industry observers have called this musical chairs for a long time. The music stops sooner or later. Everyone knows it, and everyone is scared. That is why, on the way down, everyone lines up so fast to pop the bubble together. It was always going to end this way.\n\nOn Friday Trump saw how fragile people's faith in this AI based economy has been and made the call.",
     backgroundZh: "周五[此处待补确切日期的引用]，市场大跌，辉达的会计丑闻越滚越大。周末，特朗普逼董事会把黄仁勋请回来。周一，事情办成。黄仁勋复职，股价一天涨了 30% 多。操纵摆在明面上，没人装了。\n\n我在 AI 行业工作。说实话，这项技术就是难赚钱。不是说它没用。生成式 AI 是生产力工具往前走的一步。但收益是局部的，账单是全球的：一场重资产军备竞赛，烧地球的资源。真实的经济收益值不值这么大的代价，说到底，是资本错配的问题。循环融资的存在，本质上是同一个原因。把戏是坏把戏，但没有它，场面撑不起这份繁荣。AI 行业里的人早就管这叫抢椅子。音乐迟早停。人人知道，人人怕。所以往下走的时候，所有人排队排得那么快，一起把泡沫戳破。结局一开始就定了。\n\n周五，特朗普看清了：人们对这个 AI 经济的信心，原来这么脆弱。他打了那个电话。",
   },

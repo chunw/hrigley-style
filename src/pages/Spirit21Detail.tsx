@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import InstagramEmbed from "@/components/InstagramEmbed";
-import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SeriesLine } from "@/components/SeriesLine";
@@ -85,6 +85,11 @@ const Spirit21Detail = () => {
     );
   }
 
+  // Hidden works leave the shop entirely; their URL lands on the catalog.
+  if (work.hidden) {
+    return <Navigate to="/21spirit-catalog" replace />;
+  }
+
   const currentImage = images[selectedIndex] ?? null;
 
   const handleInquire = () => {
@@ -114,22 +119,22 @@ const Spirit21Detail = () => {
       : "This is the first work of the series"
     : fromCatalog
       ? lang === "zh"
-        ? `上一件 ${catalogMeta.zh}目录`
-        : `Previous ${catalogMeta.en} catalog`
+        ? `${catalogMeta.zh}的上一件`
+        : `Previous work in ${catalogMeta.en}`
       : lang === "zh"
         ? "上一件"
-        : "Previous";
+        : "Previous work";
   const nextLabel = !nextItem && fromCatalog
     ? lang === "zh"
       ? "这是本系列的最后一件"
       : "This is the last work of the series"
     : fromCatalog
       ? lang === "zh"
-        ? `下一件 ${catalogMeta.zh}目录`
-        : `Next ${catalogMeta.en} catalog`
+        ? `${catalogMeta.zh}的下一件`
+        : `Next work in ${catalogMeta.en}`
       : lang === "zh"
         ? "下一件"
-        : "Next";
+        : "Next work";
 
   // Purchasable options for the cart. The one work with its own paylink has
   // a two-price label ("$4 / $10"): the 10 × 15 cm print at the first price and
@@ -140,8 +145,18 @@ const Spirit21Detail = () => {
   const priceLabelPrices = work.priceLabel
     ? [...work.priceLabel.matchAll(/\$(\d+(?:\.\d+)?)/g)].map((m) => parseFloat(m[1]))
     : [];
-  const purchaseOptions: ArtworkCartOption[] =
-    work.paylink && priceLabelPrices.length === 2
+  const purchaseOptions: ArtworkCartOption[] = work.doubleSidedPrint
+      ? [
+          {
+            key: "print-double-sided",
+            labelEn: 'Double-sided 10 × 15 cm fine art print',
+            labelZh: "双面 10 × 15 厘米艺术微喷印刷品",
+            price: work.price ?? 6,
+            noteEn: work.printNoteEn ?? "Printed on matte fine art paper.",
+            noteZh: work.printNoteZh ?? "哑光艺术纸印制。",
+          },
+        ]
+      : work.paylink && priceLabelPrices.length === 2
       ? [
           { key: "print-4x6", labelEn: '10 × 15 cm fine art print', labelZh: "10 × 15 厘米艺术微喷印刷品", price: priceLabelPrices[0] },
           { key: "print-9x12", labelEn: '23 × 30 cm fine art print', labelZh: "23 × 30 厘米艺术微喷印刷品", price: priceLabelPrices[1] },
@@ -174,8 +189,8 @@ const Spirit21Detail = () => {
   // selector (same per-option notes design as the watercolor pages,
   // approved 2026-12-06).
   for (const o of purchaseOptions) {
-    o.noteEn = "Printed on matte fine art paper.";
-    o.noteZh = "哑光艺术纸印制。";
+    o.noteEn ??= "Printed on matte fine art paper.";
+    o.noteZh ??= "哑光艺术纸印制。";
   }
 
   const title = lang === "zh" ? work.titleZh : work.title;
@@ -283,6 +298,8 @@ const Spirit21Detail = () => {
               {!work.catalogOnly && (
               <p>{withInches(work.paylink
                 ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)
+                : work.doubleSidedPrint
+                  ? (lang === "zh" ? "现提供双面10 × 15 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm fine art matte paper print`)
                 : work.printSize === "9x12"
                   ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>

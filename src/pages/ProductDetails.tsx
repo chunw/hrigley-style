@@ -143,7 +143,7 @@ const ProductDetails = () => {
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
-                {lang === "zh" ? "上一件" : "Previous"}
+                {lang === "zh" ? "上一件" : "Previous work"}
               </button>
             )}
             {nextItem && (
@@ -152,7 +152,7 @@ const ProductDetails = () => {
                 onClick={() => navigate(nextItem.path)}
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
-                {lang === "zh" ? "下一件" : "Next"}
+                {lang === "zh" ? "下一件" : "Next work"}
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}

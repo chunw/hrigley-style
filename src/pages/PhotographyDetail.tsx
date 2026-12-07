@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { photographyWorks, catalogMeta, seriesList } from "@/lib/photography";
@@ -104,18 +104,18 @@ const PhotographyDetail = () => {
   const navItems = fromCatalog ? photographyCatalogNavigableItems : buyableNavigableItems;
   const prevLabel = fromCatalog
     ? lang === "zh"
-      ? `上一件 ${catalogMeta.zh}目录`
-      : `Previous ${catalogMeta.en} catalog`
+      ? `${catalogMeta.zh}的上一件`
+      : `Previous work in ${catalogMeta.en}`
     : lang === "zh"
       ? "上一件"
-      : "Previous";
+      : "Previous work";
   const nextLabel = fromCatalog
     ? lang === "zh"
-      ? `下一件 ${catalogMeta.zh}目录`
-      : `Next ${catalogMeta.en} catalog`
+      ? `${catalogMeta.zh}的下一件`
+      : `Next work in ${catalogMeta.en}`
     : lang === "zh"
       ? "下一件"
-      : "Next";
+      : "Next work";
   const shopIndex = navItems.findIndex(
     (item) => item.type === "photography" && item.id === work.id
   );
@@ -167,8 +167,15 @@ const PhotographyDetail = () => {
   // Series conceptual background, shown on every work detail page of the
   // series (same mechanism as the watercolor series background fields).
   const seriesData = seriesList.find((s) => s.id === work.series);
-  const seriesBackground = seriesData?.background;
-  const seriesBackgroundZh = seriesData?.backgroundZh;
+  const seriesBackground = work.hideSeriesBackground
+    ? undefined
+    : seriesData?.background;
+  const seriesBackgroundZh = work.hideSeriesBackground
+    ? undefined
+    : seriesData?.backgroundZh;
+  // A work's own background text replaces the series background on its page.
+  const workBackground = work.background ?? seriesBackground;
+  const workBackgroundZh = work.backgroundZh ?? seriesBackgroundZh;
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
@@ -321,19 +328,38 @@ const PhotographyDetail = () => {
           </div>
         </div>
 
-        {(lang === "zh" ? seriesBackgroundZh : seriesBackground) && (
+        {(lang === "zh" ? workBackgroundZh : workBackground) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {lang === "zh" ? "作品背景" : "Background"}
             </h2>
             <div className="mt-6 space-y-4">
-              {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ?? "")
+              {((lang === "zh" ? workBackgroundZh : workBackground) ?? "")
                 .split("\n\n")
                 .map((para, i) => (
                   <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
                     {para}
                   </p>
                 ))}
+            </div>
+          </section>
+        )}
+
+        {work.backgroundImages && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "幕后" : "Behind the Scenes"}
+            </h2>
+            <div className="mt-6 grid grid-cols-2 gap-4">
+              {work.backgroundImages.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+              ))}
             </div>
           </section>
         )}
