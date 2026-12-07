@@ -157,8 +157,8 @@ function buildCatalogProducts(showAll: boolean) {
       // and when every option is sold out the card is sold out.
       const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
-      const baseCategory = w.series === "III" ? "Cards" : originalOnly ? ORIGINAL_ART_CATEGORY : "Fine Art Prints";
-      const baseCategoryZh = w.series === "III" ? "卡片" : originalOnly ? ORIGINAL_ART_CATEGORY_ZH : "版画 限量版号";
+      const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
+      const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
         name: w.title,
@@ -179,6 +179,7 @@ function buildCatalogProducts(showAll: boolean) {
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY);
+          if (originalOnly) return cats.filter((c) => c !== baseCategory);
           return cats.length > 1 ? cats : undefined;
         })(),
         categories_zh: (() => {
@@ -186,6 +187,7 @@ function buildCatalogProducts(showAll: boolean) {
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY_ZH);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY_ZH);
+          if (originalOnly) return cats.filter((c) => c !== baseCategoryZh);
           return cats.length > 1 ? cats : undefined;
         })(),
         paylink: w.series === "III" ? studioCardPayLink(w.title) : (w.paylink ?? w.multiOptionsPaylink ?? PRINT_9X12_PAYLINK),
