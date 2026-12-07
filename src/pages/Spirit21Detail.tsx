@@ -98,20 +98,6 @@ const Spirit21Detail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? spiritCatalogNavigableItems : buyableNavigableItems;
-  const prevLabel = fromCatalog
-    ? lang === "zh"
-      ? `上一件 ${catalogMeta.zh}目录`
-      : `Previous ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "上一件"
-      : "Previous";
-  const nextLabel = fromCatalog
-    ? lang === "zh"
-      ? `下一件 ${catalogMeta.zh}目录`
-      : `Next ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "下一件"
-      : "Next";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "spirit" && item.id === work.id
   );
@@ -119,6 +105,31 @@ const Spirit21Detail = () => {
   const nextItem = currentIndex >= 0 && currentIndex < navItems.length - 1
     ? navItems[currentIndex + 1]
     : undefined;
+  // At the ends of the series the disabled button says so instead of
+  // naming a catalog step that does not exist (her call, 2026-12-06:
+  // "when this happens just say this is the last work of the series").
+  const prevLabel = !prevItem && fromCatalog
+    ? lang === "zh"
+      ? "这是本系列的第一件"
+      : "This is the first work of the series"
+    : fromCatalog
+      ? lang === "zh"
+        ? `上一件 ${catalogMeta.zh}目录`
+        : `Previous ${catalogMeta.en} catalog`
+      : lang === "zh"
+        ? "上一件"
+        : "Previous";
+  const nextLabel = !nextItem && fromCatalog
+    ? lang === "zh"
+      ? "这是本系列的最后一件"
+      : "This is the last work of the series"
+    : fromCatalog
+      ? lang === "zh"
+        ? `下一件 ${catalogMeta.zh}目录`
+        : `Next ${catalogMeta.en} catalog`
+      : lang === "zh"
+        ? "下一件"
+        : "Next";
 
   // Purchasable options for the cart. The one work with its own paylink has
   // a two-price label ("$4 / $10"): the 10 × 15 cm print at the first price and
@@ -184,7 +195,7 @@ const Spirit21Detail = () => {
             disabled={!prevItem}
             className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
           >
-            <ArrowLeft className="h-4 w-4" />
+            {prevItem && <ArrowLeft className="h-4 w-4" />}
             {prevLabel}
           </button>
           <button
@@ -194,7 +205,7 @@ const Spirit21Detail = () => {
             className={`prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 hover:text-foreground transition-colors${fromCatalog ? " border border-foreground/30 rounded-full" : ""}`}
           >
             {nextLabel}
-            <ArrowRight className="h-4 w-4" />
+            {nextItem && <ArrowRight className="h-4 w-4" />}
           </button>
         </div>
 

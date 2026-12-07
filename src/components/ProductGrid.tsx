@@ -6,6 +6,7 @@ import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProd
 import { withInches } from "@/lib/dimensions";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { isDoubleSidedGridItem } from "@/lib/doubleSided";
 import { getCollectionCatalogLink } from "@/lib/collectionLinks";
 import { spiritWorks, catalogMeta as spiritCatalogMeta } from "@/lib/21spirit";
 import { photographyWorks, catalogMeta as photoCatalogMeta } from "@/lib/photography";
@@ -117,6 +118,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [highlightOnly, setHighlightOnly] = useState(false);
+  const [doubleSidedOnly, setDoubleSidedOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { data: products, isLoading, error } = useProducts(true);
   const firstMatchedCardRef = useRef<HTMLDivElement | null>(null);
@@ -261,13 +263,18 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   // flagged later joins automatically.
   const highlightedCount = visibleProducts?.filter((p) => isHighlightedGridItem(p.id)).length ?? 0;
 
+  // The double-sided print set, read from the shared reader in
+  // lib/doubleSided the same way as the highlighted set above.
+  const doubleSidedCount = visibleProducts?.filter((p) => isDoubleSidedGridItem(p.id)).length ?? 0;
+
   const filteredProducts = visibleProducts?.filter(product => {
     const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
     const highlightMatch = !highlightOnly || isHighlightedGridItem(product.id);
-    return categoryMatch && searchMatch && sizeMatch && highlightMatch;
+    const doubleSidedMatch = !doubleSidedOnly || isDoubleSidedGridItem(product.id);
+    return categoryMatch && searchMatch && sizeMatch && highlightMatch && doubleSidedMatch;
   });
 
   const sortedFilteredProducts = useMemo(
@@ -379,6 +386,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                   </nav>
                 )}
 
+                {showHighlightFilter && doubleSidedCount > 0 && (
+                  <nav className="flex flex-col items-start gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setDoubleSidedOnly((prev) => !prev)}
+                      aria-pressed={doubleSidedOnly}
+                      className={`${FILTER_BUTTON_BASE} ${doubleSidedOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                    >
+                      {t.productGrid.doubleSided} <span className="font-helvetica">({doubleSidedCount})</span>
+                    </button>
+                  </nav>
+                )}
+
                 <nav className="flex flex-col items-start gap-3">
                   {collections.length > 0 && (
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
@@ -465,7 +485,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
           {/* Products Grid */}
           <div className="flex-1 min-w-0">
-            {(hasActiveSearch || highlightOnly) && sortedFilteredProducts.length === 0 ? (
+            {(hasActiveSearch || highlightOnly || doubleSidedOnly) && sortedFilteredProducts.length === 0 ? (
               <div className="border border-destructive/40 bg-destructive/5 px-6 py-10 text-center">
                 <p className="font-helvetica text-lg text-destructive">{t.productGrid.noResults}</p>
                 {hasActiveSearch && (

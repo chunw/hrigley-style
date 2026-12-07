@@ -4896,7 +4896,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       // frame. No other plate's caption moves.
       const overlayCaptionCls = item.image_url.includes("/watercolors/14/main.jpg")
         ? "bk-plate-overlay-caption bk-overlay-caption-right"
-        : item.image_url.includes("/book/road/road-hawaii-2022.jpg")
+        : item.image_url.includes("/book/road/road-hawaii-2026.jpg")
           ? "bk-plate-overlay-caption bk-overlay-caption-white"
           : "bk-plate-overlay-caption";
       const frameCaptionCls = item.image_url.includes("/watercolors/61/main.jpg")
@@ -4905,7 +4905,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       const partnerItem = partnerPage?.spec.kind === "plate" ? partnerPage.spec.item : null;
       const facingItem =
         chapter.key === "road" &&
-        item.image_url === "/book/road/road-hawaii-2022.jpg" &&
+        item.image_url === "/book/road/road-hawaii-2026.jpg" &&
         partnerItem &&
         partnerItem.image_url.includes("/watercolors/55/")
           ? partnerItem

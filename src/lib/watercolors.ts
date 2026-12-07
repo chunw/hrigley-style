@@ -502,14 +502,43 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     mediumZh: "纸本水彩",
     dimensions: "",
     dimensionsZh: "",
-    description: "New York City.<br />纽约市。",
-    descriptionZh: "纽约市。",
+    description: "New York City, USA.<br />纽约市，美国。",
+    descriptionZh: "纽约市，美国。",
     background: `An ordinary weekend afternoon. On my way to play taiko, I happened upon a large Orthodox Jewish neighborhood, and on the subway back I talked the whole way with a new drumming partner, an Azerbaijani girl who plays the Turkish version of the zheng, about each other's folk music. Like this, every so often, I am quietly amazed by the feeling of New York as a melting pot. Seeing a way of life, wondering about a way of life, understanding a way of life: all of it seems to happen without my noticing, and it makes me feel I can dare to do a great many things.`,
     backgroundZh: `一个普普通通的周末下午，去玩太鼓的路上偶遇一大片正统犹太教徒居民区，并在回程的地铁上与新结识的打鼓搭档 — 一位弹土耳其版’筝‘的阿塞拜疆姑娘 — 一路交流彼此的民族音乐。如此，不时被纽约文化熔炉的感觉小小惊艳。看见一种生活，好奇一种生活，理解一种生活，仿佛都在不经意间发生了，这让人觉得自己能斗胆去做很多事。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
   },
+  {
+    // The Hawaii watercolor: long a book-only plate (ROAD_EXTRA_PLATES in
+    // seriesPlates.ts, interleaved into the book's road chapter after #10).
+    // She directed it into the shop catalog too (2026-12-06), titled by its
+    // place alone, as every work in this series is named (her ruling,
+    // 2026-12-06). printInCatalog stays false: the book keeps its own
+    // plate, and this record must not add a second one.
+    id: "66",
+    title: "Hawaii, USA",
+    titleZh: "夏威夷，美国",
+    city: "Hawaii",
+    cityZh: "夏威夷",
+    country: "United States",
+    countryZh: "美国",
+    series: "IV",
+    printInCatalog: false,
+    showInStorefront: false,
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "15 × 18 cm",
+    dimensionsZh: "15 × 18 厘米",
+    description: "Hawaii, USA.<br />夏威夷，美国。",
+    descriptionZh: "夏威夷，美国。",
+    printInfo: `10 × 15 cm print on matte fine art paper`,
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
+
   {
     id: "56",
 
@@ -664,8 +693,8 @@ to blow up my inhale.`,
 
 {
     id: "24",
-     title: "Residuals #24",
-    titleZh: "残留 其二十四",
+     title: "Half a Cake",
+    titleZh: "半块蛋糕",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,

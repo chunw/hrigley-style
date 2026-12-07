@@ -982,7 +982,10 @@ export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
  * direction, 2026-11-10): a sepia watercolor landscape — a road
  * running diagonally past a small truck lettered "Exotic Fruit &
  * Coconuts", trees and hills under a big washed sky. She places it in
- * this chapter and dates it herself to 2022. It stands outside
+ * this chapter. The work was first dated 2022, the year of the trip;
+ * her correction (2026-12-06): she painted it in 2026 — 2022 is the
+ * travel year only, and the record's year and meta line now say 2026.
+ * It stands outside
  * the watercolor catalog on purpose: the chapter's plates are split
  * out of that catalog by title, and a catalog entry would surface the
  * work in the shop; the chapter assembly interleaves this plate into
@@ -997,27 +1000,28 @@ export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
  * The title is empty on purpose: this chapter's works print no title
  * in their captions (her rule for the chapter, 2026-11-10) — the
  * caption carries only the medium line and the place line, as the
- * chapter's own plates print "2022 · Watercolor on paper · 纸本水彩"
- * over "Hawaii. / 夏威夷。". (The place lines first repeated the
- * year — "Hawaii, 2022. / 夏威夷，2022。" — the only caption in the
+ * chapter's own plates print "2026 · Watercolor on paper · 纸本水彩"
+ * over "Hawaii, USA. / 夏威夷，美国。". (The place lines first repeated
+ * the year — "Hawaii, 2022. / 夏威夷，2022。" — the only caption in the
  * chapter that did; her direction, 2026-11-11, unified the chapter's
  * annotations: the year stands in the meta line only, as on every
- * other plate in the chapter. The work's own year, 2022, is
- * unchanged.)
+ * other plate in the chapter. The place line itself takes the
+ * "region, country" form on this plate — her direction, 2026-12-06,
+ * applied to this plate only for now.)
  */
 export const ROAD_EXTRA_PLATES: CatalogItem[] = [
   {
     title: "",
     titleZh: null,
-    metaLine: "2022 Watercolor on paper",
+    metaLine: "2026 Watercolor on paper",
     mediumZh: "纸本水彩",
-    year: "2022",
+    year: "2026",
     dimensions: "15 × 18 cm",
     dimensionsZh: "15 × 18 厘米",
-    description: "Hawaii.<br />夏威夷。",
+    description: "Hawaii, USA.<br />夏威夷，美国。",
     category: "Notes from the Road",
-    image_url: "/book/road/road-hawaii-2022.jpg",
-    fallback_image_url: "/book/road/road-hawaii-2022.jpg",
+    image_url: "/book/road/road-hawaii-2026.jpg",
+    fallback_image_url: "/book/road/road-hawaii-2026.jpg",
   },
 ];
 

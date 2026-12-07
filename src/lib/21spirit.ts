@@ -238,6 +238,7 @@ export const spiritWorks: SpiritWork[] = [
     id: "11",
     title: "Alone Together (Poster)",
     titleZh: "我们之间的距离（海报）",
+    highlight: true,
     printInCatalog: false,
     year: "2021",
     medium: "Mixed Media",
