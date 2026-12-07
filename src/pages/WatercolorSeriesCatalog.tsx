@@ -14,7 +14,7 @@ const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
   "still-things": ["studio-magnetic-bookmark"],
   // Her call, 2026-12-07: the #25 original's product listing belongs on
   // the Residuals catalog too (the work's own page stays hidden).
-  "residuals": ["residuals-25-original"],
+  "residuals": ["residuals-25-original", "breakfast-residuals-no-1-print"],
 };
 
 const WatercolorSeriesCatalog = () => {
