@@ -177,6 +177,17 @@ const Spirit21Detail = () => {
               price: work.price ?? 10,
             },
           ]
+      : work.metallicPrint
+        ? [
+            {
+              key: "print-4x6-metallic",
+              labelEn: '10 × 15 cm metallic print',
+              labelZh: "10 × 15 厘米金属相纸印刷品",
+              price: work.price ?? 5,
+              noteEn: "Printed on metallic photo paper.",
+              noteZh: "金属相纸印制。",
+            },
+          ]
         : [
             {
               key: "print-4x6",
