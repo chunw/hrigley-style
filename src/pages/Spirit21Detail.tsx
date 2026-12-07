@@ -152,8 +152,8 @@ const Spirit21Detail = () => {
             labelEn: 'Double-sided 10 × 15 cm fine art print',
             labelZh: "双面 10 × 15 厘米艺术微喷印刷品",
             price: work.price ?? 6,
-            noteEn: "Front: the statue standing. Back: the statue broken. Printed on matte fine art paper.",
-            noteZh: "正面是圣母像完好的一版，背面是圣母像碎裂的一版。哑光艺术纸印制。",
+            noteEn: work.printNoteEn ?? "Printed on matte fine art paper.",
+            noteZh: work.printNoteZh ?? "哑光艺术纸印制。",
           },
         ]
       : work.paylink && priceLabelPrices.length === 2
