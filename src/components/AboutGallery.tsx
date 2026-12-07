@@ -65,7 +65,7 @@ const PHOTOS: GalleryPhoto[] = [
     // its Residuals certificate (CW-RESIDUALS-013) on magenta cloth. The
     // caption is the work's title, linking to its page, as she asked.
     src: "/about/gallery-framed-residuals-20261206.webp",
-    captionEn: "Breakfast Residuals No. 2",
+    captionEn: "Breakfast Residuals No. 3",
     captionZh: "早餐残留 其二",
     captionLink: "/watercolors/3",
   },
