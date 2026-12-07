@@ -24,6 +24,11 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
   const highlighted = !!work.highlight;
+  // Her ruling, 2026-12-07: a work whose framed original has sold carries
+  // the SOLD OUT badge on catalog cards too, even while its prints still
+  // sell (the detail page marks the sold-out option itself).
+  const soldOutBadge =
+    !!work.soldOut || (work.soldOutOptions ?? []).includes("framed-original");
   const series = seriesList.find((s) => s.id === work.series);
   const [hovered, setHovered] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -91,7 +96,7 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
           }}
         />
 
-        {work.soldOut && (
+        {soldOutBadge && (
           <div className="absolute top-2 right-2 w-16 h-16 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
             <span className="sans-label text-white text-xs leading-tight text-center">{lang === "zh" ? "售罄" : "SOLD OUT"}</span>
           </div>
