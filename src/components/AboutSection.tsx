@@ -104,7 +104,7 @@ const AboutSection = () => {
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   发邮件给我
                 </button>
-                。预计 1 个工作日内回复。
+                。预计 2 个工作日内回复。
               </>
             ) : (
               <>
@@ -112,7 +112,7 @@ const AboutSection = () => {
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   email me
                 </button>{" "}
-                (expect a reply within 1 business day).
+                (please expect a reply within 2 business days).
               </>
             )}
           </p>
