@@ -2549,13 +2549,13 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
               const byTitle = (t: string) => chapter.items.find(({ item }) => item.title === t);
               const first = byTitle("Breakfast Residuals No. 1");
               const exhibition = chapter.items.find(({ item }) => item.image_url.includes("residuals-01-exhibition"));
-              const last = byTitle("Residuals #26");
+              const last = byTitle("Lunch Residuals No.1");
               // The Breakfast Inventory plate (watercolors/61) is
               // likewise lifted out of this run: it stands in the
               // facing spread immediately in front of the Still
               // Things title spread (see the stillthings head in
               // paginate below; her direction, 2026-11-17).
-              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Residuals #26" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
+              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Lunch Residuals No.1" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
               // mid ends with the appended book-only teapot plate;
               // the teapot and #26 lead the run as a pair (standing
               // between the facsimile front pages, split around them),
@@ -2747,7 +2747,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
                 : undefined;
             specs.push({ kind: "plate", chapter, item, plate, ...(leadCaptionItem ? { leadCaptionItem } : {}) });
           }
-          if (chapter.key === "residuals" && item.title === "Residuals #26") {
+          if (chapter.key === "residuals" && item.title === "Lunch Residuals No.1") {
             // Her direction (2026-11-11, later the same evening —
             // 「再提前4页」): facsimile pp. 7–10 stand immediately
             // behind the teapot/#26 pair, so the pair sits inside the
@@ -6034,11 +6034,11 @@ function useBookModel(args: {
       const kept = residualsChapter.items.filter(({ item }) => item.title !== "Residuals #2" && item.title !== "Residuals #3");
       const byTitle = (t: string) => kept.findIndex(({ item }) => item.title === t);
       const lead: typeof kept = [];
-      for (const t of ["Breakfast Residuals No. 1", "Residuals #26"]) {
+      for (const t of ["Breakfast Residuals No. 1", "Lunch Residuals No.1"]) {
         const i = byTitle(t);
         if (i >= 0) lead.push(kept[i]);
       }
-      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Residuals #26" && item.title !== "Breakfast Residuals No. 1")];
+      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Lunch Residuals No.1" && item.title !== "Breakfast Residuals No. 1")];
       // Her direction (2026-12-06): Half a Cake （半块蛋糕，
       // watercolors/24) joins the book as a catalog plate. Its
       // English title carries no "Residuals" prefix — the title is
