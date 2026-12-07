@@ -907,7 +907,7 @@ to blow up my inhale.`,
   },
  {
     id: "7",
-    title: "Three Pieces of Fermented Tofu",
+    title: "Breakfast Residuals No. 2",
     titleZh: "三块腐乳",
     series: "I",
     printInCatalog: false,
@@ -960,7 +960,7 @@ to blow up my inhale.`,
 
 {
     id: "26",
-     title: "Egg Fossil",
+     title: "Lunch Residuals No.5",
     titleZh: "蛋的化石",
     series: "I",
     includeInArtbox: false,
