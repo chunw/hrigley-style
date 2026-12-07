@@ -966,7 +966,7 @@ export const RESIDUALS_EXTRA_PLATES: CatalogItem[] = [
  * at a reduced scale (see imageEdits.ts), never full-bleed.
  */
 export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
-  title: "Three Pieces of Fermented Tofu",
+  title: "Breakfast Residuals No. 2",
   titleZh: "三块腐乳",
   metaLine: "Chun Wang Watercolor on paper (from life), 2025",
   metaZh: "王淳 水彩纸本（写生）, 2025",
