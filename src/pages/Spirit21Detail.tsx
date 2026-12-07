@@ -162,18 +162,6 @@ const Spirit21Detail = () => {
             noteEn: work.printNoteEn ?? "Printed on matte fine art paper.",
             noteZh: work.printNoteZh ?? "哑光艺术纸印制。",
           },
-          // The 9x12 poster option she asked to have back (2026-12-07),
-          // offered alongside the double-sided print.
-          ...(work.posterOption
-            ? [
-                {
-                  key: "print-9x12",
-                  labelEn: '23 × 30 cm fine art print',
-                  labelZh: "23 × 30 厘米艺术微喷印刷品",
-                  price: 10,
-                },
-              ]
-            : []),
         ]
       : work.paylink && priceLabelPrices.length === 2
       ? [
@@ -317,8 +305,6 @@ const Spirit21Detail = () => {
               {!work.catalogOnly && (
               <p>{withInches(work.paylink
                 ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)
-                : work.posterOption
-                  ? (lang === "zh" ? "现提供双面10 × 15 厘米印刷品，或23 × 30 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm print, or a 23 × 30 cm fine art matte paper print`)
                 : work.doubleSidedPrint
                   ? (lang === "zh" ? "现提供双面10 × 15 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm fine art matte paper print`)
                 : work.printSize === "9x12"
