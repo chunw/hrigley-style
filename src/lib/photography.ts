@@ -62,6 +62,9 @@ export interface PhotographyWork {
   galleryImages?: string[];
   /** Behind-the-scenes photos shown in the detail page's Background section. */
   backgroundImages?: string[];
+  /** This work's own background text; replaces the series background on its page. */
+  background?: string;
+  backgroundZh?: string;
   /** Hide the series background text on this work's detail page only. */
   hideSeriesBackground?: boolean;
   year: string;
@@ -243,6 +246,8 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/12/behind-2-20261207.jpg",
     ],
     hideSeriesBackground: true,
+    background: `We played on the idea of puppetry, a visual metaphor for another common human condition. At some point in our lives, we have all been taken advantage of emotionally, physically, psychologically or financially, by those who think they have the joystick and the ability to control and manipulate others`,
+    backgroundZh: `我们借傀儡戏来打一个比方，说的是另一种人之常情。人这一生，总有某个时刻，在情感上、身体上、心理上或钱财上，被人占过便宜。占便宜的人以为操纵杆在自己手里，能控制、能摆布别人。`,
   },
 
   {
@@ -269,7 +274,7 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2017",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a> <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
     printInfo: 'Matted mini print packet 4 × 6 in mat, 3 × 3 in window',
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
@@ -282,7 +287,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/06/5.jpg",
       "/photography/06/6.jpg",
     ],
-    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a> <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",
