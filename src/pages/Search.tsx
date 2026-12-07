@@ -104,6 +104,7 @@ const SearchPage = () => {
               <p className="font-helvetica text-sm text-muted-foreground mt-2">
                 {t.productGrid.noResultsDetail} "{query.trim()}".
               </p>
+              <p className="font-helvetica text-sm text-muted-foreground mt-1">{t.productGrid.noResultsHint}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-20 xl:grid-cols-3">
