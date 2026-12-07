@@ -940,6 +940,13 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
+    // Her call (2026-12-07): add the original at $100, on the record 2/5
+    // pattern — the print the page already sells stays first, the framed
+    // original second (its option carries the signed-certificate note).
+    price: 10,
+    priceLabel: "$10 / $100",
+    printPrice: 100,
+    framed: true,
   },
 
 {
