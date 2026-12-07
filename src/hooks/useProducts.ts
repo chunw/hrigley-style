@@ -150,17 +150,24 @@ function buildCatalogProducts(showAll: boolean) {
         ? (w.printOptionLabel ?? '23 × 30 cm fine art print')
         : (w.printInfo ?? (((w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE) === 4) ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
       const printSizes = w.printOnlyOptions ? ["10 × 15", "23 × 30"] : sizeFromText(printLabelEn);
-      const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
+      // Original-only works (an explicit option list of nothing but the
+      // framed original, e.g. watercolors/1 and /7 after their prints were
+      // split off): the card is the original, not a print - its price is
+      // the option's price, it carries no print sizes or print segment,
+      // and when every option is sold out the card is sold out.
+      const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
+      const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
+      const baseCategory = w.series === "III" ? "Cards" : originalOnly ? ORIGINAL_ART_CATEGORY : "Fine Art Prints";
       const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
         name: w.title,
         title: w.title,
         title_zh: w.titleZh ?? null,
-        description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : buildDescription(w.description, printInfo),
-        description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : buildDescription(w.descriptionZh, printInfoZh),
-        price: w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,
-        printSizes,
+        description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : originalOnly ? (w.description ?? "") : buildDescription(w.description, printInfo),
+        description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, printInfoZh),
+        price: (w.purchaseOptions?.length === 1 ? w.purchaseOptions[0].price : undefined) ?? w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,
+        printSizes: originalOnly ? [] : printSizes,
         priceLabel: w.priceLabel,
         currency: "USD",
         image_url: watercolorThumbImage(w),
@@ -183,7 +190,7 @@ function buildCatalogProducts(showAll: boolean) {
         })(),
         paylink: w.series === "III" ? studioCardPayLink(w.title) : (w.paylink ?? w.multiOptionsPaylink ?? PRINT_9X12_PAYLINK),
         showInStorefront: w.showInStorefront !== false,
-        soldOut: w.soldOut,
+        soldOut: w.soldOut || allOptionsSoldOut,
         detailPath: `/watercolors/${w.id}`,
         is_active: true,
         created_at: new Date().toISOString(),
