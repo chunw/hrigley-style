@@ -119,6 +119,10 @@ export interface Watercolor {
       under the series-name heading. */
   background?: string;
   backgroundZh?: string;
+  /** Date the travel note was written, shown above the note text on
+      the detail page. This is the note's date, not the work's year. */
+  noteDate?: string;
+  noteDateZh?: string;
   /** Instagram post embedded in the detail page's context section
    * (official embed). */
   instagramPost?: string;
@@ -502,8 +506,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     mediumZh: "纸本水彩",
     dimensions: "",
     dimensionsZh: "",
-    description: "New York City.<br />纽约市。",
-    descriptionZh: "纽约市。",
+    description: "New York City, USA.<br />纽约市，美国。",
+    descriptionZh: "纽约市，美国。",
     background: `An ordinary weekend afternoon. On my way to play taiko, I happened upon a large Orthodox Jewish neighborhood, and on the subway back I talked the whole way with a new drumming partner, an Azerbaijani girl who plays the Turkish version of the zheng, about each other's folk music. Like this, every so often, I am quietly amazed by the feeling of New York as a melting pot. Seeing a way of life, wondering about a way of life, understanding a way of life: all of it seems to happen without my noticing, and it makes me feel I can dare to do a great many things.`,
     backgroundZh: `一个普普通通的周末下午，去玩太鼓的路上偶遇一大片正统犹太教徒居民区，并在回程的地铁上与新结识的打鼓搭档 — 一位弹土耳其版’筝‘的阿塞拜疆姑娘 — 一路交流彼此的民族音乐。如此，不时被纽约文化熔炉的感觉小小惊艳。看见一种生活，好奇一种生活，理解一种生活，仿佛都在不经意间发生了，这让人觉得自己能斗胆去做很多事。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
@@ -696,7 +700,7 @@ to blow up my inhale.`,
      title: "Half a Cake",
     titleZh: "半块蛋糕",
     series: "I",
-    printInCatalog: false,
+    printInCatalog: true,
     showInStorefront: false,
     year: "2026",
     medium: "Watercolor on paper",
@@ -1244,6 +1248,10 @@ to blow up my inhale.`,
     postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
+    // Hidden from the shop entirely (her call, 2026-12-06): no grid, no
+    // catalog, the detail page redirects to the catalog index. Data is
+    // kept; the work was never in the book (printInCatalog false).
+    hidden: true,
     year: "2025",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1266,6 +1274,10 @@ to blow up my inhale.`,
     postcardPrice: 4,
     printInCatalog: false,
     showInStorefront: false,
+    // Hidden from the shop entirely (her call, 2026-12-06): no grid, no
+    // catalog, the detail page redirects to the catalog index. Data is
+    // kept; the work was never in the book (printInCatalog false).
+    hidden: true,
     year: "2025",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1421,6 +1433,79 @@ to blow up my inhale.`,
   { id: "37", title: "Chun Wang Studio Card #10", titleZh: "王淳工作室卡片 #10", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "38", title: "Chun Wang Studio Card #11", titleZh: "王淳工作室卡片 #11", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
   { id: "39", title: "Chun Wang Studio Card #12", titleZh: "王淳工作室卡片 #12", series: "III", showInStorefront: false, year: "2026", printInfo: `10 × 15 cm print on matte fine art paper`, printInfoZh: "10 × 15 厘米哑光艺术微喷", printPrice: 4 },
+
+  // Added 2026-12-06 (her direction): two more Japan works join the
+  // shop's Notes from the Road catalog. Shop only: printInCatalog
+  // stays false, neither enters the book. Like the other road works
+  // they sell as the 10 × 15 cm print alone, no original.
+  {
+    id: "67",
+    title: "The Traveler's Clothes and Shoes",
+    titleZh: "旅人的衣履",
+    city: "Tokyo",
+    cityZh: "东京",
+    country: "Japan",
+    countryZh: "日本",
+    keepTitleOnCard: true,
+    series: "IV",
+    printInCatalog: false,
+    showInStorefront: false,
+    year: "",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "Tokyo, Japan.<br />东京，日本。",
+    descriptionZh: "东京，日本。",
+    background: `Living in Tokyo for a while can call back one's sincere feelings for big-city life. The crowds and the look of the neighborhoods here resemble Beijing's at first glance. From the four hundred and thirty-sixth floor of the Skytree, looking down at clusters of buildings like fish roe, the camera stays intent on catching the expressions of the densely ranked architecture, too busy to keep up. The most unforgettable meal was probably at an izakaya a Japanese friend had found, where I finally saw Japanese people warm and boisterous. After we paid the bill and ducked out through a dim, narrow doorway, Ikebukuro Station's bustle was right before my eyes, bright as daylight.
+
+Tokyo in the last New Year season of the Heisei era shut many doors in my face. On New Year's Day I took a turn around the streets of Shinjuku; everywhere was deserted, and only a few billboards were still singing cheerfully to themselves. I checked on more than a dozen exhibition halls, and every one of them was closed for the holiday, which left me rather downcast. But the bitterness of seeking and not obtaining, interwoven with the surprise of the unhoped-for encounter, is just the true face of life.
+
+This hybrid city makes it easy to observe how foreign cultures of all kinds are digested and transformed. In the atmosphere around Tokyo Station one can feel the urgency of Japan's drive, in those years, to leave Asia and enter Europe; yet in pursuing European and American learning and technology, Japan seems not to have abandoned its own consistent taste. Setting aside the anime-centered 'superflat' Japanese modern art and culture that Murakami Takashi summed up, some of the top Japanese artists and architects, such as Sugimoto Hiroshi, Ando Tadao and Kuma Kengo, still practice the philosophy of Zen, a small slice of the ancient Chinese culture that the Japanese studied so carefully.
+
+The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park one can see how the drift of words within the Chinese-character cultural sphere brings interaction and sharing of knowledge; in the photography books that bookstores promote, one can see the resonance that Nordic restraint and suppression have stirred in Japanese photography circles; the Zen studies that Suzuki brought to America at the beginning of the twentieth century led a whole generation of new artistic movements in the West, and today the work of Sugimoto, who studied abroad, mixes Ma Yuan with Duchamp, quietly presenting, in simple and plain form, the rational thought that Western modern art exalts. But what is it, in the end, that moves the heart so spontaneously: the Zen spirit, or the minimalism born in the West? At a first look, the two are hard to separate cleanly... The tangled roots and blurred continuities of culture are always fascinating.`,
+    backgroundZh: `在东京暂住能唤回自己对大都市生活的真挚情感。这里人潮和社区的模样乍看与北京相若，从晴空塔第四百三十六层俯览鱼籽般的楼群，镜头专注地捕捉建筑鳞次栉比的表情，忙不过来。最难忘的饮食大概在一家日本友人找的居酒屋 — 这里才见到热络喧嚣的日本人 — 付了账，经由昏暗的狭小门洞一钻出，池袋车站繁华在眼，明亮如白昼。
+
+‘平成最後の年末年始’的东京使人吃了不少闭门羹。元旦在新宿街头踅一圈，处处冷落，唯几个广告牌子兀自唱得欢快；查了十余个展馆都一一放假歇业，未免怏怏然，但求而不得的酸楚与不期而遇的惊喜交错的，本就是生活的实在面貌。
+
+这座混血城市便于观察种种外来文化如何被消化改观。从东京站附近的氛围中能感受到当年日本脱亚入欧的急切，不过日本似乎并未在追逐欧美学说和技术的过程中舍弃自己一贯的品味。抛开村上隆所总结的，以动漫为中心的‘超扁平化’日本现代艺术与文化，顶尖的一些日本艺术家、建筑师，诸如杉本博司、安藤忠雄、隈研吾，践行的仍是禅宗的理念 — 日本人所仔细研究的古老中国文化的小枚切片。
+
+还是要表彰交流与融合的好处。哲学堂公园里可见汉字文化圈中词语的漂移带来知识的互动与共有；书店推销的写真集可见北欧系的克制与压抑在日本摄影圈激起的共鸣；20世纪初被铃木带到美国的禅学引领了西方一整个世代的艺术新风潮，如今留洋的杉本博司作品里搅拌着马远和杜尚，以简素的形式静静呈现西方现代艺术所推举的理性思考 — 可究竟那令人油然动衷的，是禅意还是诞生于西方的极简主义？两者乍看亦难分截然...文化的盘根错节与含混相沿，总是令人着迷。`,
+    noteDate: "January 4, 2019",
+    noteDateZh: "2019 年 1 月 4 日",
+    printInfo: `10 × 15 cm print on matte fine art paper`,
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
+
+  {
+    id: "68",
+    // Titled by its place alone, as the Hawaii work is (her ruling,
+    // 2026-12-06); the title is provisional, pending her review.
+    title: "Nagano, Japan",
+    titleZh: "长野，日本",
+    city: "Nagano",
+    cityZh: "长野",
+    country: "Japan",
+    countryZh: "日本",
+    series: "IV",
+    printInCatalog: false,
+    showInStorefront: false,
+    year: "",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "Nagano, Japan.<br />长野，日本。",
+    descriptionZh: "长野，日本。",
+    background: `After more than half a month of wandering from place to place, I thank the relatives and friends who treated me with such warmth all along the way. Wintering in the old way in Nagano, Shibu Onsen, Takayama and the Hida region, I stumbled into the undisturbed peace of a Japan of folk crafts, wide robes and large sleeves, few traces of people, and a slow sense of time.`,
+    backgroundZh: `大半月兜转，多谢亲友们一路热忱相待。在长野 / 涩温泉 / 高山 / 飞騨地区古法过冬，闯入一种民艺、宽袍大袖、人迹鲜至、缓慢时间感的日本那未受搅扰的安宁。`,
+    noteDate: "December 29, 2025",
+    noteDateZh: "2025 年 12 月 29 日",
+    printInfo: `10 × 15 cm print on matte fine art paper`,
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
 
   ];
 
