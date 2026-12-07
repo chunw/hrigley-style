@@ -16,9 +16,11 @@ import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
    after them in file order. None of this touches the packet's
    contents or the book. */
 const REMAINS_PRODUCT_ORDER = [
+  // The print packet leads: she highlighted it (2026-12-07), and a
+  // highlighted entry stands first in its own series.
+  "remains-fine-art-print-packet",
   "tote",
   "every-flush-bath-mat",
-  "remains-fine-art-print-packet",
   "remain-tshirt",
   "remains-sticker-packet",
 ];
@@ -183,6 +185,7 @@ const RemainsCatalog = () => {
                   category_zh={p.category_zh}
                   paylink={p.paylink}
                   is_active={p.is_active}
+                  highlighted={!!(p as { highlight?: boolean }).highlight}
                 />
               ))}
             </div>
