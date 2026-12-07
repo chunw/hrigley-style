@@ -109,7 +109,7 @@ export const translations = {
       navShop: "Shop",
       navCatalogs: "Catalogs",
       navAbout: "About",
-      navCart: "Cart",
+      navCart: "shopping cart",
       navPreviewRoom: "Preview Room",
       emailLabel: "Email",
       emailPopup: "Questions, or say hi? Please reach me by email at chunwang.me@gmail.com, or say hi via Instagram direct message. Please expect a reply within 2 business days.",
