@@ -37,8 +37,8 @@ export const seriesList: PhotographySeries[] = [
     id: "III",
     englishName: "Scottish Highlands: Heroism of the Vista",
     chineseName: "苏格兰高地：视域的英雄主义",
-    background: `Where the portrait turns the existential inward, the landscape turns it outward, into terrain that predates the human figure and will outlast it. The emphasis falls not on nature as scenery or spectacle but on the space held between the human presence and the land that contains it. Reading towards the end of the book, the same questions surface, about proportion, about time, about what it means to be a self inside something so indifferent and so vast.`,
-    backgroundZh: `若说肖像将存在之问转向内心，风景则将其转向外部，转向那片早于人类而存在、也将在人类之后延续的土地。重心不在于自然作为风景或奇观，而在于人的在场与承载它的土地之间悬置的空间。读至书的末尾，同样的问题再度浮现，关于比例，关于时间，关于在如此冷漠而辽阔的存在之中，何谓自我。`,
+    background: `Where the portrait turns the existential inward, the landscape turns it outward, into terrain that predates the human figure and will outlast it. The emphasis falls not on nature as scenery or spectacle but on the space held between the human presence and the land that contains it. As the series unfolds, the same questions surface, about proportion, about time, about what it means to be a self inside something so indifferent and so vast.`,
+    backgroundZh: `若说肖像将存在之问转向内心，风景则将其转向外部，转向那片早于人类而存在、也将在人类之后延续的土地。重心不在于自然作为风景或奇观，而在于人的在场与承载它的土地之间悬置的空间。随着系列展开，同样的问题再度浮现，关于比例，关于时间，关于在如此冷漠而辽阔的存在之中，何谓自我。`,
   },
 ];
 
@@ -96,8 +96,8 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: "London International Creative Competition (LICC) Shortlist, Photo/Video, Scotland, 2024.",
-    descriptionZh: "伦敦国际创意大赛（LICC）入围 摄影/视频类 苏格兰，2024年。",
+    description: "London International Creative Competition (LICC)<br />Shortlist, Photo/Video<br />Scotland, 2024",
+    descriptionZh: "伦敦国际创意大赛（LICC）<br />入围 摄影/视频类<br />苏格兰，2024年。",
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
     printPrice: 10,
