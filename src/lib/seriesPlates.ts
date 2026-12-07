@@ -924,7 +924,7 @@ export const THEATER_ANGKOR_PLATE: CatalogItem[] = [
  * watercolor catalog by title, and a record there would also surface
  * in the store's painting catalog, so it is kept book-only here and
  * appended to the chapter in CatalogBook.tsx, where the chapter's
- * plate sequence pairs it with Residuals #26 as a facing spread —
+ * plate sequence pairs it with Lunch Residuals No.1 as a facing spread —
  * the pair first closed the section behind the Residuals #1 pair,
  * and on 2026-11-11 she moved it to the head of the plate run,
  * immediately after the section's facsimile front pages.
@@ -966,8 +966,8 @@ export const RESIDUALS_EXTRA_PLATES: CatalogItem[] = [
  * at a reduced scale (see imageEdits.ts), never full-bleed.
  */
 export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
-  title: "Three Pieces of Fermented Tofu",
-  titleZh: "三块腐乳",
+  title: "Breakfast Residuals No. 2",
+  titleZh: "早餐残留 其二",
   metaLine: "Chun Wang Watercolor on paper (from life), 2025",
   metaZh: "王淳 水彩纸本（写生）, 2025",
   metaBoth: "Chun Wang 王淳 水彩纸本（写生） Watercolor on paper (from life), 2025",

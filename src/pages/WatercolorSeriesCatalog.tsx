@@ -12,6 +12,9 @@ import { isHighlightedGridItem } from "@/lib/highlighted";
 const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
   "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
   "still-things": ["studio-magnetic-bookmark"],
+  // Her call, 2026-12-07: the #25 original's product listing belongs on
+  // the Residuals catalog too (the work's own page stays hidden).
+  "residuals": ["residuals-25-original"],
 };
 
 const WatercolorSeriesCatalog = () => {
@@ -23,7 +26,20 @@ const WatercolorSeriesCatalog = () => {
         .filter((w) => w.series === series.id && !w.hidden)
         // Highlighted works lead the series; a pinned work leads them.
         .sort((a, b) => {
-          const score = (w: typeof a) => (w.pinFirst ? 0 : w.highlight ? 1 : 2);
+          // Residuals (her ruling, 2026-12-07): Breakfast Residuals No. 1
+          // leads, and the highlighted works sit right next to it.
+          const score = (w: typeof a) =>
+            series.slug === "residuals"
+              ? w.id === "1"
+                ? 0
+                : w.pinFirst || w.highlight
+                  ? 1
+                  : 2
+              : w.pinFirst
+                ? 0
+                : w.highlight
+                  ? 1
+                  : 2;
           return score(a) - score(b);
         })
     : [];

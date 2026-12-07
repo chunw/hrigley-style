@@ -2054,7 +2054,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     // #8 plate, full bleed; the facsimile duplicate goes. The Still
     // Things facsimile run is now p. 17 alone.
     // Deletion (her direction, 2026-11-16): facsimile pp. 6 and 7 —
-    // the Three Pieces of Fermented Tofu and Lanzhou Lamian pages —
+    // the Breakfast Residuals No. 2 and Lunch Residuals No.3 pages —
     // leave the book as facsimiles. Both works now stand as catalog
     // plates in the Residuals run (the consecutive group behind
     // Residuals #5, see the plate sequence below), and her standing
@@ -2078,7 +2078,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     const CANVA_KEPT_PAGES = [8, 9, 12, 14, 15, 16, 21, 22];
     const CANVA_FRONT_PAGES = CANVA_KEPT_PAGES.filter((p) => p < 11);
     // Her direction (2026-11-11, later the same evening): the teapot /
-    // Residuals #26 pair moves four pages earlier still (「再提前4页」),
+    // Lunch Residuals No.1 pair moves four pages earlier still (「再提前4页」),
     // so it now stands between facsimile pp. 6 and 7 — the front pages
     // split around the pair: p. 6 ahead of it (emitted behind
     // the opener, below), pp. 7–9 behind it (emitted inside the plate
@@ -2156,7 +2156,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     }
     // Her direction (2026-11-17): a facing spread stands immediately
     // in front of the Still Things title spread, closing the Residuals
-    // run behind the Lanzhou Lamian plate — Still Things #8 (the
+    // run behind the Lunch Residuals No.3 plate — Still Things #8 (the
     // full-bleed plate; its caption stands on the picture at the
     // bottom right) on the verso, and the Breakfast Inventory plate
     // (watercolors/61; its caption stands under the frame at the
@@ -2181,7 +2181,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         specs.push({
           kind: "plate",
           chapter: residualsChapter,
-          item: { ...inventory.item, title: "Breakfast Residuals No. 2", titleZh: "早餐残留 其二" },
+          item: { ...inventory.item, title: "Breakfast Residuals No. 3", titleZh: "早餐残留 其三" },
           plate: inventory.plate,
         });
         // Her direction (2026-11-22): the fermented-tofu diptych
@@ -2427,7 +2427,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // the Residuals #1 exhibition-view page, beside the exhibition
       // line (see the plate render case). So for this chapter the
       // essay lead count is zero and no essay specs are emitted in
-      // the plate loop either; the teapot plate and Residuals #26
+      // the plate loop either; the teapot plate and Lunch Residuals No.1
       // open the plate run as a facing pair, the catalog plates
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
@@ -2524,7 +2524,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       } else {
         // Residuals plate order (her directions, 2026-11-10, revised
         // 2026-11-11, latest revision last): the book-only teapot
-        // plate and Residuals #26 — a facing pair, teapot on the
+        // plate and Lunch Residuals No.1 — a facing pair, teapot on the
         // verso, #26 on the recto, standing next to each other as
         // she asked — stand between facsimile pp. 6 and 7 (the front
         // pages split around the pair: pp. 3 and 6 ahead of it, pp.
@@ -2549,13 +2549,13 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
               const byTitle = (t: string) => chapter.items.find(({ item }) => item.title === t);
               const first = byTitle("Breakfast Residuals No. 1");
               const exhibition = chapter.items.find(({ item }) => item.image_url.includes("residuals-01-exhibition"));
-              const last = byTitle("Residuals #26");
+              const last = byTitle("Lunch Residuals No.1");
               // The Breakfast Inventory plate (watercolors/61) is
               // likewise lifted out of this run: it stands in the
               // facing spread immediately in front of the Still
               // Things title spread (see the stillthings head in
               // paginate below; her direction, 2026-11-17).
-              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Residuals #26" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
+              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Lunch Residuals No.1" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
               // mid ends with the appended book-only teapot plate;
               // the teapot and #26 lead the run as a pair (standing
               // between the facsimile front pages, split around them),
@@ -2600,7 +2600,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
           const { item, plate } = plateSeq[ii];
           if (chapter.key === "residuals" && item.image_url.includes("residuals-teapot-bw")) {
             // Her direction (2026-11-11): the teapot plate and
-            // Residuals #26 stand as one facing spread at the head
+            // Lunch Residuals No.1 stand as one facing spread at the head
             // of the plate run, the teapot on the verso and #26 on
             // the recto. If the run would land the teapot on a
             // recto, a blank page steps in first (the same parity
@@ -2747,7 +2747,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
                 : undefined;
             specs.push({ kind: "plate", chapter, item, plate, ...(leadCaptionItem ? { leadCaptionItem } : {}) });
           }
-          if (chapter.key === "residuals" && item.title === "Residuals #26") {
+          if (chapter.key === "residuals" && item.title === "Lunch Residuals No.1") {
             // Her direction (2026-11-11, later the same evening —
             // 「再提前4页」): facsimile pp. 7–10 stand immediately
             // behind the teapot/#26 pair, so the pair sits inside the
@@ -3939,9 +3939,9 @@ export function BackCoverFace() {
   // （英文按照中文来） — blurb first (image sentences, then materials/theme),
   // then the author bio under a small heading in each language. The blurb no
   // longer carries the identity sentence; that role moved to the bio block.
-  // EN bio = the official site's CURRENT EN About, pulled 2026-11-10 from
-  // chunwangart main about.html (inline i18n aboutText, links stripped);
-  // ZH bio = the site's CN About, both verbatim.
+  // Bio = the canonical text confirmed 2026-12-07 (the same words as
+  // artistBio.ts, links stripped), with the birth year the book's bios
+  // carry. The two blurb paragraphs above it are the back cover's own.
   return (
     <div className="bk-face bk-face-back">
       <div className="bk-back-body bk-back-cols">
@@ -3955,13 +3955,13 @@ export function BackCoverFace() {
           <div className="bk-back-bio">
             <h3 className="bk-back-bio-head">About the Author</h3>
             <p className="bk-back-blurb">
-              Chun Wang (b. 1991) is a multidisciplinary artist, technologist, and curator based in New York City. Her practice spans photography, painting, art objects, and digital works. With the archive as her method, she moves among ancient remains, everyday remnants, and digital records, tracing how things are preserved, forgotten, and reactivated. She was previously Lead Creative Technologist and Strategy Researcher at Harvard University’s FAS CAMLab.
+              Chun Wang (b. 1991) is a multidisciplinary artist, technologist, and curator based in New York City, working across painting, photography, art objects, archives, and web-based projects. Her practice focuses on the entanglement of technology, power structures, and lived experience, exploring how individuals perceive, record, and negotiate systemic forces. Through Chun Wang Studio SHOP, she also turns her art into slightly useful objects for everyday life.
             </p>
             <p className="bk-back-blurb">
-              Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation and IMMEMORY: On COVID-19, both initiated, curated, and produced by her, have received international recognition: the former is an official pavilion of the seventh edition of the Wrong Biennale and received a Silver Award in the Arts and Culture Websites category at the 21st w3 Awards; the latter was an Official Nominee in the Cultural Blog/Website category at the 25th Webby Awards. Her curatorial work consistently centers on individuals in the midst of the upheavals of their time, tracing how they comprehend, absorb, and transform the disruption around them.
+              She is the curator and developer of Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation, an official pavilion of the 2025-2026 Wrong Biennale and a Silver Award winner in the Arts &amp; Culture Websites category at the 21st Annual w3 Awards, and IMMEMORY: On COVID-19, an Official Nominee for Best Cultural Website at the 2021 Webby Awards. Her curatorial work consistently centers on individuals in the midst of the upheavals of their time, tracing how they comprehend, absorb, and transform the disruption around them. She was previously Lead Creative Technologist and Strategy Researcher at Harvard University's CAMLab.
             </p>
             <p className="bk-back-blurb">
-              Her photography has also won recognition from the International Photography Awards (IPA), the London International Creative Competition (LICC), the Siena International Photo Awards, the International Color Awards, and the Moscow International Foto Awards, among others. Her work has also been featured in print, including Artsin Square’s 5x7 Photobook (Vol. 1, 2025; Vol. 2, 2026) and the Passepartout Photo Prize Catalogue. Her work has been exhibited at the United Nations Headquarters in New York, SFMOMA, Harvard University, and the Anderson Collection at Stanford University, and has also been presented in Shanghai, London, Istanbul, Budapest, and Kitakyushu, among other places.
+              Her work has been exhibited internationally at venues including the United Nations Headquarters in New York, the San Francisco Museum of Modern Art, the Anderson Collection at Stanford University, PH21 Gallery in Budapest, and the CAVE immersive lab at Harvard University, and has received international recognition including the IPA International Photography Awards, London International Creative Competition, Siena International Photo Awards, International Color Awards, and Moscow International Foto Awards. Her work has also been featured in print, including Artsin Square's 5x7 Photobook (Vol. 1, 2025; Vol. 2, 2026) and the Passepartout Photo Prize Catalogue.
             </p>
           </div>
         </div>
@@ -3975,13 +3975,13 @@ export function BackCoverFace() {
           <div className="bk-back-bio">
             <h3 className="bk-back-bio-head">关于作者</h3>
             <p className="bk-back-blurb">
-              王淳 Chun Wang（1991年生）是一位现居纽约的多学科艺术家、工程师与策展人。她的创作横跨摄影、绘画、艺术物件与数字作品。她以档案为方法，在古代遗存、日常残余与数字记录之间，追踪事物如何被保存、遗忘，又被重新激活。她曾任哈佛大学文理学院 CAMLab（FAS CAMLab）首席创意技术专家与战略研究员。
+              王淳 Chun Wang（1991年生）是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案和网络项目。她的创作主要关注技术、权力结构与日常生活经验的交织，探讨个体如何在系统性力量中感知、记录与协商。她也通过 Chun Wang Studio SHOP，把艺术做成日常生活中有点用的小物件。
             </p>
             <p className="bk-back-blurb">
-              她发起、策展并制作的《Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation》与《IMMEMORY: On COVID-19》均获国际奖项：前者为The Wrong Biennale第七届官方展馆，并获第 21 届 w3 Awards艺术与文化类网站银奖；后者获第 25 届 Webby 奖文化类网站官方提名。她的策展工作始终以时代动荡中的个体为核心，记录他们理解、吸纳并转化外部冲击的历程。
+              她是《Negotiated Intelligence: Unearthing Power Dynamics in Human-AI Co-Creation》（2025–2026 The Wrong 双年展的官方单元，并获第 21 届 w3 Awards 艺术与文化类网站银奖）与《IMMEMORY: On COVID-19》的策展人兼开发者，后者获得2021年 Webby Awards 最佳文化网站官方提名。她的策展工作始终以时代的动荡中的个体为核心，记录他们理解、吸纳并转化外部冲击的历程。她曾任哈佛大学文理学院 CAMLab首席创意技术专家与战略研究员。
             </p>
             <p className="bk-back-blurb">
-              其摄影多次获奖，包括国际摄影奖（IPA）、伦敦国际创意大赛（LICC）、锡耶纳国际摄影奖、国际色彩奖与莫斯科国际摄影奖等。她的作品还收录于Artsin Square《5x7 Photobook》（第一辑，2025；第二辑，2026）与《Passepartout 摄影奖图录》等出版物。作品曾在纽约联合国总部、旧金山现代艺术博物馆（SFMOMA）、哈佛大学与斯坦福大学安德森收藏馆展出，并在上海、伦敦、伊斯坦布尔、布达佩斯与北九州等地呈现。
+              她的作品曾在国际范围内展出，展出机构包括联合国纽约总部、旧金山现代艺术博物馆、斯坦福大学安德森收藏馆（Anderson Collection at Stanford University）、布达佩斯 PH21 摄影画廊、哈佛大学 CAVE 沉浸式实验室，并获得多项国际荣誉，包括IPA国际摄影奖、伦敦国际创意大赛、锡耶纳国际摄影奖、国际彩色摄影奖及莫斯科国际摄影奖等。她的作品亦收录于多部出版物，包括 Artsin Square《5x7 Photobook》（第一辑，2025；第二辑，2026）与《Passepartout Photo Prize Catalogue》。
             </p>
           </div>
         </div>
@@ -5536,7 +5536,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-caption">
               <div className="bk-caption-body">
                 {/* Third caption exception among the facsimile pages:
-                    the artist named this painting 《三块腐乳》 and
+                    the artist named this painting 《早餐残留 其二》 and
                     confirmed it as a 2025 work (her word, 2026-11-15) —
                     facsimile pages otherwise print no caption, so the
                     title would never show. The caption reads from the
@@ -5560,7 +5560,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className="bk-caption-body">
                 {/* Second caption exception among the facsimile pages:
                     the artist named this painting (2026-11-11) — the
-                    blue-and-white bowl is 兰州拉面 — so its title prints
+                    blue-and-white bowl is 午餐残留 其三 — so its title prints
                     here, read from the watercolor catalog record
                     (watercolors/08), as on the section's plates. */}
                 <WorkCapLines
@@ -5608,7 +5608,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className="bk-caption-body">
                 {/* Caption exception among the facsimile pages, in the
                     p. 6 form: the artist identified this page as the
-                    real 《火锅余韵》 (2026-11-17) — the painting the
+                    real 《午餐残留 其二》 (2026-11-17) — the painting the
                     watercolors/62 image was cropped from — so the work's
                     title and info print here, read from that record;
                     the record carries no dimensions, so no dimensions
@@ -6011,7 +6011,7 @@ function useBookModel(args: {
     // Her review (2026-11-08): the Forms Before Dissolving exhibition
     // poster plate and the Residuals #2 and #3 plates are deleted from
     // the book (the works stay in the watercolor catalog). The plates
-    // open with Residuals #1, then the newly added Residuals #26; the
+    // open with Residuals #1, then the newly added Lunch Residuals No.1; the
     // rest keep their catalog order. (Order revised 2026-11-09,
     // superseding her 2026-11-04 direction: the chapter's essay IS the
     // Forms Before Dissolving exhibition review of the Breakfast
@@ -6031,14 +6031,26 @@ function useBookModel(args: {
       if (breakfastItem && !residualsChapter.items.includes(breakfastItem)) {
         residualsChapter.items = [breakfastItem, ...residualsChapter.items];
       }
+      // Her rename (2026-12-07): Residuals #26 is now "Lunch
+      // Residuals No.1" — the new title no longer carries the
+      // "Residuals" prefix the split above keys on either, so admit
+      // the plate explicitly by its picture, like the cake and the
+      // fermented tofu below. The lead ordering below and the plate
+      // sequence (which key on the title) then place it as before,
+      // and the facsimile tail pages that stand behind it in the
+      // plate loop (canva pp. 8–9) stand again.
+      const lunchOnePlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"));
+      if (lunchOnePlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"))) {
+        residualsChapter.items = [...residualsChapter.items, lunchOnePlate];
+      }
       const kept = residualsChapter.items.filter(({ item }) => item.title !== "Residuals #2" && item.title !== "Residuals #3");
       const byTitle = (t: string) => kept.findIndex(({ item }) => item.title === t);
       const lead: typeof kept = [];
-      for (const t of ["Breakfast Residuals No. 1", "Residuals #26"]) {
+      for (const t of ["Breakfast Residuals No. 1", "Lunch Residuals No.1"]) {
         const i = byTitle(t);
         if (i >= 0) lead.push(kept[i]);
       }
-      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Residuals #26" && item.title !== "Breakfast Residuals No. 1")];
+      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Lunch Residuals No.1" && item.title !== "Breakfast Residuals No. 1")];
       // Her direction (2026-12-06): Half a Cake （半块蛋糕，
       // watercolors/24) joins the book as a catalog plate. Its
       // English title carries no "Residuals" prefix — the title is
@@ -6054,8 +6066,8 @@ function useBookModel(args: {
         if (fiveIdx >= 0) residualsChapter.items.splice(fiveIdx, 0, cakePlate);
         else residualsChapter.items = [...residualsChapter.items, cakePlate];
       }
-      // Her direction (2026-11-16): Three Pieces of Fermented Tofu
-      // （三块腐乳） joins the chapter as a catalog plate, in the
+      // Her direction (2026-11-16): Breakfast Residuals No. 2
+      // （早餐残留 其二） joins the chapter as a catalog plate, in the
       // consecutive group behind Residuals #5 (see the plate
       // sequence). Its English title carries no "Residuals" prefix —
       // the title is her deliberate shop title and stays — so the
@@ -6071,7 +6083,7 @@ function useBookModel(args: {
       // watercolor still life she sent joins the chapter as a book-only
       // plate (see RESIDUALS_EXTRA_PLATES in seriesPlates.ts). It is
       // appended to the item list here; the chapter's plate sequence
-      // (see the pagination notes) pairs it with Residuals #26 at the
+      // (see the pagination notes) pairs it with Lunch Residuals No.1 at the
       // head of the plate run — the pair first closed the section
       // behind the #1 pair, and on 2026-11-11 she moved it to the
       // front of the section.

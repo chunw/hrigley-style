@@ -54,6 +54,9 @@ export interface SpiritWork {
   /** Sold as the $6 double-sided 4 x 6 print (front and back states of the
    * work on one card) instead of a single-sided print. */
   doubleSidedPrint?: boolean;
+  /** Sold as a metallic print (metallic photo paper) instead of the
+   * standard matte fine art print. */
+  metallicPrint?: boolean;
   /** Per-work purchase-option note (the double-sided prints describe their
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
@@ -287,6 +290,16 @@ export const spiritWorks: SpiritWork[] = [
     background: "Thirty years ago we asked what we would use computers for. Now the question is what don’t we use them for. Online, we face moments of temptation. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void.",
     instagramPost: "https://www.instagram.com/p/C_HcZjkMBOb/",
     backgroundZh: "三十年前，我们问电脑能用来做什么。现在的问题是，还有什么不是用电脑做的。在网上，我们不断面对诱惑的时刻。技术许诺让我们能随地、和任何人、做任何事。但当我们想在每个地方做完每一件事时，它也把我们耗尽。出人意料的是，不停的连接带来了一种新的孤独。我们又转向新技术，去填这个空。",
+  },
+  {
+    id: "12",
+    title: "Nothing really matters",
+    // Chinese title not yet given (2026-12-07); left empty, never invented.
+    titleZh: "",
+    highlight: true,
+    price: 5,
+    metallicPrint: true,
+    showInStorefront: true,
   },
 ];
 
