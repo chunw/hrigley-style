@@ -18,6 +18,13 @@ function normalizePrintAsset(origin: string, asset: string | undefined | null): 
   return `${origin}${asset.startsWith("/") ? "" : "/"}${asset}`;
 }
 
+/** Stable partition: the double-sided prints close their listing (her
+ *  ruling, 2026-12-07, same as the spirit catalog page). Applied to
+ *  each source block of both print catalogs. */
+function doubleSidedLast<T>(items: readonly T[], isDoubleSided: (item: T) => boolean): T[] {
+  return [...items.filter((item) => !isDoubleSided(item)), ...items.filter((item) => isDoubleSided(item))];
+}
+
 function vcCrosshair(color: string): string {
   return `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
     <circle cx="8" cy="8" r="6" stroke="${color}" stroke-width="1"/>
@@ -409,7 +416,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
     label ? `${currency ?? "USD"} ${label}` : price != null ? `${currency ?? "USD"} $${price}` : (isZh ? "询价" : "Price on request");
 
   const rawItems: CatalogItem[] = [
-    ...products.filter((product) => product.showInStorefront !== false).map((product) => ({
+    ...doubleSidedLast(products, (product) => product.doubleSided === true).filter((product) => product.showInStorefront !== false).map((product) => ({
       title: isZh ? (product.title_zh ?? product.title) : product.title,
       metaLine: priceLine(product.price, product.currency, product.priceLabel),
       description: isZh ? (product.description_zh ?? product.description) : product.description,
@@ -433,7 +440,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
       category: isZh ? "版画" : "Fine Art Prints",
       image_url: normalizePrintAsset(origin, `/remains/${work.id.padStart(2, "0")}/main.jpg`),
     })),
-    ...spiritWorks.filter((work) => work.showInStorefront !== false).map((work) => ({
+    ...doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true).filter((work) => work.showInStorefront !== false).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
       metaLine: priceLine(work.price ?? 4, "USD", work.priceLabel),
       description: isZh ? (work.descriptionZh || spiritMeta.descriptionZh) : (work.description || spiritMeta.description),
@@ -591,7 +598,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
       };
     });
 
-  const shopItems: CatalogItem[] = products.filter((p) => p.printInCatalog !== false).map((p) => {
+  const shopItems: CatalogItem[] = doubleSidedLast(products, (p) => p.doubleSided === true).filter((p) => p.printInCatalog !== false).map((p) => {
     const imgs = productImages.filter((img) => img.product_id === p.id);
     const imgSrc = imgs.length > 0 ? imgs[0].image_url : p.image_url;
     return {
@@ -606,7 +613,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
   });
 
   return [
-    { key: "spirit", category: isZh ? spiritMeta.zh : spiritMeta.en, descriptionHtml: isZh ? spiritMeta.descriptionZh : spiritMeta.description, items: artItems(spiritWorks, spiritMeta, "21spirit") },
+    { key: "spirit", category: isZh ? spiritMeta.zh : spiritMeta.en, descriptionHtml: isZh ? spiritMeta.descriptionZh : spiritMeta.description, items: artItems(doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true), spiritMeta, "21spirit") },
     { key: "remains", category: isZh ? remainsMeta.zh : remainsMeta.en, descriptionHtml: isZh ? remainsMeta.descriptionZh : remainsMeta.description, items: artItems(remainsWorks, remainsMeta, "remains") },
     { key: "watercolor", category: isZh ? watercolorMeta.zh : watercolorMeta.en, descriptionHtml: isZh ? watercolorMeta.descriptionHtmlZh : watercolorMeta.descriptionHtml, items: artItems(watercolors, watercolorMeta, "watercolors") },
     { key: "photography", category: isZh ? photographyMeta.zh : photographyMeta.en, descriptionHtml: isZh ? photographyMeta.descriptionZh : photographyMeta.description, items: artItems(photographyWorks, photographyMeta, "photography") },
