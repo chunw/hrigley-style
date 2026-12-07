@@ -102,20 +102,8 @@ const PhotographyDetail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? photographyCatalogNavigableItems : buyableNavigableItems;
-  const prevLabel = fromCatalog
-    ? lang === "zh"
-      ? `上一件 ${catalogMeta.zh}目录`
-      : `Previous ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "上一件"
-      : "Previous";
-  const nextLabel = fromCatalog
-    ? lang === "zh"
-      ? `下一件 ${catalogMeta.zh}目录`
-      : `Next ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "下一件"
-      : "Next";
+  const prevLabel = lang === "zh" ? "上一件" : "Previous work";
+  const nextLabel = lang === "zh" ? "下一件" : "Next work";
   const shopIndex = navItems.findIndex(
     (item) => item.type === "photography" && item.id === work.id
   );
