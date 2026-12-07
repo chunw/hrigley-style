@@ -967,7 +967,7 @@ export const RESIDUALS_EXTRA_PLATES: CatalogItem[] = [
  */
 export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
   title: "Breakfast Residuals No. 2",
-  titleZh: "三块腐乳",
+  titleZh: "早餐残留 其二",
   metaLine: "Chun Wang Watercolor on paper (from life), 2025",
   metaZh: "王淳 水彩纸本（写生）, 2025",
   metaBoth: "Chun Wang 王淳 水彩纸本（写生） Watercolor on paper (from life), 2025",
