@@ -1132,6 +1132,11 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+  // Her pick (2026-12-07): the customer's photo (blue candlestick, pink
+  // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
+  // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
+  // then the rest in their usual order.
+  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
