@@ -552,6 +552,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "mixology-planter-4",
     imageFolder: "mixologyplanter4",
+    highlight: true,
     title: "Leaky Boundaries: After Hours Altar",
     name: "Leaky Boundaries: After Hours Altar",
     title_zh: "渗漏的边界：下班后的祭坛",
