@@ -1440,8 +1440,8 @@ to blow up my inhale.`,
   // they sell as the 10 × 15 cm print alone, no original.
   {
     id: "67",
-    title: "The Traveler's Clothes and Shoes",
-    titleZh: "旅人的衣履",
+    title: "Rest Stop, Tokyo, Japan",
+    titleZh: "休憩所，东京，日本",
     city: "Tokyo",
     cityZh: "东京",
     country: "Japan",
