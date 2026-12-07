@@ -2054,7 +2054,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     // #8 plate, full bleed; the facsimile duplicate goes. The Still
     // Things facsimile run is now p. 17 alone.
     // Deletion (her direction, 2026-11-16): facsimile pp. 6 and 7 —
-    // the Three Pieces of Fermented Tofu and Lanzhou Lamian pages —
+    // the Breakfast Residuals No. 2 and Lunch Residuals No.3 pages —
     // leave the book as facsimiles. Both works now stand as catalog
     // plates in the Residuals run (the consecutive group behind
     // Residuals #5, see the plate sequence below), and her standing
@@ -2078,7 +2078,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     const CANVA_KEPT_PAGES = [8, 9, 12, 14, 15, 16, 21, 22];
     const CANVA_FRONT_PAGES = CANVA_KEPT_PAGES.filter((p) => p < 11);
     // Her direction (2026-11-11, later the same evening): the teapot /
-    // Residuals #26 pair moves four pages earlier still (「再提前4页」),
+    // Lunch Residuals No.1 pair moves four pages earlier still (「再提前4页」),
     // so it now stands between facsimile pp. 6 and 7 — the front pages
     // split around the pair: p. 6 ahead of it (emitted behind
     // the opener, below), pp. 7–9 behind it (emitted inside the plate
@@ -2156,7 +2156,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     }
     // Her direction (2026-11-17): a facing spread stands immediately
     // in front of the Still Things title spread, closing the Residuals
-    // run behind the Lanzhou Lamian plate — Still Things #8 (the
+    // run behind the Lunch Residuals No.3 plate — Still Things #8 (the
     // full-bleed plate; its caption stands on the picture at the
     // bottom right) on the verso, and the Breakfast Inventory plate
     // (watercolors/61; its caption stands under the frame at the
@@ -2427,7 +2427,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       // the Residuals #1 exhibition-view page, beside the exhibition
       // line (see the plate render case). So for this chapter the
       // essay lead count is zero and no essay specs are emitted in
-      // the plate loop either; the teapot plate and Residuals #26
+      // the plate loop either; the teapot plate and Lunch Residuals No.1
       // open the plate run as a facing pair, the catalog plates
       // follow, and the #1 pair (painting, then its exhibition
       // view) closes the section.
@@ -2524,7 +2524,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
       } else {
         // Residuals plate order (her directions, 2026-11-10, revised
         // 2026-11-11, latest revision last): the book-only teapot
-        // plate and Residuals #26 — a facing pair, teapot on the
+        // plate and Lunch Residuals No.1 — a facing pair, teapot on the
         // verso, #26 on the recto, standing next to each other as
         // she asked — stand between facsimile pp. 6 and 7 (the front
         // pages split around the pair: pp. 3 and 6 ahead of it, pp.
@@ -2600,7 +2600,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
           const { item, plate } = plateSeq[ii];
           if (chapter.key === "residuals" && item.image_url.includes("residuals-teapot-bw")) {
             // Her direction (2026-11-11): the teapot plate and
-            // Residuals #26 stand as one facing spread at the head
+            // Lunch Residuals No.1 stand as one facing spread at the head
             // of the plate run, the teapot on the verso and #26 on
             // the recto. If the run would land the teapot on a
             // recto, a blank page steps in first (the same parity
@@ -5536,7 +5536,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-caption">
               <div className="bk-caption-body">
                 {/* Third caption exception among the facsimile pages:
-                    the artist named this painting 《三块腐乳》 and
+                    the artist named this painting 《早餐残留 其二》 and
                     confirmed it as a 2025 work (her word, 2026-11-15) —
                     facsimile pages otherwise print no caption, so the
                     title would never show. The caption reads from the
@@ -5560,7 +5560,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className="bk-caption-body">
                 {/* Second caption exception among the facsimile pages:
                     the artist named this painting (2026-11-11) — the
-                    blue-and-white bowl is 兰州拉面 — so its title prints
+                    blue-and-white bowl is 午餐残留 其三 — so its title prints
                     here, read from the watercolor catalog record
                     (watercolors/08), as on the section's plates. */}
                 <WorkCapLines
@@ -5608,7 +5608,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
               <div className="bk-caption-body">
                 {/* Caption exception among the facsimile pages, in the
                     p. 6 form: the artist identified this page as the
-                    real 《火锅余韵》 (2026-11-17) — the painting the
+                    real 《午餐残留 其二》 (2026-11-17) — the painting the
                     watercolors/62 image was cropped from — so the work's
                     title and info print here, read from that record;
                     the record carries no dimensions, so no dimensions
@@ -6011,7 +6011,7 @@ function useBookModel(args: {
     // Her review (2026-11-08): the Forms Before Dissolving exhibition
     // poster plate and the Residuals #2 and #3 plates are deleted from
     // the book (the works stay in the watercolor catalog). The plates
-    // open with Residuals #1, then the newly added Residuals #26; the
+    // open with Residuals #1, then the newly added Lunch Residuals No.1; the
     // rest keep their catalog order. (Order revised 2026-11-09,
     // superseding her 2026-11-04 direction: the chapter's essay IS the
     // Forms Before Dissolving exhibition review of the Breakfast
@@ -6054,8 +6054,8 @@ function useBookModel(args: {
         if (fiveIdx >= 0) residualsChapter.items.splice(fiveIdx, 0, cakePlate);
         else residualsChapter.items = [...residualsChapter.items, cakePlate];
       }
-      // Her direction (2026-11-16): Three Pieces of Fermented Tofu
-      // （三块腐乳） joins the chapter as a catalog plate, in the
+      // Her direction (2026-11-16): Breakfast Residuals No. 2
+      // （早餐残留 其二） joins the chapter as a catalog plate, in the
       // consecutive group behind Residuals #5 (see the plate
       // sequence). Its English title carries no "Residuals" prefix —
       // the title is her deliberate shop title and stays — so the
@@ -6071,7 +6071,7 @@ function useBookModel(args: {
       // watercolor still life she sent joins the chapter as a book-only
       // plate (see RESIDUALS_EXTRA_PLATES in seriesPlates.ts). It is
       // appended to the item list here; the chapter's plate sequence
-      // (see the pagination notes) pairs it with Residuals #26 at the
+      // (see the pagination notes) pairs it with Lunch Residuals No.1 at the
       // head of the plate run — the pair first closed the section
       // behind the #1 pair, and on 2026-11-11 she moved it to the
       // front of the section.
