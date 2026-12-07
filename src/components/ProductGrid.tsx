@@ -75,7 +75,7 @@ const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
 // plain inline flow the Highlighted button's star glyph skewed its
 // line box and the text rode high in the pink block (her catch,
 // 2026-12-07).
-const FILTER_BUTTON_BASE = "category-label text-sm text-left inline-flex items-center border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+const FILTER_BUTTON_BASE = "category-label text-sm text-left inline-block border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
 const FILTER_BUTTON_IDLE = "pb-1 border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
 const FILTER_BUTTON_ACTIVE = "bg-primary text-white border-transparent px-3 py-2 -my-1";
 
