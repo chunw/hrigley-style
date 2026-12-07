@@ -33,7 +33,11 @@ export interface TimelineSeries {
    * record carry no credits. The book's own timeline spread does
    * not render this field. ZH lines are draft translations pending
    * her review, except Death Valley and Scottish Highlands, whose
-   * ZH is her bookSeries text verbatim. */
+   * ZH is her bookSeries text verbatim. Format rulings she gave the
+   * same day: no "Submission Friday" wording (the SFMOMA feature
+   * reads "Featured on SFMOMA"); exhibition lines carry the venue
+   * only, as "Exhibited at [venue]"; and no line names a specific
+   * work, only the venue, the publication, or the award itself. */
   credits?: { en: string[]; zh: string[] };
 }
 
@@ -56,7 +60,7 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   { chapterKey: "road", part: 1, en: "Notes from the Road", zh: "出发", start: 2023, end: 2026, ongoing: true },
   { chapterKey: "spirit", part: 1, en: "In the Spirit of the 21st Century", zh: "21世纪精神", start: 2021, end: 2024, credits: { en: ["LICC 2021 Finalist, Create/Art", "Exhibited at Plaxall Gallery", "Exhibited at Atlantic Gallery", "Exhibited at Vacant Museum", "Exhibited at Lodger Gallery", "Exhibited at LAPSUS"], zh: ["2021 伦敦国际创意大赛（LICC）决赛入围，艺术创作类", "展出于 Plaxall Gallery", "展出于 Atlantic Gallery", "展出于 Vacant Museum", "展出于 Lodger Gallery", "展出于 LAPSUS"] } },
   // Part 2 — Inner Wilderness
-  { chapterKey: "innerwilderness", part: 2, en: "Inner Wilderness", zh: "内在荒原", start: 2017, end: 2025, credits: { en: ["Passepartout Photo Prize 2021: Catalogue Prize winner (The Other, The Same)", "Publication: 2021 Passepartout Photo Prize Catalogue, 2022", "LICC 2021 Official Selection, Photo/Video (The Other, The Same)", "IPA 2022 Official Selection (In The Lonely Hour)", "International Color Awards: Winner & Honorable Mention, 2022 (Self Portrait); Nominee, 2022 (Rebirth); Nominee, 2023 (In The Lonely Hour); Honorable Mention, 2025 (Hours, Minutes, Seconds)", "Moscow International Foto Awards 2022: Honorable Mention (Self Portrait)", "Siena International Photo Awards 2022: Finalist (Self Portrait)", "Exhibited at PH21 Gallery"], zh: ["2021 Passepartout 摄影奖图录奖得主（《另一个，同一个》）", "出版：《2021 Passepartout 摄影奖图录》，2022", "2021 伦敦国际创意大赛（LICC）官方入选，摄影/视频类（《另一个，同一个》）", "2022 国际摄影奖（IPA）官方入选（《孤独时刻》）", "国际色彩奖：2022 获奖与荣誉奖（Self Portrait）；2022 提名（《重生》）；2023 提名（《孤独时刻》）；2025 荣誉奖（《小时，分钟，秒》）", "2022 莫斯科国际摄影奖荣誉奖（Self Portrait）", "2022 锡耶纳国际摄影奖决赛入围（Self Portrait）", "展出于 PH21 Gallery"] } },
+  { chapterKey: "innerwilderness", part: 2, en: "Inner Wilderness", zh: "内在荒原", start: 2017, end: 2025, credits: { en: ["Passepartout Photo Prize 2021: Catalogue Prize winner", "Publication: 2021 Passepartout Photo Prize Catalogue, 2022", "LICC 2021 Official Selection, Photo/Video", "IPA 2022 Official Selection", "International Color Awards: Winner & Honorable Mention, 2022; Nominee, 2022 and 2023; Honorable Mention, 2025", "Moscow International Foto Awards 2022: Honorable Mention", "Siena International Photo Awards 2022: Finalist", "Exhibited at PH21 Gallery"], zh: ["2021 Passepartout 摄影奖图录奖得主", "出版：《2021 Passepartout 摄影奖图录》，2022", "2021 伦敦国际创意大赛（LICC）官方入选，摄影/视频类", "2022 国际摄影奖（IPA）官方入选", "国际色彩奖：2022 获奖与荣誉奖；2022、2023 提名；2025 荣誉奖", "2022 莫斯科国际摄影奖荣誉奖", "2022 锡耶纳国际摄影奖决赛入围", "展出于 PH21 Gallery"] } },
   { chapterKey: "deathvalley", part: 2, en: "Reflections in the Death Valley", zh: "死亡谷倒影", start: 2017, end: 2017, credits: { en: ["Featured on SFMOMA, 2017", "Featured on SFMOMA LensCulture"], zh: ["曾获 SFMOMA 专题推荐 收录于 LensCulture"] } },
   { chapterKey: "sahara", part: 2, en: "Sahara from 6 to 10: An Archive", zh: "撒哈拉晚六时至早十时", start: 2021, end: 2021 },
   { chapterKey: "highlands", part: 2, en: "Scottish Highlands - Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义", start: 2024, end: 2025, credits: { en: ["LICC 2024 Shortlist, Photo/Video"], zh: ["入围 LICC（伦敦国际创意大赛）候选名单。"] } },
@@ -71,5 +75,5 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   { chapterKey: "series:cavedance", part: 4, en: "Cave Dance", zh: "窟舞", start: 2022, end: 2024, credits: { en: ["Exhibited at CAMLab Cave, Harvard University", "Exhibited at Cheng's Ancestral Hall, Panlong Tiandi", "Exhibited at Beijing Minsheng Art Museum"], zh: ["展出于哈佛大学 CAMLab Cave", "展出于程祠故里，蟠龙天地", "展出于北京民生现代美术馆"] } },
   { chapterKey: "series:negotiated", part: 4, en: "Negotiated Intelligence", zh: "协商智能", start: 2025, end: 2026, ongoing: true, credits: { en: ["Exhibited at The Wrong Biennale", "w3 Awards 2026: Silver, Arts & Culture Websites"], zh: ["展出于 The Wrong Biennale", "第 21 届 w3 Awards 艺术与文化类网站银奖"] } },
   // Part 5 — Slightly Useful Objects
-  { chapterKey: "shop", part: 5, en: "Slightly Useful Objects", zh: "微用之物", start: 2026, end: 2026, ongoing: true, credits: { en: ["Exhibited at Metropolitan Building", "Exhibited at Hotel Alameda High Line", "Exhibited at United Nations Headquarters", "2026 Global Auspicious Zodiac Design Competition Winner (It's a Soft Happy Day; Leap Forward)"], zh: ["展出于 Metropolitan Building", "展出于 Hotel Alameda High Line", "展出于联合国总部", "2026 全球吉祥生肖设计大赛获奖（It's a Soft Happy Day；Leap Forward）"] } },
+  { chapterKey: "shop", part: 5, en: "Slightly Useful Objects", zh: "微用之物", start: 2026, end: 2026, ongoing: true, credits: { en: ["Exhibited at Metropolitan Building", "Exhibited at Hotel Alameda High Line", "Exhibited at United Nations Headquarters", "2026 Global Auspicious Zodiac Design Competition Winner"], zh: ["展出于 Metropolitan Building", "展出于 Hotel Alameda High Line", "展出于联合国总部", "2026 全球吉祥生肖设计大赛获奖"] } },
 ];
