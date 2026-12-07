@@ -40,7 +40,17 @@ export interface FeaturedWork {
   subtitleZh?: string;
 }
 
-type Source = { id: string; title: string; titleZh?: string };
+type Source = {
+  id: string;
+  title: string;
+  titleZh?: string;
+  /** A work's own card/cover image when it has one (the road postcards'
+   *  printed card fronts, a photography cover): the stage shows that,
+   *  not the bare main image (her catch on the NYC postcard, 2026-12-07:
+   *  the main image has no lettering, the card front does). */
+  cardImage?: string;
+  coverImage?: string;
+};
 
 const pick = (works: Source[], id: string): Source | undefined => works.find((w) => w.id === id);
 
@@ -99,7 +109,7 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
       key: `${catalog}-${id}`,
       titleEn: work.title,
       titleZh: work.titleZh,
-      image: `${source.imageDir}/${pad(id)}/main.jpg`,
+      image: work.cardImage ?? work.coverImage ?? `${source.imageDir}/${pad(id)}/main.jpg`,
       path: `${source.detailBase}/${id}`,
       catalog,
       ...(award ? { awardEn: award.en, awardZh: award.zh } : {}),
