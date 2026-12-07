@@ -280,10 +280,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: "/watercolors/25/main.jpg",
     is_active: true,
     printInCatalog: false,
-    // Delisted 2026-12-07 (her call): the piece sells only from
-    // /watercolors/25; this duplicate product listing forwards there
-    // (PRODUCT_REDIRECTS in ProductDetails).
-    showInStorefront: false,
+    showInStorefront: true,
     category: "Original Art",
     categories: ["Original Art", FRAMED_ART_CATEGORY],
     created_at: new Date().toISOString(),
