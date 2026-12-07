@@ -2181,7 +2181,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         specs.push({
           kind: "plate",
           chapter: residualsChapter,
-          item: { ...inventory.item, title: "Breakfast Residuals No. 3", titleZh: "早餐残留 其二" },
+          item: { ...inventory.item, title: "Breakfast Residuals No. 3", titleZh: "早餐残留 其三" },
           plate: inventory.plate,
         });
         // Her direction (2026-11-22): the fermented-tofu diptych
