@@ -295,6 +295,14 @@ export function spiritMainImage(work: SpiritWork): string {
   return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`;
 }
 
+/** The cover a spirit work shows on cards, everywhere: its pinned card
+ *  thumb when one is set, else its cover override, else the standard
+ *  thumb. The series catalog and the shop grid both read this, so the
+ *  cover is what is shown in both (her ruling, 2026-12-07). */
+export function spiritCoverImage(work: SpiritWork): string {
+  return work.thumbImage ?? work.image ?? `/21spirit/${work.id.padStart(2, "0")}/thumb.jpg`;
+}
+
 /** Catalog order for the series: highlighted works first, and the
  *  double-sided prints last (her ruling, 2026-12-07 — the double-sided
  *  print listings close the catalog). Shared by the catalog grid and
