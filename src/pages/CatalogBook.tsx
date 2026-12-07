@@ -6031,6 +6031,21 @@ function useBookModel(args: {
         if (i >= 0) lead.push(kept[i]);
       }
       residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Residuals #26" && item.title !== "Breakfast Residuals No. 1")];
+      // Her direction (2026-12-06): Half a Cake （半块蛋糕，
+      // watercolors/24) joins the book as a catalog plate. Its
+      // English title carries no "Residuals" prefix — the title is
+      // her deliberate shop title, renamed from "Residuals #24" the
+      // same day — so the title-prefix split above cannot route it;
+      // the plate is admitted here by its picture, like the
+      // fermented tofu below. In the watercolor catalog the work
+      // stands immediately ahead of Residuals #5, so the plate
+      // keeps that position in the chapter's run.
+      const cakePlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/24/main.jpg"));
+      if (cakePlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/24/main.jpg"))) {
+        const fiveIdx = residualsChapter.items.findIndex(({ item }) => item.title === "Residuals #5");
+        if (fiveIdx >= 0) residualsChapter.items.splice(fiveIdx, 0, cakePlate);
+        else residualsChapter.items = [...residualsChapter.items, cakePlate];
+      }
       // Her direction (2026-11-16): Three Pieces of Fermented Tofu
       // （三块腐乳） joins the chapter as a catalog plate, in the
       // consecutive group behind Residuals #5 (see the plate
