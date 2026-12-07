@@ -1024,7 +1024,7 @@ const CHAPTER_EPIGRAPH: Record<string, { en: string; zh: string }> = {
     zh: "按钟点保存的沙漠档案，逐小时，从 6 点到 10 点。",
   },
   highlands: {
-    en: "Scottish Highlands - Heroism of the Vista.",
+    en: "Scottish Highlands: Heroism of the Vista.",
     zh: "苏格兰高地：视域的英雄主义。",
   },
   theater: {
@@ -1174,14 +1174,14 @@ const SECTION_PART: Record<string, number> = Object.fromEntries(
  * chapter and series names print in one canonical form everywhere). The
  * three photography sections were renamed the same day — Reflections in
  * the Death Valley; Sahara from 6 to 10: An Archive (撒哈拉晚六时至早十时,
- * the full titleZh in her photography data); Scottish Highlands -
+ * the full titleZh in her photography data); Scottish Highlands:
  * Heroism of the Vista — and the lists use the new names even while a
  * rename is still landing in the chapter data itself; once it lands,
  * this table and the chapter titles agree. */
 const CANONICAL_SECTION_TITLE: Record<string, { en: string; zh?: string }> = {
   deathvalley: { en: "Reflections in the Death Valley", zh: "死亡谷倒影" },
   sahara: { en: "Sahara from 6 to 10: An Archive", zh: "撒哈拉晚六时至早十时" },
-  highlands: { en: "Scottish Highlands - Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义" },
+  highlands: { en: "Scottish Highlands: Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义" },
 };
 
 /** Fixed title of every credits page (her direction, 2026-11-08: a part's
@@ -1665,7 +1665,7 @@ const REVERSE_INDEX = {
         { zh: "按钟点存下的沙漠的热", en: "desert heat, kept by the hour", to: "撒哈拉晚六时至早十时 Sahara from 6 to 10" },
         { zh: "一趟旅程散掉之后，变了的天气", en: "the weather, changed after a journey ends", to: "前言 Preface" },
         { zh: "一个没被自动化的决定的温度", en: "the warmth of a decision not automated", to: "协商智能 Negotiated Intelligence" },
-        { zh: "Quiraing 雾里的冷", en: "the cold inside the Quiraing fog", to: "苏格兰高地：视域的英雄主义 Scottish Highlands - Heroism of the Vista" },
+        { zh: "Quiraing 雾里的冷", en: "the cold inside the Quiraing fog", to: "苏格兰高地：视域的英雄主义 Scottish Highlands: Heroism of the Vista" },
       ],
     },
     {
@@ -6335,7 +6335,7 @@ function useBookModel(args: {
           // Captions and page backgrounds key on the image path, so
           // both travel with their plate.
           { key: "sahara", number: 0, title: "Sahara from 6 to 10: An Archive 撒哈拉晚六时至早十时", titleEn: "Sahara from 6 to 10: An Archive", titleZh: "撒哈拉晚六时至早十时", descriptionHtml: "", years: saharaItem?.year ?? "", items: [...SAHARA_EXTRA_PLATES.map((item) => ({ item, plate: 0 })), ...(saharaItem ? [{ item: saharaItem, plate: 0 }] : []), ...SAHARA_SHEET_PLATES.map((item) => ({ item, plate: 0 }))], seriesTextId: "sahara" },
-          { key: "highlands", number: 0, title: "Scottish Highlands - Heroism of the Vista 苏格兰高地：视域的英雄主义", titleEn: "Scottish Highlands - Heroism of the Vista", titleZh: "苏格兰高地：视域的英雄主义", descriptionHtml: "", years: yrOf(hgItems), items: hgItems, seriesTextId: "highlands" },
+          { key: "highlands", number: 0, title: "Scottish Highlands: Heroism of the Vista 苏格兰高地：视域的英雄主义", titleEn: "Scottish Highlands: Heroism of the Vista", titleZh: "苏格兰高地：视域的英雄主义", descriptionHtml: "", years: yrOf(hgItems), items: hgItems, seriesTextId: "highlands" },
           { key: "theater", number: 0, title: "Theater 剧院", titleEn: "Theater", titleZh: "剧院", descriptionHtml: "", years: yrOf(thItems), items: thItems, seriesTextId: "theater" },
           { ...photoParent, title: "El Otro, El Mismo 另一个，同一个", titleEn: "El Otro, El Mismo", titleZh: "另一个，同一个", descriptionHtml: "", years: yrOf(elOtroItems), items: elOtroItems },
         ]

@@ -195,7 +195,7 @@ export const BOOK_SERIES: BookSeries[] = [
   },
   {
     id: "highlands",
-    titleEn: "Scottish Highlands - Heroism of the Vista",
+    titleEn: "Scottish Highlands: Heroism of the Vista",
     titleZh: "苏格兰高地：视域的英雄主义",
     years: "2024 – 2025",
     textEn: "Shortlisted for the LICC (London International Creative Competition).",
