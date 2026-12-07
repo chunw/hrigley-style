@@ -89,6 +89,58 @@ const CatalogTile = ({
   );
 };
 
+/**
+ * One of the two print menus in the bar (shop catalog / full catalog):
+ * a button whose dropdown offers the print in a Light or Dark theme.
+ * Shared by both menus (her reusable-code rule). The dropdown sits at
+ * z-40 on purpose: the catalog tiles below carry inline z-index 20
+ * cover images, and at z-20 the menu tied with them and lost on DOM
+ * order, so a tile photo painted over the open menu (her screenshot,
+ * 2026-12-07). Its background is the theme's solid background colour.
+ */
+const PrintThemeMenu = ({
+  icon,
+  label,
+  open,
+  onToggle,
+  onClose,
+  onPrint,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  onPrint: (theme: "light" | "dark") => void;
+}) => (
+  <div className="relative">
+    {open && <div className="fixed inset-0 z-10" onClick={onClose} />}
+    <button
+      type="button"
+      onClick={onToggle}
+      className="sans-label font-normal inline-flex items-center gap-2 transition-colors text-xs uppercase tracking-widest px-3 py-2 hover:text-primary"
+    >
+      {icon}
+      {label}
+    </button>
+    {open && (
+      <div className="absolute right-0 top-full mt-1 z-40 border border-border bg-background shadow-xl min-w-[160px]">
+        {(["light", "dark"] as const).map((theme) => (
+          <button
+            key={theme}
+            type="button"
+            onClick={() => onPrint(theme)}
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted transition-colors text-foreground border-b border-border last:border-b-0"
+          >
+            <span className={`inline-block w-3 h-3 border border-current ${theme === "dark" ? "bg-foreground" : ""}`} />
+            {theme === "light" ? "Light" : "Dark"}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
 const Catalogs = () => {
   const { lang, t } = useLanguage();
   const [openMenu, setOpenMenu] = useState<"art" | "shop" | null>(null);
@@ -133,63 +185,23 @@ const Catalogs = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
 
           <div className="flex items-center gap-2">
-            <div className="relative">
-              {openMenu === "shop" && (
-                <div className="fixed inset-0 z-10" onClick={() => setOpenMenu(null)} />
-              )}
-              <button
-                type="button"
-                onClick={() => setOpenMenu(m => (m === "shop" ? null : "shop"))}
-                className="sans-label font-normal inline-flex items-center gap-2 transition-colors text-xs uppercase tracking-widest px-3 py-2 hover:text-primary"
-              >
-                <Store className="h-4 w-4" />
-                {t.watercolorCatalog.printVendorCatalog}
-              </button>
-              {openMenu === "shop" && (
-                <div className="absolute right-0 top-full mt-1 z-20 border border-border bg-background min-w-[160px]">
-                  {(["light", "dark"] as const).map(theme => (
-                    <button
-                      key={`vendor-${theme}`}
-                      type="button"
-                      onClick={() => handlePrint(theme, "vendor")}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted transition-colors text-foreground border-b border-border last:border-b-0"
-                    >
-                      <span className={`inline-block w-3 h-3 border border-current ${theme === "dark" ? "bg-foreground" : ""}`} />
-                      {theme === "light" ? "Light" : "Dark"}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <PrintThemeMenu
+              icon={<Store className="h-4 w-4" />}
+              label={t.watercolorCatalog.printVendorCatalog}
+              open={openMenu === "shop"}
+              onToggle={() => setOpenMenu((m) => (m === "shop" ? null : "shop"))}
+              onClose={() => setOpenMenu(null)}
+              onPrint={(theme) => handlePrint(theme, "vendor")}
+            />
 
-            <div className="relative">
-              {openMenu === "art" && (
-                <div className="fixed inset-0 z-10" onClick={() => setOpenMenu(null)} />
-              )}
-              <button
-                type="button"
-                onClick={() => setOpenMenu(m => (m === "art" ? null : "art"))}
-                className="sans-label font-normal inline-flex items-center gap-2 transition-colors text-xs uppercase tracking-widest px-3 py-2 hover:text-primary"
-              >
-                <BookOpen className="h-4 w-4" />
-                {t.watercolorCatalog.printCatalog}
-              </button>
-              {openMenu === "art" && (
-                <div className="absolute right-0 top-full mt-1 z-20 border border-border bg-background min-w-[160px]">
-                  {(["light", "dark"] as const).map(theme => (
-                    <button
-                      key={`combined-${theme}`}
-                      type="button"
-                      onClick={() => handlePrint(theme, "combined")}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted transition-colors text-foreground border-b border-border last:border-b-0"
-                    >
-                      <span className={`inline-block w-3 h-3 border border-current ${theme === "dark" ? "bg-foreground" : ""}`} />
-                      {theme === "light" ? "Light" : "Dark"}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <PrintThemeMenu
+              icon={<BookOpen className="h-4 w-4" />}
+              label={t.watercolorCatalog.printCatalog}
+              open={openMenu === "art"}
+              onToggle={() => setOpenMenu((m) => (m === "art" ? null : "art"))}
+              onClose={() => setOpenMenu(null)}
+              onPrint={(theme) => handlePrint(theme, "combined")}
+            />
           </div>
 
           <Link
