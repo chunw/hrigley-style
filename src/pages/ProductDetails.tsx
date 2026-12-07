@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -14,14 +14,6 @@ import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useCart } from "@/contexts/CartContext";
-
-// Listings retired in favour of a single canonical page: the product URL
-// forwards there and the product itself is delisted, so the piece sells
-// in exactly one place (her call, 2026-12-07: Residuals #25 sells only
-// from its watercolor page).
-const PRODUCT_REDIRECTS: Record<string, string> = {
-  "residuals-25-original": "/watercolors/25",
-};
 
 // Products that belong to a catalog series page link back to it.
 const SERIES_PAGE_LINKS: Record<string, { path: string; labelEn: string; labelZh: string }> = {
@@ -96,7 +88,7 @@ const ProductDetails = () => {
     );
   }
 
-  if (id && PRODUCT_REDIRECTS[id]) return <Navigate to={PRODUCT_REDIRECTS[id]} replace />;
+
 
   const currentShopIndex = buyableNavigableItems.findIndex(
     (item) => item.type === "product" && item.id === id
