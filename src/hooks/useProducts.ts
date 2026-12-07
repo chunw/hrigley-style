@@ -158,7 +158,7 @@ function buildCatalogProducts(showAll: boolean) {
       const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
       const baseCategory = w.series === "III" ? "Cards" : originalOnly ? ORIGINAL_ART_CATEGORY : "Fine Art Prints";
-      const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
+      const baseCategoryZh = w.series === "III" ? "卡片" : originalOnly ? ORIGINAL_ART_CATEGORY_ZH : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
         name: w.title,
