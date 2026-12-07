@@ -486,6 +486,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                   <div key={product.id} ref={index === 0 && hasActiveSearch ? firstMatchedCardRef : null} className="h-full">
                     <ProductCard
                       {...product}
+                      highlighted={isHighlightedGridItem(product.id)}
                       highlightQuery={normalizedSearchQuery}
                       hideOrderButton={hideOrderButton}
                       hideShippingLabel={hideShippingLabel}
