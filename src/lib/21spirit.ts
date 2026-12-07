@@ -73,7 +73,10 @@ export const spiritWorks: SpiritWork[] = [
     printInCatalog: true,
     doubleSidedPrint: true,
     image: "/21spirit/01/cover-collage-20261207.jpg",
-    thumbImage: "/21spirit/01/thumb.jpg",
+    // No thumbImage pin: the catalog card takes the collage cover,
+    // same as the detail page and both print catalogs (her ruling,
+    // 2026-12-07 — the earlier pin to the front thumb made the card
+    // show the single front image, which she flagged as wrong).
     price: 6,
     year: "2021",
     medium: "Mixed Media",
@@ -174,7 +177,10 @@ export const spiritWorks: SpiritWork[] = [
     showInStorefront: true,
     doubleSidedPrint: true,
     image: "/21spirit/07/cover-collage-20261207.jpg",
-    thumbImage: "/21spirit/07/thumb.jpg",
+    // No thumbImage pin: the catalog card takes the collage cover,
+    // same as the detail page and both print catalogs (her ruling,
+    // 2026-12-07 — the earlier pin to the front thumb made the card
+    // show the single front image, which she flagged as wrong).
     price: 6,
     essayId: "covid",
     year: "",
