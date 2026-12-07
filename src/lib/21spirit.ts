@@ -58,9 +58,7 @@ export interface SpiritWork {
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
   printNoteZh?: string;
-  /** Also offer the 23 × 30 cm print (the Alone Together poster, $10)
-   * alongside the double-sided print; she asked for it back 2026-12-07. */
-  posterOption?: boolean;
+
   /** Highlighted works: pink star, sorted first in the catalog, part of the site-wide highlighted set. */
   highlight?: boolean;
   /** Extra media shown with the essay: a local GIF or an embedded video player. */
@@ -86,7 +84,6 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "一张双面 4 × 6 印刷品，正面是《我们之间的距离》，背面是《黑镜》。",
     printNoteEn: "Front: Alone Together. Back: Black Mirror. Printed on matte fine art paper.",
     printNoteZh: "正面是《我们之间的距离》，背面是《黑镜》。哑光艺术纸印制。",
-    posterOption: true,
     essayId: "alonetogether",
   },
   {
