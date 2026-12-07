@@ -96,20 +96,8 @@ const RemainsDetail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? remainsCatalogNavigableItems : buyableNavigableItems;
-  const prevLabel = fromCatalog
-    ? lang === "zh"
-      ? `上一件 ${catalogMeta.zh}目录`
-      : `Previous ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "上一件"
-      : "Previous";
-  const nextLabel = fromCatalog
-    ? lang === "zh"
-      ? `下一件 ${catalogMeta.zh}目录`
-      : `Next ${catalogMeta.en} catalog`
-    : lang === "zh"
-      ? "下一件"
-      : "Next";
+  const prevLabel = lang === "zh" ? "上一件" : "Previous work";
+  const nextLabel = lang === "zh" ? "下一件" : "Next work";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "remains" && item.id === work.id
   );
