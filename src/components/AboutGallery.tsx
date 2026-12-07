@@ -39,6 +39,17 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "来自工作室的 4×6 艺术微喷",
   },
   {
+    // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
+    // first image), put first in the gallery on her call (2026-12-04).
+    // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
+    // rendering, pending her review. She also placed this photo as the
+    // right page of the book's opening spread, facing the 4x6 prints
+    // photo (2026-12-07), so it sits second in the list.
+    src: "/about/gallery-2026-12-04.webp",
+    captionEn: "9x12 fine art prints from the studio",
+    captionZh: "来自工作室的 9×12 艺术微喷",
+  },
+  {
     // Her photo (2026-12-06) of the framed Breakfast Residuals No. 2 print with
     // its Residuals certificate (CW-RESIDUALS-013) on magenta cloth. The
     // caption is the work's title, linking to its page, as she asked.
@@ -55,15 +66,6 @@ const PHOTOS: GalleryPhoto[] = [
     src: "/about/gallery-market-july-2026-12-04.webp",
     captionEn: "At the market, July 2026.",
     captionZh: "2026 年 7 月，摆摊现场。",
-  },
-  {
-    // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
-    // first image), put first in the gallery on her call (2026-12-04).
-    // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
-    // rendering, pending her review.
-    src: "/about/gallery-2026-12-04.webp",
-    captionEn: "9x12 fine art prints from the studio",
-    captionZh: "来自工作室的 9×12 艺术微喷",
   },
   {
     src: "/about/gallery-1.jpg",
@@ -207,7 +209,7 @@ const AboutGallery = () => {
   const openPhoto = useCallback((i: number) => {
     setOpenAt(i);
     setPage(i);
-    setSpread(Math.floor((i + 1) / 2));
+    setSpread(Math.floor(i / 2));
     setFlipping(null);
   }, []);
 
@@ -217,7 +219,7 @@ const AboutGallery = () => {
       if (ns === spread) return;
       setFlipping(delta > 0 ? spread : ns);
       setSpread(ns);
-      setPage(delta > 0 ? Math.min(2 * ns - 1, PHOTOS.length - 1) : Math.min(2 * ns, PHOTOS.length - 1));
+      setPage(delta > 0 ? Math.min(2 * ns, PHOTOS.length - 1) : Math.min(2 * ns + 1, PHOTOS.length - 1));
       if (flipTimer.current) window.clearTimeout(flipTimer.current);
       flipTimer.current = window.setTimeout(() => setFlipping(null), FLIP_MS + 40);
     },
@@ -229,7 +231,7 @@ const AboutGallery = () => {
       const np = Math.min(PHOTOS.length - 1, Math.max(0, page + delta));
       if (np === page) return;
       setPage(np);
-      setSpread(Math.floor((np + 1) / 2));
+      setSpread(Math.floor(np / 2));
     },
     [page]
   );
@@ -255,8 +257,8 @@ const AboutGallery = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [openAt, close, step]);
 
-  const leftIndex = 2 * spread - 1;
-  const rightIndex = 2 * spread;
+  const leftIndex = 2 * spread;
+  const rightIndex = 2 * spread + 1;
 
   return (
     <div>
@@ -337,7 +339,9 @@ const AboutGallery = () => {
             style={{ width: "min(1180px, 94vw)", height: "min(80vh, 760px)", perspective: "2400px" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="absolute left-0 top-0 h-full w-1/2 rounded-l-sm bg-[#f5f2ea]" />
+            <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm bg-[#f5f2ea]">
+              <PageFace index={0} side="left" zh={zh} />
+            </div>
             <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#f5f2ea]" />
             {Array.from({ length: LEAVES }, (_, k) => {
               const flipped = k < spread;
@@ -358,7 +362,7 @@ const AboutGallery = () => {
                     className="absolute inset-0"
                     style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
                   >
-                    <PageFace index={2 * k} side="right" zh={zh} />
+                    <PageFace index={2 * k + 1} side="right" zh={zh} />
                   </div>
                   <div
                     className="absolute inset-0"
@@ -368,7 +372,7 @@ const AboutGallery = () => {
                       transform: "rotateY(180deg)",
                     }}
                   >
-                    <PageFace index={2 * k + 1} side="left" zh={zh} />
+                    <PageFace index={2 * k + 2} side="left" zh={zh} />
                   </div>
                 </div>
               );
@@ -406,8 +410,8 @@ const AboutGallery = () => {
 
           <div className="mt-4 text-xs tracking-[0.18em] text-white/55">
             <span className="hidden md:inline">
-              {leftIndex >= 0 ? `${leftIndex + 1} ` : ""}
-              {rightIndex + 1} / {PHOTOS.length}
+              {`${leftIndex + 1} `}
+              {rightIndex < PHOTOS.length ? `${rightIndex + 1} ` : ""}/ {PHOTOS.length}
             </span>
             <span className="md:hidden">
               {page + 1} / {PHOTOS.length}
