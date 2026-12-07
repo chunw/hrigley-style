@@ -59,10 +59,11 @@ const PHOTOS: GalleryPhoto[] = [
   {
     // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
     // first image), put first in the gallery on her call (2026-12-04).
-    // Caption left empty until she writes one, as with the other photos.
+    // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
+    // rendering, pending her review.
     src: "/about/gallery-2026-12-04.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "9x12 fine art prints from the studio",
+    captionZh: "来自工作室的 9×12 艺术微喷",
   },
   {
     src: "/about/gallery-1.jpg",
