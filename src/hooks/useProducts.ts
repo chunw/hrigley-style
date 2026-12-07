@@ -3,7 +3,7 @@ import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CAT
 import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImage } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
-import { spiritWorks } from "@/lib/21spirit";
+import { spiritWorks, spiritCatalogOrder, spiritCoverImage } from "@/lib/21spirit";
 
 const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
@@ -122,7 +122,7 @@ function buildCatalogProducts(showAll: boolean) {
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
       currency: "USD",
-      image_url: w.thumbImage ?? `/21spirit/${paddedId}/thumb.jpg`,
+      image_url: spiritCoverImage(w),
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
       category: "Fine Art Prints",
       category_zh: "版画 限量版号",
@@ -263,7 +263,7 @@ export const remainsCatalogNavigableItems = remainsWorks.map((w) => ({
 
 export const spiritCatalogNavigableItems = [...spiritWorks]
   .filter((w) => !w.hidden)
-  .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+  .sort(spiritCatalogOrder)
   .map((w) => ({ type: "spirit" as const, id: w.id, path: `/21spirit/${w.id}` }));
 
 export const watercolorSeriesNavigableItems = (seriesId: string) =>

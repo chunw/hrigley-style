@@ -73,7 +73,10 @@ export const spiritWorks: SpiritWork[] = [
     printInCatalog: true,
     doubleSidedPrint: true,
     image: "/21spirit/01/cover-collage-20261207.jpg",
-    thumbImage: "/21spirit/01/thumb.jpg",
+    // No thumbImage pin: the catalog card takes the collage cover,
+    // same as the detail page and both print catalogs (her ruling,
+    // 2026-12-07 — the earlier pin to the front thumb made the card
+    // show the single front image, which she flagged as wrong).
     price: 6,
     year: "2021",
     medium: "Mixed Media",
@@ -144,7 +147,7 @@ export const spiritWorks: SpiritWork[] = [
         src: "https://www-ccv.adobe.io/v1/player/ccv/3ULStci9j5t/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
       },
     ],
-    year: "",
+    year: "2019",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
@@ -174,7 +177,10 @@ export const spiritWorks: SpiritWork[] = [
     showInStorefront: true,
     doubleSidedPrint: true,
     image: "/21spirit/07/cover-collage-20261207.jpg",
-    thumbImage: "/21spirit/07/thumb.jpg",
+    // No thumbImage pin: the catalog card takes the collage cover,
+    // same as the detail page and both print catalogs (her ruling,
+    // 2026-12-07 — the earlier pin to the front thumb made the card
+    // show the single front image, which she flagged as wrong).
     price: 6,
     essayId: "covid",
     year: "",
@@ -287,6 +293,25 @@ export const spiritWorks: SpiritWork[] = [
 /** The shop-facing main image for a work: its override when one is set. */
 export function spiritMainImage(work: SpiritWork): string {
   return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`;
+}
+
+/** The cover a spirit work shows on cards, everywhere: its pinned card
+ *  thumb when one is set, else its cover override, else the standard
+ *  thumb. The series catalog and the shop grid both read this, so the
+ *  cover is what is shown in both (her ruling, 2026-12-07). */
+export function spiritCoverImage(work: SpiritWork): string {
+  return work.thumbImage ?? work.image ?? `/21spirit/${work.id.padStart(2, "0")}/thumb.jpg`;
+}
+
+/** Catalog order for the series: highlighted works first, and the
+ *  double-sided prints last (her ruling, 2026-12-07 — the double-sided
+ *  print listings close the catalog). Shared by the catalog grid and
+ *  the detail pages' prev/next list so the two never drift. */
+export function spiritCatalogOrder(a: SpiritWork, b: SpiritWork): number {
+  return (
+    Number(b.highlight ?? false) - Number(a.highlight ?? false) ||
+    Number(a.doubleSidedPrint ?? false) - Number(b.doubleSidedPrint ?? false)
+  );
 }
 
 export function getSpiritWork(id: string): SpiritWork | undefined {

@@ -70,8 +70,12 @@ const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
 // active state's py-2. The text-left matters: a button's UA default is
 // text-align center, which centred any label long enough to wrap (the
 // Spirit collection entry) instead of keeping every row on the same
-// left edge.
-const FILTER_BUTTON_BASE = "category-label text-sm text-left border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+// left edge. The base is inline-flex with items-center so the label
+// sits vertically centred in the padded block by construction: with
+// plain inline flow the Highlighted button's star glyph skewed its
+// line box and the text rode high in the pink block (her catch,
+// 2026-12-07).
+const FILTER_BUTTON_BASE = "category-label text-sm text-left inline-flex items-center border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
 const FILTER_BUTTON_IDLE = "pb-1 border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
 const FILTER_BUTTON_ACTIVE = "bg-primary text-white border-transparent px-3 py-2 -my-1";
 
@@ -374,7 +378,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       aria-pressed={highlightOnly}
                       className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
                     >
-                      <span className="mr-1 align-middle leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
+                      <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
                       {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
                     </button>
                   </nav>

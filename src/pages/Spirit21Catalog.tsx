@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { spiritWorks, catalogMeta, spiritMainImage, type SpiritWork } from "@/lib/21spirit";
+import { spiritWorks, catalogMeta, spiritMainImage, spiritCatalogOrder, spiritCoverImage, type SpiritWork } from "@/lib/21spirit";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
@@ -40,7 +40,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
 
         <img
           ref={imgRef}
-          src={work.thumbImage ?? work.image ?? `/21spirit/${padded}/thumb.jpg`}
+          src={spiritCoverImage(work)}
           alt={work.title}
           style={{
             position: "absolute",
@@ -150,7 +150,7 @@ const Spirit21Catalog = () => {
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {[...spiritWorks]
               .filter((w) => !w.hidden)
-              .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
+              .sort(spiritCatalogOrder)
               .map((work) => (
                 <WorkCard key={work.id} work={work} />
               ))}
