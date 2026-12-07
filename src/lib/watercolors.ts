@@ -151,6 +151,9 @@ export interface Watercolor {
   // Two-price works whose second price is a larger print, not an original
   // (her call, 2026-12-06: Still Things #14 sells as 4x6 + 9x12 prints only).
   printOnlyOptions?: boolean;
+  // Suppress the "Fine Art Prints" chip on the detail page (her call,
+  // 2026-12-07 for watercolors/25, which sells as a framed original).
+  noPrintChip?: boolean;
   // Option keys (as in ArtworkCartOption, e.g. "framed-original") that are
   // sold out on their own - set only from real sales data (her call,
   // 2026-12-06). Other options on the same work keep selling.
@@ -763,6 +766,7 @@ to blow up my inhale.`,
     price: 40,
     paylink: PRINT_FRAMED_PAYLINK,
     framed: true,
+    noPrintChip: true,
   },
   {
     id: "6",
