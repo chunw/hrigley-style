@@ -513,13 +513,13 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
   {
     // The Hawaii watercolor: long a book-only plate (ROAD_EXTRA_PLATES in
     // seriesPlates.ts, interleaved into the book's road chapter after #10).
-    // She directed it into the shop catalog too (2026-12-06). It carries no
-    // series number (the run is #2 to #15), so it is titled by its place,
-    // as its book caption is. printInCatalog stays false: the book keeps
-    // its own plate, and this record must not add a second one.
+    // She directed it into the shop catalog too (2026-12-06), titled by its
+    // place alone, as every work in this series is named (her ruling,
+    // 2026-12-06). printInCatalog stays false: the book keeps its own
+    // plate, and this record must not add a second one.
     id: "66",
-    title: "Notes from the Road: Hawaii",
-    titleZh: "行旅拾记 夏威夷",
+    title: "Hawaii",
+    titleZh: "夏威夷",
     city: "Hawaii",
     cityZh: "夏威夷",
     country: "United States",
