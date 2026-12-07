@@ -439,7 +439,9 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
       description: isZh ? (work.descriptionZh || spiritMeta.descriptionZh) : (work.description || spiritMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
       category: isZh ? "版画" : "Fine Art Prints",
-      image_url: normalizePrintAsset(origin, `/21spirit/${work.id.padStart(2, "0")}/main.jpg`),
+      // A work's shop-facing cover override wins (the double-sided prints'
+      // front/back collages, her call 2026-12-07); others keep main.jpg.
+      image_url: normalizePrintAsset(origin, work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`),
     })),
     ...watercolors.filter((work) => work.showInStorefront !== false).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
@@ -554,6 +556,8 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
     descriptionZh?: string;
     printInCatalog?: boolean;
     printInCatalogImage?: string;
+    /** Shop-facing cover override (spirit double-sided print collages). */
+    image?: string;
   }
   interface ArtMeta {
     en: string;
@@ -579,7 +583,10 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
         dimensionsZh: work.dimensionsZh ?? null,
         description: isZh ? (work.descriptionZh ?? work.description) : work.description,
         category: isZh ? meta.zh : meta.en,
-        image_url: normalizePrintAsset(origin, `/${dir}/${padded}/${work.printInCatalogImage ?? "main"}.jpg`),
+        // Spirit works with a shop-facing cover override (the double-sided
+        // prints' collages) use it here too; all other works keep the
+        // printInCatalogImage convention.
+        image_url: normalizePrintAsset(origin, dir === "21spirit" && work.image ? work.image : `/${dir}/${padded}/${work.printInCatalogImage ?? "main"}.jpg`),
         fallback_image_url: normalizePrintAsset(origin, `/${dir}/${padded}/main.jpg`),
       };
     });
