@@ -96,8 +96,20 @@ const RemainsDetail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? remainsCatalogNavigableItems : buyableNavigableItems;
-  const prevLabel = lang === "zh" ? "上一件" : "Previous work";
-  const nextLabel = lang === "zh" ? "下一件" : "Next work";
+  const prevLabel = fromCatalog
+    ? lang === "zh"
+      ? `${catalogMeta.zh}的上一件`
+      : `Previous work in ${catalogMeta.en}`
+    : lang === "zh"
+      ? "上一件"
+      : "Previous work";
+  const nextLabel = fromCatalog
+    ? lang === "zh"
+      ? `${catalogMeta.zh}的下一件`
+      : `Next work in ${catalogMeta.en}`
+    : lang === "zh"
+      ? "下一件"
+      : "Next work";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "remains" && item.id === work.id
   );
