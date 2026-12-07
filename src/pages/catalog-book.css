@@ -2233,6 +2233,17 @@
   --cap: #ffffff;
 }
 
+/* The Half a Cake plate's overlay caption (her direction,
+   2026-12-06): the plate stands full-bleed like the Hawaii plate,
+   but its painting is pale paper, so the caption prints on the
+   picture in the book's dark ink for pale grounds — #44403c, the
+   Notes from the Road opener credit's colour — not white. The
+   Residuals #5 plate facing it takes the same ink: its caption
+   lands on the painting's pale lower-right wash. */
+.bk-overlay-caption-dark {
+  --cap: #44403c;
+}
+
 /* Bottom-right framed caption (her direction, 2026-11-16): the
    Breakfast Inventory #2 plate keeps its caption under the frame,
    but the caption block right-aligns, so it stands at the page's
