@@ -369,7 +369,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                 <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
               </button>
 
-              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 pb-2`}>
+              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 px-3 pb-4 pt-1`}>
                 {showHighlightFilter && highlightedCount > 0 && (
                   <nav className="flex flex-col items-start gap-3">
                     <button
