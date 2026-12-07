@@ -260,7 +260,7 @@ const WatercolorDetail = () => {
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
   const detailChips: { en: string; zh: string }[] = [
-    work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" },
+    ...(work.noPrintChip ? [] : [work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
     // Notes from the Road prints are also labelled Postcards (her
     // call, 2026-12-04); the chip links to the Postcards category,
     // which the grid composition in useProducts fills for series IV.
