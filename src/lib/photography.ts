@@ -35,7 +35,7 @@ export const seriesList: PhotographySeries[] = [
   },
   {
     id: "III",
-    englishName: "Scottish Highlands - Heroism of the Vista",
+    englishName: "Scottish Highlands: Heroism of the Vista",
     chineseName: "苏格兰高地：视域的英雄主义",
     background: `Where the portrait turns the existential inward, the landscape turns it outward, into terrain that predates the human figure and will outlast it. The emphasis falls not on nature as scenery or spectacle but on the space held between the human presence and the land that contains it. Reading towards the end of the book, the same questions surface, about proportion, about time, about what it means to be a self inside something so indifferent and so vast.`,
     backgroundZh: `若说肖像将存在之问转向内心，风景则将其转向外部，转向那片早于人类而存在、也将在人类之后延续的土地。重心不在于自然作为风景或奇观，而在于人的在场与承载它的土地之间悬置的空间。读至书的末尾，同样的问题再度浮现，关于比例，关于时间，关于在如此冷漠而辽阔的存在之中，何谓自我。`,
@@ -82,10 +82,10 @@ export interface PhotographyWork {
 
 export const photographyWorks: PhotographyWork[] = [
  
-  // Scottish Highlands - Heroism of the Vista
+  // Scottish Highlands: Heroism of the Vista
   {
     id: "1",
-    title: "Scottish Highlands - Heroism of the Vista #1",
+    title: "Scottish Highlands: Heroism of the Vista #1",
     titleZh: "苏格兰高地：视域的英雄主义 其一",
     series: "III",
     highlight: true,
@@ -96,7 +96,7 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: "London International Creative Competition (LICC) Shortlist Photo/Video Scotland, 2024.",
+    description: "London International Creative Competition (LICC) Shortlist, Photo/Video, Scotland, 2024.",
     descriptionZh: "伦敦国际创意大赛（LICC）入围 摄影/视频类 苏格兰，2024年。",
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
@@ -107,7 +107,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "14",
-    title: "Scottish Highlands - Heroism of the Vista #2",
+    title: "Scottish Highlands: Heroism of the Vista #2",
     titleZh: "苏格兰高地：视域的英雄主义 其二",
     series: "III",
     showInStorefront: true,
@@ -124,7 +124,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "15",
-    title: "Scottish Highlands - Heroism of the Vista #3",
+    title: "Scottish Highlands: Heroism of the Vista #3",
     titleZh: "苏格兰高地：视域的英雄主义 其三",
     series: "III",
     highlight: true,
@@ -142,7 +142,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "16",
-    title: "Scottish Highlands - Heroism of the Vista #4",
+    title: "Scottish Highlands: Heroism of the Vista #4",
     titleZh: "苏格兰高地：视域的英雄主义 其四",
     series: "III",
     showInStorefront: true,
@@ -172,7 +172,7 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: `2022 15th International Color Awards Honorable Mention in Category: Portrait Exhibited in <a href="https://www.ph21gallery.com/colour-25" target="_blank">Significant Colour</a> at PH21 Photography Gallery, Budapest, Hungary.`,
+    description: `2022 15th International Color Awards Honorable Mention in Category: Portrait. Exhibited in <a href="https://www.ph21gallery.com/colour-25" target="_blank">Significant Colour</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `2022年第15届国际色彩大奖荣誉奖 肖像类 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/colour-25" target="_blank">《Significant Colour》</a>展览中展出。`,
     printInfo: '23 × 30 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品',
@@ -189,7 +189,7 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: `2022 15th International Color Awards Nominee in Category: Fine Art Exhibited in <a href="https://www.ph21gallery.com/colour-25" target="_blank">Significant Colour</a> at PH21 Photography Gallery, Budapest, Hungary.`,
+    description: `2022 15th International Color Awards Nominee in Category: Fine Art. Exhibited in <a href="https://www.ph21gallery.com/colour-25" target="_blank">Significant Colour</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `2022年第15届国际色彩大奖提名 艺术类 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/colour-25" target="_blank">《Significant Colour》</a>展览中展出。`,
     printInfo: '23 × 30 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品',
@@ -206,7 +206,7 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">18th International Color Awards Honorable Mention</a> Portrait Published in the <a href="https://artsinsquare.com/photo-book-1" target="_blank">5×7 Photo Book Volume I</a> by Artsin Square Exhibited in <a href="https://www.ph21gallery.com/portraiture-24" target="_blank">Personality: Contemporary Portraiture</a> at PH21 Photography Gallery, Budapest, Hungary`,
+    description: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">18th International Color Awards Honorable Mention</a>, Portrait. Published in the <a href="https://artsinsquare.com/photo-book-1" target="_blank">5×7 Photo Book Volume I</a> by Artsin Square. Exhibited in <a href="https://www.ph21gallery.com/portraiture-24" target="_blank">Personality: Contemporary Portraiture</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">第18届国际色彩大奖荣誉奖</a> 肖像 收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-1" target="_blank">《5×7 Photo Book Volume I》</a> 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/portraiture-24" target="_blank">《Personality: Contemporary Portraiture》</a>展览中展出`,
   },
   {
