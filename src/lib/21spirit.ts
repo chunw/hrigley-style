@@ -48,6 +48,12 @@ export interface SpiritWork {
   essayId?: string;
   /** Catalog-only works (migrated from her portfolio): shown in the catalog, never sold. */
   catalogOnly?: boolean;
+  /** Hidden works: removed from the shop, the catalog and navigation; the
+   * detail URL redirects to the catalog. Book data is untouched. */
+  hidden?: boolean;
+  /** Sold as the $6 double-sided 4 x 6 print (front and back states of the
+   * work on one card) instead of a single-sided print. */
+  doubleSidedPrint?: boolean;
   /** Highlighted works: pink star, sorted first in the catalog, part of the site-wide highlighted set. */
   highlight?: boolean;
   /** Extra media shown with the essay: a local GIF or an embedded video player. */
@@ -156,16 +162,17 @@ export const spiritWorks: SpiritWork[] = [
     id: "7",
     title: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
-    showInStorefront: false,
-    catalogOnly: true,
+    showInStorefront: true,
+    doubleSidedPrint: true,
+    price: 6,
     essayId: "covid",
     year: "",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: "A double-sided 4 x 6 print: the statue standing on the front, broken on the back.",
+    descriptionZh: "一张双面 4 × 6 印刷品，正面是圣母像完好的一版，背面是圣母像碎裂的一版。",
   },
   {
     id: "8",
@@ -173,6 +180,7 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "在生成式 AI 艺术的冷拥抱中",
     showInStorefront: false,
     catalogOnly: true,
+    hidden: true,
     essayId: "genai",
     extraMedia: [
       {
