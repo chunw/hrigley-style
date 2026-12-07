@@ -66,6 +66,13 @@ const SeriesRow = ({ s, zh }: { s: TimelineSeries; zh: boolean }) => {
         <div className="mt-1 pl-6 text-[13px]" style={{ color: BROWN }}>
           {span}
         </div>
+        {s.credits && (
+          <div className="mt-1.5 space-y-0.5 pl-6 text-[11px] leading-snug text-white/50">
+            {(zh ? s.credits.zh : s.credits.en).map((line) => (
+              <div key={line}>{line}</div>
+            ))}
+          </div>
+        )}
       </div>
       <div className="relative flex-1">
         <div
