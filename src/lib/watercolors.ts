@@ -693,8 +693,8 @@ to blow up my inhale.`,
 
 {
     id: "24",
-     title: "Residuals #24",
-    titleZh: "残留 其二十四",
+     title: "Half a Cake",
+    titleZh: "半块蛋糕",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
