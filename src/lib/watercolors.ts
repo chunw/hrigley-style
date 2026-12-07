@@ -854,7 +854,7 @@ to blow up my inhale.`,
  
   {
     id: "3",
-     title: "Breakfast Residuals No. 2",
+     title: "Breakfast Residuals No. 3",
     highlight: true,
     titleZh: "早餐残留 其二",
     series: "I",
@@ -1339,7 +1339,7 @@ to blow up my inhale.`,
   // the Still Things sequence past #16.
   {
     id: "61",
-    title: "Breakfast Residuals No. 2",
+    title: "Breakfast Residuals No. 3",
     titleZh: "早餐残留 其二",
     series: "I",
     printInCatalog: true,
