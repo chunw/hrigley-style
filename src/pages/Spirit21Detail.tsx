@@ -320,6 +320,8 @@ const Spirit21Detail = () => {
                   ? (lang === "zh" ? "现提供双面10 × 15 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm fine art matte paper print`)
                 : work.printSize === "9x12"
                   ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
+                : work.metallicPrint
+                  ? (lang === "zh" ? "现提供10 × 15 厘米金属相纸印刷品" : `Available as 10 × 15 cm metallic print`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
               )}
             </div>
