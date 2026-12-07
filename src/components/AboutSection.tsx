@@ -1,12 +1,15 @@
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { DELIVERY_TIERS } from "@/components/DeliveryEstimateTable";
+import EmailDialog from "@/components/EmailDialog";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
+  const [showEmail, setShowEmail] = useState(false);
 
   return (
     <section className="cargo-hero about-hero relative">
@@ -92,23 +95,24 @@ const AboutSection = () => {
           </p>
           {/* Who to contact with questions (her ask, 2026-12-06): her
               settled contact wording, but the address itself is not
-              printed (her correction) - it sits behind the mailto link. */}
+              printed (her correction). The link opens the same email
+              dialog popup as the footer (her call, 2026-12-07). */}
           <p className="mt-4 text-sm leading-relaxed text-white/75">
             {lang === "zh" ? (
               <>
                 有问题，或者打个招呼？
-                <a className="underline underline-offset-4" href="mailto:chunwang.me@gmail.com">
+                <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   发邮件给我
-                </a>
-                。预计 1 个工作日内回复。
+                </button>
+                。预计 2 个工作日内回复。
               </>
             ) : (
               <>
                 Questions, or say hi? Please{" "}
-                <a className="underline underline-offset-4" href="mailto:chunwang.me@gmail.com">
+                <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   email me
-                </a>{" "}
-                (expect a reply within 1 business day).
+                </button>{" "}
+                (please expect a reply within 2 business days).
               </>
             )}
           </p>
@@ -121,6 +125,7 @@ const AboutSection = () => {
           <MarketsSection />
         </div>
       </div>
+      {showEmail && <EmailDialog onClose={() => setShowEmail(false)} />}
     </section>
   );
 };

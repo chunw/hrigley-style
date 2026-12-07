@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Instagram, Linkedin, X } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { INSTAGRAM_URL } from "@/lib/constants";
+import EmailDialog from "@/components/EmailDialog";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 
@@ -99,27 +100,7 @@ const Footer = () => {
         © Chun Wang Studio 2026 {t.footer.copyright}
       </div>
 
-      {showEmail && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4"
-          onClick={() => setShowEmail(false)}
-        >
-          <div
-            className="relative border border-white/40 bg-black px-8 py-6 text-white shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={() => setShowEmail(false)}
-              className="absolute right-3 top-3 text-white/60 transition-colors hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <p className="text-base">{t.footer.emailPopup}</p>
-          </div>
-        </div>
-      )}
+      {showEmail && <EmailDialog onClose={() => setShowEmail(false)} />}
     </footer>
   );
 };

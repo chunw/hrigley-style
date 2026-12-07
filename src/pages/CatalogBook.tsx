@@ -4894,11 +4894,19 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
       // the Still Things #8 overlay caption (it stood bottom-left),
       // and the Breakfast Inventory #2 plate's caption under its
       // frame. No other plate's caption moves.
+      // Her direction (2026-12-06): the facing Residuals pair — the
+      // Half a Cake plate and the Residuals #5 plate — now stands
+      // full-bleed, and their overlay captions move to the sheet's
+      // bottom-right corner as a pair, in the dark ink (both
+      // captions land on pale paper; see .bk-overlay-caption-dark
+      // in catalog-book.css).
       const overlayCaptionCls = item.image_url.includes("/watercolors/14/main.jpg")
         ? "bk-plate-overlay-caption bk-overlay-caption-right"
         : item.image_url.includes("/book/road/road-hawaii-2026.jpg")
           ? "bk-plate-overlay-caption bk-overlay-caption-white"
-          : "bk-plate-overlay-caption";
+          : item.image_url.includes("/watercolors/24/main.jpg") || item.image_url.includes("/watercolors/05/main.jpg")
+            ? "bk-plate-overlay-caption bk-overlay-caption-right bk-overlay-caption-dark"
+            : "bk-plate-overlay-caption";
       const frameCaptionCls = item.image_url.includes("/watercolors/61/main.jpg")
         ? "bk-caption bk-caption-right"
         : "bk-caption";

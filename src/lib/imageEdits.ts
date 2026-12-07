@@ -104,7 +104,17 @@ export const IMAGE_EDITS: Record<string, LandedImgEdit> = {
   // Export book-edits__1-3 (2026-11-16): the Residuals #5 plate
   // (watercolors/05) is reframed — scaled down to 0.563 and shifted
   // up-left in its frame. Her editor value, verbatim.
-  "/watercolors/05/main.jpg": { full: false, scale: 0.563, dx: -1.7063532991926138, dy: -8.404055233704803 },
+  // Superseded 2026-12-06, her direction: the plate goes full-bleed
+  // like its facing Half a Cake plate (below), its caption standing
+  // on the picture at the sheet's bottom-right (see the plate case
+  // in CatalogBook.tsx).
+  "/watercolors/05/main.jpg": { full: true },
+  // Her direction (2026-12-06): the Half a Cake plate
+  // (watercolors/24) goes full-bleed, its caption standing on the
+  // picture at the sheet's bottom-right in dark ink (the painting's
+  // paper is pale; see .bk-overlay-caption-dark in
+  // catalog-book.css).
+  "/watercolors/24/main.jpg": { full: true },
   // Her direction (2026-11-16): the shop cover of watercolor 1
   // (Breakfast Residuals) becomes a framed photograph (the new
   // main.jpg), but the book's plate of the same work must show the
