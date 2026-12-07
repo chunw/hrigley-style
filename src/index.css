@@ -1230,14 +1230,16 @@ All colors MUST be HSL.
 
 .home-stage-frame {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   background: #000;
   overflow: hidden;
 }
 
-/* Phones keep the desktop 4 / 3 stage frame (her mobile layout call,
-   2026-12-04); the old square phone frame made the first screen one
-   tall image deep. */
+/* Phones keep the desktop 5 / 4 stage frame (her mobile layout call,
+   2026-12-04, when it was 4 / 3); the old square phone frame made the
+   first screen one tall image deep. Frame stepped one notch taller
+   (4 / 3 -> 5 / 4) and the image padding trimmed one notch so the
+   featured work reads bigger (her call, 2026-12-07). */
 
 .home-stage-img {
   position: absolute;
@@ -1245,8 +1247,8 @@ All colors MUST be HSL.
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: clamp(1.25rem, 3vw, 2.75rem);
-  padding-bottom: clamp(5rem, 11vw, 7rem); /* clear of the caption */
+  padding: clamp(1rem, 2.25vw, 2rem);
+  padding-bottom: clamp(4.75rem, 10vw, 6.5rem); /* clear of the caption */
   opacity: 0;
   transition: opacity 800ms ease;
 }
@@ -1751,7 +1753,10 @@ All colors MUST be HSL.
 
 @media (min-width: 1280px) {
   .home-hero-grid {
-    grid-template-columns: minmax(0, 5.2fr) minmax(0, 3.1fr) minmax(0, 5.7fr);
+    /* Stage column widened one notch (5.7fr -> 6fr) so the featured
+       image sits bigger; copy and artist columns give a little each
+       (her call, 2026-12-07). */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 6fr);
     gap: 3rem;
   }
   .home-hero-artist {
