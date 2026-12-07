@@ -483,6 +483,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {t.productGrid.noResultsDetail} "{normalizedSearchQuery}".
                   </p>
                 )}
+                <p className="font-helvetica text-sm text-muted-foreground mt-1">{t.productGrid.noResultsHint}</p>
               </div>
             ) : (
               <div className={`grid ${mobileTwoColumns ? "grid-cols-2 gap-x-4 gap-y-10" : "grid-cols-1 gap-x-6 gap-y-14"} sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20 auto-rows-auto ${lockedCategory ? "lg:grid-cols-3 xl:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-3"}`}>
