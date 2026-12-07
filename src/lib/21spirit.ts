@@ -295,6 +295,17 @@ export function spiritMainImage(work: SpiritWork): string {
   return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`;
 }
 
+/** Catalog order for the series: highlighted works first, and the
+ *  double-sided prints last (her ruling, 2026-12-07 — the double-sided
+ *  print listings close the catalog). Shared by the catalog grid and
+ *  the detail pages' prev/next list so the two never drift. */
+export function spiritCatalogOrder(a: SpiritWork, b: SpiritWork): number {
+  return (
+    Number(b.highlight ?? false) - Number(a.highlight ?? false) ||
+    Number(a.doubleSidedPrint ?? false) - Number(b.doubleSidedPrint ?? false)
+  );
+}
+
 export function getSpiritWork(id: string): SpiritWork | undefined {
   return spiritWorks.find((w) => w.id === id);
 }
