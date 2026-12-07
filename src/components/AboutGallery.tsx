@@ -59,6 +59,17 @@ const PHOTOS: GalleryPhoto[] = [
     captionLink: "/watercolors/3",
   },
   {
+    // A framed original for the gallery (her call, 2026-12-07): the
+    // Breakfast Residuals No. 1 original in its white frame on the wall,
+    // the straight-on shot from that work's own photo set. Placed right
+    // after the framed No. 2 photo; the caption is the work's title,
+    // linking to its page, same as No. 2 above.
+    src: "/about/gallery-framed-original-20261207.webp",
+    captionEn: "Breakfast Residuals No. 1",
+    captionZh: "早餐残留 其一",
+    captionLink: "/watercolors/1",
+  },
+  {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
     // cleaned here: status bar, date header and black bands cropped off,
     // collage only). Put first as the newest gallery photo. The caption is
