@@ -746,6 +746,10 @@ to blow up my inhale.`,
   },
   {
     id: "25",
+    // Hidden 2026-12-07 (her call): this piece sells only as the
+    // residuals-25-original product listing ($100); the watercolor
+    // page for it is retired.
+    hidden: true,
      title: "Residuals #25",
     titleZh: "残留 其二十五",
     series: "I",
@@ -763,7 +767,7 @@ to blow up my inhale.`,
     printInfoZh: "13 × 18 厘米装裱印刷品，白色画框，10 × 15 厘米裱装",
     availabilityText: `original art is available, framed, white frame, 13 × 18 cm`,
     availabilityTextZh: "原作现售，已装裱，白色画框，13 × 18 厘米",
-    price: 40,
+    price: 25,
     paylink: PRINT_FRAMED_PAYLINK,
     framed: true,
     noPrintChip: true,
