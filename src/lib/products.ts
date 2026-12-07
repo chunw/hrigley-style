@@ -711,6 +711,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     id: "from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
     imageFolder: "from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
     doubleSided: true,
+    showInStorefront: false,
     title: "From COVID-19 To The End of Neoliberalism, Double-Sided Print",
     name: "From COVID-19 To The End of Neoliberalism, Double-Sided Print",
     title_zh: "《从新冠疫情到新自由主义的终结》双面印刷品",
