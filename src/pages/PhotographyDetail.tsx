@@ -173,6 +173,9 @@ const PhotographyDetail = () => {
   const seriesBackgroundZh = work.hideSeriesBackground
     ? undefined
     : seriesData?.backgroundZh;
+  // A work's own background text replaces the series background on its page.
+  const workBackground = work.background ?? seriesBackground;
+  const workBackgroundZh = work.backgroundZh ?? seriesBackgroundZh;
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
@@ -325,36 +328,39 @@ const PhotographyDetail = () => {
           </div>
         </div>
 
-        {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ||
-          work.backgroundImages) && (
+        {(lang === "zh" ? workBackgroundZh : workBackground) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {lang === "zh" ? "作品背景" : "Background"}
             </h2>
-            {(lang === "zh" ? seriesBackgroundZh : seriesBackground) && (
-              <div className="mt-6 space-y-4">
-                {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ?? "")
-                  .split("\n\n")
-                  .map((para, i) => (
-                    <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
-                      {para}
-                    </p>
-                  ))}
-              </div>
-            )}
-            {work.backgroundImages && (
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                {work.backgroundImages.map((src) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    className="h-auto w-full"
-                  />
+            <div className="mt-6 space-y-4">
+              {((lang === "zh" ? workBackgroundZh : workBackground) ?? "")
+                .split("\n\n")
+                .map((para, i) => (
+                  <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
+                    {para}
+                  </p>
                 ))}
-              </div>
-            )}
+            </div>
+          </section>
+        )}
+
+        {work.backgroundImages && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              {lang === "zh" ? "幕后" : "Behind the Scenes"}
+            </h2>
+            <div className="mt-6 grid grid-cols-2 gap-4">
+              {work.backgroundImages.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+              ))}
+            </div>
           </section>
         )}
       </main>
