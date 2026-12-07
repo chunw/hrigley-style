@@ -66,7 +66,7 @@ const PHOTOS: GalleryPhoto[] = [
     // caption is the work's title, linking to its page, as she asked.
     src: "/about/gallery-framed-residuals-20261206.webp",
     captionEn: "Breakfast Residuals No. 3",
-    captionZh: "早餐残留 其二",
+    captionZh: "早餐残留 其三",
     captionLink: "/watercolors/3",
   },
   {
