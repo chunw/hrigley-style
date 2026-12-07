@@ -111,7 +111,7 @@ const Spirit21Catalog = () => {
               {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {spiritWorks.length} {t.spirit21Catalog.works}
+              {spiritWorks.filter((w) => !w.hidden).length} {t.spirit21Catalog.works}
             </p>
             {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) && (
               <div
@@ -147,6 +147,7 @@ const Spirit21Catalog = () => {
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {[...spiritWorks]
+              .filter((w) => !w.hidden)
               .sort((a, b) => Number(b.highlight ?? false) - Number(a.highlight ?? false))
               .map((work) => (
                 <WorkCard key={work.id} work={work} />
