@@ -947,6 +947,8 @@ to blow up my inhale.`,
     priceLabel: "$10 / $100",
     printPrice: 100,
     framed: true,
+    framedDimensions: "20 × 25 cm",
+    framedDimensionsZh: "20 × 25 厘米",
   },
 
 {
