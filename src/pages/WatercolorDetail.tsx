@@ -140,20 +140,8 @@ const WatercolorDetail = () => {
   const fromCatalog =
     (location.state as { navFrom?: string } | null)?.navFrom === "catalog";
   const navItems = fromCatalog ? watercolorSeriesNavigableItems(work.series) : buyableNavigableItems;
-  const prevLabel = fromCatalog
-    ? lang === "zh"
-      ? `上一件 ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Previous ${seriesData?.englishName ?? "Watercolor"} catalog`
-    : lang === "zh"
-      ? "上一件"
-      : "Previous";
-  const nextLabel = fromCatalog
-    ? lang === "zh"
-      ? `下一件 ${seriesData?.chineseName ?? "水彩"}目录`
-      : `Next ${seriesData?.englishName ?? "Watercolor"} catalog`
-    : lang === "zh"
-      ? "下一件"
-      : "Next";
+  const prevLabel = lang === "zh" ? "上一件" : "Previous work";
+  const nextLabel = lang === "zh" ? "下一件" : "Next work";
   const currentIndex = navItems.findIndex(
     (item) => item.type === "watercolor" && item.id === work.id
   );
