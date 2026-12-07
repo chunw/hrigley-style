@@ -1063,7 +1063,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
-  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp"],
+  // cover-prev-20261204.jpg (the wide shot of the packet in its linen
+  // box) removed from the gallery at her word, 2026-12-07; the tighter
+  // cover-box crop stays as the cover. File kept, display only.
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg"],
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
