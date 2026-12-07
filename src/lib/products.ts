@@ -584,6 +584,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "artbox-photography",
     imageFolder: "artbox-photography",
+    highlight: true,
     title: "Chun Wang Artbox 01",
     name: "Chun Wang Artbox 01",
     title_zh: "王淳艺术礼盒 01",
