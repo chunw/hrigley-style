@@ -309,20 +309,36 @@ const PhotographyDetail = () => {
           </div>
         </div>
 
-        {(lang === "zh" ? seriesBackgroundZh : seriesBackground) && (
+        {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ||
+          work.backgroundImages) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {lang === "zh" ? "作品背景" : "Background"}
             </h2>
-            <div className="mt-6 space-y-4">
-              {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ?? "")
-                .split("\n\n")
-                .map((para, i) => (
-                  <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
-                    {para}
-                  </p>
+            {(lang === "zh" ? seriesBackgroundZh : seriesBackground) && (
+              <div className="mt-6 space-y-4">
+                {((lang === "zh" ? seriesBackgroundZh : seriesBackground) ?? "")
+                  .split("\n\n")
+                  .map((para, i) => (
+                    <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
+                      {para}
+                    </p>
+                  ))}
+              </div>
+            )}
+            {work.backgroundImages && (
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                {work.backgroundImages.map((src) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="h-auto w-full"
+                  />
                 ))}
-            </div>
+              </div>
+            )}
           </section>
         )}
       </main>
