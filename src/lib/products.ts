@@ -958,6 +958,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "egg-bacon-breakfast-magnet",
     imageFolder: "eggbaconmagnets",
+    soldOut: true,
     title: "Egg & Bacon Breakfast Magnet",
     name: "Egg & Bacon Breakfast Magnet",
     title_zh: "煎蛋培根早餐磁贴",
