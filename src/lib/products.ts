@@ -670,6 +670,110 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Double-sided 4 x 6 print pairing two Spirit works on one card
+    // (her call, 2026-12-06): Alone Together on the front, Black Mirror
+    // on the back. A new listing only; both works keep their own pages.
+    // The same pairing sold at Paper Day on 2026-12-05.
+    id: "alone-together-black-mirror-print",
+    imageFolder: "alone-together-black-mirror-print",
+    doubleSided: true,
+    title: "Alone Together / Black Mirror, Double-Sided Print",
+    name: "Alone Together / Black Mirror, Double-Sided Print",
+    title_zh: "《我们之间的距离》/《黑镜》双面印刷品",
+    description_zh: "一张双面 4 × 6 印刷品，正面是《我们之间的距离》，背面是《黑镜》。",
+    detailed_description_html_zh: `<p>《21世纪精神》系列的两件作品，印在同一张卡片的正反两面。正面：《我们之间的距离》。背面：《黑镜》。哑光艺术纸印制。</p>`,
+    category_zh: "艺术微喷",
+    collections: ["21 Spirit"],
+    collections_zh: ["21世纪精神"],
+    edition_info_zh: "",
+    price: 5,
+    currency: "USD",
+    description: "A double-sided 4 x 6 print: Alone Together on the front, Black Mirror on the back.",
+    detailed_description_html: `<p>Two works from <i>In the Spirit of the 21st Century</i> on the two sides of one card. Front: <i>Alone Together</i>. Back: <i>Black Mirror</i>. Printed on matte fine art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Alone Together and Black Mirror, the two sides of one double-sided print",
+    image_url: new URL("../assets/products/alone-together-black-mirror-print/main.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Fine Art Prints",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
+    // Double-sided 4 x 6 print of the COVID work's two states (her call,
+    // 2026-12-06): the statue standing on the front, broken on the back.
+    // A new listing only; the work's own catalog page stays as it was.
+    id: "from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
+    imageFolder: "from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
+    doubleSided: true,
+    title: "From COVID-19 To The End of Neoliberalism, Double-Sided Print",
+    name: "From COVID-19 To The End of Neoliberalism, Double-Sided Print",
+    title_zh: "《从新冠疫情到新自由主义的终结》双面印刷品",
+    description_zh: "一张双面 4 × 6 印刷品，正面是圣母像完好的一版，背面是圣母像碎裂的一版。",
+    detailed_description_html_zh: `<p>《从新冠疫情到新自由主义的终结》的两个状态，印在同一张卡片的正反两面。正面：圣母像完好。背面：圣母像碎裂。哑光艺术纸印制。</p>`,
+    category_zh: "艺术微喷",
+    collections: ["21 Spirit"],
+    collections_zh: ["21世纪精神"],
+    edition_info_zh: "",
+    price: 5,
+    currency: "USD",
+    description: "A double-sided 4 x 6 print: the statue standing on the front, broken on the back.",
+    detailed_description_html: `<p>The two states of <i>From COVID-19 To The End of Neoliberalism</i> on the two sides of one card. Front: the statue standing. Back: the statue broken. Printed on matte fine art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "From COVID-19 To The End of Neoliberalism, the two sides of one double-sided print",
+    image_url: new URL("../assets/products/from-covid-19-to-the-end-of-neoliberalism-double-sided-print/main.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Fine Art Prints",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
+    // Double-sided 4 x 6 print (her call, 2026-12-06): Bubbles on Red
+    // on the front, the Meanwhile, Humans image she sent the same night
+    // on the back. The two are the same five faces, on red and on black.
+    // A new listing only; Bubbles on Red keeps its own page.
+    id: "bubbles-on-red-meanwhile-humans-print",
+    imageFolder: "bubbles-on-red-meanwhile-humans-print",
+    doubleSided: true,
+    title: "Bubbles on Red / Meanwhile, Humans, Double-Sided Print",
+    name: "Bubbles on Red / Meanwhile, Humans, Double-Sided Print",
+    title_zh: "《红上的相位》与 Meanwhile, Humans 双面印刷品",
+    description_zh: "一张双面 4 × 6 印刷品，正面是《红上的相位》，背面是 Meanwhile, Humans 系列的一张。",
+    detailed_description_html_zh: `<p>同一组五张脸的两个版本，印在同一张卡片的正反两面。正面：《红上的相位》，红底。背面：Meanwhile, Humans 系列的一张，黑底。哑光艺术纸印制。</p>`,
+    category_zh: "艺术微喷",
+    collections: ["21 Spirit", "Meanwhile, Humans"],
+    collections_zh: ["21世纪精神", "Meanwhile, Humans"],
+    edition_info_zh: "",
+    price: 5,
+    currency: "USD",
+    description: "A double-sided 4 x 6 print: Bubbles on Red on the front, a Meanwhile, Humans image on the back.",
+    detailed_description_html: `<p>The same five faces in two versions, on the two sides of one card. Front: <i>Bubbles on Red</i>, on red. Back: an image from the <i>Meanwhile, Humans</i> series, on black. Printed on matte fine art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Bubbles on Red and a Meanwhile, Humans image, the two sides of one double-sided print",
+    image_url: new URL("../assets/products/bubbles-on-red-meanwhile-humans-print/main.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Fine Art Prints",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
     title: "Notes from the Road: Postcard Packet (Set of 16)",
@@ -972,6 +1076,11 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // The double-sided prints (2026-12-06): the collage cover first, then
+  // the front, then the back.
+  "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
+  "from-covid-19-to-the-end-of-neoliberalism-double-sided-print": ["main.jpg", "front.jpg", "back.jpg"],
+  "bubbles-on-red-meanwhile-humans-print": ["main.jpg", "front.jpg", "back.jpg"],
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
   "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
@@ -994,6 +1103,21 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "alone-together-black-mirror-print": {
+    "main.jpg": { en: "Front and back", zh: "正面与背面" },
+    "front.jpg": { en: "Front: Alone Together", zh: "正面：《我们之间的距离》" },
+    "back.jpg": { en: "Back: Black Mirror", zh: "背面：《黑镜》" },
+  },
+  "from-covid-19-to-the-end-of-neoliberalism-double-sided-print": {
+    "main.jpg": { en: "Front and back", zh: "正面与背面" },
+    "front.jpg": { en: "Front", zh: "正面" },
+    "back.jpg": { en: "Back", zh: "背面" },
+  },
+  "bubbles-on-red-meanwhile-humans-print": {
+    "main.jpg": { en: "Front and back", zh: "正面与背面" },
+    "front.jpg": { en: "Front: Bubbles on Red", zh: "正面：《红上的相位》" },
+    "back.jpg": { en: "Back: Meanwhile, Humans", zh: "背面：Meanwhile, Humans" },
+  },
   "studio-magnetic-bookmark": {
     "doublesided-20261206.jpg": { en: "Front and back", zh: "正面与背面" },
     "front-20261206.jpg": { en: "Front", zh: "正面" },

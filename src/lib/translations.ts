@@ -145,6 +145,7 @@ export const translations = {
       sizeHeading: "Print Size",
       sizeAll: "All Sizes",
       highlighted: "Highlighted",
+      doubleSided: "Double-Sided Prints",
     },
     productDetails: {
       loading: "Loading...",
@@ -437,6 +438,7 @@ export const translations = {
       sizeHeading: "印品尺寸",
       sizeAll: "全部尺寸",
       highlighted: "精选",
+      doubleSided: "双面印刷品",
     },
     productDetails: {
       loading: "加载中……",
