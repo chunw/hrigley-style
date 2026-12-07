@@ -147,7 +147,7 @@ export const spiritWorks: SpiritWork[] = [
         src: "https://www-ccv.adobe.io/v1/player/ccv/3ULStci9j5t/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
       },
     ],
-    year: "",
+    year: "2019",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
