@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import InstagramEmbed from "@/components/InstagramEmbed";
-import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SeriesLine } from "@/components/SeriesLine";
@@ -85,6 +85,11 @@ const Spirit21Detail = () => {
     );
   }
 
+  // Hidden works leave the shop entirely; their URL lands on the catalog.
+  if (work.hidden) {
+    return <Navigate to="/21spirit-catalog" replace />;
+  }
+
   const currentImage = images[selectedIndex] ?? null;
 
   const handleInquire = () => {
@@ -140,8 +145,18 @@ const Spirit21Detail = () => {
   const priceLabelPrices = work.priceLabel
     ? [...work.priceLabel.matchAll(/\$(\d+(?:\.\d+)?)/g)].map((m) => parseFloat(m[1]))
     : [];
-  const purchaseOptions: ArtworkCartOption[] =
-    work.paylink && priceLabelPrices.length === 2
+  const purchaseOptions: ArtworkCartOption[] = work.doubleSidedPrint
+      ? [
+          {
+            key: "print-double-sided",
+            labelEn: 'Double-sided 10 × 15 cm fine art print',
+            labelZh: "双面 10 × 15 厘米艺术微喷印刷品",
+            price: work.price ?? 6,
+            noteEn: "Front: the statue standing. Back: the statue broken. Printed on matte fine art paper.",
+            noteZh: "正面是圣母像完好的一版，背面是圣母像碎裂的一版。哑光艺术纸印制。",
+          },
+        ]
+      : work.paylink && priceLabelPrices.length === 2
       ? [
           { key: "print-4x6", labelEn: '10 × 15 cm fine art print', labelZh: "10 × 15 厘米艺术微喷印刷品", price: priceLabelPrices[0] },
           { key: "print-9x12", labelEn: '23 × 30 cm fine art print', labelZh: "23 × 30 厘米艺术微喷印刷品", price: priceLabelPrices[1] },
@@ -174,8 +189,8 @@ const Spirit21Detail = () => {
   // selector (same per-option notes design as the watercolor pages,
   // approved 2026-12-06).
   for (const o of purchaseOptions) {
-    o.noteEn = "Printed on matte fine art paper.";
-    o.noteZh = "哑光艺术纸印制。";
+    o.noteEn ??= "Printed on matte fine art paper.";
+    o.noteZh ??= "哑光艺术纸印制。";
   }
 
   const title = lang === "zh" ? work.titleZh : work.title;
@@ -283,6 +298,8 @@ const Spirit21Detail = () => {
               {!work.catalogOnly && (
               <p>{withInches(work.paylink
                 ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)
+                : work.doubleSidedPrint
+                  ? (lang === "zh" ? "现提供双面10 × 15 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm fine art matte paper print`)
                 : work.printSize === "9x12"
                   ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
