@@ -220,21 +220,39 @@ const WATERCOLOR_TILE_COVER_OVERRIDES: Record<string, string> = {
 };
 
 /**
+ * Hover overrides for the watercolour series tiles, keyed by series slug:
+ * a series listed here swaps in the named work's main image on hover
+ * instead of its second visible work.
+ */
+const WATERCOLOR_TILE_HOVER_OVERRIDES: Record<string, string> = {
+  // Still Things hovers to David and Ice Cream (watercolours id 43),
+  // on her call (2026-12-07).
+  "still-things": "43",
+  // Notes from the Road hovers to the Chiang Mai street scene
+  // (watercolours id 50, Ratchadamnoen Road), on her call (2026-12-07).
+  "notes-from-the-road": "50",
+};
+
+/**
  * The three watercolour series as tiles of their own, derived from the
  * series data the same way the catalogs page derives them: first two
- * visible works of each series for the cover and the hover swap, and the
- * visible-work count the series page itself shows.
+ * visible works of each series for the cover and the hover swap (with
+ * the per-series overrides above), and the visible-work count the
+ * series page itself shows.
  */
 const watercolorSeriesTiles: SeriesTileData[] = seriesList
   .filter((s) => !s.hidden)
   .map((s) => {
     const works = watercolors.filter((w) => w.series === s.id && !w.hidden);
     const img = (w: (typeof works)[number]) => watercolorMainImage(w);
+    const hoverWork = WATERCOLOR_TILE_HOVER_OVERRIDES[s.slug]
+      ? watercolors.find((w) => w.id === WATERCOLOR_TILE_HOVER_OVERRIDES[s.slug])
+      : undefined;
     return {
       to: `/watercolor-catalog/${s.slug}`,
       catalog: "watercolorCatalog" as CatalogKey,
       image: WATERCOLOR_TILE_COVER_OVERRIDES[s.slug] ?? img(works[0]),
-      hoverImage: img(works[1] ?? works[0]),
+      hoverImage: hoverWork ? img(hoverWork) : img(works[1] ?? works[0]),
       focus: "object-center",
       titleEn: s.englishName,
       titleZh: s.chineseName,
@@ -264,8 +282,10 @@ export const seriesTiles: SeriesTileData[] = [
     // (spirit works id 2), the piece she picked to front the series.
     to: "/21spirit-catalog",
     catalog: "spirit21Catalog",
+    // Hover swap: Alone Together (spirit work id 11), on her call
+    // (2026-12-07).
     image: "/21spirit/02/main.jpg",
-    hoverImage: "/21spirit/06/main.jpg",
+    hoverImage: "/21spirit/11/main.jpg",
     focus: "object-[center_95%]",
   },
   {
