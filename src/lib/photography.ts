@@ -62,6 +62,8 @@ export interface PhotographyWork {
   galleryImages?: string[];
   /** Behind-the-scenes photos shown in the detail page's Background section. */
   backgroundImages?: string[];
+  /** Hide the series background text on this work's detail page only. */
+  hideSeriesBackground?: boolean;
   year: string;
   medium: string;
   mediumZh?: string;
@@ -240,6 +242,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/12/behind-1-20261207.jpg",
       "/photography/12/behind-2-20261207.jpg",
     ],
+    hideSeriesBackground: true,
   },
 
   {
