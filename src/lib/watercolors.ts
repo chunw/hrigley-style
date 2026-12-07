@@ -700,7 +700,7 @@ to blow up my inhale.`,
 
 {
     id: "24",
-     title: "Half a Cake",
+     title: "Half a Birthday Cake",
     titleZh: "半块蛋糕",
     series: "I",
     printInCatalog: true,
