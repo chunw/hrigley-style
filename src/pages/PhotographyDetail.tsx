@@ -167,8 +167,12 @@ const PhotographyDetail = () => {
   // Series conceptual background, shown on every work detail page of the
   // series (same mechanism as the watercolor series background fields).
   const seriesData = seriesList.find((s) => s.id === work.series);
-  const seriesBackground = seriesData?.background;
-  const seriesBackgroundZh = seriesData?.backgroundZh;
+  const seriesBackground = work.hideSeriesBackground
+    ? undefined
+    : seriesData?.background;
+  const seriesBackgroundZh = work.hideSeriesBackground
+    ? undefined
+    : seriesData?.backgroundZh;
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
