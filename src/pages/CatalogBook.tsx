@@ -6031,6 +6031,18 @@ function useBookModel(args: {
       if (breakfastItem && !residualsChapter.items.includes(breakfastItem)) {
         residualsChapter.items = [breakfastItem, ...residualsChapter.items];
       }
+      // Her rename (2026-12-07): Residuals #26 is now "Lunch
+      // Residuals No.1" — the new title no longer carries the
+      // "Residuals" prefix the split above keys on either, so admit
+      // the plate explicitly by its picture, like the cake and the
+      // fermented tofu below. The lead ordering below and the plate
+      // sequence (which key on the title) then place it as before,
+      // and the facsimile tail pages that stand behind it in the
+      // plate loop (canva pp. 8–9) stand again.
+      const lunchOnePlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"));
+      if (lunchOnePlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"))) {
+        residualsChapter.items = [...residualsChapter.items, lunchOnePlate];
+      }
       const kept = residualsChapter.items.filter(({ item }) => item.title !== "Residuals #2" && item.title !== "Residuals #3");
       const byTitle = (t: string) => kept.findIndex(({ item }) => item.title === t);
       const lead: typeof kept = [];
