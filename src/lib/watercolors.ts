@@ -511,6 +511,35 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     price: 4,
   },
   {
+    // The Hawaii watercolor: long a book-only plate (ROAD_EXTRA_PLATES in
+    // seriesPlates.ts, interleaved into the book's road chapter after #10).
+    // She directed it into the shop catalog too (2026-12-06). It carries no
+    // series number (the run is #2 to #15), so it is titled by its place,
+    // as its book caption is. printInCatalog stays false: the book keeps
+    // its own plate, and this record must not add a second one.
+    id: "66",
+    title: "Notes from the Road: Hawaii",
+    titleZh: "行旅拾记 夏威夷",
+    city: "Hawaii",
+    cityZh: "夏威夷",
+    country: "United States",
+    countryZh: "美国",
+    series: "IV",
+    printInCatalog: false,
+    showInStorefront: false,
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "15 × 18 cm",
+    dimensionsZh: "15 × 18 厘米",
+    description: "Hawaii.<br />夏威夷。",
+    descriptionZh: "夏威夷。",
+    printInfo: `10 × 15 cm print on matte fine art paper`,
+    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    price: 4,
+  },
+
+  {
     id: "56",
 
     background: `Inside the Arctic Circle, Norway's Lofoten Islands. Living in the mountains and eating from the sea, it is easy to grow a spacious feeling. We stayed in a rorbu, a cabin in the style of the traditional fishermen's lodgings; opening the door, we faced Lofoten's most breathtaking fjord view: where the glaciers passed, pyramid-shaped peaks rise sheer from the sea, their black-grey bodies Precambrian gneiss, ochre-red fishermen's cabins clustered along the shore, gulls crying in the mix, wind, rain and fog beyond prediction day and night. Our unending wonder at the islands' landscape kept driving us back onto the road, all day, never tiring of it.
