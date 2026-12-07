@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import { X } from "lucide-react";
+import { INSTAGRAM_URL } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
@@ -10,6 +12,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
  */
 const EmailDialog = ({ onClose }: { onClose: () => void }) => {
   const { t } = useLanguage();
+  // The Instagram mention in the wording is the link to her account, so
+  // the direct-message route the text offers is one tap away.
+  const parts = t.footer.emailPopup.split("Instagram");
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4"
@@ -27,7 +32,23 @@ const EmailDialog = ({ onClose }: { onClose: () => void }) => {
         >
           <X className="h-4 w-4" />
         </button>
-        <p className="text-base">{t.footer.emailPopup}</p>
+        <p className="text-base">
+          {parts.map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 && (
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  Instagram
+                </a>
+              )}
+              {part}
+            </Fragment>
+          ))}
+        </p>
       </div>
     </div>
   );
