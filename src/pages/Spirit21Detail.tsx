@@ -112,16 +112,24 @@ const Spirit21Detail = () => {
     ? lang === "zh"
       ? "这是本系列的第一件"
       : "This is the first work of the series"
-    : lang === "zh"
-      ? "上一件"
-      : "Previous work";
+    : fromCatalog
+      ? lang === "zh"
+        ? `${catalogMeta.zh}的上一件`
+        : `Previous work in ${catalogMeta.en}`
+      : lang === "zh"
+        ? "上一件"
+        : "Previous work";
   const nextLabel = !nextItem && fromCatalog
     ? lang === "zh"
       ? "这是本系列的最后一件"
       : "This is the last work of the series"
-    : lang === "zh"
-      ? "下一件"
-      : "Next work";
+    : fromCatalog
+      ? lang === "zh"
+        ? `${catalogMeta.zh}的下一件`
+        : `Next work in ${catalogMeta.en}`
+      : lang === "zh"
+        ? "下一件"
+        : "Next work";
 
   // Purchasable options for the cart. The one work with its own paylink has
   // a two-price label ("$4 / $10"): the 10 × 15 cm print at the first price and
