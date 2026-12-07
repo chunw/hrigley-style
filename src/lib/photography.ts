@@ -60,6 +60,8 @@ export interface PhotographyWork {
   printInCatalogImage?: string;
   coverImage?: string;
   galleryImages?: string[];
+  /** Behind-the-scenes photos shown in the detail page's Background section. */
+  backgroundImages?: string[];
   year: string;
   medium: string;
   mediumZh?: string;
@@ -234,6 +236,10 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Published in the <a href="https://artsinsquare.com/photo-book-2" target="_blank">5×7 Photo Book Volume II</a> by Artsin Square.`,
     descriptionZh: `收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-2" target="_blank">《5×7 Photo Book Volume II》</a>。`,
+    backgroundImages: [
+      "/photography/12/behind-1-20261207.jpg",
+      "/photography/12/behind-2-20261207.jpg",
+    ],
   },
 
   {
