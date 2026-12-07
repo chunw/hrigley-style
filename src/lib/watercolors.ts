@@ -518,8 +518,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     // 2026-12-06). printInCatalog stays false: the book keeps its own
     // plate, and this record must not add a second one.
     id: "66",
-    title: "Hawaii",
-    titleZh: "夏威夷",
+    title: "Hawaii, USA",
+    titleZh: "夏威夷，美国",
     city: "Hawaii",
     cityZh: "夏威夷",
     country: "United States",
@@ -532,8 +532,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     mediumZh: "纸本水彩",
     dimensions: "15 × 18 cm",
     dimensionsZh: "15 × 18 厘米",
-    description: "Hawaii.<br />夏威夷。",
-    descriptionZh: "夏威夷。",
+    description: "Hawaii, USA.<br />夏威夷，美国。",
+    descriptionZh: "夏威夷，美国。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
