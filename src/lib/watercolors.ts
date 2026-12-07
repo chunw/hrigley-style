@@ -820,7 +820,7 @@ to blow up my inhale.`,
 
   {
     id: "8",
-     title: "Lanzhou Lamian",
+     title: "Lunch Residuals No.3",
     titleZh: "兰州拉面",
    series: "I",
     printInCatalog: true,
