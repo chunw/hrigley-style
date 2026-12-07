@@ -119,7 +119,7 @@ function buildCatalogProducts(showAll: boolean) {
       description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : '10 × 15 cm print on matte fine art paper'),
       description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : "10 × 15 厘米哑光艺术微喷"),
       price: w.price ?? 4,
-      printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 || w.posterOption ? ["10 × 15", "23 × 30"] : ["10 × 15"],
+      printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
       currency: "USD",
       image_url: w.thumbImage ?? `/21spirit/${paddedId}/thumb.jpg`,
