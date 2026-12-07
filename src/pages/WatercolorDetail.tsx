@@ -368,6 +368,12 @@ const WatercolorDetail = () => {
             <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
               {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
               <p>{work.year}</p>
+              {/* Dimensions line: the data has always carried it, this
+                  page never rendered it (her call, 2026-12-07, adding
+                  the framed size to watercolors/25). */}
+              {(lang === "zh" ? work.dimensionsZh : work.dimensions) && (
+                <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
+              )}
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
               )}
