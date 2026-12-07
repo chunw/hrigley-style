@@ -30,6 +30,17 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
+    // A framed original, FIRST in the gallery (her call, 2026-12-07):
+    // the Breakfast Residuals No. 1 original in its white frame on the
+    // wall, the straight-on shot from that work's own photo set. The
+    // caption is the work's title, linking to its page, same as the
+    // framed No. 2 photo further down.
+    src: "/about/gallery-framed-original-20261207.webp",
+    captionEn: "Breakfast Residuals No. 1",
+    captionZh: "早餐残留 其一",
+    captionLink: "/watercolors/1",
+  },
+  {
     // Her photo (2026-12-06): 4x6 prints from the studio in their sleeves,
     // the Boxes for Meaningless Work card standing behind them. Her
     // caption; the Chinese is Beignet's rendering, pending her review.
@@ -42,9 +53,9 @@ const PHOTOS: GalleryPhoto[] = [
     // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
     // first image), put first in the gallery on her call (2026-12-04).
     // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
-    // rendering, pending her review. She also placed this photo as the
-    // right page of the book's opening spread, facing the 4x6 prints
-    // photo (2026-12-07), so it sits second in the list.
+    // rendering, pending her review. It was the right page of the book's
+    // opening spread until 2026-12-07, when the framed original took
+    // the first slot and this photo moved to third.
     src: "/about/gallery-2026-12-04.webp",
     captionEn: "9x12 fine art prints from the studio",
     captionZh: "来自工作室的 9×12 艺术微喷",
@@ -57,17 +68,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Breakfast Residuals No. 2",
     captionZh: "早餐残留 其二",
     captionLink: "/watercolors/3",
-  },
-  {
-    // A framed original for the gallery (her call, 2026-12-07): the
-    // Breakfast Residuals No. 1 original in its white frame on the wall,
-    // the straight-on shot from that work's own photo set. Placed right
-    // after the framed No. 2 photo; the caption is the work's title,
-    // linking to its page, same as No. 2 above.
-    src: "/about/gallery-framed-original-20261207.webp",
-    captionEn: "Breakfast Residuals No. 1",
-    captionZh: "早餐残留 其一",
-    captionLink: "/watercolors/1",
   },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
