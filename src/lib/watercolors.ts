@@ -804,13 +804,18 @@ to blow up my inhale.`,
     dimensionsZh: "23 × 31 厘米",
     description: `Exhibited in Forms Before Dissolving, Apsara Studio Gallery, London UK, 2026.`,
     descriptionZh: `曾在英国伦敦 Apsara Studio Gallery 的《Forms Before Dissolving》展览中展出（2026）。`,
-    price: 10,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
-    priceLabel: "$10 / $100",
-    paylink: PRINT_9X12_PAYLINK,
-    printInfo: `Also available as framed print 20 × 25 cm, $10`,
-    printInfoZh: `亦提供20 × 25 厘米装裱印刷品，$10`,
-    printPrice: 100,
+    // Her call (2026-12-07): the print splits off into its own listing
+    // (product breakfast-residuals-no-1-print, same 23 x 30 cm print at
+    // $10 on the same paylink). This page keeps only the framed original
+    // (already sold), so the priceLabel pair and its paylink go,
+    // replaced by the single explicit option; noPrintChip drops the
+    // Fine Art Prints chip.
+    purchaseOptions: [
+      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 100 },
+    ],
+    originalArt: true,
+    noPrintChip: true,
     framedDimensions: "20 × 28 cm",
     framedDimensionsZh: "20 × 28 厘米",
     framed: true,
