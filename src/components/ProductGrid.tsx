@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProducts";
 import { withInches } from "@/lib/dimensions";
@@ -132,7 +132,6 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [highlightOnly, setHighlightOnly] = useState(false);
-  const [sfmomaOnly, setSfmomaOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { data: products, isLoading, error } = useProducts(true);
   const firstMatchedCardRef = useRef<HTMLDivElement | null>(null);
@@ -288,8 +287,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
     const highlightMatch = !highlightOnly || isHighlightedGridItem(product.id);
-    const sfmomaMatch = !sfmomaOnly || isFeaturedBySfmomaItem(product.id);
-    return categoryMatch && searchMatch && sizeMatch && highlightMatch && sfmomaMatch;
+    return categoryMatch && searchMatch && sizeMatch && highlightMatch;
   });
 
   const sortedFilteredProducts = useMemo(
@@ -401,14 +399,12 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       </button>
                     )}
                     {showSfmomaFilter && sfmomaCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setSfmomaOnly((prev) => !prev)}
-                        aria-pressed={sfmomaOnly}
-                        className={`${FILTER_BUTTON_BASE} ${sfmomaOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                      <Link
+                        to="/featured-by-sfmoma"
+                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
                       >
                         Featured by San Francisco Museum of Modern Art (SFMOMA) <span className="font-helvetica">({sfmomaCount})</span>
-                      </button>
+                      </Link>
                     )}
                   </nav>
                 )}
@@ -502,7 +498,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
           {/* Products Grid */}
           <div className="flex-1 min-w-0">
-            {(hasActiveSearch || highlightOnly || sfmomaOnly) && sortedFilteredProducts.length === 0 ? (
+            {(hasActiveSearch || highlightOnly) && sortedFilteredProducts.length === 0 ? (
               <div className="border border-destructive/40 bg-destructive/5 px-6 py-10 text-center">
                 <p className="font-helvetica text-lg text-destructive">{t.productGrid.noResults}</p>
                 {hasActiveSearch && (
