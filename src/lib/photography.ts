@@ -107,7 +107,7 @@ export const photographyWorks: PhotographyWork[] = [
     descriptionZh: "伦敦国际创意大赛（LICC）<br />入围 摄影/视频类<br />苏格兰，2024年。",
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
-    printPrice: 10.5,
+    printPrice: 10,
     printPrice12x18: 20,
     soldOutOptions: ["print-12x18"],
     paylink12x18: "https://www.paypal.com/ncp/payment/CEBWTTHT6Y5K6",
@@ -279,7 +279,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
     packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
-    packetPrice: 12.5,
+    packetPrice: 12,
     coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
       "/photography/06/packet-cover-v3.jpg",
@@ -304,7 +304,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '迷你艺术微喷包 4 × 6 英寸',
     packetLabelEn: 'Mini print packet (4 × 6 in)',
     packetLabelZh: '迷你艺术微喷包（4 × 6 英寸）',
-    packetPrice: 15.5,
+    packetPrice: 15,
     coverImage: "/photography/07/cover-collage-20261204.jpg",
     galleryImages: [
       "/photography/07/cover-collage-20261204.jpg",
@@ -383,7 +383,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '4 × 6 英寸艺术微喷',
     packetLabelEn: '4 × 6 in print',
     packetLabelZh: '4 × 6 英寸艺术微喷',
-    packetPrice: 4.5,
+    packetPrice: 4,
   },
 ];
 
