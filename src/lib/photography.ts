@@ -277,7 +277,7 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2017",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    description: `Death Valley, California, Dec 24, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
     printInfo: 'Matted mini print packet 4 × 6 in mat, 3 × 3 in window',
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
@@ -291,7 +291,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/06/5.jpg",
       "/photography/06/6.jpg",
     ],
-    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",

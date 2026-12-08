@@ -189,7 +189,7 @@ export const spiritWorks: SpiritWork[] = [
     // show the single front image, which she flagged as wrong).
     price: 6,
     essayId: "covid",
-    year: "",
+    year: "2020",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
@@ -217,7 +217,7 @@ export const spiritWorks: SpiritWork[] = [
         src: "https://www-ccv.adobe.io/v1/player/ccv/IZ7jAq7gBA_/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
       },
     ],
-    year: "",
+    year: "2026",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
@@ -241,7 +241,7 @@ export const spiritWorks: SpiritWork[] = [
     image: "/21spirit/09/main-cropped-2026-12-04.jpg",
     thumbImage: "/21spirit/09/thumb-cropped-2026-12-04.jpg",
     printInCatalog: false,
-    year: "",
+    year: "2021",
     medium: "",
     mediumZh: "",
     dimensions: "",
@@ -304,6 +304,7 @@ export const spiritWorks: SpiritWork[] = [
     price: 5,
     metallicPrint: true,
     showInStorefront: true,
+    year: "2026",
   },
 ];
 
