@@ -89,7 +89,7 @@ export const motifs: Motif[] = [
     nameEn: "Red",
     nameZh: "红色",
     seeAlso: ["figures", "the-era", "music"],
-    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "spirit-6", "spirit-2", "spirit-5", "spirit-4", "spirit-3", "watercolor-65", "watercolor-50", "watercolor-51", "spiked-strawberry-shortcake-choker"],
+    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "spiked-strawberry-shortcake-choker"],
   },
   {
     id: "residue",
