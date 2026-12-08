@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +9,8 @@ import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/u
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import { useProbedImages } from "@/hooks/useProbedImages";
+import { ImageStateBox } from "@/components/ImageStateBox";
 import { SeriesLine } from "@/components/SeriesLine";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -25,7 +27,6 @@ const WatercolorDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const work = id ? getWatercolor(id) : undefined;
@@ -51,17 +52,14 @@ const WatercolorDetail = () => {
       : undefined,
   });
 
-  useEffect(() => {
-    if (!paddedId) return;
-    setSelectedIndex(0);
-
-    // Works with a printed postcard front (Notes from the Road) show that
-    // single updated image only, not the painting scan as well (her call,
-    // 2026-12-04: "there should be just 1, true for all items in this
-    // series"). Any other series' cardImage is a cover photograph (the
-    // framed Two Guitars photo, 2026-12-06): it leads the gallery and the
-    // painting scans follow.
-    const candidates = work?.cardImage
+  // Works with a printed postcard front (Notes from the Road) show that
+  // single updated image only, not the painting scan as well (her call,
+  // 2026-12-04: "there should be just 1, true for all items in this
+  // series"). Any other series' cardImage is a cover photograph (the
+  // framed Two Guitars photo, 2026-12-06): it leads the gallery and the
+  // painting scans follow.
+  const candidates = useMemo(() => {
+    const list = work?.cardImage
       ? work.series === "IV"
         ? [work.cardImage]
         : [
@@ -74,21 +72,15 @@ const WatercolorDetail = () => {
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
         ];
 
-    const visible = work?.hiddenGalleryImages?.length
-      ? candidates.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
-      : candidates;
+    return work?.hiddenGalleryImages?.length
+      ? list.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      : list;
+  }, [work, paddedId]);
 
-    Promise.all(
-      visible.map(
-        (src) =>
-          new Promise<string | null>((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(src);
-            img.onerror = () => resolve(null);
-            img.src = src;
-          })
-      )
-    ).then((results) => setImages(results.filter(Boolean) as string[]));
+  const { images, probed } = useProbedImages(candidates, paddedId);
+
+  useEffect(() => {
+    setSelectedIndex(0);
   }, [paddedId]);
 
   // Shop-only dedupe: #62 is this same painting's book-catalog record
@@ -312,11 +304,7 @@ const WatercolorDetail = () => {
                 onNavigate={setSelectedIndex}
               />
             ) : (
-              <div className="aspect-[8.5/11] bg-secondary flex items-center justify-center">
-                <span className="text-xs text-muted-foreground/40 uppercase tracking-widest">
-                  No image
-                </span>
-              </div>
+              <ImageStateBox state={probed ? "empty" : "loading"} />
             )}
 
             {/* Detail image thumbnails */}

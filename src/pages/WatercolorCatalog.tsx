@@ -6,6 +6,7 @@ import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorTh
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
+import { Loader2 } from "lucide-react";
 
 
 /* Road catalog card title: "City, Country" from the work's recorded
@@ -20,7 +21,16 @@ const placeTitle = (work: Watercolor, zh: boolean): string | undefined => {
   return zh ? `${city}，${country}` : `${city}, ${country}`;
 };
 
-export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTitle?: boolean }) => {
+export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
+  work: Watercolor;
+  showCityTitle?: boolean;
+  /** Overrides for a product listing shown in the same grid (the series
+      catalogs' extra listings): its own page, its own image, and no
+      watercolor catalog code in the header row. */
+  linkTo?: string;
+  image?: string;
+  headerCode?: string;
+}) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
   const highlighted = !!work.highlight;
@@ -31,6 +41,10 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
     !!work.soldOut || (work.soldOutOptions ?? []).includes("framed-original");
   const series = seriesList.find((s) => s.id === work.series);
   const [hovered, setHovered] = useState(false);
+  // Behind the card image: a spinner while it loads, the "no image"
+  // label only once it has actually failed (her call, 2026-12-08: a
+  // loading image must not read as a missing one).
+  const [imgState, setImgState] = useState<"loading" | "loaded" | "error">("loading");
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverHandlers = {
     onMouseEnter: () => {
@@ -50,13 +64,13 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
   return (
     <article>
       <CatalogCardHeader
-        code={`P${padded}`}
+        code={headerCode ?? `P${padded}`}
         highlighted={highlighted}
         seriesName={series ? (lang === "zh" ? series.chineseName : series.englishName) : `Series ${work.series}`}
       />
 
       <Link
-        to={`/watercolors/${work.id}`}
+        to={linkTo ?? `/watercolors/${work.id}`}
         state={{ navFrom: "catalog" }}
         className="block relative overflow-hidden border border-border"
         style={{
@@ -66,13 +80,17 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
         {...hoverHandlers}
       >
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[10px] uppercase tracking-widest text-muted-foreground/40">
-            {t.watercolorCatalog.uploadImage}
-          </span>
+          {imgState === "loading" ? (
+            <Loader2 className="h-4 w-4 animate-spin text-muted-foreground/40" />
+          ) : imgState === "error" ? (
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground/40">
+              {t.productDetails.noImage}
+            </span>
+          ) : null}
         </div>
 
         <img
-          src={watercolorThumbImage(work)}
+          src={image ?? watercolorThumbImage(work)}
           alt={work.title}
           style={{
             position: "absolute",
@@ -85,13 +103,15 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
           }}
           onLoad={(e) => {
             (e.target as HTMLImageElement).style.opacity = "1";
+            setImgState("loaded");
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!img.src.endsWith("/main.jpg")) {
+            if (!image && !img.src.endsWith("/main.jpg")) {
               img.src = watercolorMainImage(work);
             } else {
               img.style.display = "none";
+              setImgState("error");
             }
           }}
         />
@@ -115,7 +135,7 @@ export const WorkCard = ({ work, showCityTitle }: { work: Watercolor; showCityTi
         <>
           <div className="fixed inset-0 z-40 bg-black/60 pointer-events-none" />
           <img
-            src={watercolorMainImage(work)}
+            src={image ?? watercolorMainImage(work)}
             alt={work.title}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 pointer-events-none shadow-2xl"
             style={{ maxWidth: "92vw", maxHeight: "88vh", width: "auto", height: "auto" }}

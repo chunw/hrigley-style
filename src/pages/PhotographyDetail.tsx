@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,6 +10,8 @@ import { buyableNavigableItems, photographyCatalogNavigableItems } from "@/hooks
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import { useProbedImages } from "@/hooks/useProbedImages";
+import { ImageStateBox } from "@/components/ImageStateBox";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -24,7 +26,6 @@ const PhotographyDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const work = id ? photographyWorks.find((w) => w.id === id) : undefined;
@@ -50,28 +51,21 @@ const PhotographyDetail = () => {
       : undefined,
   });
 
+  const candidates = useMemo(
+    () =>
+      work?.galleryImages?.length
+        ? work.galleryImages
+        : [
+            `/photography/${paddedId}/main.jpg`,
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
+          ],
+    [work, paddedId]
+  );
+
+  const { images, probed } = useProbedImages(candidates, paddedId);
+
   useEffect(() => {
-    if (!paddedId) return;
     setSelectedIndex(0);
-
-    const candidates = work?.galleryImages?.length
-      ? work.galleryImages
-      : [
-          `/photography/${paddedId}/main.jpg`,
-          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
-        ];
-
-    Promise.all(
-      candidates.map(
-        (src) =>
-          new Promise<string | null>((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(src);
-            img.onerror = () => resolve(null);
-            img.src = src;
-          })
-      )
-    ).then((results) => setImages(results.filter(Boolean) as string[]));
   }, [paddedId]);
 
   if (work?.hidden) {
@@ -249,11 +243,7 @@ const PhotographyDetail = () => {
                 onNavigate={setSelectedIndex}
               />
             ) : (
-              <div className="aspect-[4/3] bg-secondary flex items-center justify-center">
-                <span className="text-xs text-muted-foreground/40 uppercase tracking-widest">
-                  No image
-                </span>
-              </div>
+              <ImageStateBox state={probed ? "empty" : "loading"} className="aspect-[4/3]" />
             )}
 
             {images.length > 1 && (
