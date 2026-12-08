@@ -139,6 +139,7 @@ const Index = () => {
             hideShippingLabel
             compactTop
             showHighlightFilter
+            showSfmomaFilter
             mobileTwoColumns
           />
         </section>
