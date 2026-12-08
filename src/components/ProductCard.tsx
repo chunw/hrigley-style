@@ -126,6 +126,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
       return en ? '10 × 15 cm (4 × 6 in) fine art print' : "10 × 15 厘米（4 × 6 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("photography-")) {
+      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片";
       return en ? '23 × 30 cm (9 × 12 in) fine art print' : "23 × 30 厘米（9 × 12 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("watercolor-")) {
