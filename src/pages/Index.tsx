@@ -30,8 +30,8 @@ const Index = () => {
   const arrival = useRef({ hash: location.hash, search: location.search });
 
   usePageMeta({
-    title: "Prints, Originals, Objects, Apparel and Stationery",
-    description: "Prints, originals, objects, apparel and stationery. Original paintings, photography and Slightly Useful Objects, handmade in New York by artist Chun Wang.",
+    title: "Buy Original Watercolors, Original Art & Art Postcards",
+    description: "Shop original watercolor paintings, original art and art postcards by New York artist Chun Wang. One-of-a-kind originals with a signed certificate of authenticity, fine art prints and postcards from $4, plus Slightly Useful Objects handmade one at a time.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -41,7 +41,7 @@ const Index = () => {
           "@id": "https://www.chunwangshop.com/#store",
           name: "Chun Wang Studio Shop",
           url: SHOP_URL,
-          description: "Prints, originals, objects, apparel and stationery.",
+          description: "Original watercolor paintings, original art, art postcards, prints and Slightly Useful Objects by New York artist Chun Wang.",
           founder: { "@id": "https://www.chunwang.art/#artist" },
           sameAs: [INSTAGRAM_URL, SITE_URL],
           address: {

@@ -40,6 +40,7 @@ const RemainsDetail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/remains/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,

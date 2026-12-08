@@ -34,6 +34,15 @@ const CATALOGS = [
     image: "/photography/01/thumb.jpg",
     labelKey: "photographyCatalog" as const,
   },
+  {
+    // The SFMOMA-featured catalog joins the tiles (her call,
+    // 2026-12-08). One cover image, per the page's rule: the Death
+    // Valley packet cover, the lead featured work. The label is the
+    // full name, as everywhere else; the tile title wraps it.
+    to: "/featured-by-sfmoma",
+    image: "/photography/06/packet-cover-v3.jpg",
+    labelKey: "sfmomaCatalog" as const,
+  },
 ];
 
 const CatalogTile = ({

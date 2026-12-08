@@ -222,6 +222,9 @@ const BODY_FONT =
   "'Aileron','Zhuque Fangsong (technical preview)','Helvetica','Arial',sans-serif";
 const LABEL_FS = 14; // viewBox units, ~11-12px at desktop render scale
 const LABEL_GREY = "#6b6b6b";
+// Series labels on the graph read white (her call, 2026-12-08); the
+// grey stays for the hover card and the outside labels' leader lines.
+const LABEL_WHITE = "#ffffff";
 
 interface PlacedLabel {
   kind: "in" | "out";
@@ -614,7 +617,7 @@ const StreamView = () => {
                     style={{
                       fontSize: LABEL_FS,
                       fontFamily: BODY_FONT,
-                      fill: LABEL_GREY,
+                      fill: LABEL_WHITE,
                     }}
                   >
                     {lb.text}
@@ -638,7 +641,7 @@ const StreamView = () => {
                       style={{
                         fontSize: LABEL_FS,
                         fontFamily: BODY_FONT,
-                        fill: LABEL_GREY,
+                        fill: LABEL_WHITE,
                       }}
                     >
                       {lb.lines.map((ln, i) => (

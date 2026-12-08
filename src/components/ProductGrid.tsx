@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProducts";
 import { withInches } from "@/lib/dimensions";
@@ -401,14 +401,12 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       </button>
                     )}
                     {showSfmomaFilter && sfmomaCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setSfmomaOnly((prev) => !prev)}
-                        aria-pressed={sfmomaOnly}
-                        className={`${FILTER_BUTTON_BASE} ${sfmomaOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                      <Link
+                        to="/featured-by-sfmoma"
+                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
                       >
-                        Featured by SFMOMA <span className="font-helvetica">({sfmomaCount})</span>
-                      </button>
+                        Featured by San Francisco Museum of Modern Art (SFMOMA) <span className="font-helvetica">({sfmomaCount})</span>
+                      </Link>
                     )}
                   </nav>
                 )}

@@ -82,6 +82,9 @@ export interface PhotographyWork {
   packetLabelEn?: string;
   packetLabelZh?: string;
   packetPrice?: number;
+  /** Sold as a 4 x 6 postcard (Pre-iPhone Era, her call 2026-12-08,
+   *  same treatment as the Decay and Air Strike postcards). */
+  postcard?: boolean;
   price?: number;
   paylink?: string;
   paylink12x18?: string;
@@ -274,12 +277,13 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2017",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Death Valley, California, Dec 24, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    description: `Death Valley, California, Dec 24, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
     printInfo: 'Matted mini print packet 4 × 6 in mat, 3 × 3 in window',
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
     packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
-    packetPrice: 12,
+    packetPrice: 15,
+    printPrice: 15,
     coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
       "/photography/06/packet-cover-v3.jpg",
@@ -287,7 +291,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/06/5.jpg",
       "/photography/06/6.jpg",
     ],
-    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",
@@ -377,13 +381,24 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2018",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Featured by <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA</a>.`,
-    descriptionZh: `获 <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA</a> 推荐。`,
-    printInfo: '4 × 6 in print',
-    printInfoZh: '4 × 6 英寸艺术微喷',
-    packetLabelEn: '4 × 6 in print',
-    packetLabelZh: '4 × 6 英寸艺术微喷',
+    description: `Featured by <a href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.`,
+    descriptionZh: `获 <a href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a> 推荐。`,
+    printInfo: '4 × 6 in postcard',
+    printInfoZh: '4 × 6 英寸明信片',
+    packetLabelEn: '4 × 6 in postcard',
+    packetLabelZh: '4 × 6 英寸明信片',
     packetPrice: 4,
+    postcard: true,
+    // Cover replaced 2026-12-08 on her call with the SFMOMA Tumblr
+    // header image (the captioned one), the same treatment as the
+    // Decay postcard. The gallery is pinned to the new cover alone:
+    // the old main.jpg leaves the shop gallery but stays on disk,
+    // because the book reads it by convention. The print master
+    // (print-master-300dpi-20261208.jpg, from the same source,
+    // 300 dpi with sRGB ICC) sits in the same folder, outside the
+    // gallery list.
+    coverImage: "/photography/13/cover-tumblr-20261208.jpg",
+    galleryImages: ["/photography/13/cover-tumblr-20261208.jpg"],
   },
 ];
 

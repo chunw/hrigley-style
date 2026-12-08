@@ -26,6 +26,10 @@ interface GalleryPhoto {
    *  photo of a product, rather than of her wearing it, points back to the
    *  product page). */
   captionLink?: string;
+  /** Optional plain-text lead-in before a linked caption: the lead-in
+   *  renders as text, only the caption itself stays the link. */
+  captionPrefixEn?: string;
+  captionPrefixZh?: string;
 }
 
 const PHOTOS: GalleryPhoto[] = [
@@ -80,19 +84,21 @@ const PHOTOS: GalleryPhoto[] = [
   },
   {
     src: "/about/gallery-1.jpg",
-    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
-    captionZh: "刚烤好的软陶物件，微用之物系列。",
+    captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
     src: "/about/gallery-2.jpg",
-    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
-    captionZh: "刚烤好的软陶物件，微用之物系列。",
+    captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
+    // This photo shows her clay earring, not the hotdog clip (her
+    // correction, 2026-12-08): a plain caption, no product link. The
+    // Chinese is Beignet's rendering, pending her review.
     src: "/about/gallery-3.webp",
-    captionEn: "",
-    captionZh: "",
-    wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
+    captionEn: "Wearing an original clay earring design",
+    captionZh: "戴着原创黏土耳环",
   },
   {
     src: "/about/gallery-4.webp",
@@ -110,9 +116,14 @@ const PHOTOS: GalleryPhoto[] = [
     // The shortcake four-panel strip, moved here from the choker's product
     // gallery on her call (2026-12-03). Its caption is the product's name,
     // linking back to the product page, as she asked the same evening.
+    // 2026-12-08 she added a lead-in: "Hand sculpted clay pendant of the"
+    // before the linked name (her spelling "pandent" landed as "pendant").
+    // The Chinese lead-in is Beignet's rendering, pending her review.
     src: "/about/gallery-6.webp",
     captionEn: "Spiked Strawberry Shortcake Choker",
     captionZh: "尖钉草莓奶油蛋糕挂坠项圈",
+    captionPrefixEn: "Hand sculpted clay pendant of the",
+    captionPrefixZh: "手工捏塑的黏土吊坠：",
     captionLink: "/product/spiked-strawberry-shortcake-choker",
   },
 ];
@@ -126,6 +137,7 @@ const FLIP_MS = 850;
  *  caption text is itself the link; otherwise plain text). */
 const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   const caption = (zh ? photo.captionZh : photo.captionEn).trim();
+  const prefix = (zh ? photo.captionPrefixZh : photo.captionPrefixEn)?.trim();
   if (photo.wearing) {
     return (
       <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
@@ -151,9 +163,17 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   return (
     <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
       {photo.captionLink ? (
-        <a href={photo.captionLink} className="underline underline-offset-2">
-          {caption}
-        </a>
+        <>
+          {prefix ? (
+            <>
+              {prefix}
+              {/[：:]$/.test(prefix) ? "" : " "}
+            </>
+          ) : null}
+          <a href={photo.captionLink} className="underline underline-offset-2">
+            {caption}
+          </a>
+        </>
       ) : (
         caption
       )}

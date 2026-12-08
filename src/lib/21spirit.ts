@@ -57,6 +57,9 @@ export interface SpiritWork {
   /** Sold as a metallic print (metallic photo paper) instead of the
    * standard matte fine art print. */
   metallicPrint?: boolean;
+  /** Sold as a 4 x 6 postcard instead of a fine art print (Air Strike,
+   *  her call 2026-12-08, same treatment as the Decay postcard). */
+  postcard?: boolean;
   /** Per-work purchase-option note (the double-sided prints describe their
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
@@ -246,6 +249,7 @@ export const spiritWorks: SpiritWork[] = [
     description: "",
     descriptionZh: "",
     price: 4,
+    postcard: true,
   },
   {
     id: "10",

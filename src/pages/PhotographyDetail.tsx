@@ -41,6 +41,7 @@ const PhotographyDetail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/photography/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
@@ -171,7 +172,9 @@ const PhotographyDetail = () => {
   const workBackground = work.background ?? seriesBackground;
   const workBackgroundZh = work.backgroundZh ?? seriesBackgroundZh;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
+  const detailChips: { en: string; zh: string }[] = work.postcard
+    ? [{ en: "Stationery", zh: "文具" }]
+    : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

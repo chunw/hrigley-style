@@ -576,6 +576,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/XFL4C5U2KPP98",
@@ -807,35 +809,39 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
-    // Single-sided 4 x 6 card of Decay (Self Portrait), 2017 (her
-    // call, 2026-12-08): one of her seven SFMOMA Submission Fridays
-    // featured works; she posted it as her first Instagram post on
-    // the chunwang.art account (2019-08-18). The 300 dpi print master
-    // (self-portrait-print-300dpi.jpg) lives in the same folder and is
-    // hidden from the store gallery below.
+    // 4 x 6 postcard of Decay (Self Portrait), 2017 (her call,
+    // 2026-12-08; first listed as a single-sided print the same day,
+    // then recast as a postcard): one of her seven SFMOMA Submission
+    // Fridays featured works; she posted it as her first Instagram
+    // post on the chunwang.art account (2019-08-18). The cover is the
+    // SFMOMA Tumblr header image as supplied. The 300 dpi print
+    // master (self-portrait-print-300dpi-20261208.jpg, from the same
+    // source) lives in the same folder and is hidden from the store
+    // gallery below, as are the superseded cover and master.
     id: "self-portrait-card",
     imageFolder: "self-portrait-card",
-    title: "Decay (Self Portrait)",
-    name: "Decay (Self Portrait)",
-    title_zh: "自画像",
-    description_zh: "《自画像》（2017）的单面 4 × 6 印刷品，纸上综合材料。",
-    detailed_description_html_zh: `<p>《自画像》，2017 年。纸上综合材料。哑光艺术纸印制。Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">SFMOMA</a>。</p>`,
-    category_zh: "艺术微喷",
+    title: "Decay (Self Portrait) Postcard",
+    name: "Decay (Self Portrait) Postcard",
+    title_zh: "自画像明信片",
+    description_zh: "《自画像》（2017）的 4 × 6 明信片，纸本水彩。",
+    detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。明信片，哑光艺术纸印制。Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>。</p>`,
+    category_zh: "文具",
     edition_info_zh: "",
     price: 4,
     currency: "USD",
-    description: "A single-sided 4 x 6 print of Decay (Self Portrait) (2017), mixed media on paper.",
-    detailed_description_html: `<p><i>Decay (Self Portrait)</i>, 2017. Mixed media on paper. Printed on matte fine art paper. Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">SFMOMA</a>.</p>`,
+    description: "A 4 x 6 postcard of Decay (Self Portrait) (2017), watercolor on paper.",
+    detailed_description_html: `<p><i>Decay (Self Portrait)</i>, 2017. Watercolor on paper. Postcard, printed on matte fine art paper. Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.</p>`,
     dimensions: "10 × 15 cm",
     dimensions_zh: "10 × 15 厘米",
     edition_info: null,
     edition_size: null,
-    alt_text: "Decay (Self Portrait), 2017, mixed media on paper, as a 4 x 6 in card",
-    image_url: new URL("../assets/products/self-portrait-card/self-portrait-2019.webp", import.meta.url).href,
+    alt_text: "Decay (Self Portrait), 2017, watercolor on paper, as a 4 x 6 in postcard",
+    image_url: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    highlight: true,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
-    category: "Fine Art Prints",
+    category: "Stationery",
     created_at: new Date().toISOString(),
     paylink: ""
   },
@@ -896,6 +902,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/5P3KQYVLS4BWA"
@@ -926,6 +934,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/28A4RZTAX6HMN"
@@ -937,14 +947,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "NYC Hotdog Clip",
     name: "NYC Hotdog Clip",
     title_zh: "纽约热狗小夹子",
-    description_zh: "一根迷你纽约热狗，别在金属夹子上，街头小吃，但可以戴着走。",
-    detailed_description_html_zh: `<p>手工捏塑的聚合物粘土热狗，涂满芥末酱与酸黄瓜碎，比纽约街头餐车做得还讲究，安装在结实的金属夹子上。</p><p>可以夹在背包带、外套翻领、帽檐上，随时随地带一点街头热狗能量。</p><p>聚合物粘土，金属鳄鱼夹。轻巧防水。</p>`,
+    description_zh: "一根迷你纽约脏水热狗，别在金属夹子上，街头小吃，但可以戴着走。",
+    detailed_description_html_zh: `<p>手工捏塑的聚合物粘土热狗，涂满芥末酱与酸黄瓜碎，比纽约街头餐车做得还讲究，安装在结实的金属夹子上。</p><p>可以夹在背包带、外套翻领、帽檐上，随时随地带一点脏水热狗的能量。</p><p>聚合物粘土，金属鳄鱼夹。轻巧防水。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 12,
+    price: 8,
     currency: "USD",
-    description: "A miniature NYC hot dog, snapped onto a metal clip, street meat, but make it wearable.",
+    description: "A miniature NYC dirty-water dog, snapped onto a metal clip, street meat, but make it wearable.",
     detailed_description_html: `<p>A hand-sculpted polymer clay hot dog, dressed in mustard and relish exactly the way a cart on the corner would never quite get it right, mounted on a sturdy metal clip.</p><p>Clip it to a bag strap, a jacket lapel, a hat brim, wherever it needs a little dirty-water-dog energy.</p><p>Polymer clay, metal alligator clip. Lightweight and waterproof.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -1017,6 +1027,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/9S6TYCMUV7UR2"
@@ -1064,7 +1076,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info_zh: "",
     price: 40,
     currency: "USD",
-    description: "Twenty-five small views from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
+    description: "Twenty-five small observations from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
     detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 25 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
     dimensions: `Box: 10 × 15 cm linen, lidded 25 fine art prints, 10 × 15 cm`,
     dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 25张10 × 15 厘米艺术微喷`,
@@ -1127,7 +1139,7 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The 300 dpi print master stays in the folder for the print shop and
   // out of the store gallery; the card shows its WebP instead.
-  "self-portrait-card": ["self-portrait-print-300dpi.jpg"],
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],

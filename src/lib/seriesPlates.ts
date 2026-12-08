@@ -109,7 +109,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/orange-blue-detail.jpg",
     ),
     plate(
-      "Art.empath.io at SFMOMA", "2018 SFMOMA, San Francisco", "2018",
+      "Art.empath.io at San Francisco Museum of Modern Art (SFMOMA)", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Installation view, in front of Rothko's No.14, May 6, 2018.",
       "展览现场，罗斯科《No.14》前，2018 年 5 月 6 日。",
       "/book/artempath/sfmoma-bench.jpg",
@@ -121,31 +121,31 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
       "/book/artempath/printer.jpg",
     ),
     plate(
-      "The printer, from the front", "2018 SFMOMA, San Francisco", "2018",
+      "The printer, from the front", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Close-up of the thermal printer; a printed response is coming out.",
       "热敏打印机正面特写，一张打印出的回应正从机器里出来。",
       "/book/artempath/printer-front.jpg",
     ),
     plate(
-      "Interacting at SFMOMA", "2018 SFMOMA, San Francisco", "2018",
+      "Interacting at SFMOMA", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Installation view, in front of Rothko's No.14.",
       "展览现场，罗斯科《No.14》前。",
       "/book/artempath/interface-sf.jpg",
     ),
     plate(
-      "A visitor at the bench", "2018 SFMOMA, San Francisco", "2018",
+      "A visitor at the bench", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Installation view; a visitor seated at the system, in front of Rothko's No.14.",
       "展览现场，一位观众坐在系统前，身后是罗斯科的《No.14》。",
       "/book/artempath/sfmoma-visitor.jpg",
     ),
     plate(
-      "Field documentation, SFMOMA", "2018 SFMOMA, San Francisco", "2018",
+      "Field documentation, SFMOMA", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Installation view, May 6, 2018.",
       "展览现场，2018 年 5 月 6 日。",
       "/book/artempath/sfmoma-grid.jpg",
     ),
     plate(
-      "Viewer responses, No.14", "2018 SFMOMA, San Francisco", "2018",
+      "Viewer responses, No.14", "2018 San Francisco Museum of Modern Art (SFMOMA), San Francisco", "2018",
       "Sample viewer responses gathered for Rothko's No.14, shown in the system's virtual printer.",
       "为罗斯科《No.14》收集的观众回应样本，显示在系统的虚拟打印机中。",
       "/book/artempath/responses-rothko.jpg",
@@ -616,7 +616,7 @@ export const SERIES_PLATES: Record<string, CatalogItem[]> = {
 export const DEATH_VALLEY_PLATES: CatalogItem[] = [1, 2, 3].map((n) => ({
   title: "Reflections in the Death Valley",
   titleZh: "死亡谷的倒影",
-  metaLine: "2017 SFMOMA Submission Friday",
+  metaLine: "2017 San Francisco Museum of Modern Art (SFMOMA) Submission Friday",
   mediumZh: "摄影作品",
   year: "2017",
   description:
@@ -856,12 +856,12 @@ export const REMAINS_ORIGIN_PLATES: CatalogItem[] = [
  * title line.
  */
 export const PRE_IPHONE_ERA_PLATE: CatalogItem = plate(
-  "Pre-iPhone Era", "2018 Photography Featured by SFMOMA", "2018",
+  "Pre-iPhone Era", "2018 Photography Featured by San Francisco Museum of Modern Art (SFMOMA)", "2018",
   "Used electronics, photographed from above: a cassette Walkman, an iPod shuffle, a red compact camera, an electronic dictionary, a keypad phone, a watch and a USB drive, with a black mask at the center, joined by unspooled cassette tape.",
   "旧电子设备，俯拍：磁带随身听、iPod shuffle、红色卡片相机、电子词典、按键手机、手表和 U 盘，中间一张黑面具，被抽出的磁带连在一起。",
   "/book/sfmoma/pre-iphone-era.jpg",
   "前 iPhone 时代",
-  "2018 摄影作品 SFMOMA 专题推荐",
+  "2018 摄影作品 San Francisco Museum of Modern Art (SFMOMA) 专题推荐",
 );
 
 /**

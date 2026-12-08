@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
 import StreamView from "@/components/StreamView";
+import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useProducts } from "@/hooks/useProducts";
@@ -33,14 +34,14 @@ const MotifIndex = () => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid" | "stream">("index");
+  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline">("stream");
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
   const highlightTimer = useRef<number | null>(null);
 
   usePageMeta({
-    title: "Index - Chun Wang Studio Shop",
+    title: "Motifs - Chun Wang Studio Shop",
     description: "Every work in the Chun Wang Studio Shop, filed by motif, with cross references between entries.",
     path: "/index",
   });
@@ -122,6 +123,16 @@ const MotifIndex = () => {
               );
             })}
           </div>
+          {motif.id === "featured-by-sfmoma" ? (
+            <div className="mt-6">
+              <Link
+                to="/featured-by-sfmoma"
+                className="inline-block border border-border px-3 py-2 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
+              >
+                {zh ? "看完整目录" : "View the full catalog"}
+              </Link>
+            </div>
+          ) : (
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {items.map((p) => {
               const title = zh ? p.title_zh : p.title || p.name;
@@ -148,12 +159,13 @@ const MotifIndex = () => {
               );
             })}
           </div>
+          )}
         </div>
       </section>
     );
   };
 
-  const toggleButton = (mode: "index" | "grid" | "stream", label: string) => (
+  const toggleButton = (mode: "index" | "grid" | "stream" | "timeline", label: string) => (
     <button
       type="button"
       onClick={() => setView(mode)}
@@ -172,27 +184,38 @@ const MotifIndex = () => {
         <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="shop-title text-3xl leading-none md:text-4xl">{zh ? "索引" : "Index"}</h1>
+              <h1 className="shop-title text-3xl leading-none md:text-4xl">{zh ? "母题" : "Motifs"}</h1>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
                 {view === "stream"
                   ? zh
                     ? "店里每一件有年份的作品，按系列排开。河的粗细，是这个系列到那一年的累计件数。"
                     : "Every dated work in the shop, series by series. The thickness of each stream is the cumulative number of works in that series up to that year."
-                  : zh
-                    ? "全店作品，按母题重新排。词条之间用参见相连。"
-                    : "Every work in the shop, filed by motif. Entries point sideways with see also references."}
+                  : view === "timeline"
+                    ? zh
+                      ? "全店系列，2017 到 2026，一条时间线。"
+                      : "Every series in the shop, 2017 to 2026, on one timeline."
+                    : zh
+                      ? "全店作品，按母题重新排。"
+                      : "Every work in the shop, filed by motif."}
               </p>
             </div>
             <div className="flex gap-2">
-              {toggleButton("index", zh ? "索引" : "Index")}
-              {toggleButton("grid", zh ? "网格" : "Grid")}
               {toggleButton("stream", zh ? "河流" : "Stream")}
+              {toggleButton("index", zh ? "母题" : "Motifs")}
+              {toggleButton("grid", zh ? "网格" : "Grid")}
+              {toggleButton("timeline", zh ? "时间线" : "Timeline")}
             </div>
           </div>
         </section>
         {view === "stream" ? (
           <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
             <StreamView />
+          </section>
+        ) : view === "timeline" ? (
+          <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+            <div className="bg-neutral-950 px-4 py-2 sm:px-8">
+              <AboutWorksTimeline />
+            </div>
           </section>
         ) : view === "grid" ? (
           <ProductGrid
