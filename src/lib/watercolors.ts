@@ -248,7 +248,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     descriptionZh: "墨西哥，恰帕斯州，圣克里斯托瓦尔-德拉斯卡萨斯。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "46",
@@ -293,7 +293,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     descriptionZh: "墨西哥，恰帕斯州，圣克里斯托瓦尔-德拉斯卡萨斯。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "47",
@@ -338,7 +338,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
     descriptionZh: "墨西哥，恰帕斯州，圣克里斯托瓦尔-德拉斯卡萨斯。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "49",
@@ -379,7 +379,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "哥伦比亚，麦德林十三区。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "50",
@@ -404,7 +404,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "泰国清迈，拉差丹嫩路。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "51",
@@ -429,7 +429,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "夜市，泰国清迈。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "52",
@@ -470,7 +470,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "哥伦比亚，麦德林。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "53",
@@ -495,7 +495,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     backgroundZh: `受惠于每日小雨，全城植物簇新，气候难民也面色活润起来。墨西哥好看的事、物、人，委实太多，画、照片、文句的选择性编排只能是粗鲁的稀释与框限 —- 它的精致其实是骨子里的、有底蕴的、高超的，只是常常以低调唾手可得之姿出现。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "55",
@@ -520,7 +520,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     backgroundZh: `一个普普通通的周末下午，去玩太鼓的路上偶遇一大片正统犹太教徒居民区，并在回程的地铁上与新结识的打鼓搭档 — 一位弹土耳其版’筝‘的阿塞拜疆姑娘 — 一路交流彼此的民族音乐。如此，不时被纽约文化熔炉的感觉小小惊艳。看见一种生活，好奇一种生活，理解一种生活，仿佛都在不经意间发生了，这让人觉得自己能斗胆去做很多事。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     // The Hawaii watercolor: long a book-only plate (ROAD_EXTRA_PLATES in
@@ -548,7 +548,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "夏威夷，美国。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
 
   {
@@ -582,7 +582,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     descriptionZh: "挪威，罗弗敦群岛。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "57",
@@ -607,7 +607,7 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     descriptionZh: "泰国，清迈。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "58",
@@ -646,7 +646,7 @@ to blow up my inhale.`,
     descriptionZh: "哥斯达黎加，曼努埃尔安东尼奥国家公园。",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "59",
@@ -671,7 +671,7 @@ to blow up my inhale.`,
     backgroundZh: `受惠于每日小雨，全城植物簇新，气候难民也面色活润起来。墨西哥好看的事、物、人，委实太多，画、照片、文句的选择性编排只能是粗鲁的稀释与框限 —- 它的精致其实是骨子里的、有底蕴的、高超的，只是常常以低调唾手可得之姿出现。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
   {
     id: "60",
@@ -696,7 +696,7 @@ to blow up my inhale.`,
     backgroundZh: `回北京过了几天结庐人境的日子。后现代的文化，意义消解之后不再试图重建，可如梁启超（评两晋时风时）所言，是危险的，’因为万事看破了，实际上仍找不出个安心立命所在，十有八九便趋于颓废’ 。不论无限的宇宙还是宗教神圣，高于人的个体生命的权威之于有限人生的压迫所产生的困境与背谬注定要伴随人类的全部进程。个性觉醒了的人终归也还要寻找解脱方式，哪怕只是诗意层面上的。对我而言，进行无所为而为的玩索，比如体验不同的乐器，是化解危机的努力之一。这过程中刚好碰到古琴，老实讲，还是第一次见到这样的乐器：引人好奇的不仅是其本身音色深沉、余音悠远的物理特性，或者勾踢抹挑、吟猱顿挫的指尖功夫，更包括琴人身上异于旁人的洒落气质。说起来，我对于中国古典文化其实冷漠而无知，产生兴趣还算最近的事（这当然跟我与国内实况脱节有关 — 回国和朋友聊聊，更觉距离产生美是颠扑不破的真理）。然而厌世主义自孔子时代便有盛行，存在危机的焦虑在中国古代也早被吟咏了万遍，在这里寻寻或许能发现有用的解决之道。`,
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
 
   // 残留
@@ -740,8 +740,8 @@ to blow up my inhale.`,
     descriptionZh: "",
     printInfo: `10 × 15 cm fine art print`,
     printInfoZh: "10 × 15 厘米艺术微喷印刷品",
-    price: 4,
-    priceLabel: "$4 / $100",
+    price: 4.5,
+    priceLabel: "$4.50 / $100",
     printPrice: 100,
     printOptionLabel: "10 × 15 cm fine art print",
     printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
@@ -885,13 +885,13 @@ to blow up my inhale.`,
     descriptionZh: "",
     framed: true,
     // Her four offers, in her order (2026-12-06). Unframed prices are
-    // the site rules ($10 / $4). The two framed prices are prices set by her
+    // the site rules ($10 / $4.50). The two framed prices are prices set by her
     // 2026-12-06: framed 5x7 $12, framed 8x10 $35.
     purchaseOptions: [
       { key: "framed-print-5x7", labelEn: "13 \u00d7 18 cm framed art print", labelZh: "13 \u00d7 18 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 12 },
       { key: "framed-print-8x10", labelEn: "20 \u00d7 25 cm framed art print", labelZh: "20 \u00d7 25 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 35 },
       { key: "print-9x12", labelEn: "23 \u00d7 30 cm fine art print", labelZh: "23 \u00d7 30 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 10 },
-      { key: "print-4x6", labelEn: "10 \u00d7 15 cm fine art print", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 4 },
+      { key: "print-4x6", labelEn: "10 \u00d7 15 cm fine art print", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 4.5 },
     ],
   },
   {
@@ -1018,11 +1018,11 @@ to blow up my inhale.`,
   {
     id: "54",
     // Her call (2026-12-06): this work sells as a 4x6 print only, at
-    // the site-wide $4 for a single 4x6 print; every other offer is off.
+    // the site-wide $4.50 for a single 4x6 print; every other offer is off.
     purchaseOptions: [
-      { key: "print-4x6", labelEn: "10 × 15 cm fine art print", labelZh: "10 × 15 厘米艺术微喷印刷品", price: 4 },
+      { key: "print-4x6", labelEn: "10 × 15 cm fine art print", labelZh: "10 × 15 厘米艺术微喷印刷品", price: 4.5 },
     ],
-    price: 4,
+    price: 4.5,
     printInfo: "10 × 15 cm fine art print",
     printInfoZh: "10 × 15 厘米艺术微喷",
     title: "Lunch Residuals No.1",
@@ -1061,8 +1061,8 @@ to blow up my inhale.`,
     descriptionZh: "",
     printInfo: "10 × 15 cm print",
     printInfoZh: "10 × 15 厘米印刷品",
-    price: 4,
-    priceLabel: "$4 / $10",
+    price: 4.5,
+    priceLabel: "$4.50 / $10",
     printPrice: 10,
     printOnlyOptions: true,
     printOptionLabel: "10 × 15 cm fine art print",
@@ -1182,7 +1182,7 @@ to blow up my inhale.`,
     framedDimensionsZh: "13 × 18 厘米",
   },
   // Added 2026-12-04 on her call: a Still Things collage piece sold as a
-  // standalone 4 x 6 print at $4. printInCatalog false keeps it out of
+  // standalone 4 x 6 print at $4.50. printInCatalog false keeps it out of
   // the book.
   {
     id: "65",
@@ -1200,7 +1200,7 @@ to blow up my inhale.`,
     descriptionZh: "",
     printInfo: "10 × 15 cm print on matte fine art paper",
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
 {
     id: "12",
@@ -1517,7 +1517,7 @@ The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park on
     noteDateZh: "2019 年 1 月 4 日",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
 
   {
@@ -1546,7 +1546,7 @@ The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park on
     noteDateZh: "2025 年 12 月 29 日",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
-    price: 4,
+    price: 4.5,
   },
 
   ];
