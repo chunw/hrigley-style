@@ -72,9 +72,12 @@ const WatercolorDetail = () => {
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
         ];
 
+    // The same file can be nominated twice (a cardImage that is also one
+    // of the numbered gallery scans); show it once, at its first place.
+    const deduped = list.filter((src, idx) => list.indexOf(src) === idx);
     return work?.hiddenGalleryImages?.length
-      ? list.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
-      : list;
+      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      : deduped;
   }, [work, paddedId]);
 
   const { images, probed } = useProbedImages(candidates, paddedId);
