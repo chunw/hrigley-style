@@ -123,16 +123,6 @@ const MotifIndex = () => {
               );
             })}
           </div>
-          {motif.id === "featured-by-sfmoma" ? (
-            <div className="mt-6">
-              <Link
-                to="/featured-by-sfmoma"
-                className="inline-block border border-border px-3 py-2 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
-              >
-                {zh ? "看完整目录" : "View the full catalog"}
-              </Link>
-            </div>
-          ) : (
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {items.map((p) => {
               const title = zh ? p.title_zh : p.title || p.name;
@@ -159,6 +149,15 @@ const MotifIndex = () => {
               );
             })}
           </div>
+          {motif.id === "featured-by-sfmoma" && (
+            <div className="mt-6">
+              <Link
+                to="/featured-by-sfmoma"
+                className="inline-block border border-border px-3 py-2 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
+              >
+                {zh ? "看完整目录" : "View the full catalog"}
+              </Link>
+            </div>
           )}
         </div>
       </section>
