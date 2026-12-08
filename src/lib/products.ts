@@ -576,6 +576,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/XFL4C5U2KPP98",
@@ -900,6 +902,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/5P3KQYVLS4BWA"
@@ -930,6 +934,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/28A4RZTAX6HMN"
@@ -1021,6 +1027,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/9S6TYCMUV7UR2"
