@@ -175,7 +175,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           />
           {soldOut && (
             <div className="absolute top-3 left-3 z-10 w-11 h-11 bg-red-600 rounded-full shadow-lg flex items-center justify-center p-1">
-              <span className={`text-white text-center leading-tight ${zh ? "text-[12px]" : "text-[13px]"}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{zh ? "已售" : "Sold"}</span>
+              <span className={`text-white text-center leading-tight ${zh ? "text-[12px]" : "text-[11px]"}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{zh ? "售罄" : "SOLD OUT"}</span>
             </div>
           )}
           {!soldOut && notForSale && (
