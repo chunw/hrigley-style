@@ -30,6 +30,11 @@ export interface WatercolorSeries {
   // (catalog cards, detail hero, the postcard packet, room preview) show
   // it instead of the painting scan; the book keeps main.jpg.
   cardImage?: string;
+  // Optional captions for individual detail-page gallery images, keyed
+  // by image file name (e.g. "1.jpg"); shown under the main image when
+  // that image is selected. Either language may be left empty, in which
+  // case that language shows no caption.
+  imageCaptions?: Record<string, { en: string; zh: string }>;
 }
 
 export const seriesList: WatercolorSeries[] = [
@@ -867,6 +872,10 @@ to blow up my inhale.`,
     printInCatalog: true,
     showInStorefront: true,
     cardImage: "/watercolors/03/1.jpg",
+    imageCaptions: {
+      "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
+      "3.jpg": { en: '8x10" framed fine art print', zh: "20 × 25 厘米装裱艺术微喷印刷品" },
+    },
     year: "2025",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
