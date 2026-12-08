@@ -807,6 +807,39 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Single-sided 4 x 6 card of the 2019 self portrait (her call,
+    // 2026-12-08): the work was her first Instagram post on the
+    // chunwang.art account (2019-08-18). The 300 dpi print master
+    // (self-portrait-print-300dpi.jpg) lives in the same folder and is
+    // hidden from the store gallery below.
+    id: "self-portrait-card",
+    imageFolder: "self-portrait-card",
+    title: "Self Portrait",
+    name: "Self Portrait",
+    title_zh: "自画像",
+    description_zh: "《自画像》（2019）的单面 4 × 6 印刷品，纸上综合材料。",
+    detailed_description_html_zh: `<p>《自画像》，2019 年。纸上综合材料。哑光艺术纸印制。</p>`,
+    category_zh: "艺术微喷",
+    edition_info_zh: "",
+    price: 4,
+    currency: "USD",
+    description: "A single-sided 4 x 6 print of Self Portrait (2019), mixed media on paper.",
+    detailed_description_html: `<p><i>Self Portrait</i>, 2019. Mixed media on paper. Printed on matte fine art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Self Portrait, 2019, mixed media on paper, as a 4 x 6 in card",
+    image_url: new URL("../assets/products/self-portrait-card/self-portrait-2019.webp", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Fine Art Prints",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
     title: "Notes from the Road: Postcard Packet (Set of 18)",
@@ -1091,6 +1124,9 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
+  // The 300 dpi print master stays in the folder for the print shop and
+  // out of the store gallery; the card shows its WebP instead.
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
