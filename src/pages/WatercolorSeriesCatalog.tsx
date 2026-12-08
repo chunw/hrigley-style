@@ -1,12 +1,11 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { watercolors, seriesList, catalogMeta, watercolorMainImage } from "@/lib/watercolors";
+import { watercolors, seriesList, catalogMeta, watercolorMainImage, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
 import { products } from "@/lib/products";
-import ProductCard from "@/components/ProductCard";
 import { isHighlightedGridItem } from "@/lib/highlighted";
 
 const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
@@ -21,27 +20,27 @@ const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
+  // Grid order: a pinned work leads, highlighted works next, the rest
+  // after. Residuals has its own ruling (2026-12-07): Breakfast
+  // Residuals No. 1 leads, and the highlighted works sit right next to it.
+  const gridScore = (w: Watercolor) =>
+    series?.slug === "residuals"
+      ? w.id === "1"
+        ? 0
+        : w.pinFirst || w.highlight
+          ? 1
+          : 2
+      : w.pinFirst
+        ? 0
+        : w.highlight
+          ? 1
+          : 2;
+
   const works = series
     ? watercolors
         .filter((w) => w.series === series.id && !w.hidden)
         // Highlighted works lead the series; a pinned work leads them.
-        .sort((a, b) => {
-          // Residuals (her ruling, 2026-12-07): Breakfast Residuals No. 1
-          // leads, and the highlighted works sit right next to it.
-          const score = (w: typeof a) =>
-            series.slug === "residuals"
-              ? w.id === "1"
-                ? 0
-                : w.pinFirst || w.highlight
-                  ? 1
-                  : 2
-              : w.pinFirst
-                ? 0
-                : w.highlight
-                  ? 1
-                  : 2;
-          return score(a) - score(b);
-        })
+        .sort((a, b) => gridScore(a) - gridScore(b))
     : [];
 
   const isRoad = series?.slug === "notes-from-the-road";
@@ -52,6 +51,29 @@ const WatercolorSeriesCatalog = () => {
         .map((pid) => products.find((p) => p.id === pid))
         .filter((p): p is NonNullable<typeof p> => !!p)
     : [];
+  // The extra listings sit in the same grid as the works, as ordinary
+  // cards (her call, 2026-12-08: they belong on the catalog page, but not
+  // singled out as big product blocks above the grid). Each listing is
+  // adapted to the work-card shape and takes its place by the same grid
+  // order, so a highlighted listing sits with the highlighted works.
+  const extraById = new Map(extraProducts.map((p) => [p.id, p]));
+  const gridWorks: Watercolor[] = series
+    ? [
+        ...works,
+        ...extraProducts.map(
+          (p): Watercolor => ({
+            id: p.id,
+            title: p.title || p.name,
+            titleZh: p.title_zh ?? undefined,
+            series: series.id,
+            year: "",
+            highlight: isHighlightedGridItem(p.id),
+            soldOut: !!(p as { soldOut?: boolean }).soldOut,
+          })
+        ),
+      ].sort((a, b) => gridScore(a) - gridScore(b))
+    : [];
+
   // Series intro, rendered as the black overview block (same presentation as
   // the catalog pages' catalogMeta overview). Any series with intro text
   // gets the block; currently Notes from the Road and Residuals have one.
@@ -117,35 +139,23 @@ const WatercolorSeriesCatalog = () => {
           )}
         </header>
 
-        {extraProducts.length > 0 && (
-          <section className="mt-12 max-w-xs">
-            {extraProducts.map((packet) => (
-              <ProductCard
-                key={packet.id}
-                id={packet.id}
-                name={packet.name}
-                title={packet.title}
-                title_zh={packet.title_zh}
-                description={packet.description}
-                description_zh={packet.description_zh}
-                price={packet.price}
-                currency={packet.currency}
-                image_url={packet.image_url}
-                category={packet.category}
-                category_zh={packet.category_zh}
-                paylink={packet.paylink}
-                is_active={packet.is_active}
-                highlighted={isHighlightedGridItem(packet.id)}
-              />
-            ))}
-          </section>
-        )}
-
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
-            {works.map((work) => (
-              <WorkCard key={work.id} work={work} showCityTitle={isRoad} />
-            ))}
+            {gridWorks.map((work) => {
+              const extra = extraById.get(work.id);
+              return extra ? (
+                <WorkCard
+                  key={work.id}
+                  work={work}
+                  showCityTitle={isRoad}
+                  linkTo={`/product/${extra.id}`}
+                  image={extra.image_url}
+                  headerCode=""
+                />
+              ) : (
+                <WorkCard key={work.id} work={work} showCityTitle={isRoad} />
+              );
+            })}
           </div>
         </section>
 
