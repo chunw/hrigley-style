@@ -14,12 +14,28 @@ export interface Motif {
   items: string[];
 }
 
+
+
 export const motifs: Motif[] = [
+  {
+    id: "featured-by-sfmoma",
+    nameEn: "Featured by SFMOMA",
+    nameZh: "Featured by SFMOMA",
+    seeAlso: ["landscape", "mirror", "the-era", "water"],
+    items: ["photography-6", "photography-13", "self-portrait-card"],
+  },
+  {
+    id: "cake",
+    nameEn: "Cake",
+    nameZh: "蛋糕",
+    seeAlso: ["eat-and-drink", "residue"],
+    items: ["watercolor-24", "spiked-cupcake-choker", "spiked-strawberry-shortcake-choker"],
+  },
   {
     id: "eat-and-drink",
     nameEn: "Eat and drink",
     nameZh: "吃与喝",
-    seeAlso: ["residue", "things-for-the-home"],
+    seeAlso: ["cake", "residue", "things-for-the-home"],
     items: [
       "watercolor-2",
       "watercolor-3",
@@ -44,7 +60,7 @@ export const motifs: Motif[] = [
     id: "landscape",
     nameEn: "Landscape",
     nameZh: "地景",
-    seeAlso: ["the-road", "mirror"],
+    seeAlso: ["the-road", "mirror", "water", "featured-by-sfmoma"],
     items: ["photography-1", "photography-14", "photography-15", "photography-16", "photography-6", "photography-7"],
   },
   {
@@ -58,7 +74,7 @@ export const motifs: Motif[] = [
     id: "mirror",
     nameEn: "Mirror",
     nameZh: "镜子",
-    seeAlso: ["the-era", "landscape"],
+    seeAlso: ["the-era", "landscape", "water", "featured-by-sfmoma"],
     items: ["black-mirrors", "spirit-1", "photography-6"],
   },
   {
@@ -86,7 +102,7 @@ export const motifs: Motif[] = [
     id: "residue",
     nameEn: "Residue",
     nameZh: "残留",
-    seeAlso: ["eat-and-drink"],
+    seeAlso: ["eat-and-drink", "cake"],
     items: [
       "watercolor-1",
       "watercolor-2",
@@ -117,7 +133,7 @@ export const motifs: Motif[] = [
     id: "the-era",
     nameEn: "The era",
     nameZh: "时代",
-    seeAlso: ["mirror", "figures", "red"],
+    seeAlso: ["mirror", "figures", "red", "featured-by-sfmoma"],
     items: ["spirit-1", "spirit-7", "spirit-9", "spirit-10", "spirit-11", "spirit-12", "photography-13", "black-mirrors"],
   },
   {
@@ -149,7 +165,7 @@ export const motifs: Motif[] = [
     id: "things-for-the-home",
     nameEn: "Things for the home",
     nameZh: "家里的东西",
-    seeAlso: ["eat-and-drink", "office-workers"],
+    seeAlso: ["eat-and-drink", "office-workers", "water"],
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
@@ -159,4 +175,20 @@ export const motifs: Motif[] = [
       "egg-bacon-breakfast-magnet",
     ],
   },
+  {
+    id: "water",
+    nameEn: "Water",
+    nameZh: "水",
+    seeAlso: ["mirror", "landscape", "things-for-the-home", "featured-by-sfmoma"],
+    items: ["watercolor-14", "photography-6", "every-flush-bath-mat"],
+  },
 ];
+
+/** Grid ids of the Featured by SFMOMA entry, for surfaces that select
+ * the same set the index entry holds (the homepage grid's filter under
+ * Highlighted). Read from the entry itself so the two never drift. */
+export const featuredBySfmomaItems: ReadonlySet<string> = new Set(
+  motifs.find((m) => m.id === "featured-by-sfmoma")?.items ?? [],
+);
+export const isFeaturedBySfmomaItem = (gridId: string) =>
+  featuredBySfmomaItems.has(gridId);
