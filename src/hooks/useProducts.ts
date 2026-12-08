@@ -7,7 +7,7 @@ import { spiritWorks, spiritCatalogOrder, spiritCoverImage } from "@/lib/21spiri
 
 const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
-const DEFAULT_PRINT_PRICE = 10;
+const DEFAULT_PRINT_PRICE = 10.5;
 
 // Card text joins fragments without the middle dot (her call,
 // 2026-12-06: no "·" anywhere). A base that ends a Chinese sentence
@@ -148,7 +148,7 @@ function buildCatalogProducts(showAll: boolean) {
       // (default 23 × 30), single-option works their printInfo (default by price).
       const printLabelEn = isMultiOption
         ? (w.printOptionLabel ?? '23 × 30 cm fine art print')
-        : (w.printInfo ?? (((w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE) === 4) ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
+        : (w.printInfo ?? (((w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE) === 4.5) ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
       const printSizes = w.printOnlyOptions ? ["10 × 15", "23 × 30"] : sizeFromText(printLabelEn);
       // Original-only works (an explicit option list of nothing but the
       // framed original, e.g. watercolors/1 and /7 after their prints were
