@@ -122,6 +122,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
   const cartVariantLabel = (() => {
     const en = lang !== "zh";
     if (id.startsWith("remains-") || id.startsWith("spirit-")) {
+      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片";
       return en ? '10 × 15 cm (4 × 6 in) fine art print' : "10 × 15 厘米（4 × 6 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("photography-")) {
