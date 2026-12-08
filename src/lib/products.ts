@@ -1028,7 +1028,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含25张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 65,
+    price: 40,
     currency: "USD",
     description: "Twenty-five small views from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
     detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 25 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
