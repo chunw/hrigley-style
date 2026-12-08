@@ -126,7 +126,7 @@ const Index = () => {
             </div>
           </div>
 
-          <IndexViews headerClassName="home-container" />
+          <IndexViews headerClassName="home-container" defaultView="grid" />
         </section>
 
         <HomeRoomPreview />
