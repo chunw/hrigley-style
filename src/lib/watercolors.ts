@@ -913,6 +913,7 @@ to blow up my inhale.`,
  {
     id: "7",
     title: "Breakfast Residuals No. 2",
+    highlight: true,
     titleZh: "早餐残留 其二",
     series: "I",
     printInCatalog: false,
