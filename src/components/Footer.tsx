@@ -12,11 +12,12 @@ const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 // centered copyright line, and a giant lowercase wordmark filling the full
 // width at the very bottom. Content is unchanged from the previous footer.
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [showEmail, setShowEmail] = useState(false);
   const exploreLinks = [
     { href: "/#products", label: t.footer.navShop },
     { href: "/catalogs", label: t.footer.navCatalogs },
+    { href: "/index", label: lang === "zh" ? "索引" : "Index" },
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
     { href: "/room-preview", label: t.footer.navPreviewRoom },
