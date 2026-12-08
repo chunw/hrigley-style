@@ -53,8 +53,8 @@ export const motifs: Motif[] = [
     id: "figures",
     nameEn: "Figures",
     nameZh: "人像",
-    seeAlso: ["red", "the-era"],
-    items: ["photography-2", "photography-3", "spirit-12"],
+    seeAlso: ["red", "the-era", "office-workers", "sets-and-packets", "the-road"],
+    items: ["photography-2", "photography-3", "spirit-12", "tote", "remain-tshirt", "remains-sticker-packet", "remains-fine-art-print-packet", "watercolor-43", "watercolor-65"],
   },
   {
     id: "landscape",
@@ -62,13 +62,6 @@ export const motifs: Motif[] = [
     nameZh: "地景",
     seeAlso: ["the-road", "mirror", "water", "featured-by-sfmoma"],
     items: ["photography-1", "photography-14", "photography-15", "photography-16", "photography-6", "photography-7"],
-  },
-  {
-    id: "little-figures",
-    nameEn: "Little figures",
-    nameZh: "小像",
-    seeAlso: ["office-workers", "sets-and-packets", "the-road"],
-    items: ["tote", "remain-tshirt", "remains-sticker-packet", "remains-fine-art-print-packet", "watercolor-43", "watercolor-65"],
   },
   {
     id: "mirror",
@@ -88,7 +81,7 @@ export const motifs: Motif[] = [
     id: "office-workers",
     nameEn: "Office workers",
     nameZh: "上班的人",
-    seeAlso: ["little-figures", "things-for-the-home"],
+    seeAlso: ["figures", "things-for-the-home"],
     items: ["remain-tshirt", "remains-sticker-packet", "mixology-planter-4"],
   },
   {
@@ -119,7 +112,7 @@ export const motifs: Motif[] = [
     id: "sets-and-packets",
     nameEn: "Sets and packets",
     nameZh: "成套",
-    seeAlso: ["the-road", "little-figures"],
+    seeAlso: ["the-road", "figures"],
     items: [
       "artbox-watercolor",
       "artbox-photography",
@@ -140,7 +133,7 @@ export const motifs: Motif[] = [
     id: "the-road",
     nameEn: "The road",
     nameZh: "在路上",
-    seeAlso: ["landscape", "theater", "sets-and-packets", "little-figures"],
+    seeAlso: ["landscape", "theater", "sets-and-packets", "figures"],
     items: [
       "notes-from-the-road-postcard-packet",
       "notes-from-the-road-mini-artbox",
