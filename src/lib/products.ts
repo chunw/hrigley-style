@@ -1099,7 +1099,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
-  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg"],
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
@@ -1113,7 +1113,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp", "postcards-4x4.webp"],
+  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
