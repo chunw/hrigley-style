@@ -1546,7 +1546,10 @@ const SPIRIT_SERIES_INTRO_2 = {
  * the 2026-12-02 series introduction and grammar line that stood
  * here at the head of the chapter's introduction, and her Canva
  * painting-book statement later in the chapter (see the assembly
- * below). One paragraph, both languages. */
+ * below). One paragraph, both languages. Since 2026-12-08 it stands
+ * only at the head of the chapter's introduction: the second copy
+ * that briefly stood after the Anahuacalli text was deleted at her
+ * direction as a duplicate. */
 const REMAINS_INTRO_FINAL = {
   en: "Remains is a mixed-media series that originates in a subtle sense of the absurd. Studying the pottery figurines in museum collections, from different civilizations and different historical periods, I was drawn to their familiar, clumsy expressions. The visual grammar of Remains is borrowed from these figurines, and places them, without explanation, into the theater of contemporary everyday life.",
   zh: "《遗迹》是一个混合媒介系列，起始于一种微妙的荒诞感。研究博物馆收藏的、来自不同文明与不同历史时期的陶俑时，我被它们熟悉、笨拙的表情吸引。《遗迹》的视觉语法借自于这些陶俑，并把它们不加解释地放进当代日常生活的剧场。",
@@ -6746,27 +6749,23 @@ function useBookModel(args: {
         // rule for source lines in the book.
         const noteEn: EssayItem = { html: "<p><span class=\"bk-credit\">July 12, 2023, Mexico Azcapotzalco</span></p>" };
         const noteZh: EssayItem = { html: "<p><span class=\"bk-credit\">2023 年 7 月 12 日，墨西哥 Azcapotzalco</span></p>" };
-        // Her series introduction follows the Facebook-post text (her
-        // order, 2026-11-06: the Rivera text in front, this statement
-        // after; it stands after the source line, which belongs to the
-        // Facebook post alone). Until 2026-12-07 this place carried her
-        // Canva painting-book statement in two paragraphs per language;
-        // at her direction that day every form of this introduction in
-        // the book became her confirmed final version (see
-        // REMAINS_INTRO_FINAL above), one paragraph per language — the
-        // same text that opens the chapter's introduction.
-        const stmtEn: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.en}</p>` };
-        const stmtZh: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.zh}</p>` };
+        // Until 2026-12-07 this place (after the Facebook post and its
+        // source line) carried her Canva painting-book statement; on
+        // 2026-12-07 it became a second copy of her confirmed final
+        // series introduction (REMAINS_INTRO_FINAL), duplicating the
+        // paragraph that opens the chapter's introduction. On
+        // 2026-12-08 she had that second copy deleted: the
+        // introduction now stands only at the head of the chapter.
         // Her December 29, 2024 sentence on the figurines (see
         // REMAINS_FIGURINE_NOTE) closes the chapter's text as a dated
-        // archive entry, right after the series statement: record
+        // archive entry, after the absurdity elaboration: record
         // heading first, then the sentence, in the Marrakech note's
         // form.
         const figLabelEn: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelEn}</span></p>` };
         const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
         const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
         const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
-        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_INTRO_FINAL.en}</p>`, edit: "remains:intro:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_INTRO_FINAL.zh}</p>`, edit: "remains:intro:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
+        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_INTRO_FINAL.en}</p>`, edit: "remains:intro:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_INTRO_FINAL.zh}</p>`, edit: "remains:intro:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
