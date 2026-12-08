@@ -1954,6 +1954,36 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   // (her direction, 2026-10-18).
   specs.push({ kind: "about", chunk: 0 });
   specs.push({ kind: "about", chunk: 1 });
+  // Decay (Self Portrait), 2017, stands on its own plate page
+  // immediately after the About the Author pages (her direction,
+  // 2026-12-08: the plate stands beside the bio). In the English
+  // view it takes the slot of the parity guard blank that stood
+  // there; in the bilingual and Chinese views the aphorism spread's
+  // own parity guard steps in behind it, so every later spread
+  // keeps its facing. The caption carries no dimensions line (her
+  // direction, 2026-12-08); the Chinese title is hers, given the
+  // same day.
+  const decayAboutChapter: Chapter = {
+    key: "front:about-plate",
+    number: 0,
+    title: "About the Author 关于作者",
+    titleEn: "About the Author",
+    titleZh: "关于作者",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  const decayAboutPlate: CatalogItem = {
+    title: "Decay (Self Portrait)",
+    titleZh: "凋零（自画像）",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    year: "2017",
+    dimensions: null,
+    category: "frontmatter",
+    image_url: "/book/sfmoma/decay.jpg",
+  };
+  specs.push({ kind: "plate", chapter: decayAboutChapter, item: decayAboutPlate, plate: 0 });
 
   let firstChapter = true;
   for (let chapterIdx = 0; chapterIdx < chapters.length; chapterIdx++) {
