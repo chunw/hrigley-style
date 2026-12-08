@@ -6,6 +6,7 @@ import { useProducts, getArtboxPrintCount, getPrintSizes } from "@/hooks/useProd
 import { withInches } from "@/lib/dimensions";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { isFeaturedBySfmomaItem } from "@/lib/motifIndex";
 
 import { getCollectionCatalogLink } from "@/lib/collectionLinks";
 import { spiritWorks, catalogMeta as spiritCatalogMeta } from "@/lib/21spirit";
@@ -105,6 +106,15 @@ interface ProductGridProps {
    */
   showHighlightFilter?: boolean;
   /**
+   * Show a "Featured by SFMOMA" toggle directly under the Highlighted
+   * toggle, narrowing the grid to the works in the /index motif entry
+   * of the same name, read from lib/motifIndex so the two surfaces
+   * always hold the same set. The label is the credit line itself and
+   * stays in English in both languages, as on the index entry. The
+   * homepage shop section opts in alongside showHighlightFilter.
+   */
+  showSfmomaFilter?: boolean;
+  /**
    * Two products per row on phone-width screens instead of one. The
    * homepage shop section opts in (owner decision, Dec 2026); the other
    * grids using this component (Slightly Useful Object, All Items,
@@ -113,7 +123,7 @@ interface ProductGridProps {
   mobileTwoColumns?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, mobileTwoColumns = false }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, showSfmomaFilter = false, mobileTwoColumns = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -122,6 +132,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [highlightOnly, setHighlightOnly] = useState(false);
+  const [sfmomaOnly, setSfmomaOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { data: products, isLoading, error } = useProducts(true);
   const firstMatchedCardRef = useRef<HTMLDivElement | null>(null);
@@ -266,13 +277,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   // flagged later joins automatically.
   const highlightedCount = visibleProducts?.filter((p) => isHighlightedGridItem(p.id)).length ?? 0;
 
+  // The Featured by SFMOMA set is the /index motif entry's item list,
+  // read through lib/motifIndex; the count again covers only items
+  // this grid can actually show.
+  const sfmomaCount = visibleProducts?.filter((p) => isFeaturedBySfmomaItem(p.id)).length ?? 0;
+
   const filteredProducts = visibleProducts?.filter(product => {
     const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
     const highlightMatch = !highlightOnly || isHighlightedGridItem(product.id);
-    return categoryMatch && searchMatch && sizeMatch && highlightMatch;
+    const sfmomaMatch = !sfmomaOnly || isFeaturedBySfmomaItem(product.id);
+    return categoryMatch && searchMatch && sizeMatch && highlightMatch && sfmomaMatch;
   });
 
   const sortedFilteredProducts = useMemo(
@@ -370,17 +387,29 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
               </button>
 
               <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 px-3 pb-4 pt-1`}>
-                {showHighlightFilter && highlightedCount > 0 && (
+                {((showHighlightFilter && highlightedCount > 0) || (showSfmomaFilter && sfmomaCount > 0)) && (
                   <nav className="flex flex-col items-start gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setHighlightOnly((prev) => !prev)}
-                      aria-pressed={highlightOnly}
-                      className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
-                    >
-                      <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
-                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
-                    </button>
+                    {showHighlightFilter && highlightedCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setHighlightOnly((prev) => !prev)}
+                        aria-pressed={highlightOnly}
+                        className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                      >
+                        <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
+                        {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
+                      </button>
+                    )}
+                    {showSfmomaFilter && sfmomaCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSfmomaOnly((prev) => !prev)}
+                        aria-pressed={sfmomaOnly}
+                        className={`${FILTER_BUTTON_BASE} ${sfmomaOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                      >
+                        Featured by SFMOMA <span className="font-helvetica">({sfmomaCount})</span>
+                      </button>
+                    )}
                   </nav>
                 )}
 
@@ -473,7 +502,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
           {/* Products Grid */}
           <div className="flex-1 min-w-0">
-            {(hasActiveSearch || highlightOnly) && sortedFilteredProducts.length === 0 ? (
+            {(hasActiveSearch || highlightOnly || sfmomaOnly) && sortedFilteredProducts.length === 0 ? (
               <div className="border border-destructive/40 bg-destructive/5 px-6 py-10 text-center">
                 <p className="font-helvetica text-lg text-destructive">{t.productGrid.noResults}</p>
                 {hasActiveSearch && (

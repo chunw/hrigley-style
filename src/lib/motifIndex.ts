@@ -14,6 +14,8 @@ export interface Motif {
   items: string[];
 }
 
+
+
 export const motifs: Motif[] = [
   {
     id: "featured-by-sfmoma",
@@ -181,3 +183,12 @@ export const motifs: Motif[] = [
     items: ["watercolor-14", "photography-6", "every-flush-bath-mat"],
   },
 ];
+
+/** Grid ids of the Featured by SFMOMA entry, for surfaces that select
+ * the same set the index entry holds (the homepage grid's filter under
+ * Highlighted). Read from the entry itself so the two never drift. */
+export const featuredBySfmomaItems: ReadonlySet<string> = new Set(
+  motifs.find((m) => m.id === "featured-by-sfmoma")?.items ?? [],
+);
+export const isFeaturedBySfmomaItem = (gridId: string) =>
+  featuredBySfmomaItems.has(gridId);
