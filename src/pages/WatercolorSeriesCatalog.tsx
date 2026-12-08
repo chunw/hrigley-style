@@ -21,15 +21,18 @@ const WatercolorSeriesCatalog = () => {
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
   // Grid order: a pinned work leads, highlighted works next, the rest
-  // after. Residuals has its own ruling (2026-12-07): Breakfast
-  // Residuals No. 1 leads, and the highlighted works sit right next to it.
+  // after. Residuals has its own ruling (2026-12-08): Breakfast
+  // Residuals No. 2 (record 7, the fermented tofu piece) leads, then
+  // No. 1, then the highlighted works, then the rest.
   const gridScore = (w: Watercolor) =>
     series?.slug === "residuals"
-      ? w.id === "1"
+      ? w.id === "7"
         ? 0
-        : w.pinFirst || w.highlight
+        : w.id === "1"
           ? 1
-          : 2
+          : w.pinFirst || w.highlight
+            ? 2
+            : 3
       : w.pinFirst
         ? 0
         : w.highlight
@@ -56,6 +59,8 @@ const WatercolorSeriesCatalog = () => {
   // singled out as big product blocks above the grid). Each listing is
   // adapted to the work-card shape and takes its place by the same grid
   // order, so a highlighted listing sits with the highlighted works.
+  // The header count reads gridWorks.length, so it always matches the
+  // number of cards actually rendered (her call, 2026-12-08).
   const extraById = new Map(extraProducts.map((p) => [p.id, p]));
   const gridWorks: Watercolor[] = series
     ? [
@@ -120,7 +125,7 @@ const WatercolorSeriesCatalog = () => {
             </p>
           )}
           <p className="text-xs text-muted-foreground/60 mt-1">
-            {works.length} {t.watercolorCatalog.works}
+            {gridWorks.length} {t.watercolorCatalog.works}
           </p>
           {series.description && (
             <p
