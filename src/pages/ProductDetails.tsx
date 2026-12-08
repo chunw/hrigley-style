@@ -13,6 +13,8 @@ import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { SHOP_URL } from "@/lib/constants";
+import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
 import { useCart } from "@/contexts/CartContext";
 
 // Products that belong to a catalog series page link back to it.
@@ -61,9 +63,12 @@ const ProductDetails = () => {
           category: getProductCategories(product).join(", ") || undefined,
           offers: {
             "@type": "Offer",
+            url: `${SHOP_URL.replace(/\/$/, "")}/product/${id ?? ""}`,
             price: product.price,
             priceCurrency: product.currency ?? "USD",
+            itemCondition: "https://schema.org/NewCondition",
             availability: product.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+            ...OFFER_SELLER_SHIPPING,
           },
         }
       : undefined,
