@@ -16,6 +16,13 @@ export interface Motif {
 
 export const motifs: Motif[] = [
   {
+    id: "featured-by-sfmoma",
+    nameEn: "Featured by SFMOMA",
+    nameZh: "Featured by SFMOMA",
+    seeAlso: ["landscape", "mirror", "the-era", "water"],
+    items: ["photography-6", "photography-13", "self-portrait-card"],
+  },
+  {
     id: "cake",
     nameEn: "Cake",
     nameZh: "蛋糕",
@@ -39,13 +46,6 @@ export const motifs: Motif[] = [
       "spiked-strawberry-shortcake-choker",
       "mixology-planter-3",
     ],
-  },
-  {
-    id: "featured-by-sfmoma",
-    nameEn: "Featured by SFMOMA",
-    nameZh: "Featured by SFMOMA",
-    seeAlso: ["landscape", "mirror", "the-era", "water"],
-    items: ["photography-6", "photography-13", "self-portrait-card"],
   },
   {
     id: "figures",
