@@ -29,11 +29,11 @@ interface ShopItem {
   detailPath?: string;
 }
 
-const IndexViews = ({ title, headerClassName }: { title?: string; headerClassName?: string }) => {
+const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" }) => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline">("stream");
+  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline">(defaultView);
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
