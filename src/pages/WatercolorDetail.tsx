@@ -41,6 +41,7 @@ const WatercolorDetail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/watercolors/${id}`,
           title: work.title,
           medium: work.medium ?? "Watercolor",
           year: work.year,
