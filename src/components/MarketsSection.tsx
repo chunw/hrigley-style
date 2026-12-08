@@ -85,6 +85,11 @@ const MarketsSection = () => {
                 style={{ fontFamily: "'Gloria Hallelujah', cursive" }}
               >
                 {fmtDate(e.d)}
+                {(zh ? e.holidayZh : e.holidayEn)
+                  ? zh
+                    ? `（${e.holidayZh}）`
+                    : ` (${e.holidayEn})`
+                  : ""}
               </div>
               <div className="mt-3 border-t-2 border-dashed border-[#2b2b2b]/20 pt-3 text-lg font-bold leading-snug">
                 {linked(zh ? e.nameZh : e.nameEn, e.nameUrl, zh ? e.nameLinkTextZh : e.nameLinkTextEn)}
