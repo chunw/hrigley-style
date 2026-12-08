@@ -282,7 +282,8 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
     packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
-    packetPrice: 12,
+    packetPrice: 15,
+    printPrice: 15,
     coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
       "/photography/06/packet-cover-v3.jpg",
