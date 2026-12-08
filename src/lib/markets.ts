@@ -27,6 +27,10 @@ export interface MarketEvent {
   venueUrl?: string;
   venueLinkTextEn?: string;
   venueLinkTextZh?: string;
+  /** Public holiday falling on this date, named after the weekday on the
+   * card (her call, 2026-12-08: "Monday (Labor Day)"). */
+  holidayEn?: string;
+  holidayZh?: string;
 }
 
 export const MARKET_EVENTS: MarketEvent[] = [
@@ -46,6 +50,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
   },
   {
     date: "2026-09-07",
+    holidayEn: "Labor Day",
+    holidayZh: "劳动节",
     endTime: "15:00",
     nameEn: "Outside The Met",
     nameZh: "大都会博物馆前",
