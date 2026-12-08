@@ -118,7 +118,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
 
         {soldOutBadge && (
           <div className="absolute top-2 right-2 w-11 h-11 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
-            <span className="text-white text-[13px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{lang === "zh" ? "已售" : "Sold"}</span>
+            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{lang === "zh" ? "售罄" : "SOLD OUT"}</span>
           </div>
         )}
       </Link>
