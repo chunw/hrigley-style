@@ -75,7 +75,7 @@ const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
 // plain inline flow the Highlighted button's star glyph skewed its
 // line box and the text rode high in the pink block (her catch,
 // 2026-12-07).
-const FILTER_BUTTON_BASE = "category-label text-sm text-left inline-flex items-center border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
+const FILTER_BUTTON_BASE = "category-label text-sm text-left inline-block border-b lg:border-b-0 lg:border-l lg:pl-3 transition-colors";
 const FILTER_BUTTON_IDLE = "pb-1 border-transparent text-muted-foreground hover:border-foreground hover:text-foreground";
 const FILTER_BUTTON_ACTIVE = "bg-primary text-white border-transparent px-3 py-2 -my-1";
 
@@ -369,7 +369,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                 <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
               </button>
 
-              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 pb-2`}>
+              <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 px-3 pb-4 pt-1`}>
                 {showHighlightFilter && highlightedCount > 0 && (
                   <nav className="flex flex-col items-start gap-3">
                     <button
@@ -483,6 +483,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {t.productGrid.noResultsDetail} "{normalizedSearchQuery}".
                   </p>
                 )}
+                <p className="font-helvetica text-sm text-muted-foreground mt-1">{t.productGrid.noResultsHint}</p>
               </div>
             ) : (
               <div className={`grid ${mobileTwoColumns ? "grid-cols-2 gap-x-4 gap-y-10" : "grid-cols-1 gap-x-6 gap-y-14"} sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:gap-x-12 lg:gap-y-20 auto-rows-auto ${lockedCategory ? "lg:grid-cols-3 xl:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-3"}`}>

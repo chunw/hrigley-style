@@ -1577,16 +1577,20 @@ All colors MUST be HSL.
    Keep that scrollbar thin and quiet so it does not fight the layout. */
 .filter-sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.22) transparent;
 }
 .filter-sidebar-scroll::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 .filter-sidebar-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .filter-sidebar-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.45);
+  background: hsl(var(--muted-foreground) / 0.22);
+  border-radius: 999px;
+}
+.filter-sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
 }
 
 /* Homepage buttons and action rows (ported from the homepage redesign).

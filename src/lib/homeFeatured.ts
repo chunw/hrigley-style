@@ -66,9 +66,6 @@ const pad = (id: string) => id.padStart(2, "0");
  */
 const FEATURED_IDS: { catalog: CatalogKey; id: string }[] = [
   { catalog: "spirit21Catalog", id: "11" },
-  // Nothing really matters (21st Century Spirit #12), added to the
-  // featured works at her word on 2026-12-07.
-  { catalog: "spirit21Catalog", id: "12" },
   // The NYC postcard (Notes from the Road #10, watercolor 55), added to
   // the featured works at her word on 2026-12-07.
   { catalog: "watercolorCatalog", id: "55" },

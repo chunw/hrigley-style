@@ -288,6 +288,36 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    id: "breakfast-residuals-no-1-print",
+    title: "Breakfast Residuals No. 1",
+    name: "Breakfast Residuals No. 1",
+    title_zh: "早餐残留 其一",
+    description_zh: "《残留》系列的艺术微喷印刷品。",
+    detailed_description_html_zh: `<p>23 × 30 厘米艺术微喷，哑光艺术纸印制。</p>`,
+    category_zh: "艺术微喷",
+    categories_zh: ["艺术微喷"],
+    edition_info_zh: "",
+    price: 10,
+    currency: "USD",
+    description: "Fine art print from the Residuals series.",
+    detailed_description_html: `<p>23 × 30 cm fine art print. Printed on matte fine art paper.</p>`,
+    dimensions: "23 × 30 cm",
+    dimensions_zh: "23 × 30 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Breakfast Residuals No. 1, fine art print",
+    image_url: "/watercolors/01/main.jpg",
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    highlight: true,
+    category: "Fine Art Prints",
+    categories: ["Fine Art Prints"],
+    created_at: new Date().toISOString(),
+    paylink: "https://www.paypal.com/ncp/payment/PHRVNL65LDTX2"
+  },
+
+  {
     id: "statement-earrings",
     imageFolder: "earrings",
     title: "Game of Power Handmade Lacquer Earrings",
@@ -345,6 +375,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 
   {
     id: "artbox-watercolor",
+    highlight: true,
     imageFolder: "artbox-watercolor",
     title: "Chun Wang Artbox 02",
     name: "Chun Wang Artbox 02",
@@ -353,7 +384,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>精选自《残留》与《静物》两个水彩系列，以23 × 30 厘米档案级哑光艺术纸印刷，可直接装框。收于硬质礼盒之中，是将凝视带回家的方式。每张印刷品均有签名和限量版号。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 60,
+    price: 65,
     currency: "USD",
     description: "Watercolor prints in a box, residuals and still things, made permanent. Signed Edition.",
     detailed_description_html: `<p>A curated selection of 23 × 30 cm archival matte fine art paper prints from the <em>Residuals</em> and <em>Still Things</em> watercolor series, works that catch the everyday just after it has been used, just before it disappears. Presented in a rigid artbox and ready to frame. Each art box is signed and editioned.</p>`,
@@ -522,6 +553,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "mixology-planter-4",
     imageFolder: "mixologyplanter4",
+    highlight: true,
     title: "Leaky Boundaries: After Hours Altar",
     name: "Leaky Boundaries: After Hours Altar",
     title_zh: "渗漏的边界：下班后的祭坛",
@@ -539,7 +571,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter #4",
-    image_url: new URL("../assets/products/mixologyplanter4/main.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -553,6 +585,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "artbox-photography",
     imageFolder: "artbox-photography",
+    highlight: true,
     title: "Chun Wang Artbox 01",
     name: "Chun Wang Artbox 01",
     title_zh: "王淳艺术礼盒 01",
@@ -560,7 +593,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>精选自《另一个，同一个》、《登场》与《苏格兰高地：视域的英雄主义》三个摄影系列，以23 × 30 厘米档案级哑光艺术纸印刷，可直接装框。收于硬质礼盒之中。每张印刷品均有签名和限量版号。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 60,
+    price: 65,
     currency: "USD",
     description: "Photography prints in a box, figures, landscapes, and the long look between them. Signed Edition.",
     detailed_description_html: `<p>A curated selection of 23 × 30 cm archival matte fine art paper prints from the <em>El Otro, El Mismo</em>, <em>Theater</em>, and <em>Scottish Highlands</em> photography series. Each image is a proposition: that the camera is a philosophical instrument, and looking long enough changes what you see. Presented in a rigid artbox and ready to frame. Each art box is signed and editioned.</p>`,
@@ -698,7 +731,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/alone-together-black-mirror-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: ""
@@ -733,7 +766,6 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/from-covid-19-to-the-end-of-neoliberalism-double-sided-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: ""
@@ -768,7 +800,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/bubbles-on-red-meanwhile-humans-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     category: "Fine Art Prints",
     created_at: new Date().toISOString(),
     paylink: ""
@@ -928,6 +960,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "egg-bacon-breakfast-magnet",
     imageFolder: "eggbaconmagnets",
+    soldOut: true,
     title: "Egg & Bacon Breakfast Magnet",
     name: "Egg & Bacon Breakfast Magnet",
     title_zh: "煎蛋培根早餐磁贴",
@@ -995,7 +1028,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含25张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 35,
+    price: 40,
     currency: "USD",
     description: "Twenty-five small views from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
     detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 25 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
@@ -1102,6 +1135,11 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+  // Her pick (2026-12-07): the customer's photo (blue candlestick, pink
+  // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
+  // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
+  // then the rest in their usual order.
+  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
