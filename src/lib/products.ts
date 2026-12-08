@@ -325,7 +325,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title_zh: "「权力的游戏」手作大漆耳环",
     description_zh: "手作大漆耳环，结实防水，一物可三用。",
     detailed_description_html_zh: `<p>结实防水。以纸制胎骨，层叠涂覆漆树液和金属色，以多样的材质在耳畔拼贴一点独特，戴上后不会显得很夸张。可以一物多用：既是耳环也是桌面雕塑或书签。</p>`,
-    category_zh: "服饰",
+    category_zh: "配件",
     edition_info_zh: "",
     price: 20,
     currency: "USD",
