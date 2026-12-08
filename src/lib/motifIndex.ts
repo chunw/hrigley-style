@@ -35,8 +35,15 @@ export const motifs: Motif[] = [
     id: "miniature-food",
     nameEn: "Miniature food",
     nameZh: "微缩食物",
-    seeAlso: ["cake"],
+    seeAlso: ["cake", "wearable"],
     items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker"],
+  },
+  {
+    id: "wearable",
+    nameEn: "Wearable",
+    nameZh: "可穿戴",
+    seeAlso: ["miniature-food", "cake"],
+    items: ["remain-tshirt", "statement-earrings", "rock-necklace", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
   },
   {
     id: "figures",
