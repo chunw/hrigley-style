@@ -42,6 +42,7 @@ const Spirit21Detail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/21spirit/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
