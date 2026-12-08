@@ -498,6 +498,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     id: "55",
     title: "Notes from the Road #10",
     titleZh: "行旅拾记 其十",
+    highlight: true,
     city: "New York City",
     cityZh: "纽约市",
     country: "United States",
