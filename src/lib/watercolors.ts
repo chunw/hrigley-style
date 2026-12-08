@@ -195,7 +195,9 @@ export interface Watercolor {
 export const PRINT_9X12_PAYLINK = "https://www.paypal.com/ncp/payment/PHRVNL65LDTX2";
 export const PRINT_FRAMED_PAYLINK = "https://www.paypal.com/ncp/payment/WCB5Q7U8XM9TS";
 
-// Replace with the token from your $4 PayPal button (created in PayPal dashboard)
+// Legacy per-item PayPal link kept on cart items for reference only:
+// since 2026-10-24 the shop checks out through the cart, and PayPal
+// charges the cart total, so no per-item button amount exists to update.
 const STUDIO_CARD_PAYPAL_TOKEN = "5G7K5WX5THNN8";
 
 export function studioCardPayLink(title: string): string {
