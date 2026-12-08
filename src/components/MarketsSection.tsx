@@ -51,10 +51,13 @@ const MarketsSection = () => {
     ...past.map((e) => ({ ...e, up: false })),
   ];
 
+  // Every date carries its weekday after it (her call, 2026-12-08),
+  // derived from the date itself so future entries get it automatically.
+  const WEEKDAYS_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
   const fmtDate = (d: Date) =>
     zh
-      ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`
-      : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${WEEKDAYS_ZH[d.getDay()]}`
+      : `${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}, ${d.toLocaleDateString("en-US", { weekday: "long" })}`;
 
   return (
     <div className="about-markets-column">
