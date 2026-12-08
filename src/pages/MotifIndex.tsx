@@ -33,7 +33,7 @@ const MotifIndex = () => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid" | "stream">("index");
+  const [view, setView] = useState<"index" | "grid" | "stream">("stream");
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -195,9 +195,9 @@ const MotifIndex = () => {
               </p>
             </div>
             <div className="flex gap-2">
+              {toggleButton("stream", zh ? "河流" : "Stream")}
               {toggleButton("index", zh ? "索引" : "Index")}
               {toggleButton("grid", zh ? "网格" : "Grid")}
-              {toggleButton("stream", zh ? "河流" : "Stream")}
             </div>
           </div>
         </section>
