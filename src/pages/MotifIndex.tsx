@@ -40,7 +40,7 @@ const MotifIndex = () => {
   const highlightTimer = useRef<number | null>(null);
 
   usePageMeta({
-    title: "Index - Chun Wang Studio Shop",
+    title: "Motifs - Chun Wang Studio Shop",
     description: "Every work in the Chun Wang Studio Shop, filed by motif, with cross references between entries.",
     path: "/index",
   });
@@ -183,20 +183,20 @@ const MotifIndex = () => {
         <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="shop-title text-3xl leading-none md:text-4xl">{zh ? "索引" : "Index"}</h1>
+              <h1 className="shop-title text-3xl leading-none md:text-4xl">{zh ? "母题" : "Motifs"}</h1>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
                 {view === "stream"
                   ? zh
                     ? "店里每一件有年份的作品，按系列排开。河的粗细，是这个系列到那一年的累计件数。"
                     : "Every dated work in the shop, series by series. The thickness of each stream is the cumulative number of works in that series up to that year."
                   : zh
-                    ? "全店作品，按母题重新排。词条之间用参见相连。"
-                    : "Every work in the shop, filed by motif. Entries point sideways with see also references."}
+                    ? "全店作品，按母题重新排。"
+                    : "Every work in the shop, filed by motif."}
               </p>
             </div>
             <div className="flex gap-2">
               {toggleButton("stream", zh ? "河流" : "Stream")}
-              {toggleButton("index", zh ? "索引" : "Index")}
+              {toggleButton("index", zh ? "母题" : "Motifs")}
               {toggleButton("grid", zh ? "网格" : "Grid")}
             </div>
           </div>
