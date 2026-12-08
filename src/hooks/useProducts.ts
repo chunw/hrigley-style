@@ -116,16 +116,16 @@ function buildCatalogProducts(showAll: boolean) {
       name: w.title,
       title: w.title,
       title_zh: w.titleZh ?? null,
-      description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : '10 × 15 cm print on matte fine art paper'),
-      description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : "10 × 15 厘米哑光艺术微喷"),
+      description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? '10 × 15 cm postcard on matte fine art paper' : '10 × 15 cm print on matte fine art paper'),
+      description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? "10 × 15 厘米明信片，哑光艺术纸印制" : "10 × 15 厘米哑光艺术微喷"),
       price: w.price ?? 4,
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
       currency: "USD",
       image_url: spiritCoverImage(w),
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
-      category: "Fine Art Prints",
-      category_zh: "版画 限量版号",
+      category: w.postcard ? "Stationery" : "Fine Art Prints",
+      category_zh: w.postcard ? "文具" : "版画 限量版号",
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -300,7 +300,8 @@ export const useProducts = (showAll: boolean = false) => {
       const allCatalogProducts = showAll ? buildCatalogProducts(true) : catalogProducts;
       const printProducts = allCatalogProducts.filter(p => p.category === "Fine Art Prints");
       const cardProducts = allCatalogProducts.filter(p => p.category === "Cards");
-      return [...products, ...printProducts, ...cardProducts];
+      const stationeryProducts = allCatalogProducts.filter(p => p.category === "Stationery");
+      return [...products, ...printProducts, ...cardProducts, ...stationeryProducts];
     },
   });
 };
