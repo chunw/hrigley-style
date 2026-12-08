@@ -43,7 +43,7 @@ export const motifs: Motif[] = [
     nameEn: "Wearable",
     nameZh: "可穿戴",
     seeAlso: ["miniature-food", "cake"],
-    items: ["remain-tshirt", "statement-earrings", "rock-necklace", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
+    items: ["remain-tshirt", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
   },
   {
     id: "figures",
