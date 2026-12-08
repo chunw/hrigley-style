@@ -227,6 +227,8 @@ const MotifIndex = () => {
             hideOrderButton
             hideShippingLabel
             compactTop
+            showHighlightFilter
+            showSfmomaFilter
             mobileTwoColumns
           />
         ) : (
