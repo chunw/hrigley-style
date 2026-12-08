@@ -41,6 +41,7 @@ const PhotographyDetail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/photography/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
