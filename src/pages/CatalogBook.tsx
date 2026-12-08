@@ -1548,8 +1548,8 @@ const SPIRIT_SERIES_INTRO_2 = {
  * painting-book statement later in the chapter (see the assembly
  * below). One paragraph, both languages. */
 const REMAINS_INTRO_FINAL = {
-  en: "Remains is a mixed-media series that begins with a subtle sense of the absurd. Studying the pottery figurines in museum collections, from different civilizations and different historical periods, I was drawn to their familiar, clumsy expressions. The visual grammar of Remains is borrowed from these figurines, and places them, without explanation, into the theater of contemporary everyday life.",
-  zh: "《遗迹》是一个混合媒介系列，起于一种微妙的荒诞感。研究博物馆收藏的、来自不同文明与不同历史时期的陶俑时，我被它们熟悉、笨拙的表情吸引。《遗迹》的视觉语法借自于这些陶俑，并把它们不加解释地放进当代日常生活的剧场。",
+  en: "Remains is a mixed-media series that originates in a subtle sense of the absurd. Studying the pottery figurines in museum collections, from different civilizations and different historical periods, I was drawn to their familiar, clumsy expressions. The visual grammar of Remains is borrowed from these figurines, and places them, without explanation, into the theater of contemporary everyday life.",
+  zh: "《遗迹》是一个混合媒介系列，起始于一种微妙的荒诞感。研究博物馆收藏的、来自不同文明与不同历史时期的陶俑时，我被它们熟悉、笨拙的表情吸引。《遗迹》的视觉语法借自于这些陶俑，并把它们不加解释地放进当代日常生活的剧场。",
 };
 /** The Remains works' own words (her direction, 2026-12-02): the
  * generic numbered titles (Remains No. 1–6 / 《遗迹 其一》–《遗迹
