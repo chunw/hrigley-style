@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import Header from "@/components/Header";
-import ProductGrid from "@/components/ProductGrid";
+import IndexViews from "@/components/IndexViews";
 import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 import HomeSeries from "@/components/home/HomeSeries";
@@ -20,8 +20,6 @@ import { usePageMeta } from "@/hooks/usePageMeta";
  */
 const Index = () => {
   const { t } = useLanguage();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [matchedCount, setMatchedCount] = useState(0);
   const location = useLocation();
   const navigationType = useNavigationType();
   // Where this visit arrived, captured once. Filter and language changes
@@ -128,18 +126,7 @@ const Index = () => {
             </div>
           </div>
 
-          <ProductGrid
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            onMatchCountChange={setMatchedCount}
-            matchedCount={matchedCount}
-            hideOrderButton
-            hideShippingLabel
-            compactTop
-            showHighlightFilter
-            showSfmomaFilter
-            mobileTwoColumns
-          />
+          <IndexViews headerClassName="home-container" />
         </section>
 
         <HomeRoomPreview />
