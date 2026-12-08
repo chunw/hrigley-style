@@ -201,9 +201,9 @@ const MotifIndex = () => {
             <div className="flex items-center gap-2">
               <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{zh ? "切换视图" : "Switch view"}</span>
               {toggleButton("stream", zh ? "河流" : "Stream")}
-              {toggleButton("index", zh ? "母题" : "Motifs")}
-              {toggleButton("grid", zh ? "网格" : "Grid")}
               {toggleButton("timeline", zh ? "时间线" : "Timeline")}
+              {toggleButton("grid", zh ? "网格" : "Grid")}
+              {toggleButton("index", zh ? "母题" : "Motifs")}
             </div>
           </div>
         </section>
