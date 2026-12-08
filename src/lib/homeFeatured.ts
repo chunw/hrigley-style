@@ -304,7 +304,10 @@ export const seriesTiles: SeriesTileData[] = [
     to: "/photography-catalog",
     catalog: "photographyCatalog",
     image: "/photography/03/main.jpg",
-    hoverImage: "/photography/06/packet-cover-v3.jpg",
+    // Hover swap: the Highland cow, Scottish Highlands #3 (photography
+    // work id 15), on her call (2026-12-08). The file she sent is that
+    // work's own main image, so the tile points at the existing path.
+    hoverImage: "/photography/15/main.jpg",
     focus: "object-center",
   },
   {
