@@ -388,6 +388,16 @@ export const photographyWorks: PhotographyWork[] = [
     packetLabelZh: '4 × 6 英寸明信片',
     packetPrice: 4,
     postcard: true,
+    // Cover replaced 2026-12-08 on her call with the SFMOMA Tumblr
+    // header image (the captioned one), the same treatment as the
+    // Decay postcard. The gallery is pinned to the new cover alone:
+    // the old main.jpg leaves the shop gallery but stays on disk,
+    // because the book reads it by convention. The print master
+    // (print-master-300dpi-20261208.jpg, from the same source,
+    // 300 dpi with sRGB ICC) sits in the same folder, outside the
+    // gallery list.
+    coverImage: "/photography/13/cover-tumblr-20261208.jpg",
+    galleryImages: ["/photography/13/cover-tumblr-20261208.jpg"],
   },
 ];
 
