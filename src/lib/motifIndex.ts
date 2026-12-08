@@ -28,8 +28,15 @@ export const motifs: Motif[] = [
     id: "cake",
     nameEn: "Cake",
     nameZh: "蛋糕",
-    seeAlso: ["eat-and-drink", "residue"],
+    seeAlso: ["eat-and-drink", "residue", "miniature-food"],
     items: ["watercolor-24", "spiked-cupcake-choker", "spiked-strawberry-shortcake-choker"],
+  },
+  {
+    id: "miniature-food",
+    nameEn: "Miniature food",
+    nameZh: "微缩食物",
+    seeAlso: ["cake", "eat-and-drink"],
+    items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker"],
   },
   {
     id: "eat-and-drink",
@@ -82,7 +89,7 @@ export const motifs: Motif[] = [
     nameEn: "Red",
     nameZh: "红色",
     seeAlso: ["figures", "the-era", "music"],
-    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2"],
+    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "spirit-6", "spirit-2", "spirit-5", "spirit-4", "spirit-3", "watercolor-65", "watercolor-50", "watercolor-51", "spiked-strawberry-shortcake-choker"],
   },
   {
     id: "residue",
