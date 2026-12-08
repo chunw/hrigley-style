@@ -121,6 +121,15 @@ const WatercolorDetail = () => {
   }
 
   const currentImage = images[selectedIndex] ?? null;
+  // Caption for the selected gallery image, if the work defines one for
+  // that file (her call, 2026-12-08). Current language only, no fallback.
+  const currentCaption = (() => {
+    if (!currentImage || !work.imageCaptions) return undefined;
+    const cap = work.imageCaptions[currentImage.split("/").pop() ?? ""];
+    if (!cap) return undefined;
+    const text = lang === "zh" ? cap.zh : cap.en;
+    return text ? text : undefined;
+  })();
 
   const seriesData = seriesList.find((s) => s.id === work.series);
 
@@ -308,6 +317,10 @@ const WatercolorDetail = () => {
               />
             ) : (
               <ImageStateBox state={probed ? "empty" : "loading"} />
+            )}
+
+            {currentCaption && (
+              <p className="text-sm text-muted-foreground">{currentCaption}</p>
             )}
 
             {/* Detail image thumbnails */}
