@@ -383,7 +383,7 @@ export const photographyWorks: PhotographyWork[] = [
     printInfoZh: '4 × 6 英寸艺术微喷',
     packetLabelEn: '4 × 6 in print',
     packetLabelZh: '4 × 6 英寸艺术微喷',
-    packetPrice: 4,
+    packetPrice: 4.5,
   },
 ];
 
