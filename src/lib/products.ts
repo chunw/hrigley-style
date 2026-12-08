@@ -807,6 +807,43 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // 4 x 6 postcard of Decay (Self Portrait), 2017 (her call,
+    // 2026-12-08; first listed as a single-sided print the same day,
+    // then recast as a postcard): one of her seven SFMOMA Submission
+    // Fridays featured works; she posted it as her first Instagram
+    // post on the chunwang.art account (2019-08-18). The cover is the
+    // SFMOMA Tumblr header image as supplied. The 300 dpi print
+    // master (self-portrait-print-300dpi-20261208.jpg, from the same
+    // source) lives in the same folder and is hidden from the store
+    // gallery below, as are the superseded cover and master.
+    id: "self-portrait-card",
+    imageFolder: "self-portrait-card",
+    title: "Decay (Self Portrait) Postcard",
+    name: "Decay (Self Portrait) Postcard",
+    title_zh: "自画像明信片",
+    description_zh: "《自画像》（2017）的 4 × 6 明信片，纸本水彩。",
+    detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。明信片，哑光艺术纸印制。Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>。</p>`,
+    category_zh: "文具",
+    edition_info_zh: "",
+    price: 4,
+    currency: "USD",
+    description: "A 4 x 6 postcard of Decay (Self Portrait) (2017), watercolor on paper.",
+    detailed_description_html: `<p><i>Decay (Self Portrait)</i>, 2017. Watercolor on paper. Postcard, printed on matte fine art paper. Featured by <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Decay (Self Portrait), 2017, watercolor on paper, as a 4 x 6 in postcard",
+    image_url: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Stationery",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
     title: "Notes from the Road: Postcard Packet (Set of 18)",
@@ -1091,6 +1128,9 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
+  // The 300 dpi print master stays in the folder for the print shop and
+  // out of the store gallery; the card shows its WebP instead.
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
