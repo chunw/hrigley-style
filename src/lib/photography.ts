@@ -82,6 +82,9 @@ export interface PhotographyWork {
   packetLabelEn?: string;
   packetLabelZh?: string;
   packetPrice?: number;
+  /** Sold as a 4 x 6 postcard (Pre-iPhone Era, her call 2026-12-08,
+   *  same treatment as the Decay and Air Strike postcards). */
+  postcard?: boolean;
   price?: number;
   paylink?: string;
   paylink12x18?: string;
@@ -379,11 +382,12 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Featured by <a href="https://sfmoma.tumblr.com/" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.`,
     descriptionZh: `获 <a href="https://sfmoma.tumblr.com/" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a> 推荐。`,
-    printInfo: '4 × 6 in print',
-    printInfoZh: '4 × 6 英寸艺术微喷',
-    packetLabelEn: '4 × 6 in print',
-    packetLabelZh: '4 × 6 英寸艺术微喷',
+    printInfo: '4 × 6 in postcard',
+    printInfoZh: '4 × 6 英寸明信片',
+    packetLabelEn: '4 × 6 in postcard',
+    packetLabelZh: '4 × 6 英寸明信片',
     packetPrice: 4,
+    postcard: true,
   },
 ];
 
