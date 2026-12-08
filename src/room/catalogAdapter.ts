@@ -218,7 +218,7 @@ function buildRecords(): PrintRecord[] {
       const sizesCm: PrintSizeCm[] = [
         sizeFromText(w.printOptionLabel) ??
           sizeFromText(w.printInfo) ??
-          (w.price === 4.5 ? { widthCm: 10, heightCm: 15 } : { widthCm: 23, heightCm: 30 }),
+          (w.price === 4 ? { widthCm: 10, heightCm: 15 } : { widthCm: 23, heightCm: 30 }),
       ];
       return {
         id: `watercolor-${w.id}`,

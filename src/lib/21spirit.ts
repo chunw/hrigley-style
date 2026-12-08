@@ -98,7 +98,6 @@ export const spiritWorks: SpiritWork[] = [
     essayId: "climate",
     extraMedia: [{ kind: "gif", src: "/21spirit/02/anim.gif" }],
     titleZh: "最后的交易",
-    price: 4.5,
     showInStorefront: false,
     printInCatalog: true,
     year: "2021",
@@ -114,7 +113,6 @@ export const spiritWorks: SpiritWork[] = [
     title: "Information Overload & Surveillance Capitalism",
     essayId: "surveillance",
     titleZh: "数字画像",
-    price: 4.5,
     showInStorefront: false,
     printInCatalog: true,
     year: "2021",
@@ -208,7 +206,7 @@ export const spiritWorks: SpiritWork[] = [
     // $4, then hidden again at her word that afternoon. The selling
     // setup stays in place underneath; the hidden flag governs.
     hidden: true,
-    price: 4.5,
+    price: 4,
     essayId: "genai",
     extraMedia: [
       {
@@ -247,7 +245,7 @@ export const spiritWorks: SpiritWork[] = [
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    price: 4.5,
+    price: 4,
   },
   {
     id: "10",
@@ -287,7 +285,7 @@ export const spiritWorks: SpiritWork[] = [
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    price: 10.5,
+    price: 10,
     printSize: "9x12",
     background: "Thirty years ago we asked what we would use computers for. Now the question is what don’t we use them for. Online, we face moments of temptation. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void.",
     instagramPost: "https://www.instagram.com/p/C_HcZjkMBOb/",
@@ -299,7 +297,7 @@ export const spiritWorks: SpiritWork[] = [
     // Chinese title not yet given (2026-12-07); left empty, never invented.
     titleZh: "",
     highlight: true,
-    price: 5.5,
+    price: 5,
     metallicPrint: true,
     showInStorefront: true,
   },
