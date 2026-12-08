@@ -83,6 +83,10 @@ export interface CatalogItem {
   /** Chinese dimensions from the artist's own records, appended to the book's caption meta line. */
   dimensionsZh?: string | null;
   category: string;
+  /** The source record's own series id (watercolors / photography), carried
+   * so the book's chapter assembly can route plates by the record's series
+   * field — never by title, since titles change (her direction, 2026-12-07). */
+  series?: string | null;
   image_url: string;
   /** Used when image_url (a work's printInCatalogImage) is missing, falls back to its main.jpg. */
   fallback_image_url?: string;
@@ -563,6 +567,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
     descriptionZh?: string;
     printInCatalog?: boolean;
     printInCatalogImage?: string;
+    series?: string;
     /** Shop-facing cover override (spirit double-sided print collages). */
     image?: string;
   }
@@ -590,6 +595,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
         dimensionsZh: work.dimensionsZh ?? null,
         description: isZh ? (work.descriptionZh ?? work.description) : work.description,
         category: isZh ? meta.zh : meta.en,
+        series: work.series ?? null,
         // Spirit works with a shop-facing cover override (the double-sided
         // prints' collages) use it here too; all other works keep the
         // printInCatalogImage convention.

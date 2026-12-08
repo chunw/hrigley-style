@@ -2546,16 +2546,16 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
         // order untouched.
         const plateSeq = chapter.key === "residuals"
           ? (() => {
-              const byTitle = (t: string) => chapter.items.find(({ item }) => item.title === t);
-              const first = byTitle("Breakfast Residuals No. 1");
+              const byImage = (u: string) => chapter.items.find(({ item }) => item.image_url.includes(u));
+              const first = byImage("/watercolors/01/main.jpg");
               const exhibition = chapter.items.find(({ item }) => item.image_url.includes("residuals-01-exhibition"));
-              const last = byTitle("Lunch Residuals No.1");
+              const last = byImage("/watercolors/54/main.jpg");
               // The Breakfast Inventory plate (watercolors/61) is
               // likewise lifted out of this run: it stands in the
               // facing spread immediately in front of the Still
               // Things title spread (see the stillthings head in
               // paginate below; her direction, 2026-11-17).
-              const mid = chapter.items.filter(({ item }) => item.title !== "Breakfast Residuals No. 1" && item.title !== "Lunch Residuals No.1" && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
+              const mid = chapter.items.filter(({ item }) => !item.image_url.includes("/watercolors/01/main.jpg") && !item.image_url.includes("/watercolors/54/main.jpg") && !item.image_url.includes("residuals-01-exhibition") && !item.image_url.includes("/watercolors/61/main.jpg"));
               // mid ends with the appended book-only teapot plate;
               // the teapot and #26 lead the run as a pair (standing
               // between the facsimile front pages, split around them),
@@ -2622,7 +2622,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             if (!nextIsVerso()) specs.push({ kind: "blank" });
             specs.push({ kind: "canva", page: 14 });
           }
-          if (chapter.key === "residuals" && item.title === "Breakfast Residuals No. 1" && !item.image_url.includes("residuals-01-exhibition")) {
+          if (chapter.key === "residuals" && item.image_url.includes("/watercolors/01/main.jpg") && !item.image_url.includes("residuals-01-exhibition")) {
             // Her direction (2026-11-11): the painting and its
             // exhibition view face each other as one spread, the
             // painting on the verso. If the run would land the
@@ -2630,7 +2630,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             // same parity guard the bleed spreads use).
             if (!nextIsVerso()) specs.push({ kind: "blank" });
           }
-          if (chapter.key === "road" && item.title === "Notes from the Road #10") {
+          if (chapter.key === "road" && item.image_url.includes("/watercolors/55/main.jpg")) {
             // Her standing rule (2026-11-11): a pair she has named
             // as facing pages stays facing — if the parity does not
             // fall that way on its own, blank pages step in rather
@@ -2648,7 +2648,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             roadPairGuard = !nextIsVerso();
             if (roadPairGuard) specs.push({ kind: "blank" });
           }
-          if (chapter.key === "road" && item.title === "Notes from the Road #11") {
+          if (chapter.key === "road" && item.image_url.includes("/watercolors/56/main.jpg")) {
             // Her direction (2026-11-14): the Lofoten plate and the
             // Beijing plate behind it are a named pair under the
             // same standing rule — Lofoten on the verso, Beijing on
@@ -2747,7 +2747,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
                 : undefined;
             specs.push({ kind: "plate", chapter, item, plate, ...(leadCaptionItem ? { leadCaptionItem } : {}) });
           }
-          if (chapter.key === "residuals" && item.title === "Lunch Residuals No.1") {
+          if (chapter.key === "residuals" && item.image_url.includes("/watercolors/54/main.jpg")) {
             // Her direction (2026-11-11, later the same evening —
             // 「再提前4页」): facsimile pp. 7–10 stand immediately
             // behind the teapot/#26 pair, so the pair sits inside the
@@ -2755,7 +2755,7 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
             // behind the opener — see the emission above).
             for (const p of CANVA_FRONT_TAIL_PAGES) specs.push({ kind: "canva", page: p });
           }
-          if (chapter.key === "road" && item.title === "Notes from the Road #10") {
+          if (chapter.key === "road" && item.image_url.includes("/watercolors/55/main.jpg")) {
             // Her principle for this chapter (2026-11-10): plates from
             // the same country stand together, consecutively （相同国家
             // 的图放在一起，连着）. The book-only Hawaii plate
@@ -5997,16 +5997,22 @@ function useBookModel(args: {
     }));
     // The watercolor catalog dissolves into its three named series (her call:
     // no "Visions in Watercolor" umbrella chapter). Plates split from the
-    // watercolor catalog by title; the texts live in BOOK_SERIES.
+    // watercolor catalog by each record's own series field (I / II / IV) —
+    // never by title: titles change at her word, and a title-keyed split
+    // silently dropped renamed plates (the Lunch / Breakfast Residuals
+    // renames of 2026-12-07; her direction the same day: route by a stable
+    // key — the record's series field, its id, its picture — so a rename
+    // can never drop or displace a plate again). The texts live in
+    // BOOK_SERIES.
     const wcChapter = catalogChapters.find((ch) => ch.key === "watercolor");
-    const wcSplit = (id: string, titleEn: string, titleZh: string, prefix: string): Chapter => {
-      const items = (wcChapter?.items ?? []).filter(({ item }) => (item.title ?? "").startsWith(prefix));
+    const wcSplit = (id: string, titleEn: string, titleZh: string, series: string): Chapter => {
+      const items = (wcChapter?.items ?? []).filter(({ item }) => item.series === series);
       return { key: id, number: 0, title: `${titleEn} ${titleZh}`, titleEn, titleZh, descriptionHtml: "", items, years: yearRange(items.map(({ item }) => item.year)), seriesTextId: id };
     };
     const splitChapters: Chapter[] = [
-      wcSplit("residuals", "Residuals", "残留", "Residuals"),
-      wcSplit("stillthings", "Still Things", "静物", "Still Things"),
-      wcSplit("road", "Notes from the Road", "出发", "Notes from the Road"),
+      wcSplit("residuals", "Residuals", "残留", "I"),
+      wcSplit("stillthings", "Still Things", "静物", "II"),
+      wcSplit("road", "Notes from the Road", "出发", "IV"),
     ];
     // Her review (2026-11-08): the Forms Before Dissolving exhibition
     // poster plate and the Residuals #2 and #3 plates are deleted from
@@ -6022,47 +6028,59 @@ function useBookModel(args: {
     const residualsChapter = splitChapters.find((ch) => ch.key === "residuals");
     if (residualsChapter) {
       // Her rename (2026-11-16): the lead plate's title is now
-      // "Breakfast Residuals" — it no longer carries the "Residuals"
-      // prefix the split above keys on, so admit it explicitly, in
-      // its catalog position ahead of the chapter's other plates.
-      // The plate's place in the chapter (lead, closing pair with
-      // its exhibition view) is unchanged.
-      const breakfastItem = (wcChapter?.items ?? []).find(({ item }) => item.title === "Breakfast Residuals No. 1");
+      // "Breakfast Residuals" — the title the old title-prefix split
+      // keyed on is gone, so the plate is admitted explicitly, by
+      // its picture, in its catalog position ahead of the chapter's
+      // other plates. (The split now keys on the record's series
+      // field and routes it anyway; this stays as the guarantee of
+      // its lead position.) The plate's place in the chapter (lead,
+      // closing pair with its exhibition view) is unchanged.
+      const breakfastItem = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/01/main.jpg"));
       if (breakfastItem && !residualsChapter.items.includes(breakfastItem)) {
         residualsChapter.items = [breakfastItem, ...residualsChapter.items];
       }
       // Her rename (2026-12-07): Residuals #26 is now "Lunch
-      // Residuals No.1" — the new title no longer carries the
-      // "Residuals" prefix the split above keys on either, so admit
-      // the plate explicitly by its picture, like the cake and the
-      // fermented tofu below. The lead ordering below and the plate
-      // sequence (which key on the title) then place it as before,
-      // and the facsimile tail pages that stand behind it in the
-      // plate loop (canva pp. 8–9) stand again.
+      // Residuals No.1". The series split above routes it (series I);
+      // the explicit admission by picture stays as a guarantee, like
+      // the cake and the fermented tofu below. The lead ordering
+      // below and the plate sequence (both keyed on the picture)
+      // then place it as before, and the facsimile tail pages that
+      // stand behind it in the plate loop (canva pp. 8–9) stand
+      // again.
       const lunchOnePlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"));
       if (lunchOnePlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/54/main.jpg"))) {
         residualsChapter.items = [...residualsChapter.items, lunchOnePlate];
       }
-      const kept = residualsChapter.items.filter(({ item }) => item.title !== "Residuals #2" && item.title !== "Residuals #3");
-      const byTitle = (t: string) => kept.findIndex(({ item }) => item.title === t);
+      // The 2026-11-08 deletion above is keyed by picture, not by the
+      // titles the two works carried that day ("Residuals #2" and
+      // "Residuals #3" then; both have been renamed since — keying on
+      // the title would either resurrect the plates at the next rename
+      // or, worse, delete an unrelated work that took the old name).
+      // The two pictures are watercolors/02 and watercolors/03; the
+      // settled book (verified against the 2026-11-24 build) carries
+      // neither work as a catalog plate — the hotpot painting lives on
+      // facsimile p. 9, the other in the closing spread in front of
+      // the Still Things title spread, on watercolors/61's picture.
+      const kept = residualsChapter.items.filter(({ item }) => !item.image_url.includes("/watercolors/02/main.jpg") && !item.image_url.includes("/watercolors/03/main.jpg"));
+      const byImage = (u: string) => kept.findIndex(({ item }) => item.image_url.includes(u));
       const lead: typeof kept = [];
-      for (const t of ["Breakfast Residuals No. 1", "Lunch Residuals No.1"]) {
-        const i = byTitle(t);
+      for (const u of ["/watercolors/01/main.jpg", "/watercolors/54/main.jpg"]) {
+        const i = byImage(u);
         if (i >= 0) lead.push(kept[i]);
       }
-      residualsChapter.items = [...lead, ...kept.filter(({ item }) => item.title !== "Lunch Residuals No.1" && item.title !== "Breakfast Residuals No. 1")];
+      residualsChapter.items = [...lead, ...kept.filter(({ item }) => !item.image_url.includes("/watercolors/54/main.jpg") && !item.image_url.includes("/watercolors/01/main.jpg"))];
       // Her direction (2026-12-06): Half a Cake （半块蛋糕，
       // watercolors/24) joins the book as a catalog plate. Its
       // English title carries no "Residuals" prefix — the title is
       // her deliberate shop title, renamed from "Residuals #24" the
-      // same day — so the title-prefix split above cannot route it;
-      // the plate is admitted here by its picture, like the
-      // fermented tofu below. In the watercolor catalog the work
-      // stands immediately ahead of Residuals #5, so the plate
-      // keeps that position in the chapter's run.
+      // same day — so the old title-prefix split could not route
+      // it; the plate is admitted and positioned here by its
+      // picture, like the fermented tofu below. In the watercolor
+      // catalog the work stands immediately ahead of Residuals #5,
+      // so the plate keeps that position in the chapter's run.
       const cakePlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/24/main.jpg"));
       if (cakePlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/24/main.jpg"))) {
-        const fiveIdx = residualsChapter.items.findIndex(({ item }) => item.title === "Residuals #5");
+        const fiveIdx = residualsChapter.items.findIndex(({ item }) => item.image_url.includes("/watercolors/05/main.jpg"));
         if (fiveIdx >= 0) residualsChapter.items.splice(fiveIdx, 0, cakePlate);
         else residualsChapter.items = [...residualsChapter.items, cakePlate];
       }
@@ -6071,10 +6089,14 @@ function useBookModel(args: {
       // consecutive group behind Residuals #5 (see the plate
       // sequence). Its English title carries no "Residuals" prefix —
       // the title is her deliberate shop title and stays — so the
-      // title-prefix split above cannot route it; the plate is
+      // old title-prefix split could not route it; the plate is
       // pulled in here by its picture instead. Its facsimile page
       // (canva p. 6) leaves the book in the same pass, so the work
-      // prints once.
+      // prints once. (The record's printInCatalog has been false
+      // since 2026-11-17, so the catalog chapter never carries it
+      // and this admission stands inert; the work prints in the
+      // book exactly once, as the diptych that closes the chapter —
+      // see RESIDUALS_TOFU_DIPTYCH in seriesPlates.ts.)
       const tofuPlate = (wcChapter?.items ?? []).find(({ item }) => item.image_url.includes("/watercolors/07/main.jpg"));
       if (tofuPlate && !residualsChapter.items.some(({ item }) => item.image_url.includes("/watercolors/07/main.jpg"))) {
         residualsChapter.items = [...residualsChapter.items, tofuPlate];
@@ -6102,7 +6124,7 @@ function useBookModel(args: {
       // pagination notes). The split is book-only: the catalog work,
       // its shop image and its data stay untouched.
       residualsChapter.items = residualsChapter.items.flatMap((pair) => {
-        if (pair.item.title !== "Breakfast Residuals No. 1") return [pair];
+        if (!pair.item.image_url.includes("/watercolors/01/main.jpg")) return [pair];
         const exhibitionPair = {
           ...pair,
           item: {
@@ -6127,26 +6149,31 @@ function useBookModel(args: {
       // 那个"). The painting stays in the book at the what-remains
       // spread, whose right page carries its work credit, and the
       // work stays in the watercolor catalog.
-      roadChapter.items = roadChapter.items.filter(({ item }) => item.title !== "Notes from the Road #2");
+      roadChapter.items = roadChapter.items.filter(({ item }) => !item.image_url.includes("/watercolors/45/main.jpg"));
+      // The country order, keyed by picture (the works' catalog
+      // numbers stand in the comments; titles are never a routing
+      // key — her direction, 2026-12-07): Mexico #3, #4, #9, #14,
+      // then #5, #8 (Colombia), #6, #7, #12 (Thailand), #13 (Costa
+      // Rica), #10 (United States), #11 (Norway), #15 (China).
       const ROAD_COUNTRY_ORDER = [
-        "Notes from the Road #3", "Notes from the Road #4", "Notes from the Road #9", "Notes from the Road #14",
-        "Notes from the Road #5", "Notes from the Road #8",
-        "Notes from the Road #6", "Notes from the Road #7", "Notes from the Road #12",
-        "Notes from the Road #13",
-        "Notes from the Road #10",
-        "Notes from the Road #11",
-        "Notes from the Road #15",
+        "/watercolors/46/main.jpg", "/watercolors/47/main.jpg", "/watercolors/53/main.jpg", "/watercolors/59/main.jpg",
+        "/watercolors/49/main.jpg", "/watercolors/52/main.jpg",
+        "/watercolors/50/main.jpg", "/watercolors/51/main.jpg", "/watercolors/57/main.jpg",
+        "/watercolors/58/main.jpg",
+        "/watercolors/55/main.jpg",
+        "/watercolors/56/main.jpg",
+        "/watercolors/60/main.jpg",
       ];
-      const rank = (t: string) => {
-        const i = ROAD_COUNTRY_ORDER.indexOf(t);
+      const rank = (u: string) => {
+        const i = ROAD_COUNTRY_ORDER.findIndex((p) => u.includes(p));
         return i === -1 ? ROAD_COUNTRY_ORDER.length : i;
       };
-      roadChapter.items = [...roadChapter.items].sort((a, b) => rank(a.item.title ?? "") - rank(b.item.title ?? ""));
+      roadChapter.items = [...roadChapter.items].sort((a, b) => rank(a.item.image_url) - rank(b.item.image_url));
       // Her direction (2026-11-10): Notes from the Road #9 (Oaxaca,
       // 2023) moves to the head of the section's plate sequence — the
       // first work after the opener spread and the chapter's essay
       // pages. All other plates keep the country order above.
-      const nineIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #9");
+      const nineIdx = roadChapter.items.findIndex(({ item }) => item.image_url.includes("/watercolors/53/main.jpg"));
       if (nineIdx > 0) {
         const [nine] = roadChapter.items.splice(nineIdx, 1);
         roadChapter.items.unshift(nine);
@@ -6159,7 +6186,7 @@ function useBookModel(args: {
       // so the country grouping above is untouched. The tighter run
       // also absorbs the two verso-alignment blanks that stood before
       // the #2 and #4 spreads, so the book sheds those two blanks.
-      const threeIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #3");
+      const threeIdx = roadChapter.items.findIndex(({ item }) => item.image_url.includes("/watercolors/46/main.jpg"));
       if (threeIdx > 1) {
         const [three] = roadChapter.items.splice(threeIdx, 1);
         roadChapter.items.splice(1, 0, three);
@@ -6176,7 +6203,7 @@ function useBookModel(args: {
       // where the road essay chunks are built). The post's ground is Yucatán, the paintings'
       // Mexico is San Cristóbal, Oaxaca and Mexico City — the
       // pairing is by country, at her direction.
-      const mxIdx = roadChapter.items.findIndex(({ item }) => item.title === "Notes from the Road #14");
+      const mxIdx = roadChapter.items.findIndex(({ item }) => item.image_url.includes("/watercolors/59/main.jpg"));
       if (mxIdx >= 0) {
         roadChapter.items.splice(mxIdx + 1, 0, ...ROAD_MEXICO_PLATES.map((item) => ({ item, plate: 0 })));
       }
@@ -6213,7 +6240,7 @@ function useBookModel(args: {
       // its chapter-end position and its cream page (see
       // pageBackgrounds.ts).
       roadChapter.items = roadChapter.items.map((pair) =>
-        pair.item.title === "Notes from the Road #15"
+        pair.item.image_url.includes("/watercolors/60/main.jpg")
           ? {
               ...pair,
               item: {
@@ -6287,8 +6314,6 @@ function useBookModel(args: {
     // here directly from the photography data.
     const photoParent = catalogChapters.find((ch) => ch.key === "photography");
     const photoItems = photoParent?.items ?? [];
-    const titleHas = (pair: { item: CatalogItem }, ...needles: string[]) =>
-      needles.some((n) => (pair.item.title ?? "").includes(n));
     const yrOf = (pairs: { item: CatalogItem }[]) => {
       const ys = pairs.map(({ item }) => parseInt(item.year ?? "", 10)).filter((y) => !Number.isNaN(y));
       if (ys.length === 0) return "";
@@ -6318,9 +6343,20 @@ function useBookModel(args: {
         fallback_image_url: img,
       };
     };
-    const dvItems = photoItems.filter((p) => titleHas(p, "Death Valley", "死亡谷"));
-    const hgItems = photoItems.filter((p) => titleHas(p, "Highland", "高地"));
-    const thKnown = photoItems.filter((p) => titleHas(p, "Theater", "死亡的戏剧"));
+    // The photography sections are keyed by the records' pictures
+    // (their catalog ids), never by words in their titles (her
+    // direction, 2026-12-07 — the Scottish Highlands colon rename
+    // and the Theater No. 2 / No. 3 swap of 2026-12-06 both moved
+    // titles under the old substring matching). Death Valley's only
+    // catalog record is photography/06 (printInCatalog false today,
+    // so this list is empty, as it was under title matching; the
+    // chapter's plates are the book-only DEATH_VALLEY_PLATES). The
+    // Highlands are photography 01, 14, 15 and 16; the known Theater
+    // photograph in the catalog sections is photography/09 (No. 1 —
+    // No. 2 is added by id below, No. 3 removed at her direction).
+    const dvItems = photoItems.filter((p) => p.item.image_url.includes("/photography/06/"));
+    const hgItems = photoItems.filter((p) => ["/photography/01/", "/photography/14/", "/photography/15/", "/photography/16/"].some((u) => p.item.image_url.includes(u)));
+    const thKnown = photoItems.filter((p) => p.item.image_url.includes("/photography/09/"));
     // Her direction (2026-12-01): the chapter's last four plates are
     // removed — Theater No. 3 (photography id 10, the New Orleans
     // drummer; titled "Theater No. 2" until the 2026-12-06 swap) and
@@ -6360,11 +6396,11 @@ function useBookModel(args: {
     // (backgrounds key on the image path, not the sequence).
     const theaterChapter = photoChapters.find((ch) => ch.key === "theater");
     if (theaterChapter) {
-      const t2 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 2");
-      const t1 = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 1");
+      const t2 = theaterChapter.items.findIndex(({ item }) => item.image_url.includes("/photography/11/"));
+      const t1 = theaterChapter.items.findIndex(({ item }) => item.image_url.includes("/photography/09/"));
       if (t2 >= 0 && t1 >= 0 && t2 !== t1 + 1) {
         const [moved] = theaterChapter.items.splice(t2, 1);
-        const t1After = theaterChapter.items.findIndex(({ item }) => item.title === "Theater No. 1");
+        const t1After = theaterChapter.items.findIndex(({ item }) => item.image_url.includes("/photography/09/"));
         theaterChapter.items.splice(t1After + 1, 0, moved);
       }
     }
