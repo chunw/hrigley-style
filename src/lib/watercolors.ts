@@ -316,6 +316,7 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
 
 旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #4",
     titleZh: "行旅拾记 其四",
+    highlight: true,
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
@@ -448,6 +449,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
 不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Notes from the Road #8",
     titleZh: "行旅拾记 其八",
+    highlight: true,
     city: "Medellín",
     cityZh: "麦德林",
     country: "Colombia",
@@ -527,6 +529,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     id: "66",
     title: "Hawaii, USA",
     titleZh: "夏威夷，美国",
+    highlight: true,
     city: "Hawaii",
     cityZh: "夏威夷",
     country: "United States",
