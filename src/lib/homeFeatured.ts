@@ -155,8 +155,8 @@ const productFeaturedWorks: FeaturedWork[] = [
   },
   {
     key: "product-notes-from-the-road-postcard-packet",
-    titleEn: "Notes from the Road: Postcard Packet (Set of 17)",
-    titleZh: "《行旅拾记》明信片套装（17张一套）",
+    titleEn: "Notes from the Road: Postcard Packet (Set of 18)",
+    titleZh: "《行旅拾记》明信片套装（18张一套）",
     // Featured image follows the product cover (her call, 2026-12-04): the
     // box photo she picked as the packet's cover, not the series poster
     // this slot used before.
