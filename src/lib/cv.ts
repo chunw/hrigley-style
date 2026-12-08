@@ -66,7 +66,7 @@ export const CV_SECTIONS: { heading: string; entries: { year: string; head: stri
     { year: "2020", head: "Drawings In A Time of Social Distancing, Culture Lab LIC at The Plaxall Gallery, New York, USA" },
     { year: "2020", head: "Infected Instructions (Online)" },
     { year: "2019", head: "Stanford Arts Experimental Media Lab Winter Exhibition, Stanford Art Gallery, Stanford, USA" },
-    { year: "2018", head: "art.empath.io, SFMOMA (San Francisco Museum of Modern Art), San Francisco, USA" },
+    { year: "2018", head: "art.empath.io, San Francisco Museum of Modern Art (SFMOMA), San Francisco, USA" },
     { year: "2018", head: "Stanford Arts Departmental Show, Stanford Art Gallery, Stanford, USA" },
     { year: "2017", head: "Stanford Arts Open Studios, Stanford Art Gallery, Stanford, USA" },
   ] },
