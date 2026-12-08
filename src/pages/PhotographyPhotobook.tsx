@@ -1123,7 +1123,7 @@ export default function PhotographyPhotobook() {
                 rel="noopener noreferrer"
                 className="hover:text-white/70 transition-colors"
               >
-                SFMOMA
+                San Francisco Museum of Modern Art (SFMOMA)
               </a>
               {" "}
               <a
