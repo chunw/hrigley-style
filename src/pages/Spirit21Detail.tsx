@@ -181,6 +181,15 @@ const Spirit21Detail = () => {
               noteZh: "金属相纸印制。",
             },
           ]
+        : work.postcard
+        ? [
+            {
+              key: "postcard-4x6",
+              labelEn: '10 × 15 cm postcard',
+              labelZh: "10 × 15 厘米明信片",
+              price: work.price ?? 4,
+            },
+          ]
         : [
             {
               key: "print-4x6",
@@ -207,7 +216,9 @@ const Spirit21Detail = () => {
   const title = lang === "zh" ? work.titleZh : work.title;
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
+  const detailChips: { en: string; zh: string }[] = work.postcard
+    ? [{ en: "Stationery", zh: "文具" }]
+    : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -311,6 +322,8 @@ const Spirit21Detail = () => {
                   ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
                 : work.metallicPrint
                   ? (lang === "zh" ? "现提供10 × 15 厘米金属相纸印刷品" : `Available as 10 × 15 cm metallic print`)
+                : work.postcard
+                  ? (lang === "zh" ? "现提供10 × 15 厘米明信片" : `Available as 10 × 15 cm postcard`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
               )}
             </div>
