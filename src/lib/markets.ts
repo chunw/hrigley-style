@@ -27,6 +27,10 @@ export interface MarketEvent {
   venueUrl?: string;
   venueLinkTextEn?: string;
   venueLinkTextZh?: string;
+  /** Public holiday falling on this date, named after the weekday on the
+   * card (her call, 2026-12-08: "Monday (Labor Day)"). */
+  holidayEn?: string;
+  holidayZh?: string;
 }
 
 export const MARKET_EVENTS: MarketEvent[] = [
@@ -46,6 +50,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
   },
   {
     date: "2026-09-07",
+    holidayEn: "Labor Day",
+    holidayZh: "劳动节",
     endTime: "15:00",
     nameEn: "Outside The Met",
     nameZh: "大都会博物馆前",
@@ -86,8 +92,8 @@ export const MARKET_EVENTS: MarketEvent[] = [
     venueEn: "NYC Resistor, Brooklyn",
     venueZh: "NYC Resistor 布鲁克林",
     venueUrl: "https://www.google.com/maps/search/?api=1&query=NYC%20Resistor%2C%2087%203rd%20Ave%2C%20Brooklyn%2C%20NY",
-    venueLinkTextEn: "NYC Resistor, Brooklyn",
-    venueLinkTextZh: "NYC Resistor 布鲁克林",
+    venueLinkTextEn: "NYC Resistor",
+    venueLinkTextZh: "NYC Resistor",
     timeEn: "11am - 7pm ET",
     timeZh: "11:00\u201319:00（纽约时间）",
   },

@@ -722,6 +722,13 @@ All colors MUST be HSL.
 }
 /* About hero carries three columns (markets / note / bio), so it runs wider
    than the standard hero inner. */
+/* More page padding on the About page only (her call, 2026-12-08): the
+   shared .cargo-hero keeps its 1rem sides for the homepage and SUO heroes;
+   the About section widens its own side padding so the columns breathe. */
+.about-hero {
+  padding-left: clamp(1.25rem, 6vw, 6rem);
+  padding-right: clamp(1.25rem, 6vw, 6rem);
+}
 .about-hero .cargo-hero-inner {
   max-width: 1340px;
   /* The inner is a flex item of .cargo-hero; without an explicit width

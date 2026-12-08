@@ -16,17 +16,10 @@ export interface Motif {
 
 export const motifs: Motif[] = [
   {
-    id: "cake",
-    nameEn: "Cake",
-    nameZh: "蛋糕",
-    seeAlso: ["eat-and-drink", "residue"],
-    items: ["watercolor-24", "spiked-cupcake-choker", "spiked-strawberry-shortcake-choker"],
-  },
-  {
     id: "eat-and-drink",
     nameEn: "Eat and drink",
     nameZh: "吃与喝",
-    seeAlso: ["cake", "residue", "things-for-the-home"],
+    seeAlso: ["residue", "things-for-the-home"],
     items: [
       "watercolor-2",
       "watercolor-3",
@@ -51,7 +44,7 @@ export const motifs: Motif[] = [
     id: "landscape",
     nameEn: "Landscape",
     nameZh: "地景",
-    seeAlso: ["the-road", "mirror", "water"],
+    seeAlso: ["the-road", "mirror"],
     items: ["photography-1", "photography-14", "photography-15", "photography-16", "photography-6", "photography-7"],
   },
   {
@@ -65,7 +58,7 @@ export const motifs: Motif[] = [
     id: "mirror",
     nameEn: "Mirror",
     nameZh: "镜子",
-    seeAlso: ["the-era", "landscape", "water"],
+    seeAlso: ["the-era", "landscape"],
     items: ["black-mirrors", "spirit-1", "photography-6"],
   },
   {
@@ -93,7 +86,7 @@ export const motifs: Motif[] = [
     id: "residue",
     nameEn: "Residue",
     nameZh: "残留",
-    seeAlso: ["eat-and-drink", "cake"],
+    seeAlso: ["eat-and-drink"],
     items: [
       "watercolor-1",
       "watercolor-2",
@@ -156,7 +149,7 @@ export const motifs: Motif[] = [
     id: "things-for-the-home",
     nameEn: "Things for the home",
     nameZh: "家里的东西",
-    seeAlso: ["eat-and-drink", "office-workers", "water"],
+    seeAlso: ["eat-and-drink", "office-workers"],
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
@@ -165,12 +158,5 @@ export const motifs: Motif[] = [
       "nyc-hotdog-clip",
       "egg-bacon-breakfast-magnet",
     ],
-  },
-  {
-    id: "water",
-    nameEn: "Water",
-    nameZh: "水",
-    seeAlso: ["mirror", "landscape", "things-for-the-home"],
-    items: ["watercolor-14", "photography-6", "every-flush-bath-mat"],
   },
 ];

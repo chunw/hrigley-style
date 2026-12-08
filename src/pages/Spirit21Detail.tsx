@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -11,6 +11,8 @@ import { buyableNavigableItems, spiritCatalogNavigableItems } from "@/hooks/useP
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import { useProbedImages } from "@/hooks/useProbedImages";
+import { ImageStateBox } from "@/components/ImageStateBox";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -27,7 +29,6 @@ const Spirit21Detail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const [images, setImages] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const work = id ? spiritWorks.find((w) => w.id === id) : undefined;
@@ -51,33 +52,25 @@ const Spirit21Detail = () => {
       : undefined,
   });
 
-  useEffect(() => {
-    if (!paddedId) return;
-    setSelectedIndex(0);
-
-    // Cover first (a work's image override, e.g. the double-sided prints'
-    // front/back collage), then the conventional main.jpg when it differs,
-    // then the numbered gallery files. Deduped: without an override the
-    // first two are the same path.
-    const candidates = [
+  // Cover first (a work's image override, e.g. the double-sided prints'
+  // front/back collage), then the conventional main.jpg when it differs,
+  // then the numbered gallery files. Deduped: without an override the
+  // first two are the same path.
+  const candidates = useMemo(
+    () => [
       ...new Set([
         work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
         `/21spirit/${paddedId}/main.jpg`,
         ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
       ]),
-    ];
+    ],
+    [work, paddedId]
+  );
 
-    Promise.all(
-      candidates.map(
-        (src) =>
-          new Promise<string | null>((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(src);
-            img.onerror = () => resolve(null);
-            img.src = src;
-          })
-      )
-    ).then((results) => setImages(results.filter(Boolean) as string[]));
+  const { images, probed } = useProbedImages(candidates, paddedId);
+
+  useEffect(() => {
+    setSelectedIndex(0);
   }, [paddedId]);
 
   if (!work) {
@@ -254,11 +247,7 @@ const Spirit21Detail = () => {
                 onNavigate={setSelectedIndex}
               />
             ) : (
-              <div className="aspect-[8.5/11] bg-secondary flex items-center justify-center">
-                <span className="text-xs text-muted-foreground/40 uppercase tracking-widest">
-                  No image
-                </span>
-              </div>
+              <ImageStateBox state={probed ? "empty" : "loading"} />
             )}
 
             {images.length > 1 && (

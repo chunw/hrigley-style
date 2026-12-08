@@ -193,7 +193,7 @@ const PhotographyCatalog = () => {
               {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {photographyWorks.length} {t.photographyCatalog.works}
+              {photographyWorks.filter((w) => !w.hidden).length} {t.photographyCatalog.works}
             </p>
             {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) && (
               <div className="mt-8 space-y-6 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
