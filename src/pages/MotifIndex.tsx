@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
+import StreamView from "@/components/StreamView";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useProducts } from "@/hooks/useProducts";
@@ -11,7 +12,9 @@ import { motifs, type Motif } from "@/lib/motifIndex";
 // The shop as an index of motifs, after the Cyberfeminism Index: entries
 // are motifs, works sit under the motifs they belong to, and each entry
 // points sideways with see also references. The Grid view is the ordinary
-// shop grid, one toggle away, so the plain way out is always there.
+// shop grid, one toggle away, so the plain way out is always there. The
+// Stream view (added 2026-12-08, her call) is the river: the shop's dated
+// works as a streamgraph, one stream per series, in StreamView.
 interface ShopItem {
   id: string;
   title?: string;
@@ -30,7 +33,7 @@ const MotifIndex = () => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid">("index");
+  const [view, setView] = useState<"index" | "grid" | "stream">("index");
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -161,7 +164,7 @@ const MotifIndex = () => {
     );
   };
 
-  const toggleButton = (mode: "index" | "grid", label: string) => (
+  const toggleButton = (mode: "index" | "grid" | "stream", label: string) => (
     <button
       type="button"
       onClick={() => setView(mode)}
@@ -182,18 +185,27 @@ const MotifIndex = () => {
             <div>
               <h1 className="shop-title text-3xl leading-none md:text-4xl">{zh ? "索引" : "Index"}</h1>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                {zh
-                  ? "全店作品，按母题重新排。词条之间用参见相连。"
-                  : "Every work in the shop, filed by motif. Entries point sideways with see also references."}
+                {view === "stream"
+                  ? zh
+                    ? "店里每一件有年份的作品，按系列排开。河的粗细，是这个系列到那一年的累计件数。"
+                    : "Every dated work in the shop, series by series. The thickness of each stream is the cumulative number of works in that series up to that year."
+                  : zh
+                    ? "全店作品，按母题重新排。词条之间用参见相连。"
+                    : "Every work in the shop, filed by motif. Entries point sideways with see also references."}
               </p>
             </div>
             <div className="flex gap-2">
               {toggleButton("index", zh ? "索引" : "Index")}
               {toggleButton("grid", zh ? "网格" : "Grid")}
+              {toggleButton("stream", zh ? "河流" : "Stream")}
             </div>
           </div>
         </section>
-        {view === "grid" ? (
+        {view === "stream" ? (
+          <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+            <StreamView />
+          </section>
+        ) : view === "grid" ? (
           <ProductGrid
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
