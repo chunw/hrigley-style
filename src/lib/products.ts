@@ -835,6 +835,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_size: null,
     alt_text: "Decay (Self Portrait), 2017, watercolor on paper, as a 4 x 6 in postcard",
     image_url: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    highlight: true,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
