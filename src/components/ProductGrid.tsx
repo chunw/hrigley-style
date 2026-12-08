@@ -384,39 +384,6 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                   </nav>
                 )}
 
-                {/* Collections sit at the top of the sidebar: they are the
-                    series navigation, and at the bottom they fell below the
-                    sticky sidebar's scroll fold and looked missing (her
-                    complaint, 2026-12-07). Categories and sizes follow. */}
-                {collections.length > 0 && (
-                  <nav className="flex flex-col items-start gap-3">
-                    <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
-                      {t.productGrid.collectionsHeading}
-                    </p>
-                    {collections.map((collection) => (
-                      <button
-                        key={collection}
-                        onClick={() => {
-                          // Every collection with a catalog page of its own
-                          // links out to it (shared map in
-                          // lib/collectionLinks); one without a page keeps
-                          // the in-place filter.
-                          const catalogLink = getCollectionCatalogLink(collection);
-                          if (catalogLink) navigate(catalogLink);
-                          else handleFilterSelect(collection);
-                        }}
-                        className={`${FILTER_BUTTON_BASE} ${
-                          selectedCategory === collection
-                            ? FILTER_BUTTON_ACTIVE
-                            : FILTER_BUTTON_IDLE
-                        }`}
-                      >
-                        {collectionLabel(collection)}
-                      </button>
-                    ))}
-                  </nav>
-                )}
-
                 <nav className="flex flex-col items-start gap-3">
                   {collections.length > 0 && (
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
@@ -464,6 +431,37 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                         }`}
                       >
                         {zh ? withInches(`${size} 厘米`, "zh") : withInches(`${size} cm`, "en")} <span className="font-helvetica">({count})</span>
+                      </button>
+                    ))}
+                  </nav>
+                )}
+
+                {/* Collections close the sidebar, the original order (restored
+                    2026-12-07): Highlighted, Categories, sizes, Collections. */}
+                {collections.length > 0 && (
+                  <nav className="flex flex-col items-start gap-3">
+                    <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+                      {t.productGrid.collectionsHeading}
+                    </p>
+                    {collections.map((collection) => (
+                      <button
+                        key={collection}
+                        onClick={() => {
+                          // Every collection with a catalog page of its own
+                          // links out to it (shared map in
+                          // lib/collectionLinks); one without a page keeps
+                          // the in-place filter.
+                          const catalogLink = getCollectionCatalogLink(collection);
+                          if (catalogLink) navigate(catalogLink);
+                          else handleFilterSelect(collection);
+                        }}
+                        className={`${FILTER_BUTTON_BASE} ${
+                          selectedCategory === collection
+                            ? FILTER_BUTTON_ACTIVE
+                            : FILTER_BUTTON_IDLE
+                        }`}
+                      >
+                        {collectionLabel(collection)}
                       </button>
                     ))}
                   </nav>

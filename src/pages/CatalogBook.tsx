@@ -1539,29 +1539,17 @@ const SPIRIT_SERIES_INTRO_2 = {
   en: "In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt.",
   zh: "《21世纪精神》将 21 世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的 当代人精神肖像。",
 };
-/** Her Remains series introduction (given 2026-12-02): her wording,
- * with one change at her direction the same day — the series is
- * drawing and digital collage on paper, not a mixed-media series,
- * so "mixed media illustrations" is replaced by "drawings and
- * digital collages on paper" and nothing else is touched. It stands
- * at the head of the chapter's introduction, ahead of her
- * Anahuacalli text, as its own paragraph. The Chinese is Beignet's
- * translation, pending her review; the medium there follows her
- * settled wording, 纸上绘画与数字绘图拼贴. */
-const REMAINS_SERIES_INTRO = {
-  en: "Remains is a series of drawings and digital collages on paper, drawing inspiration from museums around the world. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.",
-  zh: "《遗迹》是一个纸上绘画与数字绘图拼贴的系列，灵感来自世界各地的博物馆。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。",
-};
-/** Her line for the Remains introduction (given 2026-12-02, the
- * short version she settled the same day — it ends at "daily
- * life."; the longer draft's colon tail and the LICC honour line
- * she mentioned alongside it are NOT included, at her direction).
- * It stands in the chapter's introduction right behind the series
- * introduction above. The Chinese is Beignet's translation,
- * pending her review. */
-const REMAINS_GRAMMAR_LINE = {
-  en: "Remains series borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life.",
-  zh: "《遗迹》系列的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。",
+/** Her Remains series introduction, final version confirmed by her
+ * 2026-12-07 (both languages her settled wording, verbatim — the
+ * same text as the shop catalog description in lib/remains.ts).
+ * It replaces every earlier form of this introduction in the book:
+ * the 2026-12-02 series introduction and grammar line that stood
+ * here at the head of the chapter's introduction, and her Canva
+ * painting-book statement later in the chapter (see the assembly
+ * below). One paragraph, both languages. */
+const REMAINS_INTRO_FINAL = {
+  en: "Remains is a mixed-media series that originates in a subtle sense of the absurd. Studying the pottery figurines in museum collections, from different civilizations and different historical periods, I was drawn to their familiar, clumsy expressions. The visual grammar of Remains is borrowed from these figurines, and places them, without explanation, into the theater of contemporary everyday life.",
+  zh: "《遗迹》是一个混合媒介系列，起始于一种微妙的荒诞感。研究博物馆收藏的、来自不同文明与不同历史时期的陶俑时，我被它们熟悉、笨拙的表情吸引。《遗迹》的视觉语法借自于这些陶俑，并把它们不加解释地放进当代日常生活的剧场。",
 };
 /** The Remains works' own words (her direction, 2026-12-02): the
  * generic numbered titles (Remains No. 1–6 / 《遗迹 其一》–《遗迹
@@ -6728,16 +6716,17 @@ function useBookModel(args: {
         // rule for source lines in the book.
         const noteEn: EssayItem = { html: "<p><span class=\"bk-credit\">July 12, 2023, Mexico Azcapotzalco</span></p>" };
         const noteZh: EssayItem = { html: "<p><span class=\"bk-credit\">2023 年 7 月 12 日，墨西哥 Azcapotzalco</span></p>" };
-        // Her series statement from the Canva painting book follows the
-        // Facebook-post text (her order, 2026-11-06: the Rivera text in
-        // front, this statement after). The English is her own wording,
-        // verbatim; the Chinese is Beignet's translation, pending her
-        // review. It stands after the source line, which belongs to the
-        // Facebook post alone.
-        const stmtEn1: EssayItem = { html: "<p>Remains is a series made by collaging drawings on paper with digital drawings, born from a subtle sense of the absurd. While studying ancient terracotta figurines, I was captivated by their familiar, awkward, and caught mid-nothing expressions.</p>" };
-        const stmtEn2: EssayItem = { html: "<p>The series borrows its visual grammar from these figurines from different civilizations and historical periods, and drops them into the theater of contemporary daily life.</p>" };
-        const stmtZh1: EssayItem = { html: "<p>《遗迹》是纸上绘画与数字绘图拼贴而成的系列，源于一种微妙的荒诞感。研究古代陶俑时，我被它们的表情吸引：亲切，笨拙，像是什么都没有做，就停在那一刻。</p>" };
-        const stmtZh2: EssayItem = { html: "<p>这个系列的视觉语法就借自这些陶俑。它们来自不同的文明、不同的历史时期，我把它们放进当代日常生活的剧场。</p>" };
+        // Her series introduction follows the Facebook-post text (her
+        // order, 2026-11-06: the Rivera text in front, this statement
+        // after; it stands after the source line, which belongs to the
+        // Facebook post alone). Until 2026-12-07 this place carried her
+        // Canva painting-book statement in two paragraphs per language;
+        // at her direction that day every form of this introduction in
+        // the book became her confirmed final version (see
+        // REMAINS_INTRO_FINAL above), one paragraph per language — the
+        // same text that opens the chapter's introduction.
+        const stmtEn: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.en}</p>` };
+        const stmtZh: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.zh}</p>` };
         // Her December 29, 2024 sentence on the figurines (see
         // REMAINS_FIGURINE_NOTE) closes the chapter's text as a dated
         // archive entry, right after the series statement: record
@@ -6747,7 +6736,7 @@ function useBookModel(args: {
         const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
         const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
         const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
-        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_SERIES_INTRO.en}</p>`, edit: "remains:intro:en" }, { html: `<p>${REMAINS_GRAMMAR_LINE.en}</p>`, edit: "remains:grammar:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn1, stmtEn2, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_SERIES_INTRO.zh}</p>`, edit: "remains:intro:zh" }, { html: `<p>${REMAINS_GRAMMAR_LINE.zh}</p>`, edit: "remains:grammar:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh1, stmtZh2, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
+        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_INTRO_FINAL.en}</p>`, edit: "remains:intro:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_INTRO_FINAL.zh}</p>`, edit: "remains:intro:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
