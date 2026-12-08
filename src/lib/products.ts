@@ -1113,6 +1113,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp", "postcards-4x4.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
