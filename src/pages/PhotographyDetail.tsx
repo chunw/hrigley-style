@@ -135,7 +135,7 @@ const PhotographyDetail = () => {
       key: "print-9x12",
       labelEn: '23 × 30 cm fine art print',
       labelZh: "23 × 30 厘米艺术微喷印刷品",
-      price: work.printPrice ?? work.price ?? 10,
+      price: work.printPrice ?? work.price ?? 10.5,
     },
     ...(work.printPrice12x18
       ? [

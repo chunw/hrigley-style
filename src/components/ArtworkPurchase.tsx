@@ -30,6 +30,10 @@ interface ArtworkPurchaseProps {
 // Purchase block for artwork detail pages: option selector (when a work has
 // more than one purchasable option), Add to Cart for the selected option,
 // Checkout is cart-only (owner decision, Oct 2026): no single-item Buy Now links.
+// Whole dollars stay whole ("$65"); a price with cents shows both
+// decimals ("$4.50"), never a bare "$4.5".
+const formatPrice = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+
 const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkPurchaseProps) => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -76,7 +80,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
                   : "bg-transparent text-foreground border-border hover:border-primary"
               } ${option.soldOut ? "opacity-60" : ""}`}
             >
-              {optionLabel(option)} ${option.price}
+              {optionLabel(option)} ${formatPrice(option.price)}
               {option.soldOut ? ` ${t.productDetails.soldOut}` : ""}
             </button>
           ))}
@@ -90,7 +94,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
       )}
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="sans-label text-2xl font-bold">${selected.price}</p>
+        <p className="sans-label text-2xl font-bold">${formatPrice(selected.price)}</p>
         <p className="text-xs text-muted-foreground">{t.watercolor.shippingIncluded}</p>
       </div>
 

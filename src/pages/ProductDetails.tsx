@@ -98,7 +98,8 @@ const ProductDetails = () => {
     ? buyableNavigableItems[currentShopIndex + 1]
     : undefined;
 
-  const formatPrice = (price: number) => `$${price.toLocaleString()}`;
+  const formatPrice = (price: number) =>
+    `$${Number.isInteger(price) ? price.toLocaleString() : price.toFixed(2)}`;
 
   const INQUIRY_EMAIL = "chunwang.me@gmail.com";
 

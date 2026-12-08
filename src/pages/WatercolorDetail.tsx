@@ -208,12 +208,12 @@ const WatercolorDetail = () => {
       ? "Studio card"
       : price === 25
         ? "Framed print"
-        : (work.printInfo ?? (price === 4 ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
+        : (work.printInfo ?? (price === 4.5 ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
     const labelZh = isStudioCard
       ? "工作室卡片"
       : price === 25
         ? "装裱印刷品"
-        : (work.printInfoZh ?? (price === 4 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
+        : (work.printInfoZh ?? (price === 4.5 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
     purchaseOptions = [{ key: "standard", labelEn, labelZh, price }];
     // Works that also sell as a single postcard print (postcardPrice):
     // the postcard stands first at its price, the regular option the
