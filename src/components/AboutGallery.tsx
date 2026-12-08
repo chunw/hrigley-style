@@ -89,14 +89,16 @@ const PHOTOS: GalleryPhoto[] = [
   },
   {
     src: "/about/gallery-2.jpg",
-    captionEn: "Fresh out of the oven: polymer clay pieces for Slightly Useful Objects.",
-    captionZh: "刚烤好的软陶物件，微用之物系列。",
+    captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
+    // This photo shows her clay earring, not the hotdog clip (her
+    // correction, 2026-12-08): a plain caption, no product link. The
+    // Chinese is Beignet's rendering, pending her review.
     src: "/about/gallery-3.webp",
-    captionEn: "",
-    captionZh: "",
-    wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
+    captionEn: "Wearing an original clay earring design",
+    captionZh: "戴着原创黏土耳环",
   },
   {
     src: "/about/gallery-4.webp",
