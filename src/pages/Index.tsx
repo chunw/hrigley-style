@@ -117,8 +117,6 @@ const Index = () => {
 
         <HomeSeries />
 
-        <HomeRoomPreview />
-
         <section id="products" className="reveal-up border-t border-border">
           <div className="home-container home-section-top">
             <div className="home-section-head">
@@ -143,6 +141,8 @@ const Index = () => {
             mobileTwoColumns
           />
         </section>
+
+        <HomeRoomPreview />
       </main>
 
       <Footer />
