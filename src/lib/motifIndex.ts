@@ -25,24 +25,17 @@ export const motifs: Motif[] = [
     items: ["photography-6", "photography-13", "self-portrait-card"],
   },
   {
-    id: "cake",
-    nameEn: "Cake",
-    nameZh: "蛋糕",
-    seeAlso: ["residue", "miniature-food"],
-    items: ["watercolor-24", "spiked-cupcake-choker", "spiked-strawberry-shortcake-choker"],
-  },
-  {
     id: "miniature-food",
     nameEn: "Miniature food",
     nameZh: "微缩食物",
-    seeAlso: ["cake", "wearable"],
+    seeAlso: ["wearable"],
     items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker"],
   },
   {
     id: "wearable",
     nameEn: "Wearable",
     nameZh: "可穿戴",
-    seeAlso: ["miniature-food", "cake"],
+    seeAlso: ["miniature-food"],
     items: ["remain-tshirt", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
   },
   {
@@ -78,13 +71,13 @@ export const motifs: Motif[] = [
     nameEn: "Red",
     nameZh: "红色",
     seeAlso: ["figures", "the-era", "music"],
-    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "spiked-strawberry-shortcake-choker"],
+    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "watercolor-7", "spiked-strawberry-shortcake-choker"],
   },
   {
     id: "residue",
     nameEn: "Residue",
     nameZh: "残留",
-    seeAlso: ["cake"],
+    seeAlso: ["miniature-food"],
     items: [
       "watercolor-1",
       "watercolor-2",
