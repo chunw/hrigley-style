@@ -53,7 +53,7 @@ export const motifs: Motif[] = [
     id: "figures",
     nameEn: "Figures",
     nameZh: "人像",
-    seeAlso: ["red", "the-era", "office-workers", "sets-and-packets", "the-road"],
+    seeAlso: ["red", "the-era", "sets-and-packets", "the-road"],
     items: ["photography-2", "photography-3", "spirit-12", "tote", "remain-tshirt", "remains-sticker-packet", "remains-fine-art-print-packet", "watercolor-43", "watercolor-65"],
   },
   {
@@ -76,13 +76,6 @@ export const motifs: Motif[] = [
     nameZh: "音乐",
     seeAlso: ["red"],
     items: ["watercolor-16", "watercolor-12"],
-  },
-  {
-    id: "office-workers",
-    nameEn: "Office workers",
-    nameZh: "上班的人",
-    seeAlso: ["figures", "things-for-the-home"],
-    items: ["remain-tshirt", "remains-sticker-packet", "mixology-planter-4"],
   },
   {
     id: "red",
@@ -158,7 +151,7 @@ export const motifs: Motif[] = [
     id: "things-for-the-home",
     nameEn: "Things for the home",
     nameZh: "家里的东西",
-    seeAlso: ["eat-and-drink", "office-workers", "water"],
+    seeAlso: ["eat-and-drink", "water"],
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
