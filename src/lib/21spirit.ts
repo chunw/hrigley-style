@@ -195,8 +195,8 @@ export const spiritWorks: SpiritWork[] = [
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "<p>Light of Day, Lodger Gallery, 2022</p><p>We Are Sorry To Inform You That, LAPSUS, 2022</p>",
-    descriptionZh: "<p>《日光》，Lodger Gallery，2022</p><p>《我们很抱歉地通知您》，LAPSUS，2022</p>",
+    description: `<p><a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">Light of Day</a>, Lodger Gallery, 2022</p><p><a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">We Are Sorry To Inform You That</a>, LAPSUS, 2022</p>`,
+    descriptionZh: `<p>《<a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">日光</a>》，Lodger Gallery，2022</p><p>《<a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">我们很抱歉地通知您</a>》，LAPSUS，2022</p>`,
   },
   {
     id: "7",
