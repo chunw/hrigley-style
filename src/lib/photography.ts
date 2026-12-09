@@ -199,6 +199,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "重生",
     series: "I",
     showInStorefront: true,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
