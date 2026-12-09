@@ -206,7 +206,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
             {toggleButton("timeline", zh ? "时间线" : "Timeline")}
             {toggleButton("grid", zh ? "网格" : "Grid")}
             {toggleButton("index", zh ? "母题" : "Motifs")}
-            {toggleButton("book", zh ? "书" : "Book")}
+            {toggleButton("book", zh ? "画廊" : "Gallery")}
             {catalogButtons && (
               <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
                 <CatalogPrintButtons />
