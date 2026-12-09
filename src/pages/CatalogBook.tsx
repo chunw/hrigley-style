@@ -4953,7 +4953,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-plate-frame bk-exhibition-frame">
               <EdBookImage ctx={ctx} src={item.image_url} fallback={item.fallback_image_url} alt={item.title} />
             </div>
-            {item.description && <div className="bk-exhibition-info">{item.description}</div>}
+            {item.description && <div className="bk-exhibition-info">{plainText(item.description)}</div>}
             <div className="bk-exhibition-review">
               {ctx.capLang !== "zh" && reviewBlock(RESIDUALS_HILL_REVIEW.en, "en")}
               {ctx.capLang !== "en" && reviewBlock(RESIDUALS_HILL_REVIEW.zh, "zh")}
