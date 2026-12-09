@@ -284,8 +284,8 @@ const STR = {
   worksUnit: { en: "works", zh: "件" },
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
   note: {
-    en: "Works without a recorded year, and series the shop keeps hidden, are not in the river. The shop's objects carry no year in the data, so they cannot flow here yet.",
-    zh: "没有记录年份的作品，和店里隐藏的系列，不在这条河里。店里的物件在数据里没有年份，暂时流不进来。",
+    en: "Move cursor on the graph to view works by the selected year",
+    zh: "把光标移到图上，查看所选年份的作品。",
   },
 };
 
