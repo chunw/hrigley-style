@@ -179,15 +179,19 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {view === "stream"
                 ? zh
-                  ? "店里每一件有年份的作品，按系列排开。河的粗细，是这个系列到那一年的累计件数。"
-                  : "Every dated work in the shop, series by series. The thickness of each stream is the cumulative number of works in that series up to that year."
+                  ? "全店系列，按年份流动。"
+                  : "The shop's series, flowing by year."
                 : view === "timeline"
                   ? zh
-                    ? "全店系列，2017 到 2026，一条时间线。"
-                    : "Every series in the shop, 2017 to 2026, on one timeline."
-                  : zh
-                    ? "全店作品，按母题重新排。"
-                    : "Every work in the shop, filed by motif."}
+                    ? "全店作品，排在时间线上。"
+                    : "Every work in the shop, on a timeline."
+                  : view === "grid"
+                    ? zh
+                      ? "全店作品，一张网格看全。"
+                      : "Every work in the shop, in one grid."
+                    : zh
+                      ? "全店作品，按母题重新排。"
+                      : "Every work in the shop, filed by motif."}
             </p>
           </div>
           <div className="flex items-center gap-2">
