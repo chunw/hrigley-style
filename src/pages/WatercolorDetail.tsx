@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang, watercolorPlaceTitle } from "@/lib/watercolors";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
@@ -32,17 +32,22 @@ const WatercolorDetail = () => {
   const work = id ? getWatercolor(id) : undefined;
   const paddedId = id?.padStart(2, "0") ?? "";
   const desc = work ? descriptionForLang(work, lang) : undefined;
+  // Notes from the Road detail titles match the road catalog: the
+  // place title ("City, Country"), not the recorded work title (her
+  // correction, 2026-12-08). One shared derivation, in the lib.
+  const titleEn = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, false) ?? work.title) : work.title) : undefined;
+  const titleZh = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, true) ?? work.titleZh) : work.titleZh) : undefined;
 
   usePageMeta({
-    title: work ? work.title : "Watercolor",
-    description: desc || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
+    title: work ? (titleEn ?? work.title) : "Watercolor",
+    description: desc || `${titleEn ?? work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
     image: work ? watercolorMainImage(work) : undefined,
     path: `/watercolors/${id ?? ""}`,
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
           path: `/watercolors/${id}`,
-          title: work.title,
+          title: titleEn ?? work.title,
           medium: work.medium ?? "Watercolor",
           year: work.year,
           image: watercolorMainImage(work),
@@ -349,7 +354,7 @@ const WatercolorDetail = () => {
                 {seriesData ? `${lang === "zh" ? seriesData.chineseName : seriesData.englishName}` : `${t.watercolor.seriesPrefix} ${work.series}`}
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center">
-                <span>{lang === "zh" ? work.titleZh : work.title}</span>
+                <span>{lang === "zh" ? titleZh : titleEn}</span>
                 {work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
             </div>
@@ -407,7 +412,7 @@ const WatercolorDetail = () => {
 
             <ArtworkPurchase
               baseId={`watercolor-${work.id}`}
-              title={work.title}
+              title={titleEn ?? work.title}
               imageUrl={watercolorMainImage(work)}
               options={purchaseOptions}
               soldOut={work.soldOut}
