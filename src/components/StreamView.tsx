@@ -702,7 +702,7 @@ const StreamView = () => {
                     className="inline-block w-3 h-3 rounded-sm"
                     style={{ background: s.color }}
                   />
-                  {zh ? s.nameZh : s.nameEn} · {s.works.length}
+                  {zh ? `${s.nameZh}（${s.works.length} 件）` : `${s.nameEn} (${s.works.length} works)`}
                 </span>
               ))}
             </div>
