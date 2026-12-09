@@ -426,11 +426,21 @@ const StreamView = () => {
           best = { score, ci, y: (maxTop + minBot) / 2 };
       }
       if (best) {
+        // Keep the label clear of the plot's left and right edges
+        // (her call, 2026-12-09: the Notes from the Road and
+        // Residuals labels ran into the right edge and were cut).
+        // The corridor search above picks the roomiest stretch; the
+        // chosen center is then clamped so the whole label sits at
+        // least 16 units inside the plot on both sides.
+        const cx = Math.min(
+          Math.max(x(samples[best.ci]), PAD_X + 16 + w / 2),
+          W - PAD_X - 16 - w / 2
+        );
         inLabels.push({
           kind: "in",
           text,
           lines: [text],
-          x: x(samples[best.ci]),
+          x: cx,
           y: best.y,
         });
       } else {
