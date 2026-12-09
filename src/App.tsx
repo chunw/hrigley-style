@@ -31,6 +31,7 @@ import CatalogBook from "./pages/CatalogBook";
 import AllItems from "./pages/AllItems";
 import MotifIndex from "./pages/MotifIndex";
 import SfmomaCatalog from "./pages/SfmomaCatalog";
+import MindMap from "./pages/MindMap";
 import SearchPage from "./pages/Search";
 import HiddenItems from "./pages/HiddenItems";
 import WallPreview from "./pages/WallPreview";
@@ -72,6 +73,7 @@ const App = () => (
               <Route path="/all-items" element={<AllItems />} />
             <Route path="/index" element={<MotifIndex />} />
             <Route path="/featured-by-sfmoma" element={<SfmomaCatalog />} />
+            <Route path="/mind-map" element={<MindMap />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/hidden-items" element={<HiddenItems />} />
             <Route path="/cart" element={<Cart />} />

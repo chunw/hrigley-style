@@ -16,7 +16,6 @@ import { ImageStateBox } from "@/components/ImageStateBox";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
-import { catalogMeta } from "@/lib/21spirit";
 import { getSpiritEssay } from "@/lib/spiritEssays";
 import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
