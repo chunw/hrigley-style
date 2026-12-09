@@ -43,11 +43,11 @@ const EmailDialog = ({ onClose }: { onClose: () => void }) => {
     ));
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="relative border border-white/40 bg-black px-8 py-6 text-white shadow-xl"
+        className="relative w-full max-w-md border border-white/25 bg-black px-10 py-9 text-center text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -58,9 +58,15 @@ const EmailDialog = ({ onClose }: { onClose: () => void }) => {
         >
           <X className="h-4 w-4" />
         </button>
-        <div className="space-y-3">
-          {t.footer.emailPopupLines.map((line) => (
-            <p key={line} className="text-base">
+        <img
+          src="/apple-touch-icon.png"
+          alt=""
+          aria-hidden="true"
+          className="mx-auto h-14 w-14"
+        />
+        <div className="mt-5 space-y-3">
+          {t.footer.emailPopupLines.map((line, i) => (
+            <p key={line} className={i === 0 ? "text-lg" : "text-base text-white/85"}>
               {renderLine(line)}
             </p>
           ))}
