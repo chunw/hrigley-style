@@ -856,7 +856,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     description_zh: "一套十八张《行旅拾记》明信片，全部画于旅途中，随手画下的小小观察，寄给别人，或者留给自己。",
     detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，每一幅都是旅途中间某处撕下的一页。</p><p>本套装收录十八张精选画面，取材于墨西哥、泰国、哥伦比亚、日本、挪威、哥斯达黎加、中国与美国之旅，印制成明信片，背面留白可书写与邮寄。适合寄给远方的人，或者留在自己的桌上。</p>`,
     category_zh: "文具",
-    categories_zh: ["文具", "艺术微喷"],
+    categories_zh: ["文具", "艺术微喷", "艺术礼盒"],
     edition_info_zh: "",
     price: 40,
     currency: "USD",
@@ -873,7 +873,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     showInStorefront: true,
     highlight: true,
     category: "Stationery",
-    categories: ["Stationery", "Fine Art Prints"],
+    categories: ["Stationery", "Fine Art Prints", "Art Boxes"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/L84WH6DJPHR3N"
   },
