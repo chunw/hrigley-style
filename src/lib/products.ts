@@ -883,14 +883,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Spiked Cake Choker",
     name: "Spiked Cake Choker",
     title_zh: "尖钉蛋糕挂坠项圈",
-    description_zh: "一块奶油小蛋糕，外围一圈银色铆钉。甜，但不好惹。",
+    description_zh: "一块手工捏塑的奶油小蛋糕，外围一圈银色铆钉。甜，但不好惹。",
     detailed_description_html_zh: `<p>一枚手工捏塑的粘土蛋糕挂坠，覆满白色奶油，缀着细小的红色浆果，垂坠在一圈银色尖钉项圈上。</p><p>不锈钢链条，可调节延长链，聚合物粘土挂坠。颈围尺寸可调节。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 40,
     currency: "USD",
-    description: "A frosted little cake, ringed in silver studs. Sweet, but not to be messed with.",
+    description: "A hand-sculpted frosted little cake, ringed in silver studs. Sweet, but not to be messed with.",
     detailed_description_html: `<p>A hand-sculpted clay cake charm, dolloped in white frosting and studded with tiny red berries, hangs from a collar of silver spikes.</p><p>Stainless steel chain with adjustable extender, polymer clay pendant. Adjustable to fit most necks.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -915,14 +915,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Spiked Strawberry Shortcake Choker",
     name: "Spiked Strawberry Shortcake Choker",
     title_zh: "尖钉草莓奶油蛋糕挂坠项圈",
-    description_zh: "满载草莓与奶油的小蛋糕，被一圈银色尖钉牢牢护住。",
+    description_zh: "手工捏塑的小蛋糕，满载草莓与奶油，被一圈银色尖钉牢牢护住。",
     detailed_description_html_zh: `<p>一枚手工捏塑的粘土草莓奶油蛋糕挂坠，覆满白色奶油，缀着饱满的草莓切片，垂坠在一圈银色尖钉项圈上。</p><p>不锈钢链条，可调节延长链，聚合物粘土挂坠。颈围尺寸可调节。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 45,
     currency: "USD",
-    description: "Piled high with strawberries and cream, guarded by a ring of silver spikes.",
+    description: "A hand-sculpted shortcake, piled high with strawberries and cream and guarded by a ring of silver spikes.",
     detailed_description_html: `<p>A hand-sculpted clay strawberry shortcake charm, dolloped in white frosting and topped with plump strawberry slices, hangs from a collar of silver spikes.</p><p>Stainless steel chain with adjustable extender, polymer clay pendant. Adjustable to fit most necks.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -1008,14 +1008,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Egg & Bacon Breakfast Magnet",
     name: "Egg & Bacon Breakfast Magnet",
     title_zh: "煎蛋培根早餐磁贴",
-    description_zh: "一颗太阳蛋，一片培根。帮你压住收据、外卖单，和那张永远写不完的待办清单。",
+    description_zh: "手工捏塑：一颗太阳蛋，一片培根。帮你压住收据、外卖单，和那张永远写不完的待办清单。",
     detailed_description_html_zh: `<p>在工作室里手工塑形、手工上色，每一对都略有不同，就像真正的早餐一样。</p><p>有点用。主要提供情感支持。<br><br>细节：<br>手工塑形，手工上色<br>强力磁铁<br>约4至5厘米<br>不可食用</p>`,
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 7,
     currency: "USD",
-    description: "One sunny-side-up egg, one strip of bacon. Here to hold down your receipts, takeout menus, and that to-do list you'll never finish.",
+    description: "Hand-sculpted: one sunny-side-up egg, one strip of bacon. Here to hold down your receipts, takeout menus, and that to-do list you'll never finish.",
     detailed_description_html: `<p>A perfectly committed relationship.</p><p>One sunny-side-up egg and one strip of bacon, permanently holding hands on your fridge. Slightly useful for holding up that receipt you will never expense, a takeout menu from 2022, or a to-do list titled "be more productive."</p><p>Hand-sculpted and painted in the studio, each pair is a little different, like real breakfast. Strong magnet, soft personality.</p><p>Slightly useful. Mostly emotional support.</p><p>Details:<br>Hand-sculpted, hand-painted<br>Strong fridge-grade magnet<br>Approx. 4 cm - 5 cm, fits in a real pan, if the pan was for ants<br>Not edible. Very holdable.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -1152,7 +1152,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1175,7 +1175,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "2.jpg", "3.webp", "5.jpg", "6.gif"],
+  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
   "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
