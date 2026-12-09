@@ -4669,8 +4669,8 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                       place line stays a place line under them. */}
                   <WorkCapLines
                     blocks={[
-                      { lang: "en", title: "Notes from the Road #2", meta: "Watercolor on paper, 2026" },
-                      { lang: "zh", title: "行旅拾记 其二", meta: "纸本水彩 2026年" },
+                      { lang: "en", title: "San Cristóbal de las Casas, Mexico", meta: "Watercolor on paper, 2026" },
+                      { lang: "zh", title: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥", meta: "纸本水彩 2026年" },
                     ]}
                     capLang={ctx.capLang}
                     joinKey="aphorism:what-remains"
