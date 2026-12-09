@@ -16,7 +16,10 @@ import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_Z
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_PUBLICATIONS, PART_WEBSITES } from "@/lib/exhibitions";
-import { watercolors } from "@/lib/watercolors";
+import { watercolors, watercolorThumbImage } from "@/lib/watercolors";
+import { spiritWorks, spiritCoverImage } from "@/lib/21spirit";
+import { products } from "@/lib/products";
+import { motifs } from "@/lib/motifIndex";
 import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
 
 // ── Book geometry ─────────────────────────────────────────────────────────────
@@ -107,6 +110,7 @@ type PageSpec =
   | { kind: "spirit-sources"; chapter: Chapter }
   | { kind: "closing"; half: "left" | "right" }
   | { kind: "reverse-index"; chunk: number }
+  | { kind: "motif-index"; chunk: number }
   | { kind: "canva"; page: number }
   | { kind: "timeline"; half: "left" | "right" | "single" }
   | { kind: "blank" };
@@ -1546,7 +1550,10 @@ const SPIRIT_SERIES_INTRO_2 = {
  * the 2026-12-02 series introduction and grammar line that stood
  * here at the head of the chapter's introduction, and her Canva
  * painting-book statement later in the chapter (see the assembly
- * below). One paragraph, both languages. */
+ * below). One paragraph, both languages. Since 2026-12-08 it stands
+ * only at the head of the chapter's introduction: the second copy
+ * that briefly stood after the Anahuacalli text was deleted at her
+ * direction as a duplicate. */
 const REMAINS_INTRO_FINAL = {
   en: "Remains is a mixed-media series that originates in a subtle sense of the absurd. Studying the pottery figurines in museum collections, from different civilizations and different historical periods, I was drawn to their familiar, clumsy expressions. The visual grammar of Remains is borrowed from these figurines, and places them, without explanation, into the theater of contemporary everyday life.",
   zh: "《遗迹》是一个混合媒介系列，起始于一种微妙的荒诞感。研究博物馆收藏的、来自不同文明与不同历史时期的陶俑时，我被它们熟悉、笨拙的表情吸引。《遗迹》的视觉语法借自于这些陶俑，并把它们不加解释地放进当代日常生活的剧场。",
@@ -1720,6 +1727,36 @@ const REVERSE_INDEX_CHUNKS: number[][] = [
   [0, 1, 2], // 声音 温度 光
   [3, 4, 5], // 痕迹 没说完的话 没吃完的
 ];
+
+/** The shop's motif index (her direction, 2026-12-09): the book closes
+ * with the shop index's own filing, set as an index — every motif with
+ * a small picture, its name in both languages, its work count and its
+ * cross references. Thumbnails and counts resolve from the shop's own
+ * records by item id, never by title, and only for items the shop
+ * itself shows in its grid, so the printed counts match the site's. */
+const MOTIF_THUMBNAILS: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const p of products) {
+    if (p.is_active !== false && p.showInStorefront !== false) map[p.id] = p.image_url;
+  }
+  for (const w of photographyWorks) {
+    if (!w.hidden && w.showInStorefront !== false && !w.notForSale)
+      map[`photography-${w.id}`] = w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/thumb.jpg`;
+  }
+  for (const w of watercolors) {
+    if (!w.hidden && w.showInStorefront !== false && !w.mergedInto) map[`watercolor-${w.id}`] = watercolorThumbImage(w);
+  }
+  for (const w of spiritWorks) {
+    if (!w.hidden && !w.catalogOnly && w.showInStorefront !== false) map[`spirit-${w.id}`] = spiritCoverImage(w);
+  }
+  return map;
+})();
+const MOTIF_INDEX_ENTRIES = motifs.map((m) => {
+  const shown = m.items.filter((id) => MOTIF_THUMBNAILS[id]);
+  return { motif: m, count: shown.length, thumb: shown.length ? MOTIF_THUMBNAILS[shown[0]] : undefined };
+});
+const MOTIF_INDEX_CHUNKS: (typeof MOTIF_INDEX_ENTRIES)[] = [];
+for (let i = 0; i < MOTIF_INDEX_ENTRIES.length; i += 5) MOTIF_INDEX_CHUNKS.push(MOTIF_INDEX_ENTRIES.slice(i, i + 5));
 
 /** Print rule (her direction, 2026-11-06): no online-lookup lines and no
  * bare URLs are printed anywhere in the book. (The 2026-10-25 apparatus
@@ -1954,6 +1991,65 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   // (her direction, 2026-10-18).
   specs.push({ kind: "about", chunk: 0 });
   specs.push({ kind: "about", chunk: 1 });
+  // Decay (Self Portrait), 2017, stands on its own plate page
+  // immediately after the About the Author pages (her direction,
+  // 2026-12-08: the plate stands beside the bio). In the English
+  // view it takes the slot of the parity guard blank that stood
+  // there; in the bilingual and Chinese views the aphorism spread's
+  // own parity guard steps in behind it, so every later spread
+  // keeps its facing. The caption carries no dimensions line (her
+  // direction, 2026-12-08); the Chinese title is hers, given the
+  // same day.
+  const decayAboutChapter: Chapter = {
+    key: "front:about-plate",
+    number: 0,
+    title: "About the Author 关于作者",
+    titleEn: "About the Author",
+    titleZh: "关于作者",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  const decayAboutPlate: CatalogItem = {
+    title: "Decay (Self Portrait)",
+    titleZh: "凋零（自画像）",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    year: "2017",
+    dimensions: null,
+    category: "frontmatter",
+    image_url: "/book/sfmoma/decay.jpg",
+  };
+  specs.push({ kind: "plate", chapter: decayAboutChapter, item: decayAboutPlate, plate: 0 });
+
+  // The shop's Stream (river) view stands at the front of the book
+  // (her direction, 2026-12-09), the head to the Motifs plate's tail
+  // at the back. It stands right after the Decay plate, so the
+  // preface and About the Author keep their places and folios; the
+  // chapter flow's own parity guards behind it absorb the extra
+  // page. Same pattern as the Decay plate: synthetic chapter and
+  // item on the shared plate path, unnumbered, no dimensions line.
+  const shopRiverChapter: Chapter = {
+    key: "front:shop-river",
+    number: 0,
+    title: "Chun Wang Studio Shop",
+    titleEn: "Chun Wang Studio Shop",
+    titleZh: "Chun Wang Studio Shop",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  const shopRiverPlate: CatalogItem = {
+    title: "Stream",
+    titleZh: "河流",
+    medium: "Chun Wang Studio Shop, index view",
+    mediumZh: "Chun Wang Studio Shop，索引视图",
+    year: "2026",
+    dimensions: null,
+    category: "frontmatter",
+    image_url: "/book/shop/stream-river-20261209.jpg",
+  };
+  specs.push({ kind: "plate", chapter: shopRiverChapter, item: shopRiverPlate, plate: 0 });
 
   let firstChapter = true;
   for (let chapterIdx = 0; chapterIdx < chapters.length; chapterIdx++) {
@@ -2840,6 +2936,16 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     specs.push({ kind: "reverse-index", chunk });
   }
 
+  // The shop's motif index closes the book (her direction,
+  // 2026-12-09): after the reverse index, before the closing spread,
+  // the motifs stand as an index of their own, each with a small
+  // picture. (A full-page screenshot of the Motifs view stood here
+  // first the same day; she replaced it with the index form.) The
+  // closing spread's parity guard below keeps that pair facing.
+  for (let chunk = 0; chunk < MOTIF_INDEX_CHUNKS.length; chunk++) {
+    specs.push({ kind: "motif-index", chunk });
+  }
+
   // The closing spread (draft, 2026-12-01): after the reverse index,
   // before the back cover — the research question and its three
   // dialogues on the verso, the references on the recto. A blank guard
@@ -3352,6 +3458,8 @@ function pageKeyOf(spec: PageSpec): string | null {
       return `collage:${spec.chunk}`;
     case "spirit-sources":
       return `spirit-sources:${spec.chapter.key}`;
+    case "motif-index":
+      return `motif-index:${spec.chunk}`;
     case "closing":
       return `closing:${spec.half}`;
     case "reverse-index":
@@ -4636,8 +4744,8 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                       place line stays a place line under them. */}
                   <WorkCapLines
                     blocks={[
-                      { lang: "en", title: "Notes from the Road #2", meta: "Watercolor on paper, 2026" },
-                      { lang: "zh", title: "行旅拾记 其二", meta: "纸本水彩 2026年" },
+                      { lang: "en", title: "San Cristóbal de las Casas, Mexico", meta: "Watercolor on paper, 2026" },
+                      { lang: "zh", title: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥", meta: "纸本水彩 2026年" },
                     ]}
                     capLang={ctx.capLang}
                     joinKey="aphorism:what-remains"
@@ -4845,7 +4953,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-plate-frame bk-exhibition-frame">
               <EdBookImage ctx={ctx} src={item.image_url} fallback={item.fallback_image_url} alt={item.title} />
             </div>
-            {item.description && <div className="bk-exhibition-info">{item.description}</div>}
+            {item.description && <div className="bk-exhibition-info">{plainText(item.description)}</div>}
             <div className="bk-exhibition-review">
               {ctx.capLang !== "zh" && reviewBlock(RESIDUALS_HILL_REVIEW.en, "en")}
               {ctx.capLang !== "en" && reviewBlock(RESIDUALS_HILL_REVIEW.zh, "zh")}
@@ -5686,6 +5794,59 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             ))}
           </div>
           <Folio number={number} tag={`${b.title} | An Index of What Remains 反向索引`} lang={ctx.capLang} tagEn="An Index of What Remains" tagZh="反向索引" />
+        </Page>
+      );
+    }
+
+    case "motif-index": {
+      // The shop's motif index (her direction, 2026-12-09): set as an
+      // index page in the reverse index's language — the same head on
+      // the first page only — with one row per motif: a small picture
+      // of its first shown work, the name in both languages, the cross
+      // references the shop itself gives, and the work count carried
+      // by a dotted leader to the right edge.
+      const entries = MOTIF_INDEX_CHUNKS[spec.chunk] ?? [];
+      const motifName = (id: string) => motifs.find((m) => m.id === id);
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={`bk-revindex-page${bgImgCls}`}>{bgImgLayer}
+          <div className="bk-revindex">
+            {spec.chunk === 0 && (
+              <header className="bk-revindex-head">
+                {ctx.capLang !== "en" && <h2 className="bk-revindex-title">母题</h2>}
+                {ctx.capLang !== "zh" && <div className="bk-revindex-title-en">Motifs</div>}
+                <div className="bk-revindex-rule" />
+                {ctx.capLang !== "en" && <p className="bk-revindex-tagline">全店作品，按母题归档。</p>}
+                {ctx.capLang !== "zh" && <p className="bk-revindex-tagline-en">Every work in the shop, filed by motif.</p>}
+              </header>
+            )}
+            <div className={spec.chunk === 0 ? "bk-motifindex-list" : "bk-motifindex-list bk-motifindex-list-cont"}>
+              {entries.map(({ motif, count, thumb }) => (
+                <div key={motif.id} className="bk-motifindex-entry">
+                  {thumb && <BookImage src={thumb} alt="" className="bk-motifindex-thumb" />}
+                  <div className="bk-motifindex-main">
+                    <p className="bk-motifindex-name">
+                      {ctx.capLang !== "en" && <span className="bk-motifindex-name-zh">{motif.nameZh}</span>}
+                      {ctx.capLang !== "zh" && <span className="bk-motifindex-name-en">{motif.nameEn}</span>}
+                    </p>
+                    {motif.seeAlso.length > 0 && (
+                      <p className="bk-motifindex-seealso">
+                        {ctx.capLang !== "zh" && <span>See also: {motif.seeAlso.map((id) => motifName(id)?.nameEn ?? id).join(", ")}</span>}
+                        {ctx.capLang === "both" && <span className="bk-motifindex-seealso-sep"> </span>}
+                        {ctx.capLang !== "en" && <span>参见：{motif.seeAlso.map((id) => motifName(id)?.nameZh ?? id).join("、")}</span>}
+                      </p>
+                    )}
+                  </div>
+                  <span className="bk-revindex-leader" />
+                  <p className="bk-motifindex-count">
+                    {ctx.capLang !== "zh" && <span>{count} works</span>}
+                    {ctx.capLang === "both" && <br />}
+                    {ctx.capLang !== "en" && <span>{count} 件</span>}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Folio number={number} tag={`${b.title} | Motifs 母题`} lang={ctx.capLang} tagEn="Motifs" tagZh="母题" />
         </Page>
       );
     }
@@ -6716,27 +6877,23 @@ function useBookModel(args: {
         // rule for source lines in the book.
         const noteEn: EssayItem = { html: "<p><span class=\"bk-credit\">July 12, 2023, Mexico Azcapotzalco</span></p>" };
         const noteZh: EssayItem = { html: "<p><span class=\"bk-credit\">2023 年 7 月 12 日，墨西哥 Azcapotzalco</span></p>" };
-        // Her series introduction follows the Facebook-post text (her
-        // order, 2026-11-06: the Rivera text in front, this statement
-        // after; it stands after the source line, which belongs to the
-        // Facebook post alone). Until 2026-12-07 this place carried her
-        // Canva painting-book statement in two paragraphs per language;
-        // at her direction that day every form of this introduction in
-        // the book became her confirmed final version (see
-        // REMAINS_INTRO_FINAL above), one paragraph per language — the
-        // same text that opens the chapter's introduction.
-        const stmtEn: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.en}</p>` };
-        const stmtZh: EssayItem = { html: `<p>${REMAINS_INTRO_FINAL.zh}</p>` };
+        // Until 2026-12-07 this place (after the Facebook post and its
+        // source line) carried her Canva painting-book statement; on
+        // 2026-12-07 it became a second copy of her confirmed final
+        // series introduction (REMAINS_INTRO_FINAL), duplicating the
+        // paragraph that opens the chapter's introduction. On
+        // 2026-12-08 she had that second copy deleted: the
+        // introduction now stands only at the head of the chapter.
         // Her December 29, 2024 sentence on the figurines (see
         // REMAINS_FIGURINE_NOTE) closes the chapter's text as a dated
-        // archive entry, right after the series statement: record
+        // archive entry, after the absurdity elaboration: record
         // heading first, then the sentence, in the Marrakech note's
         // form.
         const figLabelEn: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelEn}</span></p>` };
         const figLabelZh: EssayItem = { html: `<p><span class="bk-credit">${REMAINS_FIGURINE_NOTE.labelZh}</span></p>` };
         const figTextEn: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textEn}</p>` };
         const figTextZh: EssayItem = { html: `<p>${REMAINS_FIGURINE_NOTE.textZh}</p>` };
-        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_INTRO_FINAL.en}</p>`, edit: "remains:intro:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), stmtEn, { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_INTRO_FINAL.zh}</p>`, edit: "remains:intro:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), stmtZh, { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
+        essayChunks[chapter.key] = langChunks([{ html: `<p>${REMAINS_INTRO_FINAL.en}</p>`, edit: "remains:intro:en" }, indentItem(leadEn), ...paraItems(paras.filter((p) => !hasCjk(p.text))).map(indentItem), indentItem(noteEn, true), { html: `<p>${REMAINS_ELAB.en}</p>`, edit: "remains:elab:en" }, indentItem(figLabelEn), indentItem(figTextEn, true)], [{ html: `<p>${REMAINS_INTRO_FINAL.zh}</p>`, edit: "remains:intro:zh" }, indentItem(leadZh), ...paraItems(paras.filter((p) => hasCjk(p.text))).map(indentItem), indentItem(noteZh, true), { html: `<p>${REMAINS_ELAB.zh}</p>`, edit: "remains:elab:zh" }, indentItem(figLabelZh), indentItem(figTextZh, true)]);
       } else if (chapter.key === "photography") {
         // No title line inside the text (her direction, 2026-11-08): a
         // hardcoded "El Otro, El Mismo" head item used to be prepended to
@@ -7989,17 +8146,32 @@ const CatalogBook = () => {
                 book's standing composition), English only, Chinese
                 only. The switch governs the whole book, not captions
                 only. */}
-            <div className="flex" role="group" aria-label="Book language 全书语言">
+            {/* Her screenshot is the spec (2026-12-09): a text toggle,
+                three options separated by "·", the selected one in
+                pink, the rest grey; the bilingual option carries both
+                languages in its label. This one control is the stated
+                exception to the no-"·"-separator rule. */}
+            <div className="flex items-center gap-2 px-1" role="group" aria-label="Book language 全书语言">
               {(
                 [
-                  ["both", "双语"],
                   ["en", "EN"],
                   ["zh", "中文"],
+                  ["both", "双语 Bilingual"],
                 ] as const
-              ).map(([k, label]) => (
-                <button key={k} type="button" onClick={() => setCapLang(k)} className={`${toggleClass(capLang === k)} -ml-px first:ml-0`}>
-                  {label}
-                </button>
+              ).map(([k, label], i) => (
+                <span key={k} className="inline-flex items-center gap-2">
+                  {i > 0 && <span className="text-muted-foreground" aria-hidden="true">·</span>}
+                  <button
+                    type="button"
+                    onClick={() => setCapLang(k)}
+                    style={{ textTransform: "none" }}
+                    className={`sans-label text-xs tracking-widest transition-colors ${
+                      capLang === k ? "text-primary" : "text-muted-foreground hover:text-primary"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                </span>
               ))}
             </div>
             {/* Paper-colour switcher removed (artist, 2026-11-15): no

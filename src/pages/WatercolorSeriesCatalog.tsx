@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import Footer from "@/components/Footer";
 import { watercolors, seriesList, catalogMeta, watercolorMainImage, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -21,18 +22,18 @@ const WatercolorSeriesCatalog = () => {
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
   // Grid order: a pinned work leads, highlighted works next, the rest
-  // after. Residuals has its own ruling (2026-12-08): Breakfast
-  // Residuals No. 2 (record 7, the fermented tofu piece) leads, then
-  // No. 1, then the highlighted works, then the rest.
+  // after. Residuals has its own ruling (her call, 2026-12-08): the
+  // first four cards are fixed, in this order: the Breakfast Residuals
+  // No. 1 print listing, then records 1, 3, and 7. Highlighted works
+  // follow, then the rest.
+  const RESIDUALS_FIRST = ["breakfast-residuals-no-1-print", "1", "3", "7"];
   const gridScore = (w: Watercolor) =>
     series?.slug === "residuals"
-      ? w.id === "7"
-        ? 0
-        : w.id === "1"
-          ? 1
-          : w.pinFirst || w.highlight
-            ? 2
-            : 3
+      ? RESIDUALS_FIRST.indexOf(w.id) >= 0
+        ? RESIDUALS_FIRST.indexOf(w.id)
+        : w.pinFirst || w.highlight
+          ? 4
+          : 5
       : w.pinFirst
         ? 0
         : w.highlight
@@ -143,6 +144,8 @@ const WatercolorSeriesCatalog = () => {
             </div>
           )}
         </header>
+
+        <CatalogExhibitions lines={series.exhibitions} />
 
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">

@@ -398,7 +398,7 @@ function chapterPages(lang: Lang2): ReactNode[] {
     <EssayPage key="p12" n={12} side="verso" runhead={rhI} eyebrow={zh ? "第一章 残留" : "Chapter I Residuals"} title={zh ? "被使用之后" : "Just after use"}
       footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "图版 01（卷首）–07 纸本水彩" : "Plates 01 (frontispiece)–07 Watercolor on paper"}</p>}>
       <p>{zh ? "《残留》捕捉日常在被用过之后、消失之前的样子：痕迹、余渍与未干的边缘。水彩的不可逆性正合题意，一旦落笔，纸就记住了。" : "Residuals catches the everyday just after it has been used, just before it disappears: traces, stains, and edges not yet dry. Watercolour's irreversibility suits the subject, once a mark lands, the paper remembers."}</p>
-      <p>{zh ? "这些作品以 9×12 英寸档案哑光艺术纸印制版画与装裱原作形式发售，收于《王淳艺术礼盒 02》。阅读时请留意白色：那不是空白，而是被留下的光。" : "Works from this series are issued as 9×12 in archival matte fine-art prints and framed originals, gathered in Chun Wang Artbox 02. As you read, watch the whites: they are not empty: they are light, left behind."}</p>
+      <p>{zh ? "这些作品以 9×12 英寸档案哑光艺术纸印制版画与装裱原作形式发售，收于《王淳水彩艺术礼盒》。阅读时请留意白色：那不是空白，而是被留下的光。" : "Works from this series are issued as 9×12 in archival matte fine-art prints and framed originals, gathered in Chun Wang Watercolor Artbox. As you read, watch the whites: they are not empty: they are light, left behind."}</p>
     </EssayPage>,
     <FullPlatePage key="p13" n={13} side="recto" runhead={rhI} plate={R[1]} lang={lang} />,
     <TwoUpPage key="p14" n={14} side="verso" runhead={rhI} a={R[2]} b={R[3]} lang={lang} />,

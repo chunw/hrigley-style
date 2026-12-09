@@ -1,0 +1,252 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import ProductGrid from "@/components/ProductGrid";
+import CatalogPrintButtons from "@/components/CatalogPrintButtons";
+import StreamView from "@/components/StreamView";
+import GalleryBookView from "@/components/GalleryBookView";
+import AboutWorksTimeline from "@/components/AboutWorksTimeline";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useProducts } from "@/hooks/useProducts";
+import { motifs, type Motif } from "@/lib/motifIndex";
+
+// The shop's five views of itself (Stream / Timeline / Grid / Motifs / Book),
+// shared by the /index page and the homepage shop section (her call,
+// 2026-12-08: the homepage grid becomes these four views, reusing this
+// one component rather than a second copy). The header row carries the
+// per-view intro line and the view toggles; each page supplies its own
+// heading through `title` (the /index page) or its own section head
+// above (the homepage).
+
+interface ShopItem {
+  id: string;
+  title?: string;
+  name?: string;
+  title_zh?: string | null;
+  price: number;
+  priceLabel?: string;
+  image_url: string;
+  soldOut?: boolean;
+  notForSale?: boolean;
+  showInStorefront?: boolean;
+  detailPath?: string;
+}
+
+const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" | "book"; catalogButtons?: boolean }) => {
+  const { lang, t } = useLanguage();
+  const zh = lang === "zh";
+  const { data } = useProducts(true);
+  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline" | "book">(defaultView);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [matchedCount, setMatchedCount] = useState(0);
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const highlightTimer = useRef<number | null>(null);
+
+
+  // The same set the default shop grid shows: storefront items that are
+  // for sale as a category (sold out items stay, badged as sold).
+  const itemsById = useMemo(() => {
+    const map = new Map<string, ShopItem>();
+    for (const p of (data ?? []) as ShopItem[]) {
+      if (p.showInStorefront !== false && p.notForSale !== true) map.set(p.id, p);
+    }
+    return map;
+  }, [data]);
+
+  const motifById = useMemo(() => new Map(motifs.map((m) => [m.id, m])), []);
+
+  const jumpTo = (motifId: string) => {
+    setHighlighted(motifId);
+    document.getElementById(`motif-${motifId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
+    highlightTimer.current = window.setTimeout(() => setHighlighted(null), 2600);
+  };
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#motif-", "");
+    if (hash && motifById.has(hash)) {
+      const timer = window.setTimeout(() => jumpTo(hash), 350);
+      return () => window.clearTimeout(timer);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [motifById]);
+
+  const factsLine = (items: ShopItem[]) => {
+    const forSale = items.filter((p) => !p.soldOut);
+    const parts = [zh ? `共 ${items.length} 件` : `${items.length} works`];
+    parts.push(zh ? `${forSale.length} 件可买` : `${forSale.length} for sale`);
+    if (forSale.length > 0) {
+      const lowest = Math.min(...forSale.map((p) => p.price));
+      parts.push(zh ? `$${lowest} 起` : `from $${lowest}`);
+    }
+    return parts.join(zh ? "，" : ", ");
+  };
+
+  const renderMotif = (motif: Motif) => {
+    const items = motif.items
+      .map((id) => itemsById.get(id))
+      .filter((p): p is ShopItem => Boolean(p));
+    if (items.length === 0) return null;
+    const name = zh ? motif.nameZh : motif.nameEn;
+    return (
+      <section
+        key={motif.id}
+        id={`motif-${motif.id}`}
+        className={`scroll-mt-28 border-t border-border px-4 py-10 transition-colors duration-700 sm:px-6 lg:px-8 ${
+          highlighted === motif.id ? "bg-foreground/5" : ""
+        }`}
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 className="shop-title text-2xl leading-none md:text-3xl">{name}</h2>
+            <p className="text-sm text-muted-foreground">{factsLine(items)}</p>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              {zh ? "参见" : "See also"}
+            </span>
+            {motif.seeAlso.map((otherId) => {
+              const other = motifById.get(otherId);
+              if (!other) return null;
+              return (
+                <button
+                  key={otherId}
+                  type="button"
+                  onClick={() => jumpTo(otherId)}
+                  className="border border-border px-2.5 py-1 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
+                >
+                  {zh ? other.nameZh : other.nameEn}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+            {items.map((p) => {
+              const title = zh ? p.title_zh : p.title || p.name;
+              return (
+                <Link key={p.id} to={p.detailPath ?? `/product/${p.id}`} className="group block">
+                  <div className="relative aspect-square overflow-hidden bg-muted">
+                    <img
+                      src={p.image_url}
+                      alt={title ?? ""}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    {p.soldOut && (
+                      <span className="absolute left-2 top-2 bg-background/90 px-2 py-0.5 text-[11px] uppercase tracking-[0.14em]">
+                        {t.productDetails.soldOut}
+                      </span>
+                    )}
+                  </div>
+                  {title && <p className="mt-2 text-sm leading-snug">{title}</p>}
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    {p.soldOut ? t.productDetails.soldOut : p.priceLabel ?? `$${p.price}`}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+          {motif.id === "featured-by-sfmoma" && (
+            <div className="mt-6">
+              <Link
+                to="/featured-by-sfmoma"
+                className="inline-block border border-border px-3 py-2 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
+              >
+                {zh ? "看完整目录" : "View the full catalog"}
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  };
+
+  const toggleButton = (mode: "index" | "grid" | "stream" | "timeline" | "book", label: string) => (
+    <button
+      type="button"
+      onClick={() => setView(mode)}
+      className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors ${
+        view === mode ? "bg-foreground text-background" : "hover:bg-foreground hover:text-background"
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <>
+      <section className={headerClassName}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+              {view === "stream"
+                ? zh
+                  ? "全店系列，按年份流动。把光标移到图上，查看所选年份的作品。"
+                  : "The shop's series, flowing by year. Move cursor on the graph to view works by the selected year."
+                : view === "timeline"
+                  ? zh
+                    ? "精选项目，及其展览与获奖记录。"
+                    : "Selected projects, with their exhibition and award history"
+                  : view === "grid"
+                    ? zh
+                      ? "全店作品，一张网格看全。"
+                      : "Every work in the shop, in one grid."
+                    : view === "book"
+                      ? zh
+                        ? "全店作品，装成一本书。翻页看。"
+                        : "Every work in the shop, bound as a book. Turn the pages."
+                      : zh
+                        ? "全店作品，按母题重新排。"
+                        : "Every work in the shop, filed by motif."}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{zh ? "切换视图" : "Switch view"}</span>
+            {toggleButton("stream", zh ? "河流" : "Stream")}
+            {toggleButton("timeline", zh ? "时间线" : "Timeline")}
+            {toggleButton("grid", zh ? "网格" : "Grid")}
+            {toggleButton("index", zh ? "母题" : "Motifs")}
+            {toggleButton("book", zh ? "书" : "Book")}
+            {catalogButtons && (
+              <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
+                <CatalogPrintButtons />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+      {view === "stream" ? (
+        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+          <StreamView />
+        </section>
+      ) : view === "timeline" ? (
+        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+          <div className="bg-neutral-950 px-4 py-2 sm:px-8">
+            <AboutWorksTimeline />
+          </div>
+        </section>
+      ) : view === "book" ? (
+        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+          <GalleryBookView />
+        </section>
+      ) : view === "grid" ? (
+        <ProductGrid
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onMatchCountChange={setMatchedCount}
+          matchedCount={matchedCount}
+          hideOrderButton
+          hideShippingLabel
+          compactTop
+          showHighlightFilter
+          showSfmomaFilter
+          mobileTwoColumns
+        />
+      ) : (
+        <div className="mt-10">{motifs.map(renderMotif)}</div>
+      )}
+    </>
+  );
+};
+
+export default IndexViews;

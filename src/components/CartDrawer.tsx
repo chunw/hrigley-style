@@ -49,7 +49,8 @@ const CartDrawer = () => {
     <Sheet open={cartOpen} onOpenChange={(open) => { if (!open) closeCart(); }}>
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="cart-title font-bold uppercase tracking-[0.1em]">
+          <SheetTitle className="cart-title flex items-center gap-3 font-bold uppercase tracking-[0.1em]">
+            <img src="/apple-touch-icon.png" alt="" aria-hidden="true" className="h-9 w-9" />
             {t.cart.title}
           </SheetTitle>
         </SheetHeader>

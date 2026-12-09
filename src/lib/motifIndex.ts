@@ -14,51 +14,49 @@ export interface Motif {
   items: string[];
 }
 
+
+
 export const motifs: Motif[] = [
   {
-    id: "eat-and-drink",
-    nameEn: "Eat and drink",
-    nameZh: "吃与喝",
-    seeAlso: ["residue", "things-for-the-home"],
-    items: [
-      "watercolor-2",
-      "watercolor-3",
-      "watercolor-13",
-      "watercolor-54",
-      "watercolor-24",
-      "egg-bacon-breakfast-magnet",
-      "nyc-hotdog-clip",
-      "spiked-cupcake-choker",
-      "spiked-strawberry-shortcake-choker",
-      "mixology-planter-3",
-    ],
+    id: "featured-by-sfmoma",
+    nameEn: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+    nameZh: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+    seeAlso: ["landscape", "mirror", "the-era"],
+    items: ["photography-6", "photography-13", "self-portrait-card"],
+  },
+  {
+    id: "miniature-food",
+    nameEn: "Miniature food",
+    nameZh: "微缩食物",
+    seeAlso: ["wearable"],
+    items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker"],
+  },
+  {
+    id: "wearable",
+    nameEn: "Wearable",
+    nameZh: "可穿戴",
+    seeAlso: ["miniature-food"],
+    items: ["remain-tshirt", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
   },
   {
     id: "figures",
     nameEn: "Figures",
     nameZh: "人像",
-    seeAlso: ["red", "the-era"],
-    items: ["photography-2", "photography-3", "spirit-12"],
+    seeAlso: ["red", "the-era", "sets-and-packets", "the-road"],
+    items: ["photography-2", "photography-3", "spirit-12", "tote", "remain-tshirt", "remains-sticker-packet", "remains-fine-art-print-packet", "watercolor-43", "watercolor-65"],
   },
   {
     id: "landscape",
     nameEn: "Landscape",
     nameZh: "地景",
-    seeAlso: ["the-road", "mirror"],
+    seeAlso: ["the-road", "mirror", "featured-by-sfmoma"],
     items: ["photography-1", "photography-14", "photography-15", "photography-16", "photography-6", "photography-7"],
-  },
-  {
-    id: "little-figures",
-    nameEn: "Little figures",
-    nameZh: "小像",
-    seeAlso: ["office-workers", "sets-and-packets", "the-road"],
-    items: ["tote", "remain-tshirt", "remains-sticker-packet", "remains-fine-art-print-packet", "watercolor-43", "watercolor-65"],
   },
   {
     id: "mirror",
     nameEn: "Mirror",
     nameZh: "镜子",
-    seeAlso: ["the-era", "landscape"],
+    seeAlso: ["the-era", "landscape", "featured-by-sfmoma"],
     items: ["black-mirrors", "spirit-1", "photography-6"],
   },
   {
@@ -69,24 +67,17 @@ export const motifs: Motif[] = [
     items: ["watercolor-16", "watercolor-12"],
   },
   {
-    id: "office-workers",
-    nameEn: "Office workers",
-    nameZh: "上班的人",
-    seeAlso: ["little-figures", "things-for-the-home"],
-    items: ["remain-tshirt", "remains-sticker-packet", "mixology-planter-4"],
-  },
-  {
     id: "red",
     nameEn: "Red",
     nameZh: "红色",
     seeAlso: ["figures", "the-era", "music"],
-    items: ["spirit-10", "photography-3", "watercolor-12"],
+    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "watercolor-7", "spiked-strawberry-shortcake-choker"],
   },
   {
     id: "residue",
     nameEn: "Residue",
     nameZh: "残留",
-    seeAlso: ["eat-and-drink"],
+    seeAlso: ["miniature-food"],
     items: [
       "watercolor-1",
       "watercolor-2",
@@ -103,7 +94,7 @@ export const motifs: Motif[] = [
     id: "sets-and-packets",
     nameEn: "Sets and packets",
     nameZh: "成套",
-    seeAlso: ["the-road", "little-figures"],
+    seeAlso: ["the-road", "figures"],
     items: [
       "artbox-watercolor",
       "artbox-photography",
@@ -117,14 +108,14 @@ export const motifs: Motif[] = [
     id: "the-era",
     nameEn: "The era",
     nameZh: "时代",
-    seeAlso: ["mirror", "figures", "red"],
+    seeAlso: ["mirror", "figures", "red", "featured-by-sfmoma"],
     items: ["spirit-1", "spirit-7", "spirit-9", "spirit-10", "spirit-11", "spirit-12", "photography-13", "black-mirrors"],
   },
   {
     id: "the-road",
     nameEn: "The road",
     nameZh: "在路上",
-    seeAlso: ["landscape", "theater", "sets-and-packets", "little-figures"],
+    seeAlso: ["landscape", "theater", "sets-and-packets", "figures"],
     items: [
       "notes-from-the-road-postcard-packet",
       "notes-from-the-road-mini-artbox",
@@ -149,14 +140,22 @@ export const motifs: Motif[] = [
     id: "things-for-the-home",
     nameEn: "Things for the home",
     nameZh: "家里的东西",
-    seeAlso: ["eat-and-drink", "office-workers"],
+    seeAlso: [],
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
       "mixology-planter-3",
       "mixology-planter-4",
-      "nyc-hotdog-clip",
       "egg-bacon-breakfast-magnet",
     ],
   },
 ];
+
+/** Grid ids of the Featured by SFMOMA entry, for surfaces that select
+ * the same set the index entry holds (the homepage grid's filter under
+ * Highlighted). Read from the entry itself so the two never drift. */
+export const featuredBySfmomaItems: ReadonlySet<string> = new Set(
+  motifs.find((m) => m.id === "featured-by-sfmoma")?.items ?? [],
+);
+export const isFeaturedBySfmomaItem = (gridId: string) =>
+  featuredBySfmomaItems.has(gridId);

@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import { getSpiritEssay } from "@/lib/spiritEssays";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
@@ -41,6 +41,7 @@ const Spirit21Detail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/21spirit/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
@@ -59,7 +60,7 @@ const Spirit21Detail = () => {
     () => [
       ...new Set([
         work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
-        `/21spirit/${paddedId}/main.jpg`,
+        ...(work?.hideMainImage ? [] : [`/21spirit/${paddedId}/main.jpg`]),
         ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
       ]),
     ],
@@ -180,6 +181,15 @@ const Spirit21Detail = () => {
               noteZh: "金属相纸印制。",
             },
           ]
+        : work.postcard
+        ? [
+            {
+              key: "postcard-4x6",
+              labelEn: work.postcardSize ? `${work.postcardSize} cm postcard` : '10 × 15 cm postcard',
+              labelZh: work.postcardSize ? `${work.postcardSize} 厘米明信片` : "10 × 15 厘米明信片",
+              price: work.price ?? 4,
+            },
+          ]
         : [
             {
               key: "print-4x6",
@@ -201,12 +211,21 @@ const Spirit21Detail = () => {
   for (const o of purchaseOptions) {
     o.noteEn ??= "Printed on matte fine art paper.";
     o.noteZh ??= "哑光艺术纸印制。";
+    // The 23 x 30 cm print (9 x 12 in) also carries the signed and
+    // editioned line (her rule, 2026-12-09); the 10 x 15 cm prints
+    // are not covered.
+    if (o.key === "print-9x12") {
+      o.noteEn += ` ${SIGNED_EDITIONED_NOTE.en}`;
+      o.noteZh += SIGNED_EDITIONED_NOTE.zh;
+    }
   }
 
   const title = lang === "zh" ? work.titleZh : work.title;
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
+  const detailChips: { en: string; zh: string }[] = work.postcard
+    ? [{ en: "Stationery", zh: "文具" }]
+    : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -310,6 +329,8 @@ const Spirit21Detail = () => {
                   ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
                 : work.metallicPrint
                   ? (lang === "zh" ? "现提供10 × 15 厘米金属相纸印刷品" : `Available as 10 × 15 cm metallic print`)
+                : work.postcard
+                  ? (lang === "zh" ? `现提供${work.postcardSize ?? "10 × 15"} 厘米明信片` : `Available as ${work.postcardSize ?? "10 × 15"} cm postcard`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
               )}
             </div>

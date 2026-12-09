@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import Footer from "@/components/Footer";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { photographyWorks, seriesList, catalogMeta, type PhotographyWork } from "@/lib/photography";
@@ -224,6 +225,8 @@ const PhotographyCatalog = () => {
             </a> */}
           </div>
         </header>
+
+        <CatalogExhibitions lines={catalogMeta.exhibitions} awards={catalogMeta.awards} />
 
         {/* Series list */}
         <section className="mt-10 border-y border-border">

@@ -1,4 +1,7 @@
 export const catalogMeta = {
+  awards: [
+    { en: "London International Creative Competition (LICC) 2024 Official Selection, Create/Art", zh: "伦敦国际创意大赛 (LICC) 2024 官方入选，艺术创作组别", href: "https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" },
+  ],
   en: "Remains",
   zh: "遗迹",
   medium: "Drawing and digital collage on paper",
@@ -90,8 +93,8 @@ export const remainsWorks: RemainsWork[] = [
     dimensionsZh: "",
     figurineEn: "Figurine source: Han dynasty, 206 BCE–220 CE",
     figurineZh: "陶俑原型：汉代，公元前206年–公元220年",
-    description: "",
-    descriptionZh: "",
+    description: `<p>Fun In Progress, Times Square, New York & <a href="https://hmvcgallery.com/product/the-meeting-has-begun/" target="_blank" rel="noreferrer">HMVC Gallery</a> New York virtual showroom, February 1 – 28, 2026</p>`,
+    descriptionZh: `<p>《进行中的乐趣》，时代广场，纽约，及 <a href="https://hmvcgallery.com/product/the-meeting-has-begun/" target="_blank" rel="noreferrer">HMVC Gallery</a> 纽约虚拟展厅，2026年2月1 – 28日</p>`,
   },
   {
     id: "5",

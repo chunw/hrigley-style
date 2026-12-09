@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang, watercolorPlaceTitle } from "@/lib/watercolors";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
@@ -15,7 +15,7 @@ import { SeriesLine } from "@/components/SeriesLine";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
 
@@ -32,16 +32,22 @@ const WatercolorDetail = () => {
   const work = id ? getWatercolor(id) : undefined;
   const paddedId = id?.padStart(2, "0") ?? "";
   const desc = work ? descriptionForLang(work, lang) : undefined;
+  // Notes from the Road detail titles match the road catalog: the
+  // place title ("City, Country"), not the recorded work title (her
+  // correction, 2026-12-08). One shared derivation, in the lib.
+  const titleEn = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, false) ?? work.title) : work.title) : undefined;
+  const titleZh = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, true) ?? work.titleZh) : work.titleZh) : undefined;
 
   usePageMeta({
-    title: work ? work.title : "Watercolor",
-    description: desc || `${work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
+    title: work ? (titleEn ?? work.title) : "Watercolor",
+    description: desc || `${titleEn ?? work?.title ?? ""} - ${work?.medium ?? "Watercolor"}, ${work?.year ?? ""}. Original watercolor painting by Chun Wang.`,
     image: work ? watercolorMainImage(work) : undefined,
     path: `/watercolors/${id ?? ""}`,
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
-          title: work.title,
+          path: `/watercolors/${id}`,
+          title: titleEn ?? work.title,
           medium: work.medium ?? "Watercolor",
           year: work.year,
           image: watercolorMainImage(work),
@@ -72,9 +78,12 @@ const WatercolorDetail = () => {
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
         ];
 
+    // The same file can be nominated twice (a cardImage that is also one
+    // of the numbered gallery scans); show it once, at its first place.
+    const deduped = list.filter((src, idx) => list.indexOf(src) === idx);
     return work?.hiddenGalleryImages?.length
-      ? list.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
-      : list;
+      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      : deduped;
   }, [work, paddedId]);
 
   const { images, probed } = useProbedImages(candidates, paddedId);
@@ -118,6 +127,15 @@ const WatercolorDetail = () => {
   }
 
   const currentImage = images[selectedIndex] ?? null;
+  // Caption for the selected gallery image, if the work defines one for
+  // that file (her call, 2026-12-08). Current language only, no fallback.
+  const currentCaption = (() => {
+    if (!currentImage || !work.imageCaptions) return undefined;
+    const cap = work.imageCaptions[currentImage.split("/").pop() ?? ""];
+    if (!cap) return undefined;
+    const text = lang === "zh" ? cap.zh : cap.en;
+    return text ? text : undefined;
+  })();
 
   const seriesData = seriesList.find((s) => s.id === work.series);
 
@@ -242,11 +260,23 @@ const WatercolorDetail = () => {
       if (o.key.startsWith("print") || o.key.startsWith("framed-print")) {
         o.noteEn = "Printed on matte fine art paper.";
         o.noteZh = "哑光艺术纸印制。";
-      } else if (o.key === "framed-original") {
+      } else if (o.key.startsWith("framed-original")) {
         o.noteEn = "Original artwork, framed and ready to hang, with a certificate of authenticity signed by the artist.";
         o.noteZh = "原作，已装裱，随时可挂，附艺术家亲笔签名的真品证书。";
       }
     }
+  }
+
+  // Prints of 9 x 12 in or larger are signed and editioned by the
+  // artist, and the listing says so (her rule, 2026-12-09): the
+  // 23 x 30 cm print options carry the line in their notes, appended
+  // to the paper note where one is set. Smaller prints (10 x 15 cm,
+  // the framed 13 x 18 and 20 x 25 cm prints) are not covered.
+  for (const o of purchaseOptions) {
+    const bigPrint = o.key === "print-9x12" || (o.key === "standard" && o.labelEn.includes("23 × 30"));
+    if (!bigPrint) continue;
+    o.noteEn = o.noteEn ? `${o.noteEn} ${SIGNED_EDITIONED_NOTE.en}` : SIGNED_EDITIONED_NOTE.en;
+    o.noteZh = o.noteZh ? `${o.noteZh}${SIGNED_EDITIONED_NOTE.zh}` : SIGNED_EDITIONED_NOTE.zh;
   }
 
   const seriesEntry = seriesList.find((s) => s.id === work.series);
@@ -307,6 +337,10 @@ const WatercolorDetail = () => {
               <ImageStateBox state={probed ? "empty" : "loading"} />
             )}
 
+            {currentCaption && (
+              <p className="text-sm text-muted-foreground">{currentCaption}</p>
+            )}
+
             {/* Detail image thumbnails */}
             {images.length > 1 && (
               <div className="flex gap-2 flex-wrap">
@@ -332,7 +366,7 @@ const WatercolorDetail = () => {
                 {seriesData ? `${lang === "zh" ? seriesData.chineseName : seriesData.englishName}` : `${t.watercolor.seriesPrefix} ${work.series}`}
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center">
-                <span>{lang === "zh" ? work.titleZh : work.title}</span>
+                <span>{lang === "zh" ? titleZh : titleEn}</span>
                 {work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
             </div>
@@ -390,7 +424,7 @@ const WatercolorDetail = () => {
 
             <ArtworkPurchase
               baseId={`watercolor-${work.id}`}
-              title={work.title}
+              title={titleEn ?? work.title}
               imageUrl={watercolorMainImage(work)}
               options={purchaseOptions}
               soldOut={work.soldOut}

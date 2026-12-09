@@ -5,6 +5,17 @@ export const catalogMeta = {
   mediumZh: "综合媒材",
   description: `In the Spirit of the 21st Century series translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the spirit of contemporary people that can be seen and felt.`,
   descriptionZh: `《21世纪精神》系列将21世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的当代人精神肖像。`,
+    awards: [
+    { en: "London International Creative Competition (LICC) 2021 Finalist, Create/Art", zh: "伦敦国际创意大赛（LICC）2021 入围决赛，艺术创作类", href: "https://licc.uk/" },
+  ],
+exhibitions: [
+    { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，2020" },
+    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，2020" },
+    { en: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, 2021", zh: "LiC-A@Atlantic Spring 2021，Atlantic Gallery，2021" },
+    { en: "Imprints: Past & Present, Vacant Museum, 2020", zh: "《印迹：过去与现在》，Vacant Museum，2020" },
+    { en: "Light of Day, Lodger Gallery, 2022", zh: "《日光》，Lodger Gallery，2022" },
+    { en: "We Are Sorry To Inform You That, LAPSUS, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，2022" },
+  ],
 };
 
 export interface SpiritWork {
@@ -23,6 +34,12 @@ export interface SpiritWork {
    * (Air Strike: thumb.jpg carries the same white band as the uncropped
    * main, so the grid uses a thumbnail made from the cropped main). */
   thumbImage?: string;
+  /** Hide the conventional main.jpg from the detail gallery when the
+   *  image override is the same picture (Air Strike: the override is
+   *  the cropped version of main.jpg, so the gallery showed the same
+   *  work twice; her call, 2026-12-08). The file itself stays: the
+   *  book data reads the conventional path. */
+  hideMainImage?: boolean;
   includeInArtbox?: boolean;
   year: string;
   medium: string;
@@ -57,6 +74,14 @@ export interface SpiritWork {
   /** Sold as a metallic print (metallic photo paper) instead of the
    * standard matte fine art print. */
   metallicPrint?: boolean;
+  /** Sold as a 4 x 6 postcard instead of a fine art print (Air Strike,
+   *  her call 2026-12-08, same treatment as the Decay postcard). */
+  postcard?: boolean;
+  /** The postcard's actual size as a cm pair ("10 × 13"), when it is
+   *  not the standard 10 × 15. Air Strike: measured from the inscribed
+   *  cover and the print master (both 1525 × 1200 px) at a 4 in
+   *  height, her method, 2026-12-09: width 5.08 in, 13 cm rounded. */
+  postcardSize?: string;
   /** Per-work purchase-option note (the double-sided prints describe their
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
@@ -75,7 +100,12 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "我们之间的距离",
     printInCatalog: true,
     doubleSidedPrint: true,
-    image: "/21spirit/01/cover-collage-20261207.jpg",
+    image: "/21spirit/01/cover-card-20261209.jpg",
+    // The conventional main.jpg is the old front image (the painting
+    // photo); the front is now the poster image in 1.jpg, so main.jpg
+    // leaves the gallery (her call, 2026-12-09). The file stays: the
+    // book data reads the conventional path.
+    hideMainImage: true,
     // No thumbImage pin: the catalog card takes the collage cover,
     // same as the detail page and both print catalogs (her ruling,
     // 2026-12-07 — the earlier pin to the front thumb made the card
@@ -170,14 +200,18 @@ export const spiritWorks: SpiritWork[] = [
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: `<p><a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">Light of Day</a>, Lodger Gallery, 2022</p><p><a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">We Are Sorry To Inform You That</a>, LAPSUS, 2022</p>`,
+    descriptionZh: `<p>《<a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">日光</a>》，Lodger Gallery，2022</p><p>《<a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">我们很抱歉地通知您</a>》，LAPSUS，2022</p>`,
   },
   {
     id: "7",
     title: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
     showInStorefront: true,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/8:
+    // the selling setup stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/07/cover-collage-20261207.jpg",
     // No thumbImage pin: the catalog card takes the collage cover,
@@ -186,7 +220,7 @@ export const spiritWorks: SpiritWork[] = [
     // show the single front image, which she flagged as wrong).
     price: 6,
     essayId: "covid",
-    year: "",
+    year: "2020",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
@@ -214,7 +248,7 @@ export const spiritWorks: SpiritWork[] = [
         src: "https://www-ccv.adobe.io/v1/player/ccv/IZ7jAq7gBA_/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
       },
     ],
-    year: "",
+    year: "2026",
     medium: "Mixed Media",
     mediumZh: "综合媒材",
     dimensions: "",
@@ -235,10 +269,11 @@ export const spiritWorks: SpiritWork[] = [
     // Cropped 2026-12-04 on her call: the original main.jpg carries a
     // 361px pure white band on its right edge (20.1% of its width). The
     // shop shows this cropped copy; the original file stays as is.
-    image: "/21spirit/09/main-cropped-2026-12-04.jpg",
-    thumbImage: "/21spirit/09/thumb-cropped-2026-12-04.jpg",
+    image: "/21spirit/09/cover-inscribed-20261208.jpg",
+    hideMainImage: true,
+    thumbImage: "/21spirit/09/cover-inscribed-20261208.jpg",
     printInCatalog: false,
-    year: "",
+    year: "2021",
     medium: "",
     mediumZh: "",
     dimensions: "",
@@ -246,12 +281,18 @@ export const spiritWorks: SpiritWork[] = [
     description: "",
     descriptionZh: "",
     price: 4,
+    postcard: true,
+    postcardSize: "10 × 13",
   },
   {
     id: "10",
     title: "Bubbles on Red",
     titleZh: "红上的相位",
     printInCatalog: false,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
+    // and /21spirit/8: the selling setup stays in place underneath;
+    // the hidden flag governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/10/cover-collage-20261207.jpg",
     year: "2026",
@@ -300,6 +341,7 @@ export const spiritWorks: SpiritWork[] = [
     price: 5,
     metallicPrint: true,
     showInStorefront: true,
+    year: "2026",
   },
 ];
 

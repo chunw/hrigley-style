@@ -736,12 +736,6 @@ export default function RoomPreview() {
                   : "Hang fine art prints on the wall of a furnished room. Drag a frame to move it, and use the frame and lighting controls to see each print at home."}
               </p>
             </div>
-            {selected && (
-              <p className="text-xs text-muted-foreground">
-                {selectedTitle} ${selected.price}
-                {selected.soldOut ? (zh ? " 已售罄" : " Sold out") : ""}
-              </p>
-            )}
           </div>
         </div>
 
@@ -949,28 +943,28 @@ export default function RoomPreview() {
                           );
                         })}
                       </div>
-                      <div className="flex gap-2 flex-wrap mt-4">
-                        <button
-                          type="button"
-                          disabled={controlsDisabled || hungCount === 0}
-                          onClick={clearWall}
-                          className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
-                        >
-                          {zh ? "清空墙面" : "Clear wall"}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={controlsDisabled || hungCount === 0}
-                          onClick={alignGrid}
-                          className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
-                        >
-                          {zh ? "对齐网格" : "Align grid"}
-                        </button>
-                      </div>
                     </section>
                   </div>
 
                   <aside>
+                    <div className="flex gap-2 flex-wrap mb-6">
+                      <button
+                        type="button"
+                        disabled={controlsDisabled || hungCount === 0}
+                        onClick={clearWall}
+                        className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
+                      >
+                        {zh ? "清空墙面" : "Clear wall"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={controlsDisabled || hungCount === 0}
+                        onClick={alignGrid}
+                        className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
+                      >
+                        {zh ? "对齐网格" : "Align grid"}
+                      </button>
+                    </div>
                     <h3 className="control-label">{zh ? "画框" : "Frame"}</h3>
                     <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择画框" : "Choose frame"}>
                       {FRAME_MATERIALS.map((f) => (

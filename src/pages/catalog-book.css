@@ -3017,6 +3017,81 @@
   color: var(--muted);
 }
 
+/* ── Motif index (2026-12-09) ───────────────────────────────────────────
+   The shop's motif filing as a closing index: one row per motif, a
+   small picture at the left, the name in both languages, the shop's
+   own cross references under it, and the work count at the right
+   edge behind a dotted leader, in the reverse index's setting. */
+.bk-motifindex-list {
+  margin-top: 0.3in;
+}
+
+.bk-motifindex-list-cont {
+  margin-top: 0;
+}
+
+.bk-motifindex-entry {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.22in;
+}
+
+.bk-motifindex-entry:last-child {
+  margin-bottom: 0;
+}
+
+.bk-motifindex-thumb {
+  flex: 0 0 auto;
+  width: 0.62in;
+  height: 0.62in;
+  object-fit: cover;
+  margin-right: 0.18in;
+}
+
+.bk-motifindex-main {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.bk-motifindex-name {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bk-motifindex-name-en {
+  margin-left: 0.14in;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 10.5pt;
+  color: #6f695c;
+}
+
+.bk-motifindex-seealso {
+  margin: 0.03in 0 0;
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.bk-motifindex-seealso span {
+  display: block;
+}
+
+.bk-motifindex-seealso .bk-motifindex-seealso-sep {
+  display: none;
+}
+
+.bk-motifindex-count {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-align: right;
+}
+
 /* ── Contents as a map (2026-11-05, from her approved mock) ──────────────
    One spread, five part clusters in a vertical flow per page; the flow
    layout makes overlap impossible. Part heads print English and Chinese

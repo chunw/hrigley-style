@@ -15,7 +15,7 @@ import { ImageStateBox } from "@/components/ImageStateBox";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
@@ -41,6 +41,7 @@ const PhotographyDetail = () => {
     type: "product",
     jsonLd: work
       ? buildArtworkJsonLd({
+          path: `/photography/${id}`,
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
@@ -154,6 +155,13 @@ const PhotographyDetail = () => {
     o.labelEn = withInches(o.labelEn, "en");
     o.labelZh = withInches(o.labelZh, "zh");
     if (work.soldOutOptions?.includes(o.key)) o.soldOut = true;
+    // Every photography print here is 9 x 12 in or larger, so every
+    // print option carries the signed and editioned line (her rule,
+    // 2026-12-09).
+    if (o.key === "print-9x12" || o.key === "print-12x18") {
+      o.noteEn = SIGNED_EDITIONED_NOTE.en;
+      o.noteZh = SIGNED_EDITIONED_NOTE.zh;
+    }
   });
 
   const title = lang === "zh" ? work.titleZh : work.title;
@@ -171,7 +179,12 @@ const PhotographyDetail = () => {
   const workBackground = work.background ?? seriesBackground;
   const workBackgroundZh = work.backgroundZh ?? seriesBackgroundZh;
 
-  const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
+  // Not-for-sale listings carry no shop category label (her call, 2026-12-09).
+  const detailChips: { en: string; zh: string }[] = work.notForSale
+    ? []
+    : work.postcard
+      ? [{ en: "Stationery", zh: "文具" }]
+      : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -270,15 +283,17 @@ const PhotographyDetail = () => {
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center"><span>{title}</span>{work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}</h1>
             </div>
-            <div className="flex flex-wrap gap-2 mt-3">
-              {detailChips.map((chip) => (
-                <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
-                  <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                    {lang === "zh" ? chip.zh : chip.en}
-                  </Badge>
-                </Link>
-              ))}
-            </div>
+            {detailChips.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-3">
+                {detailChips.map((chip) => (
+                  <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
+                    <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
+                      {lang === "zh" ? chip.zh : chip.en}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            )}
 
             {(lang === "zh" ? work.descriptionZh : work.description) && (
               <p

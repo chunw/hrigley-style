@@ -2,24 +2,12 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
-import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorThumbImage, type Watercolor } from "@/lib/watercolors";
+import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorThumbImage, watercolorPlaceTitle, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 
-
-/* Road catalog card title: "City, Country" from the work's recorded
-   place (her call, 2026-12-04). Works without a recorded place keep
-   their work title. */
-const placeTitle = (work: Watercolor, zh: boolean): string | undefined => {
-  if (work.keepTitleOnCard) return undefined;
-  const city = zh ? work.cityZh : work.city;
-  if (!city) return undefined;
-  const country = zh ? work.countryZh : work.country;
-  if (!country) return city;
-  return zh ? `${city}，${country}` : `${city}, ${country}`;
-};
 
 export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
   work: Watercolor;
@@ -117,16 +105,16 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
         />
 
         {soldOutBadge && (
-          <div className="absolute top-2 right-2 w-16 h-16 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
-            <span className="sans-label text-white text-xs leading-tight text-center">{lang === "zh" ? "售罄" : "SOLD OUT"}</span>
+          <div className="absolute top-2 right-2 w-11 h-11 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
+            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{lang === "zh" ? "售罄" : "SOLD OUT"}</span>
           </div>
         )}
       </Link>
 
       <div className="mt-3">
         <h3 className="text-sm leading-snug product-title">
-          {showCityTitle && placeTitle(work, lang === "zh")
-            ? placeTitle(work, lang === "zh")
+          {showCityTitle && watercolorPlaceTitle(work, lang === "zh")
+            ? watercolorPlaceTitle(work, lang === "zh")
             : (lang === "zh" ? work.titleZh : work.title)}
         </h3>
       </div>

@@ -16,6 +16,16 @@ export interface ArtworkCartOption {
   soldOut?: boolean;
 }
 
+// Her rule, 2026-12-09: every print of 9 x 12 inches or larger is
+// signed and editioned by the artist, and the listing says so. The
+// detail pages append this line to the notes of qualifying print
+// options (23 x 30 cm and up). The Chinese line is a draft rendering
+// (拟译待审). 4 x 6 prints are not covered.
+export const SIGNED_EDITIONED_NOTE = {
+  en: "Signed and editioned by the artist.",
+  zh: "艺术家亲笔签名，编号版数。",
+};
+
 interface ArtworkPurchaseProps {
   // Catalog id of the work, matching the id used by the shop grid cards
   // (e.g. "watercolor-1", "remains-2"), so adding the default option from a
@@ -30,6 +40,10 @@ interface ArtworkPurchaseProps {
 // Purchase block for artwork detail pages: option selector (when a work has
 // more than one purchasable option), Add to Cart for the selected option,
 // Checkout is cart-only (owner decision, Oct 2026): no single-item Buy Now links.
+// Whole dollars stay whole ("$65"); a price with cents shows both
+// decimals ("$4.50"), never a bare "$4.5".
+const formatPrice = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+
 const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkPurchaseProps) => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -76,7 +90,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
                   : "bg-transparent text-foreground border-border hover:border-primary"
               } ${option.soldOut ? "opacity-60" : ""}`}
             >
-              {optionLabel(option)} ${option.price}
+              {optionLabel(option)} ${formatPrice(option.price)}
               {option.soldOut ? ` ${t.productDetails.soldOut}` : ""}
             </button>
           ))}
@@ -90,7 +104,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
       )}
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="sans-label text-2xl font-bold">${selected.price}</p>
+        <p className="sans-label text-2xl font-bold">${formatPrice(selected.price)}</p>
         <p className="text-xs text-muted-foreground">{t.watercolor.shippingIncluded}</p>
       </div>
 

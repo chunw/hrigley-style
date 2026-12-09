@@ -8,6 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import { isHighlightedGridItem } from "@/lib/highlighted";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
 const printPacket = products.find((p) => p.id === "spirit-21-fine-art-print-packet");
@@ -122,6 +123,8 @@ const Spirit21Catalog = () => {
             )}
           </div>
         </header>
+
+        <CatalogExhibitions lines={catalogMeta.exhibitions} awards={catalogMeta.awards} />
 
         {/* Print packet */}
         {printPacket && (

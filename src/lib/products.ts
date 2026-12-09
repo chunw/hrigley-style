@@ -105,7 +105,7 @@ const rawProducts = [
     name: "Remains Tote Bag",
     title_zh: "《遗迹》托特包",
     description_zh: "为日常通勤者和潮流引领者打造的企业超现实主义托特包。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款双面设计tote包由耐磨的100%斜纹棉布制成，坚固的棉质提手确保了频繁使用时的舒适度。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾<a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">入选</a>2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款双面设计tote包由耐磨的100%斜纹棉布制成，坚固的棉质提手确保了频繁使用时的舒适度。</p>`,
     category_zh: "配件",
     edition_info_zh: "",
     price: 35,
@@ -121,7 +121,7 @@ Dimension: 35 x 35 cm</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Tote Bag",
-    image_url: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstote/cover-20261208.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -139,7 +139,7 @@ Dimension: 35 x 35 cm</p>
     name: "The Meeting has begun Tee (Unisex, Oversized)",
     title_zh: "《遗迹》中性宽松T恤",
     description_zh: "我们没什么可贡献的。",
-    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p>`,
+    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p><p>这款 T 恤上的作品 The Meeting Has Begun 曾于 2026 年 2 月在纽约时代广场公开展映（Fun In Progress，<a href="https://hmvcgallery.com/product/the-meeting-has-begun/" target="_blank" rel="noreferrer">HMVC Gallery</a>）。</p>`,
     category_zh: "配件",
     edition_info_zh: "",
     price: 35,
@@ -149,6 +149,7 @@ Dimension: 35 x 35 cm</p>
   <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations. <br>
 This unisex oversized t-shirt is crafted from soft, premium cotton for everyday comfort. <br>
 One size.</p>
+  <p>The Meeting Has Begun, the artwork on this tee, was publicly screened in Times Square, New York, in Fun In Progress, <a href="https://hmvcgallery.com/product/the-meeting-has-begun/" target="_blank" rel="noreferrer">HMVC Gallery</a>, in February 2026.</p>
     `.trim(),
     dimensions: ``,
     dimensions_zh: ``,
@@ -203,7 +204,7 @@ One size.</p>
     name: "Every flush is a new beginning Bath mat",
     title_zh: "每次冲水都是新的开始 浴室地垫",
     description_zh: "每次冲水都是新的开始。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾<a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">入选</a>2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p>`,
     category_zh: "家居",
     edition_info_zh: "",
     price: 30,
@@ -238,6 +239,8 @@ One size.</p>
     description_zh: "一组原创油画，布面。",
     detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米</p><p>《日光》（《黑镜》），Lodger Gallery，线上，2022年3月30日</p><p>《我们很抱歉地通知您》（《黑镜》），LAPSUS，蒂米什瓦拉，罗马尼亚，及 New Art City，2022年8 – 9月</p>`,
     category_zh: "原作",
+    collections: ["21 Spirit"],
+    collections_zh: ["21世纪精神"],
     edition_info_zh: "",
     price: 600,
     printInCatalog: false,
@@ -292,14 +295,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Breakfast Residuals No. 1",
     name: "Breakfast Residuals No. 1",
     title_zh: "早餐残留 其一",
-    description_zh: "《残留》系列的艺术微喷印刷品。",
+    description_zh: "《残留》系列的艺术微喷印刷品。艺术家亲笔签名，编号版数。",
     detailed_description_html_zh: `<p>23 × 30 厘米艺术微喷，哑光艺术纸印制。</p>`,
     category_zh: "艺术微喷",
     categories_zh: ["艺术微喷"],
     edition_info_zh: "",
     price: 10,
     currency: "USD",
-    description: "Fine art print from the Residuals series.",
+    description: "Fine art print from the Residuals series. Signed and editioned by the artist.",
     detailed_description_html: `<p>23 × 30 cm fine art print. Printed on matte fine art paper.</p>`,
     dimensions: "23 × 30 cm",
     dimensions_zh: "23 × 30 厘米",
@@ -375,11 +378,11 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 
   {
     id: "artbox-watercolor",
-    highlight: true,
+    highlight: false,
     imageFolder: "artbox-watercolor",
-    title: "Chun Wang Artbox 02",
-    name: "Chun Wang Artbox 02",
-    title_zh: "王淳艺术礼盒 02",
+    title: "Chun Wang Watercolor Artbox",
+    name: "Chun Wang Watercolor Artbox",
+    title_zh: "王淳水彩艺术礼盒",
     description_zh: "一盒23 × 30 厘米水彩印刷品, 精选自《残留》与《静物》两个水彩系列。",
     detailed_description_html_zh: `<p>精选自《残留》与《静物》两个水彩系列，以23 × 30 厘米档案级哑光艺术纸印刷，可直接装框。收于硬质礼盒之中，是将凝视带回家的方式。每张印刷品均有签名和限量版号。</p>`,
     category_zh: "艺术礼盒",
@@ -543,7 +546,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/mixologyplanter3/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
+    // and /21spirit/10: the selling setup (price, paylink) stays in
+    // place underneath; the hidden flag governs, and the storefront
+    // flag keeps it out of the print catalog and the room preview.
+    hidden: true,
+    showInStorefront: false,
     category: "Home Decor",
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
@@ -576,6 +584,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/XFL4C5U2KPP98",
@@ -586,9 +596,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     id: "artbox-photography",
     imageFolder: "artbox-photography",
     highlight: true,
-    title: "Chun Wang Artbox 01",
-    name: "Chun Wang Artbox 01",
-    title_zh: "王淳艺术礼盒 01",
+    title: "Chun Wang Photography Artbox",
+    name: "Chun Wang Photography Artbox",
+    title_zh: "王淳摄影艺术礼盒",
     description_zh: "一盒23 × 30 厘米摄影印刷品，人物、风景，以及凝视本身。",
     detailed_description_html_zh: `<p>精选自《另一个，同一个》、《登场》与《苏格兰高地：视域的英雄主义》三个摄影系列，以23 × 30 厘米档案级哑光艺术纸印刷，可直接装框。收于硬质礼盒之中。每张印刷品均有签名和限量版号。</p>`,
     category_zh: "艺术礼盒",
@@ -648,7 +658,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     name: "Remains Fine Art Print Packet",
     title_zh: "《遗迹》艺术微喷印刷套装",
     description_zh: "一套《遗迹》系列艺术微喷印刷品，陶俑与当代图像重组进同一时空。",
-    detailed_description_html_zh: `<p>《遗迹》系列曾入选2024年伦敦国际创意大赛(LICC)艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p><p>本套装收录 6 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
+    detailed_description_html_zh: `<p>《遗迹》系列曾<a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">入选</a>2024年伦敦国际创意大赛(LICC)艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p><p>本套装收录 6 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
     context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
@@ -681,13 +691,13 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     name: "In the Spirit of the 21st Century Fine Art Print Packet",
     title_zh: "《21世纪精神》艺术微喷印刷套装",
     description_zh: "一套《21世纪精神》系列艺术微喷印刷品，将时代议题转译为可被看见的图景。",
-    detailed_description_html_zh: `<p>《21世纪精神》曾入围2021年伦敦国际创意大赛（LICC）决赛，艺术创作类。《21世纪精神》将 21 世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的 当代人精神肖像。</p><p>本套装收录 4 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
+    detailed_description_html_zh: `<p>《21世纪精神》曾入围2021年<a href="https://licc.uk/" target="_blank" rel="noreferrer">伦敦国际创意大赛（LICC）</a>决赛，艺术创作类。《21世纪精神》将 21 世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的 当代人精神肖像。</p><p>本套装收录 4 张精选画面，以艺术微喷工艺印制于哑光艺术纸，尺寸小巧，方便收藏、装框或随手分享。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
     price: 16,
     currency: "USD",
     description: "A packet of fine art prints from In the Spirit of the 21st Century, the era's noise, translated into image.",
-    detailed_description_html: `<p><i>In the Spirit of the 21st Century</i> was a Finalist at the 2021 London International Creative Competition (LICC), Create/Art category. In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt.</p><p>This packet gathers four images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
+    detailed_description_html: `<p><i>In the Spirit of the 21st Century</i> was a Finalist at the 2021 <a href="https://licc.uk/" target="_blank" rel="noreferrer">London International Creative Competition (LICC)</a>, Create/Art category. In the Spirit of the 21st Century translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the 21st century spirit that can be seen and felt.</p><p>This packet gathers four images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
     dimensions: "Set of 4 prints",
     dimensions_zh: "4 张印刷品套装",
     edition_info: null,
@@ -807,6 +817,44 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // 4 x 6 postcard of Decay (Self Portrait), 2017 (her call,
+    // 2026-12-08; first listed as a single-sided print the same day,
+    // then recast as a postcard): one of her seven SFMOMA Submission
+    // Fridays featured works; she posted it as her first Instagram
+    // post on the chunwang.art account (2019-08-18). The cover is the
+    // SFMOMA Tumblr header image as supplied. The 300 dpi print
+    // master (self-portrait-print-300dpi-20261208.jpg, from the same
+    // source) lives in the same folder and is hidden from the store
+    // gallery below, as are the superseded cover and master.
+    id: "self-portrait-card",
+    imageFolder: "self-portrait-card",
+    title: "Decay (Self Portrait) Postcard",
+    name: "Decay (Self Portrait) Postcard",
+    title_zh: "自画像明信片",
+    description_zh: "《自画像》（2017）的 4 × 6 明信片，纸本水彩。",
+    detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。明信片，哑光艺术纸印制。由 <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 专题推荐。</p>`,
+    category_zh: "文具",
+    edition_info_zh: "",
+    price: 4,
+    currency: "USD",
+    description: "A 4 x 6 postcard of Decay (Self Portrait) (2017), watercolor on paper.",
+    detailed_description_html: `<p><i style="font-style:normal">Decay (Self Portrait)</i>, 2017. Watercolor on paper. Postcard, printed on matte fine art paper. Featured by <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Decay (Self Portrait), 2017, watercolor on paper, as a 4 x 6 in postcard",
+    image_url: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    highlight: true,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Stationery",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
     title: "Notes from the Road: Postcard Packet (Set of 18)",
@@ -815,7 +863,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     description_zh: "一套十八张《行旅拾记》明信片，全部画于旅途中，随手画下的小小观察，寄给别人，或者留给自己。",
     detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，每一幅都是旅途中间某处撕下的一页。</p><p>本套装收录十八张精选画面，取材于墨西哥、泰国、哥伦比亚、日本、挪威、哥斯达黎加、中国与美国之旅，印制成明信片，背面留白可书写与邮寄。适合寄给远方的人，或者留在自己的桌上。</p>`,
     category_zh: "文具",
-    categories_zh: ["文具", "艺术微喷"],
+    categories_zh: ["文具", "艺术微喷", "艺术礼盒"],
     edition_info_zh: "",
     price: 40,
     currency: "USD",
@@ -832,7 +880,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     showInStorefront: true,
     highlight: true,
     category: "Stationery",
-    categories: ["Stationery", "Fine Art Prints"],
+    categories: ["Stationery", "Fine Art Prints", "Art Boxes"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/L84WH6DJPHR3N"
   },
@@ -843,14 +891,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Spiked Cake Choker",
     name: "Spiked Cake Choker",
     title_zh: "尖钉蛋糕挂坠项圈",
-    description_zh: "一块奶油小蛋糕，外围一圈银色铆钉。甜，但不好惹。",
+    description_zh: "一块手工捏塑的奶油小蛋糕，外围一圈银色铆钉。甜，但不好惹。",
     detailed_description_html_zh: `<p>一枚手工捏塑的粘土蛋糕挂坠，覆满白色奶油，缀着细小的红色浆果，垂坠在一圈银色尖钉项圈上。</p><p>不锈钢链条，可调节延长链，聚合物粘土挂坠。颈围尺寸可调节。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 40,
     currency: "USD",
-    description: "A frosted little cake, ringed in silver studs. Sweet, but not to be messed with.",
+    description: "A hand-sculpted frosted little cake, ringed in silver studs. Sweet, but not to be messed with.",
     detailed_description_html: `<p>A hand-sculpted clay cake charm, dolloped in white frosting and studded with tiny red berries, hangs from a collar of silver spikes.</p><p>Stainless steel chain with adjustable extender, polymer clay pendant. Adjustable to fit most necks.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -862,6 +910,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/5P3KQYVLS4BWA"
@@ -873,14 +923,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Spiked Strawberry Shortcake Choker",
     name: "Spiked Strawberry Shortcake Choker",
     title_zh: "尖钉草莓奶油蛋糕挂坠项圈",
-    description_zh: "满载草莓与奶油的小蛋糕，被一圈银色尖钉牢牢护住。",
+    description_zh: "手工捏塑的小蛋糕，满载草莓与奶油，被一圈银色尖钉牢牢护住。",
     detailed_description_html_zh: `<p>一枚手工捏塑的粘土草莓奶油蛋糕挂坠，覆满白色奶油，缀着饱满的草莓切片，垂坠在一圈银色尖钉项圈上。</p><p>不锈钢链条，可调节延长链，聚合物粘土挂坠。颈围尺寸可调节。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 45,
     currency: "USD",
-    description: "Piled high with strawberries and cream, guarded by a ring of silver spikes.",
+    description: "A hand-sculpted shortcake, piled high with strawberries and cream and guarded by a ring of silver spikes.",
     detailed_description_html: `<p>A hand-sculpted clay strawberry shortcake charm, dolloped in white frosting and topped with plump strawberry slices, hangs from a collar of silver spikes.</p><p>Stainless steel chain with adjustable extender, polymer clay pendant. Adjustable to fit most necks.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -892,6 +942,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Accessories",
+    categories: ["Accessories", "Original Art"],
+    categories_zh: ["配件", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/28A4RZTAX6HMN"
@@ -903,14 +955,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "NYC Hotdog Clip",
     name: "NYC Hotdog Clip",
     title_zh: "纽约热狗小夹子",
-    description_zh: "一根迷你纽约热狗，别在金属夹子上，街头小吃，但可以戴着走。",
-    detailed_description_html_zh: `<p>手工捏塑的聚合物粘土热狗，涂满芥末酱与酸黄瓜碎，比纽约街头餐车做得还讲究，安装在结实的金属夹子上。</p><p>可以夹在背包带、外套翻领、帽檐上，随时随地带一点街头热狗能量。</p><p>聚合物粘土，金属鳄鱼夹。轻巧防水。</p>`,
+    description_zh: "一根迷你纽约脏水热狗，别在金属夹子上，街头小吃，但可以戴着走。",
+    detailed_description_html_zh: `<p>手工捏塑的聚合物粘土热狗，涂满芥末酱与酸黄瓜碎，比纽约街头餐车做得还讲究，安装在结实的金属夹子上。</p><p>可以夹在背包带、外套翻领、帽檐上，随时随地带一点脏水热狗的能量。</p><p>聚合物粘土，金属鳄鱼夹。轻巧防水。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 12,
+    price: 8,
     currency: "USD",
-    description: "A miniature NYC hot dog, snapped onto a metal clip, street meat, but make it wearable.",
+    description: "A miniature NYC dirty-water dog, snapped onto a metal clip, street meat, but make it wearable.",
     detailed_description_html: `<p>A hand-sculpted polymer clay hot dog, dressed in mustard and relish exactly the way a cart on the corner would never quite get it right, mounted on a sturdy metal clip.</p><p>Clip it to a bag strap, a jacket lapel, a hat brim, wherever it needs a little dirty-water-dog energy.</p><p>Polymer clay, metal alligator clip. Lightweight and waterproof.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -964,14 +1016,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Egg & Bacon Breakfast Magnet",
     name: "Egg & Bacon Breakfast Magnet",
     title_zh: "煎蛋培根早餐磁贴",
-    description_zh: "一颗太阳蛋，一片培根。帮你压住收据、外卖单，和那张永远写不完的待办清单。",
+    description_zh: "手工捏塑：一颗太阳蛋，一片培根。帮你压住收据、外卖单，和那张永远写不完的待办清单。",
     detailed_description_html_zh: `<p>在工作室里手工塑形、手工上色，每一对都略有不同，就像真正的早餐一样。</p><p>有点用。主要提供情感支持。<br><br>细节：<br>手工塑形，手工上色<br>强力磁铁<br>约4至5厘米<br>不可食用</p>`,
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 7,
     currency: "USD",
-    description: "One sunny-side-up egg, one strip of bacon. Here to hold down your receipts, takeout menus, and that to-do list you'll never finish.",
+    description: "Hand-sculpted: one sunny-side-up egg, one strip of bacon. Here to hold down your receipts, takeout menus, and that to-do list you'll never finish.",
     detailed_description_html: `<p>A perfectly committed relationship.</p><p>One sunny-side-up egg and one strip of bacon, permanently holding hands on your fridge. Slightly useful for holding up that receipt you will never expense, a takeout menu from 2022, or a to-do list titled "be more productive."</p><p>Hand-sculpted and painted in the studio, each pair is a little different, like real breakfast. Strong magnet, soft personality.</p><p>Slightly useful. Mostly emotional support.</p><p>Details:<br>Hand-sculpted, hand-painted<br>Strong fridge-grade magnet<br>Approx. 4 cm - 5 cm, fits in a real pan, if the pan was for ants<br>Not edible. Very holdable.</p>`,
     dimensions: "",
     dimensions_zh: "",
@@ -983,6 +1035,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Home Decor",
+    categories: ["Home Decor", "Original Art"],
+    categories_zh: ["家居", "原作"],
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/9S6TYCMUV7UR2"
@@ -1024,20 +1078,20 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Notes from the Road Mini Fine Art Print Art Box (Mandarin Chinese Version)",
     name: "Notes from the Road Mini Fine Art Print Art Box",
     title_zh: "《行旅拾记》迷你版画礼盒装（中文版）",
-    description_zh: "二十五段途中的观察，收进一只亚麻小盒，整个系列，10 × 15 厘米。",
-    detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含25张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
+    description_zh: "十二段途中的观察，收进一只亚麻小盒，整个系列，10 × 15 厘米。",
+    detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含12张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 40,
+    price: 20,
     currency: "USD",
-    description: "Twenty-five small views from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
-    detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 25 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
-    dimensions: `Box: 10 × 15 cm linen, lidded 25 fine art prints, 10 × 15 cm`,
-    dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 25张10 × 15 厘米艺术微喷`,
+    description: "Twelve small observations from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
+    detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 12 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
+    dimensions: `Box: 10 × 15 cm linen, lidded 12 fine art prints, 10 × 15 cm`,
+    dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 12张10 × 15 厘米艺术微喷`,
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Mini Fine Art Print Art Box",
-    image_url: "/watercolors/44/main.jpg",
+    image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1091,11 +1145,17 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
+  // The 300 dpi print master stays in the folder for the print shop and
+  // out of the store gallery; the card shows its WebP instead.
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
+  // The webp cover failed to render on her phone (2026-12-08); the same
+  // pixels now serve as cover-20261208.jpg, the webp stays hidden.
+  "tote": ["cover-2026-12-04.webp"],
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
@@ -1103,7 +1163,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
+  // The magenta linen-box photograph (3.JPG): removed from the gallery
+  // at her word, 2026-12-09; the file stays in the folder.
+  "notes-from-the-road-mini-artbox": ["3.JPG"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1113,6 +1176,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
+  // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
+  "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
   "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
@@ -1126,13 +1192,13 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "2.jpg", "3.webp", "5.jpg", "6.gif"],
+  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
   "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
-  "tote": ["cover-2026-12-04.webp", "cover-prev-2026-12-04.jpg"],
+  "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],

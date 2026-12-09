@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import { remainsWorks, catalogMeta, type RemainsWork } from "@/lib/remains";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products, getProductCollections } from "@/lib/products";
@@ -101,6 +102,12 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
         {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
           <p className="text-xs text-muted-foreground mt-1">{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
         )}
+        {(lang === "zh" ? work.descriptionZh : work.description) && (
+          <div
+            className="description-html text-xs text-muted-foreground mt-1"
+            dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+          />
+        )}
       </div>
     </article>
   );
@@ -200,6 +207,8 @@ const RemainsCatalog = () => {
             ))}
           </div>
         </section>
+
+        <CatalogExhibitions awards={catalogMeta.awards} />
 
       </main>
 

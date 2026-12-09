@@ -182,8 +182,8 @@ export const BOOK_SERIES: BookSeries[] = [
     titleEn: "Reflections in the Death Valley",
     titleZh: "死亡谷倒影",
     years: "2017",
-    textEn: "Featured on SFMOMA LensCulture",
-    textZh: "曾获 SFMOMA 专题推荐 收录于 LensCulture",
+    textEn: "Featured on San Francisco Museum of Modern Art (SFMOMA) LensCulture",
+    textZh: "曾获 旧金山现代艺术博物馆 (SFMOMA) 专题推荐 收录于 LensCulture",
   },
   {
     id: "sahara",

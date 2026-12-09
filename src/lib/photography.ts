@@ -7,6 +7,23 @@ export const catalogMeta = {
     "My photographic practice begins with a proposition: that the camera can be a philosophical instrument.\n\nWhat remains is a wilderness in time; the wilderness is what remains in space. My camera wanders between the two: one spread across a face, one at the edge of the world. What I care about is the part of the human heart that life has not tamed: no signposts, no audience, only traces, kept as witness where no one is watching.",
   descriptionZh:
     "我的摄影始于一个命题：相机可以是一种哲学工具。\n\n残留是时间里的荒原，荒原是空间里的残留。我的相机在两者之间游走：一片在人的脸上，一片在世界的边上。我关心的是人心里面那片没有被生活驯化的地方：没有路牌，没有观众，只有痕迹，在无人观看之处留作见证。",
+  awards: [
+    { en: "2021 Passepartout Photo Prize, Catalogue Prize winner", zh: "2021 Passepartout 摄影奖，图录奖得主", href: "https://www.passepartoutprize.com/fourth-edition-winners" },
+    { en: "London International Creative Competition (LICC) 2021 Official Selection, Photo/Video", zh: "伦敦国际创意大赛（LICC）2021 官方入选，摄影/视频类", href: "https://licc.uk/" },
+    { en: "IPA International Photography Awards 2022, Official Selection", zh: "IPA 国际摄影奖 2022，官方入选", href: "https://www.photoawards.com/" },
+    { en: "International Color Awards: Winner & Honorable Mention, 2022; Nominee, 2022 and 2023; Honorable Mention, 2023", zh: "国际色彩大奖：2022 获奖与荣誉奖；2022、2023 提名；2023 荣誉奖", href: "https://www.colorawards.com/" },
+    { en: "Moscow International Foto Awards 2022, Honorable Mention", zh: "莫斯科国际摄影奖 2022，荣誉奖", href: "https://www.moscowfotoawards.com/" },
+    { en: "Siena International Photo Awards 2022, Finalist", zh: "锡耶纳国际摄影奖 2022，入围决赛", href: "https://www.sienawards.com/en/sipa" },
+    { en: "London International Creative Competition (LICC) 2024 Shortlist, Photo/Video, Scottish Highlands", zh: "伦敦国际创意大赛（LICC）2024 入围，摄影/视频类，苏格兰高地", href: "https://licc.uk/" },
+    { en: "Published in the 5×7 Photo Book Volume I by Artsin Square, 2025", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume I》，2025", href: "https://artsinsquare.com/photo-book-1" },
+    { en: "Published in the 5×7 Photo Book Volume II by Artsin Square, 2026", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume II》，2026", href: "https://artsinsquare.com/photo-book-2" },
+  ],
+  exhibitions: [
+    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，2022" },
+    { en: "Monochrome, PH21 Gallery, Budapest, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，2022" },
+    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, 2024", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，2024" },
+    { en: "Significant Colour, PH21 Gallery, Budapest, 2025", zh: "《重要的色彩》，PH21 Gallery，布达佩斯，2025" },
+  ],
 };
 
 export interface PhotographySeries {
@@ -47,6 +64,10 @@ export interface PhotographyWork {
   title: string;
   titleZh?: string;
   series?: string;
+  /** Extra affiliation for the /index river only: the work also flows in
+   * the named stream ("spirit") without changing its catalog series,
+   * its listing or its detail page. */
+  streamSeries?: string;
   showInStorefront?: boolean;
   /** Not for sale: hidden from the shop grid, shown with a label in catalogs and on the detail page, with no purchase entry. */
   notForSale?: boolean;
@@ -82,6 +103,9 @@ export interface PhotographyWork {
   packetLabelEn?: string;
   packetLabelZh?: string;
   packetPrice?: number;
+  /** Sold as a 4 x 6 postcard (Pre-iPhone Era, her call 2026-12-08,
+   *  same treatment as the Decay and Air Strike postcards). */
+  postcard?: boolean;
   price?: number;
   paylink?: string;
   paylink12x18?: string;
@@ -103,8 +127,8 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: "London International Creative Competition (LICC)<br />Shortlist, Photo/Video<br />Scotland, 2024",
-    descriptionZh: "伦敦国际创意大赛（LICC）<br />入围 摄影/视频类<br />苏格兰，2024年。",
+    description: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">London International Creative Competition (LICC)</a><br />Shortlist, Photo/Video<br />Scotland, 2024<br /><br />From <em>Scottish Highlands: Heroism of the Vista</em>. The landscape performs everything the heroic vista promises: mist, altitude, a thin stream threading down through green emptiness, terrain that predates the human figure and will outlast it. But the figures standing in it are Highland cattle, grazing through the sublime as if it were weather. Where the portrait turns the existential inward, this series turns it outward: not nature as scenery or spectacle, but a self, animal or human, held inside something indifferent and vast, asking what proportion, what time, what presence means there.`,
+    descriptionZh: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">伦敦国际创意大赛（LICC）</a><br />入围 摄影/视频类<br />苏格兰，2024年。<br /><br />《苏格兰高地：视域的英雄主义》系列之一。苏格兰高地的风景兑现了英雄式远景的全部承诺：雾，高度，一条细流穿下绿色的空旷。土地早于人的形体存在，也将比它长久。站在里面的高地牛，在崇高的风景里吃草。肖像把存在之问转向内心，风景则把它转向外部：自然不是景色，也不是奇观，而是一个自我，动物或人，被悬置在某种冷漠而辽阔的存在里，追问在那里，比例意味着什么，时间意味着什么，在场又意味着什么。`,
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
     printPrice: 10,
@@ -190,6 +214,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "重生",
     series: "I",
     showInStorefront: true,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
@@ -207,6 +232,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "小时，分钟",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2025",
     medium: "Photography",
@@ -215,6 +241,20 @@ export const photographyWorks: PhotographyWork[] = [
     dimensionsZh: "",
     description: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">18th International Color Awards Honorable Mention</a>, Portrait. Published in the <a href="https://artsinsquare.com/photo-book-1" target="_blank">5×7 Photo Book Volume I</a> by Artsin Square. Exhibited in <a href="https://www.ph21gallery.com/portraiture-24" target="_blank">Personality: Contemporary Portraiture</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">第18届国际色彩大奖荣誉奖</a> 肖像 收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-1" target="_blank">《5×7 Photo Book Volume I》</a> 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/portraiture-24" target="_blank">《Personality: Contemporary Portraiture》</a>展览中展出`,
+    // Her call, 2026-12-09: only these three stay in the detail gallery
+    // (the work, the exhibition view, the Color Awards certificate);
+    // every other detail photo moves to Behind the Scenes.
+    galleryImages: [
+      "/photography/04/main.jpg",
+      "/photography/04/3.jpg",
+      "/photography/04/6.jpg",
+    ],
+    backgroundImages: [
+      "/photography/04/2.jpg",
+      "/photography/04/7.jpg",
+      "/photography/04/8.jpg",
+      "/photography/04/9.jpg",
+    ],
   },
   {
     id: "5",
@@ -222,12 +262,22 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "凝视",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Catalogue Prize winner, 2021 Passepartout Photo Prize Catalogue.`,
-    descriptionZh: `2021 Passepartout 摄影奖图录奖得主。`,
+    description: `Catalogue Prize winner, <a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout Photo Prize Catalogue</a>.`,
+    descriptionZh: `<a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout 摄影奖图录奖</a>得主。`,
+    // Her call, 2026-12-09: the bathtub photograph (1.jpg) leaves the
+    // detail gallery for Behind the Scenes; the rest stay as they are.
+    galleryImages: [
+      "/photography/05/main.jpg",
+      "/photography/05/2.jpg",
+      "/photography/05/3.jpg",
+      "/photography/05/4.jpg",
+    ],
+    backgroundImages: ["/photography/05/1.jpg"],
   },
   {
     id: "12",
@@ -235,12 +285,14 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "傀儡戏",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
     mediumZh: "摄影作品",
     description: `Published in the <a href="https://artsinsquare.com/photo-book-2" target="_blank">5×7 Photo Book Volume II</a> by Artsin Square.`,
     descriptionZh: `收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-2" target="_blank">《5×7 Photo Book Volume II》</a>。`,
+    galleryImages: ["/photography/12/main.jpg"],
     backgroundImages: [
       "/photography/12/behind-1-20261207.jpg",
       "/photography/12/behind-2-20261207.jpg",
@@ -274,12 +326,13 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2017",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Death Valley, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>, <a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    description: `Death Valley, California, Dec 24, 2017. At Badwater Basin, the lowest point in North America, the salt flats become mirrors at dawn, doubling the sky and dissolving the boundary between earth and atmosphere. Featured on <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>, <a style="font-style:normal" href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
     printInfo: 'Matted mini print packet 4 × 6 in mat, 3 × 3 in window',
     printInfoZh: '带卡纸装裱迷你艺术微喷包 外框 4 × 6 英寸，窗口 3 × 3 英寸',
     packetLabelEn: 'Matted mini print packet (4 × 6 in, 3 × 3 in window)',
     packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
-    packetPrice: 12,
+    packetPrice: 15,
+    printPrice: 15,
     coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
       "/photography/06/packet-cover-v3.jpg",
@@ -287,7 +340,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/06/5.jpg",
       "/photography/06/6.jpg",
     ],
-    descriptionZh: `2017年，死亡谷。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">SFMOMA</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a>，<a style="font-style:normal" href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",
@@ -345,6 +398,10 @@ export const photographyWorks: PhotographyWork[] = [
     series: "II",
     showInStorefront: false,
     notForSale: true,
+    // Hidden at her word, 2026-12-09, the same way as /photography/8:
+    // every other setting stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     printInCatalog: false,
     year: "2019",
     medium: "Photography",
@@ -359,11 +416,11 @@ export const photographyWorks: PhotographyWork[] = [
     series: "II",
     showInStorefront: true,
     printInCatalog: false,
-    year: "2019",
+    year: "2021",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: "Paris, 2019.",
-    descriptionZh: "巴黎，2019年。",
+    description: "Paris, 2021.",
+    descriptionZh: "巴黎，2021年。",
     printInfo: '23 × 30 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品',
   },
@@ -372,18 +429,30 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Pre-iPhone Era",
     titleZh: "前 iPhone 时代",
     highlight: true,
+    streamSeries: "spirit",
     showInStorefront: true,
     printInCatalog: false,
     year: "2018",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Featured by <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA</a>.`,
-    descriptionZh: `获 <a href="https://sfmoma.tumblr.com/" target="_blank">SFMOMA</a> 推荐。`,
-    printInfo: '4 × 6 in print',
-    printInfoZh: '4 × 6 英寸艺术微喷',
-    packetLabelEn: '4 × 6 in print',
-    packetLabelZh: '4 × 6 英寸艺术微喷',
+    description: `Featured by <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.`,
+    descriptionZh: `获 <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 推荐。`,
+    printInfo: '4 × 6 in postcard',
+    printInfoZh: '4 × 6 英寸明信片',
+    packetLabelEn: '4 × 6 in postcard',
+    packetLabelZh: '4 × 6 英寸明信片',
     packetPrice: 4,
+    postcard: true,
+    // Cover replaced 2026-12-08 on her call with the SFMOMA Tumblr
+    // header image (the captioned one), the same treatment as the
+    // Decay postcard. The gallery is pinned to the new cover alone:
+    // the old main.jpg leaves the shop gallery but stays on disk,
+    // because the book reads it by convention. The print master
+    // (print-master-300dpi-20261208.jpg, from the same source,
+    // 300 dpi with sRGB ICC) sits in the same folder, outside the
+    // gallery list.
+    coverImage: "/photography/13/cover-tumblr-20261208.jpg",
+    galleryImages: ["/photography/13/cover-tumblr-20261208.jpg"],
   },
 ];
 

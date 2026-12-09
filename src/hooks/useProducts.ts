@@ -48,6 +48,14 @@ const buildMultiDescription = (desc: string | undefined | null, segment: string)
   return segment;
 };
 
+// Grid and search cards show only the first block of a work's
+// description (the credit lines). Anything after a paragraph break is
+// detail-page text and never reaches a card (her ruling, 2026-12-09,
+// after the Scottish Highlands #1 card printed the work's full essay).
+// The detail pages render the record's full description as before.
+const firstBlock = (html?: string): string | undefined =>
+  html?.split(/<br\s*\/?>\s*<br\s*\/?>|\n\s*\n/)[0];
+
 function buildCatalogProducts(showAll: boolean) {
   return [
   ...photographyWorks
@@ -62,16 +70,16 @@ function buildCatalogProducts(showAll: boolean) {
         name: p.title,
         title: p.title,
         title_zh: p.titleZh ?? null,
-        description: twoPrints ? buildDescription(p.description, TWO_PRINTS_EN) : buildDescription(p.description, printInfo),
-        description_zh: twoPrints ? buildDescription(p.descriptionZh, TWO_PRINTS_ZH) : buildDescription(p.descriptionZh, printInfoZh),
-        price: p.printPrice ?? DEFAULT_PRINT_PRICE,
-        printSizes: ["23 × 30", ...(p.printPrice12x18 ? ["30 × 46"] : [])],
+        description: twoPrints ? buildDescription(firstBlock(p.description), TWO_PRINTS_EN) : buildDescription(firstBlock(p.description), printInfo),
+        description_zh: twoPrints ? buildDescription(firstBlock(p.descriptionZh), TWO_PRINTS_ZH) : buildDescription(firstBlock(p.descriptionZh), printInfoZh),
+        price: p.postcard ? (p.packetPrice ?? p.printPrice ?? DEFAULT_PRINT_PRICE) : (p.printPrice ?? DEFAULT_PRINT_PRICE),
+        printSizes: p.postcard ? ["10 × 15"] : ["23 × 30", ...(p.printPrice12x18 ? ["30 × 46"] : [])],
         priceLabel: p.printPrice && p.printPrice12x18 ? `$${p.printPrice} / $${p.printPrice12x18}` : undefined,
         currency: "USD",
         image_url: p.coverImage ?? `/photography/${paddedId}/thumb.jpg`,
         secondImageUrl: p.galleryImages?.[1] ?? `/photography/${paddedId}/1.jpg`,
-        category: "Fine Art Prints",
-        category_zh: "版画 限量版号",
+        category: p.postcard ? "Stationery" : "Fine Art Prints",
+        category_zh: p.postcard ? "文具" : "版画 限量版号",
         paylink: p.paylink ?? PRINT_9X12_PAYLINK,
         showInStorefront: p.showInStorefront !== false,
         notForSale: p.notForSale === true,
@@ -90,8 +98,8 @@ function buildCatalogProducts(showAll: boolean) {
       name: w.title,
       title: w.title,
       title_zh: w.titleZh ?? null,
-      description: buildDescription(w.description, '10 × 15 cm print on matte fine art paper'),
-      description_zh: buildDescription(w.descriptionZh, "10 × 15 厘米哑光艺术微喷"),
+      description: buildDescription(firstBlock(w.description), '10 × 15 cm print on matte fine art paper'),
+      description_zh: buildDescription(firstBlock(w.descriptionZh), "10 × 15 厘米哑光艺术微喷"),
       price: w.price ?? 4,
       printSizes: ["10 × 15"],
       currency: "USD",
@@ -116,16 +124,17 @@ function buildCatalogProducts(showAll: boolean) {
       name: w.title,
       title: w.title,
       title_zh: w.titleZh ?? null,
-      description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : '10 × 15 cm print on matte fine art paper'),
-      description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : "10 × 15 厘米哑光艺术微喷"),
+      description: buildDescription(firstBlock(w.description), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? `${w.postcardSize ?? "10 × 15"} cm postcard on matte fine art paper` : '10 × 15 cm print on matte fine art paper'),
+      description_zh: buildDescription(firstBlock(w.descriptionZh), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? `${w.postcardSize ?? "10 × 15"} 厘米明信片，哑光艺术纸印制` : "10 × 15 厘米哑光艺术微喷"),
+      postcardSize: w.postcardSize,
       price: w.price ?? 4,
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
       currency: "USD",
       image_url: spiritCoverImage(w),
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
-      category: "Fine Art Prints",
-      category_zh: "版画 限量版号",
+      category: w.postcard ? "Stationery" : "Fine Art Prints",
+      category_zh: w.postcard ? "文具" : "版画 限量版号",
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -155,6 +164,17 @@ function buildCatalogProducts(showAll: boolean) {
       // split off): the card is the original, not a print - its price is
       // the option's price, it carries no print sizes or print segment,
       // and when every option is sold out the card is sold out.
+      // A work sold at several price points through an explicit
+      // option list shows all of them on its card, in the shop's
+      // multi-price form (her call, 2026-12-09: /watercolors/3 has
+      // four options and its card showed one price). The record's
+      // own priceLabel always wins; the derived label feeds the
+      // card's price line only, never the description, category or
+      // cart logic, which keep reading the record's own fields.
+      const optionPrices = w.purchaseOptions?.length
+        ? [...new Set(w.purchaseOptions.map((o) => o.price))].sort((a, b) => a - b)
+        : [];
+      const cardPriceLabel = w.priceLabel ?? (optionPrices.length >= 2 ? optionPrices.map((p) => `$${p}`).join(" / ") : undefined);
       const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
       const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
@@ -168,7 +188,7 @@ function buildCatalogProducts(showAll: boolean) {
         description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, printInfoZh),
         price: (w.purchaseOptions?.length === 1 ? w.purchaseOptions[0].price : undefined) ?? w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,
         printSizes: originalOnly ? [] : printSizes,
-        priceLabel: w.priceLabel,
+        priceLabel: cardPriceLabel,
         currency: "USD",
         image_url: watercolorThumbImage(w),
         secondImageUrl: `/watercolors/${paddedId}/1.jpg`,
@@ -300,7 +320,12 @@ export const useProducts = (showAll: boolean = false) => {
       const allCatalogProducts = showAll ? buildCatalogProducts(true) : catalogProducts;
       const printProducts = allCatalogProducts.filter(p => p.category === "Fine Art Prints");
       const cardProducts = allCatalogProducts.filter(p => p.category === "Cards");
-      return [...products, ...printProducts, ...cardProducts];
+      const stationeryProducts = allCatalogProducts.filter(p => p.category === "Stationery");
+      // Products flagged hidden (the product counterpart of the catalog
+      // works' hidden flag) leave every surface this list feeds, in all
+      // modes; their selling setup stays in the data untouched.
+      const visibleProducts = products.filter((p) => !(p as { hidden?: boolean }).hidden);
+      return [...visibleProducts, ...printProducts, ...cardProducts, ...stationeryProducts];
     },
   });
 };

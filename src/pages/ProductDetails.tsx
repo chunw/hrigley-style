@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,6 +13,8 @@ import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { SHOP_URL } from "@/lib/constants";
+import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
 import { useCart } from "@/contexts/CartContext";
 
 // Products that belong to a catalog series page link back to it.
@@ -61,9 +63,12 @@ const ProductDetails = () => {
           category: getProductCategories(product).join(", ") || undefined,
           offers: {
             "@type": "Offer",
+            url: `${SHOP_URL.replace(/\/$/, "")}/product/${id ?? ""}`,
             price: product.price,
             priceCurrency: product.currency ?? "USD",
+            itemCondition: "https://schema.org/NewCondition",
             availability: product.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+            ...OFFER_SELLER_SHIPPING,
           },
         }
       : undefined,
@@ -88,6 +93,13 @@ const ProductDetails = () => {
     );
   }
 
+  // A product flagged hidden (the product counterpart of the catalog
+  // works' hidden flag) has no page: the direct URL lands back on the
+  // shop, the same way a hidden spirit work returns to its catalog.
+  if ((product as { hidden?: boolean }).hidden) {
+    return <Navigate to="/" replace />;
+  }
+
 
 
   const currentShopIndex = buyableNavigableItems.findIndex(
@@ -98,7 +110,8 @@ const ProductDetails = () => {
     ? buyableNavigableItems[currentShopIndex + 1]
     : undefined;
 
-  const formatPrice = (price: number) => `$${price.toLocaleString()}`;
+  const formatPrice = (price: number) =>
+    `$${Number.isInteger(price) ? price.toLocaleString() : price.toFixed(2)}`;
 
   const INQUIRY_EMAIL = "chunwang.me@gmail.com";
 
@@ -245,7 +258,7 @@ const ProductDetails = () => {
 
               {seriesCollection && (
                 <SeriesLine
-                  nameEn={seriesCollection}
+                  nameEn={COLLECTION_CATALOGS[seriesCollection].nameEn ?? seriesCollection}
                   nameZh={COLLECTION_CATALOGS[seriesCollection].nameZh}
                   path={COLLECTION_CATALOGS[seriesCollection].path}
                   className="text-sm text-muted-foreground font-helvetica mt-3"
