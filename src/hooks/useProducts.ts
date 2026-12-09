@@ -116,8 +116,9 @@ function buildCatalogProducts(showAll: boolean) {
       name: w.title,
       title: w.title,
       title_zh: w.titleZh ?? null,
-      description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? '10 × 15 cm postcard on matte fine art paper' : '10 × 15 cm print on matte fine art paper'),
-      description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? "10 × 15 厘米明信片，哑光艺术纸印制" : "10 × 15 厘米哑光艺术微喷"),
+      description: buildDescription(w.description, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? `${w.postcardSize ?? "10 × 15"} cm postcard on matte fine art paper` : '10 × 15 cm print on matte fine art paper'),
+      description_zh: buildDescription(w.descriptionZh, (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? `${w.postcardSize ?? "10 × 15"} 厘米明信片，哑光艺术纸印制` : "10 × 15 厘米哑光艺术微喷"),
+      postcardSize: w.postcardSize,
       price: w.price ?? 4,
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
       priceLabel: w.priceLabel,
@@ -155,6 +156,17 @@ function buildCatalogProducts(showAll: boolean) {
       // split off): the card is the original, not a print - its price is
       // the option's price, it carries no print sizes or print segment,
       // and when every option is sold out the card is sold out.
+      // A work sold at several price points through an explicit
+      // option list shows all of them on its card, in the shop's
+      // multi-price form (her call, 2026-12-09: /watercolors/3 has
+      // four options and its card showed one price). The record's
+      // own priceLabel always wins; the derived label feeds the
+      // card's price line only, never the description, category or
+      // cart logic, which keep reading the record's own fields.
+      const optionPrices = w.purchaseOptions?.length
+        ? [...new Set(w.purchaseOptions.map((o) => o.price))].sort((a, b) => a - b)
+        : [];
+      const cardPriceLabel = w.priceLabel ?? (optionPrices.length >= 2 ? optionPrices.map((p) => `$${p}`).join(" / ") : undefined);
       const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
       const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
@@ -168,7 +180,7 @@ function buildCatalogProducts(showAll: boolean) {
         description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, printInfoZh),
         price: (w.purchaseOptions?.length === 1 ? w.purchaseOptions[0].price : undefined) ?? w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,
         printSizes: originalOnly ? [] : printSizes,
-        priceLabel: w.priceLabel,
+        priceLabel: cardPriceLabel,
         currency: "USD",
         image_url: watercolorThumbImage(w),
         secondImageUrl: `/watercolors/${paddedId}/1.jpg`,

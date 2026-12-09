@@ -186,8 +186,8 @@ const Spirit21Detail = () => {
         ? [
             {
               key: "postcard-4x6",
-              labelEn: '10 × 15 cm postcard',
-              labelZh: "10 × 15 厘米明信片",
+              labelEn: work.postcardSize ? `${work.postcardSize} cm postcard` : '10 × 15 cm postcard',
+              labelZh: work.postcardSize ? `${work.postcardSize} 厘米明信片` : "10 × 15 厘米明信片",
               price: work.price ?? 4,
             },
           ]
@@ -324,7 +324,7 @@ const Spirit21Detail = () => {
                 : work.metallicPrint
                   ? (lang === "zh" ? "现提供10 × 15 厘米金属相纸印刷品" : `Available as 10 × 15 cm metallic print`)
                 : work.postcard
-                  ? (lang === "zh" ? "现提供10 × 15 厘米明信片" : `Available as 10 × 15 cm postcard`)
+                  ? (lang === "zh" ? `现提供${work.postcardSize ?? "10 × 15"} 厘米明信片` : `Available as ${work.postcardSize ?? "10 × 15"} cm postcard`)
                   : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
               )}
             </div>

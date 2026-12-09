@@ -21,7 +21,7 @@ export const motifs: Motif[] = [
     id: "featured-by-sfmoma",
     nameEn: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
     nameZh: "旧金山现代艺术博物馆 (SFMOMA) 精选",
-    seeAlso: ["landscape", "mirror", "the-era", "water"],
+    seeAlso: ["landscape", "mirror", "the-era"],
     items: ["photography-6", "photography-13", "self-portrait-card"],
   },
   {
@@ -49,14 +49,14 @@ export const motifs: Motif[] = [
     id: "landscape",
     nameEn: "Landscape",
     nameZh: "地景",
-    seeAlso: ["the-road", "mirror", "water", "featured-by-sfmoma"],
+    seeAlso: ["the-road", "mirror", "featured-by-sfmoma"],
     items: ["photography-1", "photography-14", "photography-15", "photography-16", "photography-6", "photography-7"],
   },
   {
     id: "mirror",
     nameEn: "Mirror",
     nameZh: "镜子",
-    seeAlso: ["the-era", "landscape", "water", "featured-by-sfmoma"],
+    seeAlso: ["the-era", "landscape", "featured-by-sfmoma"],
     items: ["black-mirrors", "spirit-1", "photography-6"],
   },
   {
@@ -140,22 +140,14 @@ export const motifs: Motif[] = [
     id: "things-for-the-home",
     nameEn: "Things for the home",
     nameZh: "家里的东西",
-    seeAlso: ["water"],
+    seeAlso: [],
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
       "mixology-planter-3",
       "mixology-planter-4",
-      "nyc-hotdog-clip",
       "egg-bacon-breakfast-magnet",
     ],
-  },
-  {
-    id: "water",
-    nameEn: "Water",
-    nameZh: "水",
-    seeAlso: ["mirror", "landscape", "things-for-the-home", "featured-by-sfmoma"],
-    items: ["watercolor-14", "photography-6", "every-flush-bath-mat"],
   },
 ];
 

@@ -74,6 +74,11 @@ export interface SpiritWork {
   /** Sold as a 4 x 6 postcard instead of a fine art print (Air Strike,
    *  her call 2026-12-08, same treatment as the Decay postcard). */
   postcard?: boolean;
+  /** The postcard's actual size as a cm pair ("10 × 13"), when it is
+   *  not the standard 10 × 15. Air Strike: measured from the inscribed
+   *  cover and the print master (both 1525 × 1200 px) at a 4 in
+   *  height, her method, 2026-12-09: width 5.08 in, 13 cm rounded. */
+  postcardSize?: string;
   /** Per-work purchase-option note (the double-sided prints describe their
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
@@ -195,6 +200,10 @@ export const spiritWorks: SpiritWork[] = [
     title: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
     showInStorefront: true,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/8:
+    // the selling setup stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/07/cover-collage-20261207.jpg",
     // No thumbImage pin: the catalog card takes the collage cover,
@@ -265,12 +274,17 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "",
     price: 4,
     postcard: true,
+    postcardSize: "10 × 13",
   },
   {
     id: "10",
     title: "Bubbles on Red",
     titleZh: "红上的相位",
     printInCatalog: false,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
+    // and /21spirit/8: the selling setup stays in place underneath;
+    // the hidden flag governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/10/cover-collage-20261207.jpg",
     year: "2026",

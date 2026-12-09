@@ -23,10 +23,11 @@ import {
 // works in that series up to each year. Everything (titles, prices,
 // images, years) is read from the existing data files at render time.
 // Works the shop itself hides (hidden works, the hidden Studio Cards
-// series), works with no recorded year, and the one photograph with
-// no series on record are not in the river; products.ts carries no
-// year field at all, so the object collections cannot be placed on a
-// time axis.
+// series) and works with no recorded year are not in the river;
+// products.ts carries no year field at all, so the object collections
+// cannot be placed on a time axis. A work with no catalog series can
+// still flow in one named stream through its streamSeries field
+// (Pre-iPhone Era in the 21st Century Spirit stream, 2026-12-09).
 
 type MediumGroup = "watercolor" | "photography" | "mixed";
 type Filter = "all" | MediumGroup;
@@ -159,6 +160,24 @@ function buildSeries(): StreamSeries[] {
       path: `/21spirit/${w.id}`,
       seriesKey: "sp",
     }));
+  // Works from other collections assigned to this stream for the river
+  // only (Pre-iPhone Era, her call 2026-12-09): the photograph flows
+  // with the 21st Century Spirit stream at its own year, while its
+  // listing, catalog places and detail page stay photography.
+  spWorks.push(
+    ...photographyWorks
+      .filter((w) => w.streamSeries === "spirit" && !w.hidden && yearOf(w) !== null)
+      .map((w) => ({
+        key: `ph-${w.id}`,
+        title: w.title,
+        titleZh: w.titleZh ?? "",
+        year: yearOf(w)!,
+        price: w.packetPrice ?? w.printPrice ?? w.price,
+        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main.jpg`,
+        path: `/photography/${w.id}`,
+        seriesKey: "sp",
+      })),
+  );
   if (spWorks.length)
     out.push({
       key: "sp",
@@ -284,8 +303,8 @@ const STR = {
   worksUnit: { en: "works", zh: "件" },
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
   note: {
-    en: "Works without a recorded year, and series the shop keeps hidden, are not in the river. The shop's objects carry no year in the data, so they cannot flow here yet.",
-    zh: "没有记录年份的作品，和店里隐藏的系列，不在这条河里。店里的物件在数据里没有年份，暂时流不进来。",
+    en: "Move cursor on the graph to view works by the selected year",
+    zh: "把光标移到图上，查看所选年份的作品。",
   },
 };
 
@@ -407,11 +426,21 @@ const StreamView = () => {
           best = { score, ci, y: (maxTop + minBot) / 2 };
       }
       if (best) {
+        // Keep the label clear of the plot's left and right edges
+        // (her call, 2026-12-09: the Notes from the Road and
+        // Residuals labels ran into the right edge and were cut).
+        // The corridor search above picks the roomiest stretch; the
+        // chosen center is then clamped so the whole label sits at
+        // least 16 units inside the plot on both sides.
+        const cx = Math.min(
+          Math.max(x(samples[best.ci]), PAD_X + 16 + w / 2),
+          W - PAD_X - 16 - w / 2
+        );
         inLabels.push({
           kind: "in",
           text,
           lines: [text],
-          x: x(samples[best.ci]),
+          x: cx,
           y: best.y,
         });
       } else {
