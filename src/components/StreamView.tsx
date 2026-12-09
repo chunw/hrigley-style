@@ -23,10 +23,11 @@ import {
 // works in that series up to each year. Everything (titles, prices,
 // images, years) is read from the existing data files at render time.
 // Works the shop itself hides (hidden works, the hidden Studio Cards
-// series), works with no recorded year, and the one photograph with
-// no series on record are not in the river; products.ts carries no
-// year field at all, so the object collections cannot be placed on a
-// time axis.
+// series) and works with no recorded year are not in the river;
+// products.ts carries no year field at all, so the object collections
+// cannot be placed on a time axis. A work with no catalog series can
+// still flow in one named stream through its streamSeries field
+// (Pre-iPhone Era in the 21st Century Spirit stream, 2026-12-09).
 
 type MediumGroup = "watercolor" | "photography" | "mixed";
 type Filter = "all" | MediumGroup;
@@ -159,6 +160,24 @@ function buildSeries(): StreamSeries[] {
       path: `/21spirit/${w.id}`,
       seriesKey: "sp",
     }));
+  // Works from other collections assigned to this stream for the river
+  // only (Pre-iPhone Era, her call 2026-12-09): the photograph flows
+  // with the 21st Century Spirit stream at its own year, while its
+  // listing, catalog places and detail page stay photography.
+  spWorks.push(
+    ...photographyWorks
+      .filter((w) => w.streamSeries === "spirit" && !w.hidden && yearOf(w) !== null)
+      .map((w) => ({
+        key: `ph-${w.id}`,
+        title: w.title,
+        titleZh: w.titleZh ?? "",
+        year: yearOf(w)!,
+        price: w.packetPrice ?? w.printPrice ?? w.price,
+        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main.jpg`,
+        path: `/photography/${w.id}`,
+        seriesKey: "sp",
+      })),
+  );
   if (spWorks.length)
     out.push({
       key: "sp",
