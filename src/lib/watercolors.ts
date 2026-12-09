@@ -873,7 +873,7 @@ to blow up my inhale.`,
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
-    cardImage: "/watercolors/03/1.jpg",
+    cardImage: "/watercolors/03/3.jpg",
     imageCaptions: {
       "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
       "3.jpg": { en: '8x10" framed fine art print', zh: "20 × 25 厘米装裱艺术微喷印刷品" },
