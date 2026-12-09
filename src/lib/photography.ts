@@ -241,6 +241,20 @@ export const photographyWorks: PhotographyWork[] = [
     dimensionsZh: "",
     description: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">18th International Color Awards Honorable Mention</a>, Portrait. Published in the <a href="https://artsinsquare.com/photo-book-1" target="_blank">5×7 Photo Book Volume I</a> by Artsin Square. Exhibited in <a href="https://www.ph21gallery.com/portraiture-24" target="_blank">Personality: Contemporary Portraiture</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">第18届国际色彩大奖荣誉奖</a> 肖像 收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-1" target="_blank">《5×7 Photo Book Volume I》</a> 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/portraiture-24" target="_blank">《Personality: Contemporary Portraiture》</a>展览中展出`,
+    // Her call, 2026-12-09: only these three stay in the detail gallery
+    // (the work, the exhibition view, the Color Awards certificate);
+    // every other detail photo moves to Behind the Scenes.
+    galleryImages: [
+      "/photography/04/main.jpg",
+      "/photography/04/3.jpg",
+      "/photography/04/6.jpg",
+    ],
+    backgroundImages: [
+      "/photography/04/2.jpg",
+      "/photography/04/7.jpg",
+      "/photography/04/8.jpg",
+      "/photography/04/9.jpg",
+    ],
   },
   {
     id: "5",
@@ -255,6 +269,15 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Catalogue Prize winner, <a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout Photo Prize Catalogue</a>.`,
     descriptionZh: `<a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout 摄影奖图录奖</a>得主。`,
+    // Her call, 2026-12-09: the bathtub photograph (1.jpg) leaves the
+    // detail gallery for Behind the Scenes; the rest stay as they are.
+    galleryImages: [
+      "/photography/05/main.jpg",
+      "/photography/05/2.jpg",
+      "/photography/05/3.jpg",
+      "/photography/05/4.jpg",
+    ],
+    backgroundImages: ["/photography/05/1.jpg"],
   },
   {
     id: "12",
