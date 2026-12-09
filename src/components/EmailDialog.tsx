@@ -47,26 +47,26 @@ const EmailDialog = ({ onClose }: { onClose: () => void }) => {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md border border-white/25 bg-black px-10 py-9 text-center text-white shadow-2xl"
+        className="relative w-full max-w-md border border-black/20 bg-white px-10 py-9 text-center text-black shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="absolute right-3 top-3 text-white/60 transition-colors hover:text-white"
+          className="absolute right-3 top-3 text-black/50 transition-colors hover:text-black"
         >
           <X className="h-4 w-4" />
         </button>
         <img
-          src="/favicon-mark.png"
+          src="/apple-touch-icon.png"
           alt=""
           aria-hidden="true"
           className="mx-auto h-14 w-14"
         />
         <div className="mt-5 space-y-3">
           {t.footer.emailPopupLines.map((line, i) => (
-            <p key={line} className={i === 0 ? "text-lg" : "text-base text-white/85"}>
+            <p key={line} className={i === 0 ? "text-lg" : "text-base text-black/75"}>
               {renderLine(line)}
             </p>
           ))}
