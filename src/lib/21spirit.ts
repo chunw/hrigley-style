@@ -100,7 +100,12 @@ export const spiritWorks: SpiritWork[] = [
     titleZh: "我们之间的距离",
     printInCatalog: true,
     doubleSidedPrint: true,
-    image: "/21spirit/01/cover-collage-20261207.jpg",
+    image: "/21spirit/01/cover-collage-20261209.jpg",
+    // The conventional main.jpg is the old front image (the painting
+    // photo); the front is now the poster image in 1.jpg, so main.jpg
+    // leaves the gallery (her call, 2026-12-09). The file stays: the
+    // book data reads the conventional path.
+    hideMainImage: true,
     // No thumbImage pin: the catalog card takes the collage cover,
     // same as the detail page and both print catalogs (her ruling,
     // 2026-12-07 — the earlier pin to the front thumb made the card

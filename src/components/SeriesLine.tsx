@@ -36,8 +36,18 @@ export const SeriesLine = ({
 
 /* Product collections that have a catalog page of their own, with the
    collection's Chinese name (products.ts records carry English only). */
-export const COLLECTION_CATALOGS: Record<string, { path: string; nameZh: string }> = {
+export const COLLECTION_CATALOGS: Record<
+  string,
+  { path: string; nameZh: string; nameEn?: string }
+> = {
   "Slightly Useful Object": { path: "/slightlyusefulobject", nameZh: "微用之物" },
   Remains: { path: "/remains-catalog", nameZh: "遗迹" },
   "Still Things": { path: "/watercolor-catalog/still-things", nameZh: "静物" },
+  // The collections key is the short "21 Spirit"; the line states the
+  // series' full name (her wording, 2026-12-09).
+  "21 Spirit": {
+    path: "/21spirit-catalog",
+    nameZh: "21世纪精神",
+    nameEn: "In the Spirit of the 21st Century",
+  },
 };
