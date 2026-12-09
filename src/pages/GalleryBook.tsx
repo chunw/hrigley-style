@@ -54,12 +54,15 @@ const PageFace = ({
     >
       {item && (
         <>
-          <Link to={item.path} className="flex max-h-[76%] max-w-[86%] items-center justify-center">
+          <Link
+            to={item.path}
+            className="absolute inset-0 flex items-center justify-center pb-28"
+          >
             <img
               src={item.image}
               alt=""
               loading="lazy"
-              className="block max-h-full max-w-full object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+              className="block max-h-full max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
             />
           </Link>
           <div className="absolute inset-x-0 bottom-7 flex flex-col items-center px-6">
