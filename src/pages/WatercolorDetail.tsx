@@ -15,7 +15,7 @@ import { SeriesLine } from "@/components/SeriesLine";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
 
@@ -265,6 +265,18 @@ const WatercolorDetail = () => {
         o.noteZh = "原作，已装裱，随时可挂，附艺术家亲笔签名的真品证书。";
       }
     }
+  }
+
+  // Prints of 9 x 12 in or larger are signed and editioned by the
+  // artist, and the listing says so (her rule, 2026-12-09): the
+  // 23 x 30 cm print options carry the line in their notes, appended
+  // to the paper note where one is set. Smaller prints (10 x 15 cm,
+  // the framed 13 x 18 and 20 x 25 cm prints) are not covered.
+  for (const o of purchaseOptions) {
+    const bigPrint = o.key === "print-9x12" || (o.key === "standard" && o.labelEn.includes("23 × 30"));
+    if (!bigPrint) continue;
+    o.noteEn = o.noteEn ? `${o.noteEn} ${SIGNED_EDITIONED_NOTE.en}` : SIGNED_EDITIONED_NOTE.en;
+    o.noteZh = o.noteZh ? `${o.noteZh}${SIGNED_EDITIONED_NOTE.zh}` : SIGNED_EDITIONED_NOTE.zh;
   }
 
   const seriesEntry = seriesList.find((s) => s.id === work.series);
