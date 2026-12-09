@@ -53,6 +53,10 @@ export interface PhotographyWork {
   title: string;
   titleZh?: string;
   series?: string;
+  /** Extra affiliation for the /index river only: the work also flows in
+   * the named stream ("spirit") without changing its catalog series,
+   * its listing or its detail page. */
+  streamSeries?: string;
   showInStorefront?: boolean;
   /** Not for sale: hidden from the shop grid, shown with a label in catalogs and on the detail page, with no purchase entry. */
   notForSale?: boolean;
@@ -387,6 +391,7 @@ export const photographyWorks: PhotographyWork[] = [
     title: "Pre-iPhone Era",
     titleZh: "前 iPhone 时代",
     highlight: true,
+    streamSeries: "spirit",
     showInStorefront: true,
     printInCatalog: false,
     year: "2018",
