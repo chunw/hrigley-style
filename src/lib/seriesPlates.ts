@@ -861,7 +861,7 @@ export const PRE_IPHONE_ERA_PLATE: CatalogItem = plate(
   "旧电子设备，俯拍：磁带随身听、iPod shuffle、红色卡片相机、电子词典、按键手机、手表和 U 盘，中间一张黑面具，被抽出的磁带连在一起。",
   "/book/sfmoma/pre-iphone-era.jpg",
   "前 iPhone 时代",
-  "2018 摄影作品 San Francisco Museum of Modern Art (SFMOMA) 专题推荐",
+  "2018 摄影作品 旧金山现代艺术博物馆 (SFMOMA) 专题推荐",
 );
 
 /**

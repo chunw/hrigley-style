@@ -291,7 +291,7 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/06/5.jpg",
       "/photography/06/6.jpg",
     ],
-    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
+    descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a>，<a href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
   {
     id: "7",
@@ -382,7 +382,7 @@ export const photographyWorks: PhotographyWork[] = [
     medium: "Photography",
     mediumZh: "摄影作品",
     description: `Featured by <a href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a>.`,
-    descriptionZh: `获 <a href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">San Francisco Museum of Modern Art (SFMOMA)</a> 推荐。`,
+    descriptionZh: `获 <a href="https://sfmoma.tumblr.com/post/176343703188/submission-friday-pre-iphone-era-from-the" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 推荐。`,
     printInfo: '4 × 6 in postcard',
     printInfoZh: '4 × 6 英寸明信片',
     packetLabelEn: '4 × 6 in postcard',
