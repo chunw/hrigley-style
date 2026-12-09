@@ -191,6 +191,7 @@ const Header = () => {
 
               <DrawerContent className="menu-drawer">
                 <DrawerHeader className="text-left">
+                  <img src="/apple-touch-icon.png" alt="" aria-hidden="true" className="mb-2 ml-2 h-10 w-10" />
                   <DrawerTitle className="menu-item shop-title gloria-title text-lg font-bold leading-tight tracking-wide text-left pl-2">
                     <DrawerClose asChild>
                     <Link to="/" className="block cursor-pointer">
