@@ -258,7 +258,7 @@ const ProductDetails = () => {
 
               {seriesCollection && (
                 <SeriesLine
-                  nameEn={seriesCollection}
+                  nameEn={COLLECTION_CATALOGS[seriesCollection].nameEn ?? seriesCollection}
                   nameZh={COLLECTION_CATALOGS[seriesCollection].nameZh}
                   path={COLLECTION_CATALOGS[seriesCollection].path}
                   className="text-sm text-muted-foreground font-helvetica mt-3"

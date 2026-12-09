@@ -28,7 +28,7 @@ const CreditBlock = ({
 }) => {
   if (!lines || lines.length === 0) return null;
   return (
-    <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+    <section className="mt-16 pt-2 max-w-3xl">
       <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         {lang === "zh" ? titleZh : title}
       </h2>

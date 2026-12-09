@@ -239,6 +239,8 @@ One size.</p>
     description_zh: "一组原创油画，布面。",
     detailed_description_html_zh: `<p><i>黑镜</i>，油彩与智能手机，布面。我们每天盯着屏幕，屏幕也在打量我们。这两幅画将这种对视定格在画布上：一大一小，一个姿态，两种尺度。</p><p>大幅：31 × 91 厘米 &nbsp;|&nbsp; 小幅：23 × 31 厘米</p><p>《日光》（《黑镜》），Lodger Gallery，线上，2022年3月30日</p><p>《我们很抱歉地通知您》（《黑镜》），LAPSUS，蒂米什瓦拉，罗马尼亚，及 New Art City，2022年8 – 9月</p>`,
     category_zh: "原作",
+    collections: ["21 Spirit"],
+    collections_zh: ["21世纪精神"],
     edition_info_zh: "",
     price: 600,
     printInCatalog: false,
