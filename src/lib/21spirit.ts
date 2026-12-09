@@ -5,6 +5,14 @@ export const catalogMeta = {
   mediumZh: "综合媒材",
   description: `In the Spirit of the 21st Century series translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the spirit of contemporary people that can be seen and felt.`,
   descriptionZh: `《21世纪精神》系列将21世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的当代人精神肖像。`,
+  exhibitions: [
+    { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，2020" },
+    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，2020" },
+    { en: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, 2021", zh: "LiC-A@Atlantic Spring 2021，Atlantic Gallery，2021" },
+    { en: "Imprints: Past & Present, Vacant Museum, 2020", zh: "《印迹：过去与现在》，Vacant Museum，2020" },
+    { en: "Light of Day, Lodger Gallery, 2022", zh: "《日光》，Lodger Gallery，2022" },
+    { en: "We Are Sorry To Inform You That, LAPSUS, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，2022" },
+  ],
 };
 
 export interface SpiritWork {
@@ -179,8 +187,8 @@ export const spiritWorks: SpiritWork[] = [
     mediumZh: "综合媒材",
     dimensions: "",
     dimensionsZh: "",
-    description: "",
-    descriptionZh: "",
+    description: "<p>Light of Day, Lodger Gallery, 2022</p><p>We Are Sorry To Inform You That, LAPSUS, 2022</p>",
+    descriptionZh: "<p>《日光》，Lodger Gallery，2022</p><p>《我们很抱歉地通知您》，LAPSUS，2022</p>",
   },
   {
     id: "7",
