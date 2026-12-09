@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import Index from "./pages/Index";
+import GalleryBook from "./pages/GalleryBook";
 import Useful from "./pages/Useful";
 import ProductDetails from "./pages/ProductDetails";
 import PaymentSuccess from "./pages/PaymentSuccess";
@@ -73,6 +74,7 @@ const App = () => (
             <Route path="/index" element={<MotifIndex />} />
             <Route path="/featured-by-sfmoma" element={<SfmomaCatalog />} />
             <Route path="/search" element={<SearchPage />} />
+        <Route path="/gallery-book" element={<GalleryBook />} />
             <Route path="/hidden-items" element={<HiddenItems />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
