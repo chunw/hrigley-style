@@ -38,7 +38,7 @@ const CreditBlock = ({
           return (
             <li key={i} className="font-helvetica text-base leading-relaxed text-muted-foreground">
               {line.href ? (
-                <a href={line.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                <a href={line.href} target="_blank" rel="noreferrer" className="hover:text-foreground">
                   {text}
                 </a>
               ) : (

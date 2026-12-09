@@ -544,7 +544,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/mixologyplanter3/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
+    // and /21spirit/10: the selling setup (price, paylink) stays in
+    // place underneath; the hidden flag governs, and the storefront
+    // flag keeps it out of the print catalog and the room preview.
+    hidden: true,
+    showInStorefront: false,
     category: "Home Decor",
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
