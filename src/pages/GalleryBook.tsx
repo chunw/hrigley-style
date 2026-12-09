@@ -27,7 +27,7 @@ const detailPath = (item: { id: string }): string => {
 const GalleryBook = () => {
   const { lang } = useLanguage();
   const zh = lang === "zh";
-  const items = useProducts(true);
+  const { data: items = [] } = useProducts(true);
   const [spread, setSpread] = useState(0);
   const [single, setSingle] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
