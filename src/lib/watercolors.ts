@@ -231,8 +231,8 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
 
 （水彩速写旅途所遇传统饮食、民俗若干）
 
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #2",
-    titleZh: "行旅拾记 其二",
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+    titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
@@ -276,8 +276,8 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
 
 （水彩速写旅途所遇传统饮食、民俗若干）
 
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #3",
-    titleZh: "行旅拾记 其三",
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+    titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
@@ -321,8 +321,8 @@ Travel is turning yourself into a transparent jellyfish clinging to the land ben
 
 （水彩速写旅途所遇传统饮食、民俗若干）
 
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "Notes from the Road #4",
-    titleZh: "行旅拾记 其四",
+旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+    titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
     country: "Mexico",
@@ -362,8 +362,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
 三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
 
-不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Notes from the Road #5",
-    titleZh: "行旅拾记 其五",
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Medellín, Colombia",
+    titleZh: "麦德林，哥伦比亚",
     city: "Medellín",
     cityZh: "麦德林",
     country: "Colombia",
@@ -387,8 +387,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     id: "50",
 
     background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes, within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
-    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #6",
-    titleZh: "行旅拾记 其六",
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Chiang Mai, Thailand",
+    titleZh: "清迈，泰国",
     city: "Chiang Mai",
     cityZh: "清迈",
     country: "Thailand",
@@ -412,8 +412,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     id: "51",
 
     background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes, within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
-    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #7",
-    titleZh: "行旅拾记 其七",
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Chiang Mai, Thailand",
+    titleZh: "清迈，泰国",
     city: "Chiang Mai",
     cityZh: "清迈",
     country: "Thailand",
@@ -453,8 +453,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
 三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
 
-不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Notes from the Road #8",
-    titleZh: "行旅拾记 其八",
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Medellín, Colombia",
+    titleZh: "麦德林，哥伦比亚",
     city: "Medellín",
     cityZh: "麦德林",
     country: "Colombia",
@@ -476,8 +476,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
   },
   {
     id: "53",
-    title: "Notes from the Road #9",
-    titleZh: "行旅拾记 其九",
+    title: "Oaxaca, Mexico",
+    titleZh: "瓦哈卡，墨西哥",
     city: "Oaxaca",
     cityZh: "瓦哈卡",
     country: "Mexico",
@@ -501,8 +501,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
   },
   {
     id: "55",
-    title: "Notes from the Road #10",
-    titleZh: "行旅拾记 其十",
+    title: "New York City, United States",
+    titleZh: "纽约市，美国",
     city: "New York City",
     cityZh: "纽约市",
     country: "United States",
@@ -532,7 +532,7 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     // 2026-12-06). printInCatalog stays false: the book keeps its own
     // plate, and this record must not add a second one.
     id: "66",
-    title: "Hawaii, USA",
+    title: "Hawaii, United States",
     titleZh: "夏威夷，美国",
     city: "Hawaii",
     cityZh: "夏威夷",
@@ -565,8 +565,8 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
 
 总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。
 
-另：顺手做了份 zine，记下此次挪威旅途中（奥斯陆、卑尔根、罗弗敦群岛）最佳体验的具体信息，可做旅行指南用，有需要的朋友欢迎图9自取～`,    title: "Notes from the Road #11",
-    titleZh: "行旅拾记 其十一",
+另：顺手做了份 zine，记下此次挪威旅途中（奥斯陆、卑尔根、罗弗敦群岛）最佳体验的具体信息，可做旅行指南用，有需要的朋友欢迎图9自取～`,    title: "Lofoten Islands, Norway",
+    titleZh: "罗弗敦群岛，挪威",
     city: "Lofoten Islands",
     cityZh: "罗弗敦群岛",
     country: "Norway",
@@ -590,8 +590,8 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
     id: "57",
 
     background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes, within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
-    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Notes from the Road #12",
-    titleZh: "行旅拾记 其十二",
+    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Chiang Mai, Thailand",
+    titleZh: "清迈，泰国",
     city: "Chiang Mai",
     cityZh: "清迈",
     country: "Thailand",
@@ -629,8 +629,8 @@ to blow up my inhale.`,
 田园即是 雨林即是 热带的凝视；
 色即是 空即是 纯粹生活是
 我试图用我的呼
-吹鼓我的吸。`,    title: "Notes from the Road #13",
-    titleZh: "行旅拾记 其十三",
+吹鼓我的吸。`,    title: "Manuel Antonio National Park, Costa Rica",
+    titleZh: "曼努埃尔安东尼奥国家公园，哥斯达黎加",
     city: "Manuel Antonio National Park",
     cityZh: "曼努埃尔安东尼奥国家公园",
     country: "Costa Rica",
@@ -652,8 +652,8 @@ to blow up my inhale.`,
   },
   {
     id: "59",
-    title: "Notes from the Road #14",
-    titleZh: "行旅拾记 其十四",
+    title: "Mexico City, Mexico",
+    titleZh: "墨西哥城，墨西哥",
     city: "Mexico City",
     cityZh: "墨西哥城",
     country: "Mexico",
@@ -677,8 +677,8 @@ to blow up my inhale.`,
   },
   {
     id: "60",
-    title: "Notes from the Road #15",
-    titleZh: "行旅拾记 其十五",
+    title: "Beijing, China",
+    titleZh: "北京，中国",
     city: "Beijing",
     cityZh: "北京",
     country: "China",
