@@ -324,13 +324,13 @@ export const seriesTiles: SeriesTileData[] = [
     count: featuredBySfmomaItems.size,
   },
   {
-    // The hover swap stays the choker main image.
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
-    // Cover: the After Hours Altar planter's own cover photo, the same
-    // file its product page leads with (her call, 2026-12-08).
-    image: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
-    hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
+    image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
+    // Hover swap: the After Hours Altar planter's own cover photo, the
+    // same file its product page leads with (her corrected call,
+    // 2026-12-08: hover, not the tile cover).
+    hoverImage: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
     focus: "object-center",
   },
 ];
