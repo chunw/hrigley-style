@@ -90,8 +90,8 @@ export const remainsWorks: RemainsWork[] = [
     dimensionsZh: "",
     figurineEn: "Figurine source: Han dynasty, 206 BCE–220 CE",
     figurineZh: "陶俑原型：汉代，公元前206年–公元220年",
-    description: "",
-    descriptionZh: "",
+    description: "<p>Fun In Progress, Times Square, New York & HMVC Gallery New York virtual showroom, February 1 – 28, 2026</p>",
+    descriptionZh: "<p>《进行中的乐趣》，时代广场，纽约，及 HMVC Gallery 纽约虚拟展厅，2026年2月1 – 28日</p>",
   },
   {
     id: "5",
