@@ -92,12 +92,20 @@ const GalleryBook = () => {
   const { lang } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
+  // The grid's own visibility filter (ProductGrid, default mode):
+  // storefront-off and not-for-sale items never appear. The first
+  // sample missed this filter and read the raw hook output, which
+  // includes delisted, catalog-only and not-for-sale items.
   const [spread, setSpread] = useState(0);
   const [page, setPage] = useState(0);
   const [flipping, setFlipping] = useState<number | null>(null);
   const flipTimer = useRef<number | null>(null);
 
-  const items: BookItem[] = (data ?? []).map((raw) => {
+  const visible = (data ?? []).filter((raw) => {
+    const r = raw as unknown as Record<string, unknown>;
+    return r.showInStorefront !== false && r.notForSale !== true;
+  });
+  const items: BookItem[] = visible.map((raw) => {
     const item = raw as unknown as Record<string, unknown>;
     const title = (zh ? (item.name_zh as string) || (item.name as string) : (item.name as string)) ?? "";
     const desc = ((zh ? (item.description_zh as string) : (item.description as string)) ?? "").split("|")[0]?.trim();
