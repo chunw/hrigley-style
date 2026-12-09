@@ -67,7 +67,6 @@ export const translations = {
       indexArtist: "The artist",
       seriesEyebrow: "Collections",
       seriesTitle: "Browse by series",
-      seriesIntro: "Each series is its own body of work. Open one to see every piece in it, then buy the print, the original or the object below.",
       seriesAction: "View series",
       aboutEyebrow: "The artist",
       aboutTitle: "Meet the artist",
@@ -370,7 +369,6 @@ export const translations = {
       indexArtist: "艺术家",
       seriesEyebrow: "作品系列",
       seriesTitle: "按系列浏览",
-      seriesIntro: "每个系列都是一组独立的作品。先打开一个系列看全部作品，再到下面选购版画、原作或物件。",
       seriesAction: "查看系列",
       aboutEyebrow: "关于艺术家",
       aboutTitle: "关于艺术家",
@@ -506,9 +504,9 @@ export const translations = {
       categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     sfmomaCatalog: {
-      subtitle: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      subtitle: "旧金山现代艺术博物馆 (SFMOMA) 精选",
       works: "件作品",
-      categoryLabel: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      categoryLabel: "旧金山现代艺术博物馆 (SFMOMA) 精选",
     },
     usefulCatalog: {
       subtitle: "微用之物",

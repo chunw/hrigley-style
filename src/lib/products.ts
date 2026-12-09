@@ -121,7 +121,7 @@ Dimension: 35 x 35 cm</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Tote Bag",
-    image_url: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstote/cover-20261208.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -375,7 +375,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 
   {
     id: "artbox-watercolor",
-    highlight: true,
+    highlight: false,
     imageFolder: "artbox-watercolor",
     title: "Chun Wang Artbox 02",
     name: "Chun Wang Artbox 02",
@@ -1145,6 +1145,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
+  // The webp cover failed to render on her phone (2026-12-08); the same
+  // pixels now serve as cover-20261208.jpg, the webp stays hidden.
+  "tote": ["cover-2026-12-04.webp"],
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
@@ -1181,7 +1184,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
-  "tote": ["cover-2026-12-04.webp", "cover-prev-2026-12-04.jpg"],
+  "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],

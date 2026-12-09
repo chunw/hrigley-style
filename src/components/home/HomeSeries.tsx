@@ -18,7 +18,6 @@ const HomeSeries = () => {
       bordered
       eyebrow={t.home.seriesEyebrow}
       title={t.home.seriesTitle}
-      intro={t.home.seriesIntro}
       action={
         <Link to="/catalogs" className="home-inline-link">
           {t.footer.navCatalogs}

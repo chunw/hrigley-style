@@ -296,7 +296,7 @@ const StreamView = () => {
 
   const allSeries = useMemo(buildSeries, []);
   const [filter, setFilter] = useState<Filter>("all");
-  const [selectedYear, setSelectedYear] = useState(2024);
+  const [selectedYear, setSelectedYear] = useState(2026);
   const [hover, setHover] = useState<{
     si: number;
     year: number;
