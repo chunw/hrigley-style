@@ -114,7 +114,7 @@ export const translations = {
       emailLabel: "Email",
       emailPopupLines: [
         "Questions, or say hi?",
-        "Please reach me by email at chunwang.me@gmail.com, or say hi via Instagram direct message.",
+        "Please reach me by email at chunwang.me@gmail.com, or via Instagram direct message.",
         "Please expect a reply within 2 business days.",
       ],
       instagramLabel: "Instagram",
