@@ -183,8 +183,8 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?
                   : "The shop's series, flowing by year."
                 : view === "timeline"
                   ? zh
-                    ? "全店作品，排在时间线上。"
-                    : "Every work in the shop, on a timeline."
+                    ? "精选项目、展览与获奖信息。"
+                    : "Selected Projects, exhibitions and awards info"
                   : view === "grid"
                     ? zh
                       ? "全店作品，一张网格看全。"
