@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search as SearchIcon } from "lucide-react";
 import Header from "@/components/Header";
@@ -18,19 +18,44 @@ import { searchGridItems } from "@/lib/siteSearch";
  * and description fields (see lib/siteSearch), and renders the matches
  * with the shop grid's own card and layout. The query lives in ?q= so a
  * search can be copied, shared and landed on directly, like the grid's
- * ?category= deep links.
+ * ?category= deep links. Results are live: typing updates ?q= after a
+ * short pause instead of waiting for Enter (Enter still applies the
+ * current text at once, harmlessly).
  */
+const SEARCH_DEBOUNCE_MS = 250;
+
 const SearchPage = () => {
   const { t, lang } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   const [inputValue, setInputValue] = useState(query);
   const { data: items, isLoading } = useProducts(true);
+  // The last ?q= value this page set itself. Live updates write the URL
+  // on every pause, so the sync below must only treat a ?q= change as
+  // external (deep link, back/forward) when it is not one of ours;
+  // otherwise it would rewrite the field mid-typing and eat characters.
+  const ownQueryRef = useRef(query);
+
+  // Live search: a short pause after the last keystroke applies the
+  // typed text to ?q= (replacing history, so back does not step through
+  // every keystroke).
+  useEffect(() => {
+    const next = inputValue.trim();
+    if (next === query) return;
+    const timer = setTimeout(() => {
+      ownQueryRef.current = next;
+      setSearchParams(next ? { q: next } : {}, { replace: true });
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [inputValue, query, setSearchParams]);
 
   // Keep the field in step with the URL when the query changes outside
   // the form (deep link, browser back/forward).
   useEffect(() => {
-    setInputValue(query);
+    if (query !== ownQueryRef.current) {
+      ownQueryRef.current = query;
+      setInputValue(query);
+    }
   }, [query]);
 
   usePageMeta({
@@ -63,8 +88,12 @@ const SearchPage = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Enter just applies the current text immediately; the debounce
+    // would land on the same value a moment later, so this never
+    // double-runs anything.
     const next = inputValue.trim();
-    setSearchParams(next ? { q: next } : {});
+    ownQueryRef.current = next;
+    setSearchParams(next ? { q: next } : {}, { replace: true });
   };
 
   return (
