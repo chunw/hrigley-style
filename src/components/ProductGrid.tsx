@@ -405,7 +405,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                         to="/featured-by-sfmoma"
                         className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
                       >
-                        Featured by San Francisco Museum of Modern Art (SFMOMA) <span className="font-helvetica">({sfmomaCount})</span>
+                        {lang === "zh" ? "旧金山现代艺术博物馆 (SFMOMA) 精选" : "Featured by San Francisco Museum of Modern Art (SFMOMA)"} <span className="font-helvetica">({sfmomaCount})</span>
                       </Link>
                     )}
                   </nav>
