@@ -1071,20 +1071,20 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Notes from the Road Mini Fine Art Print Art Box (Mandarin Chinese Version)",
     name: "Notes from the Road Mini Fine Art Print Art Box",
     title_zh: "《行旅拾记》迷你版画礼盒装（中文版）",
-    description_zh: "二十五段途中的观察，收进一只亚麻小盒，整个系列，10 × 15 厘米。",
-    detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含25张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
+    description_zh: "十二段途中的观察，收进一只亚麻小盒，整个系列，10 × 15 厘米。",
+    detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含12张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
-    price: 40,
+    price: 20,
     currency: "USD",
-    description: "Twenty-five small observations from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
-    detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 25 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
-    dimensions: `Box: 10 × 15 cm linen, lidded 25 fine art prints, 10 × 15 cm`,
-    dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 25张10 × 15 厘米艺术微喷`,
+    description: "Twelve small observations from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
+    detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 12 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
+    dimensions: `Box: 10 × 15 cm linen, lidded 12 fine art prints, 10 × 15 cm`,
+    dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 12张10 × 15 厘米艺术微喷`,
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Mini Fine Art Print Art Box",
-    image_url: "/watercolors/44/main.jpg",
+    image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1157,6 +1157,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
+  // The magenta linen-box photograph (3.JPG): removed from the gallery
+  // at her word, 2026-12-09; the file stays in the folder.
+  "notes-from-the-road-mini-artbox": ["3.JPG"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1166,6 +1169,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
+  // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
+  "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
   "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
