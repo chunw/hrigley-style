@@ -302,10 +302,6 @@ const STR = {
   accumulated: { en: "works in the river by this year", zh: "到这一年，河里共有作品" },
   worksUnit: { en: "works", zh: "件" },
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
-  note: {
-    en: "Move cursor on the graph to view works by the selected year",
-    zh: "把光标移到图上，查看所选年份的作品。",
-  },
 };
 
 const StreamView = () => {
@@ -736,9 +732,6 @@ const StreamView = () => {
               ))}
             </div>
 
-            <p className="font-helvetica text-xs text-muted-foreground mt-8 max-w-2xl leading-relaxed">
-              {L(STR.note)}
-            </p>
           </div>
 
           <aside className="w-full lg:w-80 shrink-0">
