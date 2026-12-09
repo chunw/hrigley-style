@@ -74,6 +74,11 @@ export interface SpiritWork {
   /** Sold as a 4 x 6 postcard instead of a fine art print (Air Strike,
    *  her call 2026-12-08, same treatment as the Decay postcard). */
   postcard?: boolean;
+  /** The postcard's actual size as a cm pair ("10 × 13"), when it is
+   *  not the standard 10 × 15. Air Strike: measured from the inscribed
+   *  cover and the print master (both 1525 × 1200 px) at a 4 in
+   *  height, her method, 2026-12-09: width 5.08 in, 13 cm rounded. */
+  postcardSize?: string;
   /** Per-work purchase-option note (the double-sided prints describe their
    * two sides); defaults to the standard paper note. */
   printNoteEn?: string;
@@ -269,6 +274,7 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "",
     price: 4,
     postcard: true,
+    postcardSize: "10 × 13",
   },
   {
     id: "10",
