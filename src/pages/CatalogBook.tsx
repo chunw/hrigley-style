@@ -16,7 +16,10 @@ import { SERIES_PLATES, NI_STILLS_LEAD_TEXT, NI_STILLS_PARA_EN, NI_STILLS_PARA_Z
 import { SPIRIT_BACKGROUNDS, SPIRIT_MOMENT, SPIRIT_SOURCES } from "@/lib/spiritBackgrounds";
 import { photographyWorks } from "@/lib/photography";
 import { EXHIBITIONS, PART_PUBLICATIONS, PART_WEBSITES } from "@/lib/exhibitions";
-import { watercolors } from "@/lib/watercolors";
+import { watercolors, watercolorThumbImage } from "@/lib/watercolors";
+import { spiritWorks, spiritCoverImage } from "@/lib/21spirit";
+import { products } from "@/lib/products";
+import { motifs } from "@/lib/motifIndex";
 import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
 
 // ── Book geometry ─────────────────────────────────────────────────────────────
@@ -107,6 +110,7 @@ type PageSpec =
   | { kind: "spirit-sources"; chapter: Chapter }
   | { kind: "closing"; half: "left" | "right" }
   | { kind: "reverse-index"; chunk: number }
+  | { kind: "motif-index"; chunk: number }
   | { kind: "canva"; page: number }
   | { kind: "timeline"; half: "left" | "right" | "single" }
   | { kind: "blank" };
@@ -1724,6 +1728,36 @@ const REVERSE_INDEX_CHUNKS: number[][] = [
   [3, 4, 5], // 痕迹 没说完的话 没吃完的
 ];
 
+/** The shop's motif index (her direction, 2026-12-09): the book closes
+ * with the shop index's own filing, set as an index — every motif with
+ * a small picture, its name in both languages, its work count and its
+ * cross references. Thumbnails and counts resolve from the shop's own
+ * records by item id, never by title, and only for items the shop
+ * itself shows in its grid, so the printed counts match the site's. */
+const MOTIF_THUMBNAILS: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const p of products) {
+    if (p.is_active !== false && p.showInStorefront !== false) map[p.id] = p.image_url;
+  }
+  for (const w of photographyWorks) {
+    if (!w.hidden && w.showInStorefront !== false && !w.notForSale)
+      map[`photography-${w.id}`] = w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/thumb.jpg`;
+  }
+  for (const w of watercolors) {
+    if (!w.hidden && w.showInStorefront !== false && !w.mergedInto) map[`watercolor-${w.id}`] = watercolorThumbImage(w);
+  }
+  for (const w of spiritWorks) {
+    if (!w.hidden && !w.catalogOnly && w.showInStorefront !== false) map[`spirit-${w.id}`] = spiritCoverImage(w);
+  }
+  return map;
+})();
+const MOTIF_INDEX_ENTRIES = motifs.map((m) => {
+  const shown = m.items.filter((id) => MOTIF_THUMBNAILS[id]);
+  return { motif: m, count: shown.length, thumb: shown.length ? MOTIF_THUMBNAILS[shown[0]] : undefined };
+});
+const MOTIF_INDEX_CHUNKS: (typeof MOTIF_INDEX_ENTRIES)[] = [];
+for (let i = 0; i < MOTIF_INDEX_ENTRIES.length; i += 5) MOTIF_INDEX_CHUNKS.push(MOTIF_INDEX_ENTRIES.slice(i, i + 5));
+
 /** Print rule (her direction, 2026-11-06): no online-lookup lines and no
  * bare URLs are printed anywhere in the book. (The 2026-10-25 apparatus
  * that wrote each web work's URL out at the end of its essay is removed.) */
@@ -2902,34 +2936,15 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     specs.push({ kind: "reverse-index", chunk });
   }
 
-  // The shop's Motifs view stands at the very end of the book's
-  // plates (her direction, 2026-12-09): a screenshot of the shop
-  // index's Motifs view, after the reverse index and before the
-  // closing spread. It follows the front-matter Decay plate's
-  // pattern: a synthetic chapter and item on the shared plate path,
-  // unnumbered (plate 0), no dimensions line. The closing spread's
-  // parity guard below keeps that pair facing each other.
-  const shopMotifsChapter: Chapter = {
-    key: "back:shop-motifs",
-    number: 0,
-    title: "Chun Wang Studio Shop",
-    titleEn: "Chun Wang Studio Shop",
-    titleZh: "Chun Wang Studio Shop",
-    descriptionHtml: "",
-    items: [],
-    years: "",
-  };
-  const shopMotifsPlate: CatalogItem = {
-    title: "Motifs",
-    titleZh: "母题",
-    medium: "Chun Wang Studio Shop, index view",
-    mediumZh: "Chun Wang Studio Shop，索引视图",
-    year: "2026",
-    dimensions: null,
-    category: "backmatter",
-    image_url: "/book/shop/motifs-20261209.jpg",
-  };
-  specs.push({ kind: "plate", chapter: shopMotifsChapter, item: shopMotifsPlate, plate: 0 });
+  // The shop's motif index closes the book (her direction,
+  // 2026-12-09): after the reverse index, before the closing spread,
+  // the motifs stand as an index of their own, each with a small
+  // picture. (A full-page screenshot of the Motifs view stood here
+  // first the same day; she replaced it with the index form.) The
+  // closing spread's parity guard below keeps that pair facing.
+  for (let chunk = 0; chunk < MOTIF_INDEX_CHUNKS.length; chunk++) {
+    specs.push({ kind: "motif-index", chunk });
+  }
 
   // The closing spread (draft, 2026-12-01): after the reverse index,
   // before the back cover — the research question and its three
@@ -3443,6 +3458,8 @@ function pageKeyOf(spec: PageSpec): string | null {
       return `collage:${spec.chunk}`;
     case "spirit-sources":
       return `spirit-sources:${spec.chapter.key}`;
+    case "motif-index":
+      return `motif-index:${spec.chunk}`;
     case "closing":
       return `closing:${spec.half}`;
     case "reverse-index":
@@ -5777,6 +5794,59 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             ))}
           </div>
           <Folio number={number} tag={`${b.title} | An Index of What Remains 反向索引`} lang={ctx.capLang} tagEn="An Index of What Remains" tagZh="反向索引" />
+        </Page>
+      );
+    }
+
+    case "motif-index": {
+      // The shop's motif index (her direction, 2026-12-09): set as an
+      // index page in the reverse index's language — the same head on
+      // the first page only — with one row per motif: a small picture
+      // of its first shown work, the name in both languages, the cross
+      // references the shop itself gives, and the work count carried
+      // by a dotted leader to the right edge.
+      const entries = MOTIF_INDEX_CHUNKS[spec.chunk] ?? [];
+      const motifName = (id: string) => motifs.find((m) => m.id === id);
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={`bk-revindex-page${bgImgCls}`}>{bgImgLayer}
+          <div className="bk-revindex">
+            {spec.chunk === 0 && (
+              <header className="bk-revindex-head">
+                {ctx.capLang !== "en" && <h2 className="bk-revindex-title">母题</h2>}
+                {ctx.capLang !== "zh" && <div className="bk-revindex-title-en">Motifs</div>}
+                <div className="bk-revindex-rule" />
+                {ctx.capLang !== "en" && <p className="bk-revindex-tagline">全店作品，按母题归档。</p>}
+                {ctx.capLang !== "zh" && <p className="bk-revindex-tagline-en">Every work in the shop, filed by motif.</p>}
+              </header>
+            )}
+            <div className={spec.chunk === 0 ? "bk-motifindex-list" : "bk-motifindex-list bk-motifindex-list-cont"}>
+              {entries.map(({ motif, count, thumb }) => (
+                <div key={motif.id} className="bk-motifindex-entry">
+                  {thumb && <BookImage src={thumb} alt="" className="bk-motifindex-thumb" />}
+                  <div className="bk-motifindex-main">
+                    <p className="bk-motifindex-name">
+                      {ctx.capLang !== "en" && <span className="bk-motifindex-name-zh">{motif.nameZh}</span>}
+                      {ctx.capLang !== "zh" && <span className="bk-motifindex-name-en">{motif.nameEn}</span>}
+                    </p>
+                    {motif.seeAlso.length > 0 && (
+                      <p className="bk-motifindex-seealso">
+                        {ctx.capLang !== "zh" && <span>See also: {motif.seeAlso.map((id) => motifName(id)?.nameEn ?? id).join(", ")}</span>}
+                        {ctx.capLang === "both" && <span className="bk-motifindex-seealso-sep"> </span>}
+                        {ctx.capLang !== "en" && <span>参见：{motif.seeAlso.map((id) => motifName(id)?.nameZh ?? id).join("、")}</span>}
+                      </p>
+                    )}
+                  </div>
+                  <span className="bk-revindex-leader" />
+                  <p className="bk-motifindex-count">
+                    {ctx.capLang !== "zh" && <span>{count} works</span>}
+                    {ctx.capLang === "both" && <br />}
+                    {ctx.capLang !== "en" && <span>{count} 件</span>}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Folio number={number} tag={`${b.title} | Motifs 母题`} lang={ctx.capLang} tagEn="Motifs" tagZh="母题" />
         </Page>
       );
     }
