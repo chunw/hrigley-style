@@ -324,10 +324,6 @@ export const seriesTiles: SeriesTileData[] = [
     count: featuredBySfmomaItems.size,
   },
   {
-    // Cover: two hands holding the bacon-and-egg ring and the cake ring
-    // (the About gallery photo, public/about/gallery-2.jpg), the photo she
-    // picked to front the objects on 2026-12-06; a compressed 4:3 copy.
-    // The hover swap stays the choker main image.
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
     image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
