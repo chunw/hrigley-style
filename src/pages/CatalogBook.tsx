@@ -2873,6 +2873,35 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
     specs.push({ kind: "reverse-index", chunk });
   }
 
+  // The shop's Motifs view stands at the very end of the book's
+  // plates (her direction, 2026-12-09): a screenshot of the shop
+  // index's Motifs view, after the reverse index and before the
+  // closing spread. It follows the front-matter Decay plate's
+  // pattern: a synthetic chapter and item on the shared plate path,
+  // unnumbered (plate 0), no dimensions line. The closing spread's
+  // parity guard below keeps that pair facing each other.
+  const shopMotifsChapter: Chapter = {
+    key: "back:shop-motifs",
+    number: 0,
+    title: "Chun Wang Studio Shop",
+    titleEn: "Chun Wang Studio Shop",
+    titleZh: "Chun Wang Studio Shop",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  const shopMotifsPlate: CatalogItem = {
+    title: "Motifs",
+    titleZh: "母题",
+    medium: "Chun Wang Studio Shop, index view",
+    mediumZh: "Chun Wang Studio Shop，索引视图",
+    year: "2026",
+    dimensions: null,
+    category: "backmatter",
+    image_url: "/book/shop/motifs-20261209.jpg",
+  };
+  specs.push({ kind: "plate", chapter: shopMotifsChapter, item: shopMotifsPlate, plate: 0 });
+
   // The closing spread (draft, 2026-12-01): after the reverse index,
   // before the back cover — the research question and its three
   // dialogues on the verso, the references on the recto. A blank guard
