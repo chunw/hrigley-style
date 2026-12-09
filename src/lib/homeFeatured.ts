@@ -303,8 +303,19 @@ export const seriesTiles: SeriesTileData[] = [
     focus: "object-center",
   },
   {
+    to: "/slightlyusefulobject",
+    catalog: "usefulCatalog",
+    image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
+    // Hover swap: the After Hours Altar planter's own cover photo, the
+    // same file its product page leads with (her settled call,
+    // 2026-12-08: cover stays the hands photo, hover is the planter).
+    hoverImage: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
+    focus: "object-center",
+  },
+  {
     // The SFMOMA-featured selection gets a homepage tile like every
-    // other catalog (her call, 2026-12-08). Cover: the Death Valley
+    // other catalog (her call, 2026-12-08); it stands last among the
+    // series tiles (her call, 2026-12-09). Cover: the Death Valley
     // packet cover, the lead featured work; hover swap: the Decay
     // postcard cover. The count reads the motif entry's own list, the
     // same list the catalog page shows.
@@ -314,15 +325,5 @@ export const seriesTiles: SeriesTileData[] = [
     hoverImage: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
     focus: "object-center",
     count: featuredBySfmomaItems.size,
-  },
-  {
-    to: "/slightlyusefulobject",
-    catalog: "usefulCatalog",
-    image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
-    // Hover swap: the After Hours Altar planter's own cover photo, the
-    // same file its product page leads with (her settled call,
-    // 2026-12-08: cover stays the hands photo, hover is the planter).
-    hoverImage: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
-    focus: "object-center",
   },
 ];
