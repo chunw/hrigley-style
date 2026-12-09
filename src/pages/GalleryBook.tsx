@@ -66,7 +66,7 @@ const PageFace = ({
             />
           </Link>
           <div className="absolute inset-x-0 bottom-7 flex flex-col items-center px-6">
-            <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+            <div className="gloria-title pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
               <Link to={item.path} className="underline underline-offset-2">
                 {item.title}
               </Link>
