@@ -127,8 +127,8 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">London International Creative Competition (LICC)</a><br />Shortlist, Photo/Video<br />Scotland, 2024`,
-    descriptionZh: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">伦敦国际创意大赛（LICC）</a><br />入围 摄影/视频类<br />苏格兰，2024年。`,
+    description: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">London International Creative Competition (LICC)</a><br />Shortlist, Photo/Video<br />Scotland, 2024<br /><br />From <em>Scottish Highlands: Heroism of the Vista</em>. The landscape performs everything the heroic vista promises: mist, altitude, a thin stream threading down through green emptiness, terrain that predates the human figure and will outlast it. But the figures standing in it are Highland cattle, grazing through the sublime as if it were weather. Where the portrait turns the existential inward, this series turns it outward: not nature as scenery or spectacle, but a self, animal or human, held inside something indifferent and vast, asking what proportion, what time, what presence means there.`,
+    descriptionZh: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">伦敦国际创意大赛（LICC）</a><br />入围 摄影/视频类<br />苏格兰，2024年。<br /><br />《苏格兰高地：视域的英雄主义》系列之一。苏格兰高地的风景兑现了英雄式远景的全部承诺：雾，高度，一条细流穿下绿色的空旷。土地早于人的形体存在，也将比它长久。站在里面的高地牛，在崇高的风景里吃草。肖像把存在之问转向内心，风景则把它转向外部：自然不是景色，也不是奇观，而是一个自我，动物或人，被悬置在某种冷漠而辽阔的存在里，追问在那里，比例意味着什么，时间意味着什么，在场又意味着什么。`,
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
     printPrice: 10,
@@ -241,6 +241,20 @@ export const photographyWorks: PhotographyWork[] = [
     dimensionsZh: "",
     description: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">18th International Color Awards Honorable Mention</a>, Portrait. Published in the <a href="https://artsinsquare.com/photo-book-1" target="_blank">5×7 Photo Book Volume I</a> by Artsin Square. Exhibited in <a href="https://www.ph21gallery.com/portraiture-24" target="_blank">Personality: Contemporary Portraiture</a> at PH21 Photography Gallery, Budapest, Hungary.`,
     descriptionZh: `<a href="https://www.colorawards.com/gallery/18th/search-result.php?t=chun+wang&amp;o=a&amp;Submit=Search" target="_blank">第18届国际色彩大奖荣誉奖</a> 肖像 收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-1" target="_blank">《5×7 Photo Book Volume I》</a> 曾在匈牙利布达佩斯 PH21 摄影画廊的<a href="https://www.ph21gallery.com/portraiture-24" target="_blank">《Personality: Contemporary Portraiture》</a>展览中展出`,
+    // Her call, 2026-12-09: only these three stay in the detail gallery
+    // (the work, the exhibition view, the Color Awards certificate);
+    // every other detail photo moves to Behind the Scenes.
+    galleryImages: [
+      "/photography/04/main.jpg",
+      "/photography/04/3.jpg",
+      "/photography/04/6.jpg",
+    ],
+    backgroundImages: [
+      "/photography/04/2.jpg",
+      "/photography/04/7.jpg",
+      "/photography/04/8.jpg",
+      "/photography/04/9.jpg",
+    ],
   },
   {
     id: "5",
@@ -255,6 +269,15 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Catalogue Prize winner, <a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout Photo Prize Catalogue</a>.`,
     descriptionZh: `<a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout 摄影奖图录奖</a>得主。`,
+    // Her call, 2026-12-09: the bathtub photograph (1.jpg) leaves the
+    // detail gallery for Behind the Scenes; the rest stay as they are.
+    galleryImages: [
+      "/photography/05/main.jpg",
+      "/photography/05/2.jpg",
+      "/photography/05/3.jpg",
+      "/photography/05/4.jpg",
+    ],
+    backgroundImages: ["/photography/05/1.jpg"],
   },
   {
     id: "12",

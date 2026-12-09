@@ -1190,6 +1190,20 @@ to blow up my inhale.`,
     framed: true,
     framedDimensions: "13 × 18 cm",
     framedDimensionsZh: "13 × 18 厘米",
+    // Her call, 2026-12-09: the framed original gains a second frame
+    // option, a floating frame at the same size and the same price.
+    // The explicit list reproduces the two offers the price label
+    // already made (print, framed original) and adds the third.
+    purchaseOptions: [
+      { key: "print-9x12", labelEn: '23 × 30 cm fine art print', labelZh: "23 × 30 厘米艺术微喷印刷品", price: 10 },
+      { key: "framed-original", labelEn: "Framed original 13 × 18 cm", labelZh: "原作（已装裱）13 × 18 厘米", price: 100 },
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 100 },
+    ],
+    imageCaptions: {
+      "main.jpg": { en: "The original watercolor", zh: "水彩原作" },
+      "1.jpg": { en: "Framed original, white frame", zh: "原作（已装裱），白框" },
+      "2.jpg": { en: "Framed original, floating frame", zh: "原作（已装裱），悬浮框" },
+    },
   },
   // Added 2026-12-04 on her call: a Still Things collage piece sold as a
   // standalone 4 x 6 print at $4. printInCatalog false keeps it out of

@@ -11,6 +11,7 @@ import {
   seriesList as photographySeries,
 } from "@/lib/photography";
 import { remainsWorks, catalogMeta as remainsMeta } from "@/lib/remains";
+import { products, getProductCollections } from "@/lib/products";
 import {
   spiritWorks,
   catalogMeta as spiritMeta,
@@ -24,12 +25,12 @@ import {
 // images, years) is read from the existing data files at render time.
 // Works the shop itself hides (hidden works, the hidden Studio Cards
 // series) and works with no recorded year are not in the river;
-// products.ts carries no year field at all, so the object collections
-// cannot be placed on a time axis. A work with no catalog series can
+// products.ts carries no year field, so the Slightly Useful Objects
+// flow at 2026 by her call (2026-12-09). A work with no catalog series can
 // still flow in one named stream through its streamSeries field
 // (Pre-iPhone Era in the 21st Century Spirit stream, 2026-12-09).
 
-type MediumGroup = "watercolor" | "photography" | "mixed";
+type MediumGroup = "watercolor" | "photography" | "mixed" | "objects";
 type Filter = "all" | MediumGroup;
 
 interface StreamWork {
@@ -188,6 +189,49 @@ function buildSeries(): StreamSeries[] {
       works: spWorks,
     });
 
+  // Slightly Useful Objects carry no year in products.ts; at her word
+  // (2026-12-09) the whole collection flows at 2026, the year of the
+  // series. Visibility matches the shop grid: active, not hidden, and
+  // shown in the storefront.
+  interface ProductLike {
+    id: string;
+    title: string;
+    title_zh?: string | null;
+    price?: number;
+    image_url: string;
+    is_active?: boolean;
+    showInStorefront?: boolean;
+    hidden?: boolean;
+    collections?: string[];
+  }
+  const objWorks: StreamWork[] = (products as unknown as ProductLike[])
+    .filter(
+      (p) =>
+        getProductCollections(p).includes("Slightly Useful Object") &&
+        p.is_active &&
+        !p.hidden &&
+        p.showInStorefront !== false,
+    )
+    .map((p) => ({
+      key: `obj-${p.id}`,
+      title: p.title,
+      titleZh: p.title_zh ?? "",
+      year: 2026,
+      price: p.price,
+      image: p.image_url,
+      path: `/product/${p.id}`,
+      seriesKey: "suo",
+    }));
+  if (objWorks.length)
+    out.push({
+      key: "suo",
+      nameEn: "Slightly Useful Objects",
+      nameZh: "微用之物",
+      group: "objects",
+      color: "#ef8354",
+      works: objWorks,
+    });
+
   return out;
 }
 
@@ -297,15 +341,12 @@ const STR = {
   watercolor: { en: "Watercolor", zh: "水彩" },
   photography: { en: "Photography", zh: "摄影" },
   mixed: { en: "Mixed media", zh: "综合媒材" },
+  objects: { en: "Objects", zh: "物件" },
   selectedYear: { en: "Selected year", zh: "选中的年份" },
   newInYear: { en: "new works", zh: "件新作" },
   accumulated: { en: "works in the river by this year", zh: "到这一年，河里共有作品" },
   worksUnit: { en: "works", zh: "件" },
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
-  note: {
-    en: "Move cursor on the graph to view works by the selected year",
-    zh: "把光标移到图上，查看所选年份的作品。",
-  },
 };
 
 const StreamView = () => {
@@ -580,6 +621,7 @@ const StreamView = () => {
     { id: "watercolor", label: STR.watercolor },
     { id: "photography", label: STR.photography },
     { id: "mixed", label: STR.mixed },
+    { id: "objects", label: STR.objects },
   ];
 
   return (
@@ -736,9 +778,6 @@ const StreamView = () => {
               ))}
             </div>
 
-            <p className="font-helvetica text-xs text-muted-foreground mt-8 max-w-2xl leading-relaxed">
-              {L(STR.note)}
-            </p>
           </div>
 
           <aside className="w-full lg:w-80 shrink-0">

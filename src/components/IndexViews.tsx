@@ -177,11 +177,11 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
-            <p className={view === "stream" ? "mt-4 max-w-xl text-lg font-medium leading-snug text-foreground" : "mt-3 max-w-xl text-sm text-muted-foreground"}>
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {view === "stream"
                 ? zh
-                  ? "全店系列，按年份流动。"
-                  : "The shop's series, flowing by year."
+                  ? "全店系列，按年份流动。把光标移到图上，查看所选年份的作品。"
+                  : "The shop's series, flowing by year. Move cursor on the graph to view works by the selected year."
                 : view === "timeline"
                   ? zh
                     ? "精选项目，及其展览与获奖记录。"

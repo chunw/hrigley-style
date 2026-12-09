@@ -179,9 +179,12 @@ const PhotographyDetail = () => {
   const workBackground = work.background ?? seriesBackground;
   const workBackgroundZh = work.backgroundZh ?? seriesBackgroundZh;
 
-  const detailChips: { en: string; zh: string }[] = work.postcard
-    ? [{ en: "Stationery", zh: "文具" }]
-    : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
+  // Not-for-sale listings carry no shop category label (her call, 2026-12-09).
+  const detailChips: { en: string; zh: string }[] = work.notForSale
+    ? []
+    : work.postcard
+      ? [{ en: "Stationery", zh: "文具" }]
+      : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -280,15 +283,17 @@ const PhotographyDetail = () => {
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center"><span>{title}</span>{work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}</h1>
             </div>
-            <div className="flex flex-wrap gap-2 mt-3">
-              {detailChips.map((chip) => (
-                <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
-                  <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                    {lang === "zh" ? chip.zh : chip.en}
-                  </Badge>
-                </Link>
-              ))}
-            </div>
+            {detailChips.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-3">
+                {detailChips.map((chip) => (
+                  <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
+                    <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
+                      {lang === "zh" ? chip.zh : chip.en}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            )}
 
             {(lang === "zh" ? work.descriptionZh : work.description) && (
               <p
