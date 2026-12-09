@@ -216,6 +216,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "小时，分钟",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2025",
     medium: "Photography",
