@@ -375,6 +375,10 @@ export const photographyWorks: PhotographyWork[] = [
     series: "II",
     showInStorefront: false,
     notForSale: true,
+    // Hidden at her word, 2026-12-09, the same way as /photography/8:
+    // every other setting stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     printInCatalog: false,
     year: "2019",
     medium: "Photography",
