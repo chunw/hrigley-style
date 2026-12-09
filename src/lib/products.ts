@@ -293,14 +293,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Breakfast Residuals No. 1",
     name: "Breakfast Residuals No. 1",
     title_zh: "早餐残留 其一",
-    description_zh: "《残留》系列的艺术微喷印刷品。",
+    description_zh: "《残留》系列的艺术微喷印刷品。艺术家亲笔签名，编号版数。",
     detailed_description_html_zh: `<p>23 × 30 厘米艺术微喷，哑光艺术纸印制。</p>`,
     category_zh: "艺术微喷",
     categories_zh: ["艺术微喷"],
     edition_info_zh: "",
     price: 10,
     currency: "USD",
-    description: "Fine art print from the Residuals series.",
+    description: "Fine art print from the Residuals series. Signed and editioned by the artist.",
     detailed_description_html: `<p>23 × 30 cm fine art print. Printed on matte fine art paper.</p>`,
     dimensions: "23 × 30 cm",
     dimensions_zh: "23 × 30 厘米",
@@ -544,12 +544,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/mixologyplanter3/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
-    // and /21spirit/10: the selling setup (price, paylink) stays in
-    // place underneath; the hidden flag governs, and the storefront
-    // flag keeps it out of the print catalog and the room preview.
-    hidden: true,
-    showInStorefront: false,
+    showInStorefront: true,
     category: "Home Decor",
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
