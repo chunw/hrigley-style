@@ -146,7 +146,6 @@ export const motifs: Motif[] = [
       "studio-magnetic-bookmark",
       "mixology-planter-3",
       "mixology-planter-4",
-      "nyc-hotdog-clip",
       "egg-bacon-breakfast-magnet",
     ],
   },
