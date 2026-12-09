@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import Footer from "@/components/Footer";
 import { watercolors, seriesList, catalogMeta, watercolorMainImage, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -143,6 +144,8 @@ const WatercolorSeriesCatalog = () => {
             </div>
           )}
         </header>
+
+        <CatalogExhibitions lines={series.exhibitions} />
 
         <section className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
