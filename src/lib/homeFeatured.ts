@@ -1,7 +1,8 @@
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
-import { watercolors, seriesList, watercolorMainImage } from "./watercolors";
+import { watercolors, seriesList, watercolorMainImage, watercolorPlaceTitle } from "./watercolors";
+import { products } from "./products";
 import { featuredBySfmomaItems } from "./motifIndex";
 
 /**
@@ -106,11 +107,16 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
   const work = pick(source.works, id);
   if (!work) return [];
   const award = AWARDS[`${catalog}-${id}`];
+  // A road work fronts the stage under its place title, the same
+  // derivation the road catalog and its detail page use (2026-12-08).
+  const wc = catalog === "watercolorCatalog" ? watercolors.find((w) => w.id === id) : undefined;
+  const titleEn = wc ? (watercolorPlaceTitle(wc, false) ?? wc.title) : work.title;
+  const titleZh = wc ? (watercolorPlaceTitle(wc, true) ?? wc.titleZh) : work.titleZh;
   return [
     {
       key: `${catalog}-${id}`,
-      titleEn: work.title,
-      titleZh: work.titleZh,
+      titleEn,
+      titleZh,
       image: work.cardImage ?? work.coverImage ?? `${source.imageDir}/${pad(id)}/main.jpg`,
       path: `${source.detailBase}/${id}`,
       catalog,
@@ -122,53 +128,39 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
 /**
  * Featured products, the whole stage since 2026-12-04, in the order the
  * artist picked them: bath mat, Remains tote, postcard packet (the two
- * Remains pieces sit next to each other, her call on 2026-12-04). (The
- * Spirit print packet was on the stage only briefly that day before she
- * took it back off.) They ride the hero stage: title and image come from
- * the product record in spirit (name, Chinese name, main image), the
- * caption line is the series each product belongs to, and the link lands
- * on the product page rather than a catalog page. None of them carries
- * an award line. (Titles and images are spelled out here because the
- * product module is not imported into the homepage curation file; the
- * values are the product records' own, checked against products.ts. One
- * exception: the postcard packet's stage image is the poster noted on
- * its entry.)
+ * Remains pieces sit next to each other, her call on 2026-12-04). Only
+ * the picks live here (her correction, 2026-12-08: featured works are
+ * not hard-coded); every title, image and caption line is read from the
+ * product record, so the stage can never drift from the shop data. The
+ * caption line is the product's own collection when it has one, else
+ * the named series' name from the series data, else the hero's catalog
+ * subtitle.
  */
-const productFeaturedWorks: FeaturedWork[] = [
-  {
-    key: "product-every-flush-bath-mat",
-    titleEn: "Every flush is a new beginning Bath mat",
-    titleZh: "每次冲水都是新的开始 浴室地垫",
-    image: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo.jpg", import.meta.url).href,
-    path: "/product/every-flush-bath-mat",
-    catalog: "remainsCatalog",
-    subtitleEn: "Remains",
-    subtitleZh: "遗迹",
-  },
-  {
-    key: "product-tote",
-    titleEn: "Remains Tote Bag",
-    titleZh: "《遗迹》托特包",
-    image: new URL("../assets/products/remainstote/cover-2026-12-04.webp", import.meta.url).href,
-    path: "/product/tote",
-    catalog: "remainsCatalog",
-    subtitleEn: "Remains",
-    subtitleZh: "遗迹",
-  },
-  {
-    key: "product-notes-from-the-road-postcard-packet",
-    titleEn: "Notes from the Road: Postcard Packet (Set of 18)",
-    titleZh: "《行旅拾记》明信片套装（18张一套）",
-    // Featured image follows the product cover (her call, 2026-12-04): the
-    // box photo she picked as the packet's cover, not the series poster
-    // this slot used before.
-    image: new URL("../assets/products/notes-postcard-packet/cover-box-20261204.jpg", import.meta.url).href,
-    path: "/product/notes-from-the-road-postcard-packet",
-    catalog: "watercolorCatalog",
-    subtitleEn: "Notes from the Road",
-    subtitleZh: "行旅拾记",
-  },
+const PRODUCT_FEATURED_IDS: { id: string; catalog: CatalogKey; seriesSlug?: string }[] = [
+  { id: "every-flush-bath-mat", catalog: "remainsCatalog" },
+  { id: "tote", catalog: "remainsCatalog" },
+  { id: "notes-from-the-road-postcard-packet", catalog: "watercolorCatalog", seriesSlug: "notes-from-the-road" },
 ];
+
+const productFeaturedWorks: FeaturedWork[] = PRODUCT_FEATURED_IDS.flatMap(({ id, catalog, seriesSlug }) => {
+  const product = products.find((p) => p.id === id);
+  if (!product) return [];
+  const series = seriesSlug ? seriesList.find((s) => s.slug === seriesSlug) : undefined;
+  const subtitleEn = product.collections?.[0] ?? series?.englishName;
+  const subtitleZh = product.collections_zh?.[0] ?? series?.chineseName;
+  return [
+    {
+      key: `product-${id}`,
+      titleEn: product.title,
+      titleZh: product.title_zh,
+      image: product.image_url,
+      path: `/product/${id}`,
+      catalog,
+      ...(subtitleEn ? { subtitleEn } : {}),
+      ...(subtitleZh ? { subtitleZh } : {}),
+    },
+  ];
+});
 
 export const featuredWorks: FeaturedWork[] = [...catalogFeaturedWorks, ...productFeaturedWorks];
 
