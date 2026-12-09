@@ -139,7 +139,7 @@ Dimension: 35 x 35 cm</p>
     name: "The Meeting has begun Tee (Unisex, Oversized)",
     title_zh: "《遗迹》中性宽松T恤",
     description_zh: "我们没什么可贡献的。",
-    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p><p>这款 T 恤上的作品 The Meeting Has Begun 曾于 2026 年 2 月在纽约时代广场公开展映（Fun In Progress，HMVC Gallery）。</p>`,
+    detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。<br>这款T恤采用优质棉质面料制成，穿着舒适，适合日常穿着。<br>均码</p><p>这款 T 恤上的作品 The Meeting Has Begun 曾于 2026 年 2 月在纽约时代广场公开展映（Fun In Progress，<a href="https://hmvcgallery.com/" target="_blank" rel="noreferrer">HMVC Gallery</a>）。</p>`,
     category_zh: "配件",
     edition_info_zh: "",
     price: 35,
@@ -149,7 +149,7 @@ Dimension: 35 x 35 cm</p>
   <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations. <br>
 This unisex oversized t-shirt is crafted from soft, premium cotton for everyday comfort. <br>
 One size.</p>
-  <p>The Meeting Has Begun, the artwork on this tee, was publicly screened in Times Square, New York, in Fun In Progress, HMVC Gallery, in February 2026.</p>
+  <p>The Meeting Has Begun, the artwork on this tee, was publicly screened in Times Square, New York, in Fun In Progress, <a href="https://hmvcgallery.com/" target="_blank" rel="noreferrer">HMVC Gallery</a>, in February 2026.</p>
     `.trim(),
     dimensions: ``,
     dimensions_zh: ``,
