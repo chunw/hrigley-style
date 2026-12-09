@@ -281,6 +281,10 @@ export const spiritWorks: SpiritWork[] = [
     title: "Bubbles on Red",
     titleZh: "红上的相位",
     printInCatalog: false,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/7
+    // and /21spirit/8: the selling setup stays in place underneath;
+    // the hidden flag governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/10/cover-collage-20261207.jpg",
     year: "2026",
