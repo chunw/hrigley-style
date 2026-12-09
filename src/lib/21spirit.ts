@@ -195,6 +195,10 @@ export const spiritWorks: SpiritWork[] = [
     title: "From COVID-19 To The End of Neoliberalism",
     titleZh: "从新冠疫情到新自由主义的终结",
     showInStorefront: true,
+    // Hidden at her word, 2026-12-09, the same way as /21spirit/8:
+    // the selling setup stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     doubleSidedPrint: true,
     image: "/21spirit/07/cover-collage-20261207.jpg",
     // No thumbImage pin: the catalog card takes the collage cover,
