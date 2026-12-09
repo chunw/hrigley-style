@@ -61,7 +61,7 @@ const Spirit21Detail = () => {
     () => [
       ...new Set([
         work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
-        `/21spirit/${paddedId}/main.jpg`,
+        ...(work?.hideMainImage ? [] : [`/21spirit/${paddedId}/main.jpg`]),
         ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
       ]),
     ],
