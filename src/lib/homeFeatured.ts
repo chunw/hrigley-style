@@ -327,7 +327,10 @@ export const seriesTiles: SeriesTileData[] = [
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
     image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
-    hoverImage: new URL("../assets/products/spikedcupcakechoker/main.png", import.meta.url).href,
+    // Hover swap: the After Hours Altar planter's own cover photo, the
+    // same file its product page leads with (her settled call,
+    // 2026-12-08: cover stays the hands photo, hover is the planter).
+    hoverImage: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
     focus: "object-center",
   },
 ];
