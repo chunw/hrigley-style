@@ -1584,6 +1584,23 @@ export function descriptionForLang(work: Watercolor, lang: "en" | "zh"): string 
   return picked.length ? picked.join("<br />") : raw;
 }
 
+/* The place title a Notes from the Road work is known by in the shop:
+   "City, Country" from the work's recorded place (her call,
+   2026-12-04). The road catalog card has always derived its title
+   this way while the detail page showed the recorded work title
+   ("Notes from the Road #N"), so the two never matched (her
+   correction, 2026-12-08). Both surfaces now share this one
+   derivation. Works without a recorded place, and works flagged
+   keepTitleOnCard, keep their work title. */
+export function watercolorPlaceTitle(work: Watercolor, zh: boolean): string | undefined {
+  if (work.keepTitleOnCard) return undefined;
+  const city = zh ? work.cityZh : work.city;
+  if (!city) return undefined;
+  const country = zh ? work.countryZh : work.country;
+  if (!country) return city;
+  return zh ? `${city}，${country}` : `${city}, ${country}`;
+}
+
 export function watercolorThumbImage(work: Watercolor): string {
   return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
 }
