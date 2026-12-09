@@ -176,7 +176,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
-            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+            <p className={view === "stream" ? "mt-4 max-w-xl text-lg font-medium leading-snug text-foreground" : "mt-3 max-w-xl text-sm text-muted-foreground"}>
               {view === "stream"
                 ? zh
                   ? "全店系列，按年份流动。"
