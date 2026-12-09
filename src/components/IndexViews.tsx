@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductGrid from "@/components/ProductGrid";
+import CatalogPrintButtons from "@/components/CatalogPrintButtons";
 import StreamView from "@/components/StreamView";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -29,7 +30,7 @@ interface ShopItem {
   detailPath?: string;
 }
 
-const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" }) => {
+const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline"; catalogButtons?: boolean }) => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
@@ -200,6 +201,11 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream" }: { title?
             {toggleButton("timeline", zh ? "时间线" : "Timeline")}
             {toggleButton("grid", zh ? "网格" : "Grid")}
             {toggleButton("index", zh ? "母题" : "Motifs")}
+            {catalogButtons && (
+              <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
+                <CatalogPrintButtons />
+              </div>
+            )}
           </div>
         </div>
       </section>
