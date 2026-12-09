@@ -313,7 +313,11 @@ export const useProducts = (showAll: boolean = false) => {
       const printProducts = allCatalogProducts.filter(p => p.category === "Fine Art Prints");
       const cardProducts = allCatalogProducts.filter(p => p.category === "Cards");
       const stationeryProducts = allCatalogProducts.filter(p => p.category === "Stationery");
-      return [...products, ...printProducts, ...cardProducts, ...stationeryProducts];
+      // Products flagged hidden (the product counterpart of the catalog
+      // works' hidden flag) leave every surface this list feeds, in all
+      // modes; their selling setup stays in the data untouched.
+      const visibleProducts = products.filter((p) => !(p as { hidden?: boolean }).hidden);
+      return [...visibleProducts, ...printProducts, ...cardProducts, ...stationeryProducts];
     },
   });
 };

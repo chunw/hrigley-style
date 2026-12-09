@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -91,6 +91,13 @@ const ProductDetails = () => {
         <Header />
       </div>
     );
+  }
+
+  // A product flagged hidden (the product counterpart of the catalog
+  // works' hidden flag) has no page: the direct URL lands back on the
+  // shop, the same way a hidden spirit work returns to its catalog.
+  if ((product as { hidden?: boolean }).hidden) {
+    return <Navigate to="/" replace />;
   }
 
 
