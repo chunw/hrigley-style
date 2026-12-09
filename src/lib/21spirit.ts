@@ -5,7 +5,10 @@ export const catalogMeta = {
   mediumZh: "综合媒材",
   description: `In the Spirit of the 21st Century series translates the defining crises of the early 21st century into figures and scenes, attempting to salvage, in an era of rapid flux, a portrait of the spirit of contemporary people that can be seen and felt.`,
   descriptionZh: `《21世纪精神》系列将21世纪初的标志性危机转化为人物与场景，在急速变化的时代里，试图打捞一幅看得见、感受得到的当代人精神肖像。`,
-  exhibitions: [
+    awards: [
+    { en: "London International Creative Competition (LICC) 2021 Finalist, Create/Art", zh: "伦敦国际创意大赛（LICC）2021 入围决赛，艺术创作类", href: "https://licc.uk/" },
+  ],
+exhibitions: [
     { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，2020" },
     { en: "LIC-A@Atlantic 2020, Atlantic Gallery, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，2020" },
     { en: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, 2021", zh: "LiC-A@Atlantic Spring 2021，Atlantic Gallery，2021" },
