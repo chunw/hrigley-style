@@ -22,6 +22,9 @@ export interface WatercolorSeries {
   descriptionZh?: string;
   intro?: string;
   introZh?: string;
+  /** Exhibition credit lines for the series catalog page (her CV and
+   *  exhibitions records; name, venue, year per line). */
+  exhibitions?: { en: string; zh: string }[];
   /** Background text (Notes from the Road travel notes), shown on the detail page. */
   background?: string;
   backgroundZh?: string;
@@ -68,6 +71,10 @@ A stain is never staged, and decay never lies. What remains is the entropy of hu
 
 To decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.`,
     introZh: `我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。`,
+    exhibitions: [
+      { en: "Forms Before Dissolving, Apsara Studio Gallery, London, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026" },
+      { en: "Global Horizons 2026, online, 2026", zh: "《全球视野 2026》，线上，2026" },
+    ],
   },
   {
     id: "II",

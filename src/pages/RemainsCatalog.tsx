@@ -101,6 +101,12 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
         {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
           <p className="text-xs text-muted-foreground mt-1">{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
         )}
+        {(lang === "zh" ? work.descriptionZh : work.description) && (
+          <div
+            className="description-html text-xs text-muted-foreground mt-1"
+            dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+          />
+        )}
       </div>
     </article>
   );
