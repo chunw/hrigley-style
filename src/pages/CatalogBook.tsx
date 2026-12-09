@@ -1988,6 +1988,35 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   };
   specs.push({ kind: "plate", chapter: decayAboutChapter, item: decayAboutPlate, plate: 0 });
 
+  // The shop's Stream (river) view stands at the front of the book
+  // (her direction, 2026-12-09), the head to the Motifs plate's tail
+  // at the back. It stands right after the Decay plate, so the
+  // preface and About the Author keep their places and folios; the
+  // chapter flow's own parity guards behind it absorb the extra
+  // page. Same pattern as the Decay plate: synthetic chapter and
+  // item on the shared plate path, unnumbered, no dimensions line.
+  const shopRiverChapter: Chapter = {
+    key: "front:shop-river",
+    number: 0,
+    title: "Chun Wang Studio Shop",
+    titleEn: "Chun Wang Studio Shop",
+    titleZh: "Chun Wang Studio Shop",
+    descriptionHtml: "",
+    items: [],
+    years: "",
+  };
+  const shopRiverPlate: CatalogItem = {
+    title: "Stream",
+    titleZh: "河流",
+    medium: "Chun Wang Studio Shop, index view",
+    mediumZh: "Chun Wang Studio Shop，索引视图",
+    year: "2026",
+    dimensions: null,
+    category: "frontmatter",
+    image_url: "/book/shop/stream-river-20261209.jpg",
+  };
+  specs.push({ kind: "plate", chapter: shopRiverChapter, item: shopRiverPlate, plate: 0 });
+
   let firstChapter = true;
   for (let chapterIdx = 0; chapterIdx < chapters.length; chapterIdx++) {
     const chapter = chapters[chapterIdx];
