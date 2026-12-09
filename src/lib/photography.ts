@@ -232,6 +232,7 @@ export const photographyWorks: PhotographyWork[] = [
     titleZh: "凝视",
     series: "I",
     showInStorefront: false,
+    notForSale: true,
     printInCatalog: true,
     year: "2022",
     medium: "Photography",
