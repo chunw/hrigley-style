@@ -7,6 +7,7 @@ import { getProductCategories, getProductCategoriesZh, getProductCollections, ge
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 import { useCart } from "@/contexts/CartContext";
 import { ShoppingBag } from "lucide-react";
+import { withInches } from "@/lib/dimensions";
 
 interface ProductCardProps {
   id: string;
@@ -35,12 +36,15 @@ interface ProductCardProps {
    * marker the detail pages use (series catalogs pass this in). */
   highlighted?: boolean;
   artboxPrintCount?: number;
+  /** A postcard work's measured size (cm pair) when it is not the
+   *  standard 10 × 15, carried from the catalog record. */
+  postcardSize?: string;
   soldOut?: boolean;
   notForSale?: boolean;
   is_active?: boolean;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, soldOut, notForSale, is_active }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, is_active }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -122,7 +126,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
   const cartVariantLabel = (() => {
     const en = lang !== "zh";
     if (id.startsWith("remains-") || id.startsWith("spirit-")) {
-      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片";
+      if (category === "Stationery") return postcardSize ? withInches(en ? `${postcardSize} cm postcard` : `${postcardSize} 厘米明信片`, en ? "en" : "zh") : (en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片");
       return en ? '10 × 15 cm (4 × 6 in) fine art print' : "10 × 15 厘米（4 × 6 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("photography-")) {
