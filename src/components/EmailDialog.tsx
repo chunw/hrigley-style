@@ -59,7 +59,7 @@ const EmailDialog = ({ onClose }: { onClose: () => void }) => {
           <X className="h-4 w-4" />
         </button>
         <img
-          src="/apple-touch-icon.png"
+          src="/favicon-mark.png"
           alt=""
           aria-hidden="true"
           className="mx-auto h-14 w-14"
