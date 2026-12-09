@@ -1,4 +1,7 @@
 export const catalogMeta = {
+  awards: [
+    { en: "London International Creative Competition (LICC) 2024 Official Selection, Create/Art", zh: "伦敦国际创意大赛 (LICC) 2024 官方入选，艺术创作组别", href: "https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" },
+  ],
   en: "Remains",
   zh: "遗迹",
   medium: "Drawing and digital collage on paper",
