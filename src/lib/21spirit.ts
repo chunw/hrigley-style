@@ -244,9 +244,9 @@ export const spiritWorks: SpiritWork[] = [
     // Cropped 2026-12-04 on her call: the original main.jpg carries a
     // 361px pure white band on its right edge (20.1% of its width). The
     // shop shows this cropped copy; the original file stays as is.
-    image: "/21spirit/09/main-cropped-2026-12-04.jpg",
+    image: "/21spirit/09/cover-inscribed-20261208.jpg",
     hideMainImage: true,
-    thumbImage: "/21spirit/09/thumb-cropped-2026-12-04.jpg",
+    thumbImage: "/21spirit/09/cover-inscribed-20261208.jpg",
     printInCatalog: false,
     year: "2021",
     medium: "",
