@@ -824,7 +824,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     name: "Decay (Self Portrait) Postcard",
     title_zh: "自画像明信片",
     description_zh: "《自画像》（2017）的 4 × 6 明信片，纸本水彩。",
-    detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。明信片，哑光艺术纸印制。获 <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 推荐。</p>`,
+    detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。明信片，哑光艺术纸印制。由 <a href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 专题推荐。</p>`,
     category_zh: "文具",
     edition_info_zh: "",
     price: 4,
