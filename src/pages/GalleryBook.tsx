@@ -38,10 +38,12 @@ const PageFace = ({
   item,
   index,
   side,
+  dark = false,
 }: {
   item: BookItem | undefined;
   index: number;
   side: "left" | "right";
+  dark?: boolean;
 }) => {
   const spineShade =
     side === "right"
@@ -49,8 +51,8 @@ const PageFace = ({
       : "linear-gradient(to left, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)";
   return (
     <div
-      className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#f5f2ea]"
-      style={{ backgroundImage: spineShade }}
+      className="absolute inset-0 flex items-center justify-center overflow-hidden"
+      style={{ backgroundImage: spineShade, backgroundColor: dark ? "#060606" : "#f5f2ea" }}
     >
       {item && (
         <>
@@ -66,13 +68,13 @@ const PageFace = ({
             />
           </Link>
           <div className="absolute inset-x-0 bottom-7 flex flex-col items-center px-6">
-            <div className="gloria-title pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+            <div className={`gloria-title pointer-events-auto text-center text-sm leading-relaxed ${dark ? "text-neutral-100" : "text-neutral-700"}`}>
               <Link to={item.path} className="underline underline-offset-2">
                 {item.title}
               </Link>
             </div>
             {item.sub && (
-              <div className="mt-0.5 text-center text-xs leading-relaxed text-neutral-500">{item.sub}</div>
+              <div className={`mt-0.5 text-center text-xs leading-relaxed ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{item.sub}</div>
             )}
           </div>
           <div
@@ -99,6 +101,7 @@ const GalleryBook = () => {
   const [spread, setSpread] = useState(0);
   const [page, setPage] = useState(0);
   const [flipping, setFlipping] = useState<number | null>(null);
+  const [dark, setDark] = useState(false);
   const flipTimer = useRef<number | null>(null);
 
   const visible = (data ?? []).filter((raw) => {
@@ -170,6 +173,35 @@ const GalleryBook = () => {
     <div className="min-h-screen bg-[#111111]">
       <Header />
       <main className="relative mx-auto flex max-w-[1200px] flex-col items-center px-4 pb-14 pt-8">
+        {/* Light / dark view, the photobook's two page colours. The
+            switch follows the language-toggle style she set: text
+            options separated by "·", the active one in pink. */}
+        <div className="mb-4 flex w-full items-center justify-end gap-2 px-1" role="group" aria-label="View">
+          {(
+            [
+              [false, "Light"],
+              [true, "Dark"],
+            ] as const
+          ).map(([v, label], i) => (
+            <span key={label} className="inline-flex items-center gap-2">
+              {i > 0 && (
+                <span className="text-white/35" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setDark(v)}
+                style={{ textTransform: "none" }}
+                className={`sans-label text-xs tracking-widest transition-colors ${
+                  dark === v ? "text-primary" : "text-white/50 hover:text-primary"
+                }`}
+              >
+                {label}
+              </button>
+            </span>
+          ))}
+        </div>
         <button
           type="button"
           aria-label="Previous"
@@ -193,10 +225,10 @@ const GalleryBook = () => {
           className="relative hidden md:block"
           style={{ width: "min(1180px, 94vw)", height: "min(80vh, 760px)", perspective: "2400px" }}
         >
-          <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm bg-[#f5f2ea]">
-            <PageFace item={items[0]} index={0} side="left" />
+          <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm" style={{ backgroundColor: dark ? "#060606" : "#f5f2ea" }}>
+            <PageFace item={items[0]} index={0} side="left" dark={dark} />
           </div>
-          <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#f5f2ea]" />
+          <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm" style={{ backgroundColor: dark ? "#060606" : "#f5f2ea" }} />
           {Array.from({ length: LEAVES }, (_, k) => {
             const flipped = k < spread;
             const z = flipping === k ? 999 : flipped ? k + 1 : 2 * LEAVES - k;
@@ -217,7 +249,7 @@ const GalleryBook = () => {
                   className="absolute inset-0"
                   style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
                 >
-                  <PageFace item={near ? items[2 * k + 1] : undefined} index={2 * k + 1} side="right" />
+                  <PageFace item={near ? items[2 * k + 1] : undefined} index={2 * k + 1} side="right" dark={dark} />
                 </div>
                 <div
                   className="absolute inset-0"
@@ -227,7 +259,7 @@ const GalleryBook = () => {
                     transform: "rotateY(180deg)",
                   }}
                 >
-                  <PageFace item={near ? items[2 * k + 2] : undefined} index={2 * k + 2} side="left" />
+                  <PageFace item={near ? items[2 * k + 2] : undefined} index={2 * k + 2} side="left" dark={dark} />
                 </div>
               </div>
             );
@@ -246,7 +278,7 @@ const GalleryBook = () => {
           {items.map((item, i) => (
             <div
               key={item.id}
-              className="absolute inset-0 overflow-hidden rounded-sm bg-[#f5f2ea] shadow-2xl"
+              className="absolute inset-0 overflow-hidden rounded-sm shadow-2xl" style={{ backgroundColor: dark ? "#060606" : "#f5f2ea" }}
               style={{
                 opacity: i === page ? 1 : 0,
                 transform: i === page ? "translateX(0)" : i < page ? "translateX(-26px)" : "translateX(26px)",
@@ -254,7 +286,7 @@ const GalleryBook = () => {
                 pointerEvents: i === page ? "auto" : "none",
               }}
             >
-              <PageFace item={item} index={i} side="right" />
+              <PageFace item={item} index={i} side="right" dark={dark} />
             </div>
           ))}
         </div>
