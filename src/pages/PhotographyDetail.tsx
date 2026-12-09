@@ -15,7 +15,7 @@ import { ImageStateBox } from "@/components/ImageStateBox";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
@@ -155,6 +155,13 @@ const PhotographyDetail = () => {
     o.labelEn = withInches(o.labelEn, "en");
     o.labelZh = withInches(o.labelZh, "zh");
     if (work.soldOutOptions?.includes(o.key)) o.soldOut = true;
+    // Every photography print here is 9 x 12 in or larger, so every
+    // print option carries the signed and editioned line (her rule,
+    // 2026-12-09).
+    if (o.key === "print-9x12" || o.key === "print-12x18") {
+      o.noteEn = SIGNED_EDITIONED_NOTE.en;
+      o.noteZh = SIGNED_EDITIONED_NOTE.zh;
+    }
   });
 
   const title = lang === "zh" ? work.titleZh : work.title;

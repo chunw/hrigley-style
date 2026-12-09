@@ -4953,7 +4953,7 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
             <div className="bk-plate-frame bk-exhibition-frame">
               <EdBookImage ctx={ctx} src={item.image_url} fallback={item.fallback_image_url} alt={item.title} />
             </div>
-            {item.description && <div className="bk-exhibition-info">{item.description}</div>}
+            {item.description && <div className="bk-exhibition-info">{plainText(item.description)}</div>}
             <div className="bk-exhibition-review">
               {ctx.capLang !== "zh" && reviewBlock(RESIDUALS_HILL_REVIEW.en, "en")}
               {ctx.capLang !== "en" && reviewBlock(RESIDUALS_HILL_REVIEW.zh, "zh")}
@@ -8146,17 +8146,32 @@ const CatalogBook = () => {
                 book's standing composition), English only, Chinese
                 only. The switch governs the whole book, not captions
                 only. */}
-            <div className="flex" role="group" aria-label="Book language 全书语言">
+            {/* Her screenshot is the spec (2026-12-09): a text toggle,
+                three options separated by "·", the selected one in
+                pink, the rest grey; the bilingual option carries both
+                languages in its label. This one control is the stated
+                exception to the no-"·"-separator rule. */}
+            <div className="flex items-center gap-2 px-1" role="group" aria-label="Book language 全书语言">
               {(
                 [
-                  ["both", "双语"],
                   ["en", "EN"],
                   ["zh", "中文"],
+                  ["both", "双语 Bilingual"],
                 ] as const
-              ).map(([k, label]) => (
-                <button key={k} type="button" onClick={() => setCapLang(k)} className={`${toggleClass(capLang === k)} -ml-px first:ml-0`}>
-                  {label}
-                </button>
+              ).map(([k, label], i) => (
+                <span key={k} className="inline-flex items-center gap-2">
+                  {i > 0 && <span className="text-muted-foreground" aria-hidden="true">·</span>}
+                  <button
+                    type="button"
+                    onClick={() => setCapLang(k)}
+                    style={{ textTransform: "none" }}
+                    className={`sans-label text-xs tracking-widest transition-colors ${
+                      capLang === k ? "text-primary" : "text-muted-foreground hover:text-primary"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                </span>
               ))}
             </div>
             {/* Paper-colour switcher removed (artist, 2026-11-15): no

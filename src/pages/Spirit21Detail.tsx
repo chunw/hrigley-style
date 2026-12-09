@@ -18,7 +18,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import { catalogMeta } from "@/lib/21spirit";
 import { getSpiritEssay } from "@/lib/spiritEssays";
-import ArtworkPurchase, { type ArtworkCartOption } from "@/components/ArtworkPurchase";
+import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
@@ -212,6 +212,13 @@ const Spirit21Detail = () => {
   for (const o of purchaseOptions) {
     o.noteEn ??= "Printed on matte fine art paper.";
     o.noteZh ??= "哑光艺术纸印制。";
+    // The 23 x 30 cm print (9 x 12 in) also carries the signed and
+    // editioned line (her rule, 2026-12-09); the 10 x 15 cm prints
+    // are not covered.
+    if (o.key === "print-9x12") {
+      o.noteEn += ` ${SIGNED_EDITIONED_NOTE.en}`;
+      o.noteZh += SIGNED_EDITIONED_NOTE.zh;
+    }
   }
 
   const title = lang === "zh" ? work.titleZh : work.title;

@@ -26,7 +26,7 @@ const MotifIndex = () => {
     <div className="relative min-h-screen bg-background">
       <Header />
       <main>
-        <IndexViews title={zh ? "母题" : "Motifs"} headerClassName="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8" />
+        <IndexViews title={zh ? "母题" : "Motifs"} headerClassName="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8" catalogButtons />
       </main>
       <Footer />
     </div>

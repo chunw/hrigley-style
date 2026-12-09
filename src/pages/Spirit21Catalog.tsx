@@ -124,7 +124,7 @@ const Spirit21Catalog = () => {
           </div>
         </header>
 
-        <CatalogExhibitions lines={catalogMeta.exhibitions} />
+        <CatalogExhibitions lines={catalogMeta.exhibitions} awards={catalogMeta.awards} />
 
         {/* Print packet */}
         {printPacket && (

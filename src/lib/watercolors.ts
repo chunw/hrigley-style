@@ -817,8 +817,8 @@ to blow up my inhale.`,
     mediumZh: "纸本水彩",
     dimensions: "23 × 31 cm",
     dimensionsZh: "23 × 31 厘米",
-    description: `Exhibited in Forms Before Dissolving, Apsara Studio Gallery, London UK, 2026.`,
-    descriptionZh: `曾在英国伦敦 Apsara Studio Gallery 的《Forms Before Dissolving》展览中展出（2026）。`,
+    description: `Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London UK, 2026.`,
+    descriptionZh: `曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026）。`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     // Her call (2026-12-07): the print splits off into its own listing
     // (product breakfast-residuals-no-1-print, same 23 x 30 cm print at

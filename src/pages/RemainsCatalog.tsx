@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CatalogExhibitions from "@/components/CatalogExhibitions";
 import { remainsWorks, catalogMeta, type RemainsWork } from "@/lib/remains";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products, getProductCollections } from "@/lib/products";
@@ -206,6 +207,8 @@ const RemainsCatalog = () => {
             ))}
           </div>
         </section>
+
+        <CatalogExhibitions awards={catalogMeta.awards} />
 
       </main>
 

@@ -226,7 +226,7 @@ const PhotographyCatalog = () => {
           </div>
         </header>
 
-        <CatalogExhibitions lines={catalogMeta.exhibitions} />
+        <CatalogExhibitions lines={catalogMeta.exhibitions} awards={catalogMeta.awards} />
 
         {/* Series list */}
         <section className="mt-10 border-y border-border">

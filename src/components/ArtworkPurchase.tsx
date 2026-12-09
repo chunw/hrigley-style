@@ -16,6 +16,16 @@ export interface ArtworkCartOption {
   soldOut?: boolean;
 }
 
+// Her rule, 2026-12-09: every print of 9 x 12 inches or larger is
+// signed and editioned by the artist, and the listing says so. The
+// detail pages append this line to the notes of qualifying print
+// options (23 x 30 cm and up). The Chinese line is a draft rendering
+// (拟译待审). 4 x 6 prints are not covered.
+export const SIGNED_EDITIONED_NOTE = {
+  en: "Signed and editioned by the artist.",
+  zh: "艺术家亲笔签名，编号版数。",
+};
+
 interface ArtworkPurchaseProps {
   // Catalog id of the work, matching the id used by the shop grid cards
   // (e.g. "watercolor-1", "remains-2"), so adding the default option from a

@@ -7,6 +7,17 @@ export const catalogMeta = {
     "My photographic practice begins with a proposition: that the camera can be a philosophical instrument.\n\nWhat remains is a wilderness in time; the wilderness is what remains in space. My camera wanders between the two: one spread across a face, one at the edge of the world. What I care about is the part of the human heart that life has not tamed: no signposts, no audience, only traces, kept as witness where no one is watching.",
   descriptionZh:
     "我的摄影始于一个命题：相机可以是一种哲学工具。\n\n残留是时间里的荒原，荒原是空间里的残留。我的相机在两者之间游走：一片在人的脸上，一片在世界的边上。我关心的是人心里面那片没有被生活驯化的地方：没有路牌，没有观众，只有痕迹，在无人观看之处留作见证。",
+  awards: [
+    { en: "2021 Passepartout Photo Prize, Catalogue Prize winner", zh: "2021 Passepartout 摄影奖，图录奖得主", href: "https://www.passepartoutprize.com/fourth-edition-winners" },
+    { en: "London International Creative Competition (LICC) 2021 Official Selection, Photo/Video", zh: "伦敦国际创意大赛（LICC）2021 官方入选，摄影/视频类", href: "https://licc.uk/" },
+    { en: "IPA International Photography Awards 2022, Official Selection", zh: "IPA 国际摄影奖 2022，官方入选", href: "https://www.photoawards.com/" },
+    { en: "International Color Awards: Winner & Honorable Mention, 2022; Nominee, 2022 and 2023; Honorable Mention, 2023", zh: "国际色彩大奖：2022 获奖与荣誉奖；2022、2023 提名；2023 荣誉奖", href: "https://www.colorawards.com/" },
+    { en: "Moscow International Foto Awards 2022, Honorable Mention", zh: "莫斯科国际摄影奖 2022，荣誉奖", href: "https://www.moscowfotoawards.com/" },
+    { en: "Siena International Photo Awards 2022, Finalist", zh: "锡耶纳国际摄影奖 2022，入围决赛", href: "https://www.sienawards.com/en/sipa" },
+    { en: "London International Creative Competition (LICC) 2024 Shortlist, Photo/Video, Scottish Highlands", zh: "伦敦国际创意大赛（LICC）2024 入围，摄影/视频类，苏格兰高地", href: "https://licc.uk/" },
+    { en: "Published in the 5×7 Photo Book Volume I by Artsin Square, 2025", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume I》，2025", href: "https://artsinsquare.com/photo-book-1" },
+    { en: "Published in the 5×7 Photo Book Volume II by Artsin Square, 2026", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume II》，2026", href: "https://artsinsquare.com/photo-book-2" },
+  ],
   exhibitions: [
     { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，2022" },
     { en: "Monochrome, PH21 Gallery, Budapest, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，2022" },
@@ -116,8 +127,8 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     dimensions: "",
     dimensionsZh: "",
-    description: "London International Creative Competition (LICC)<br />Shortlist, Photo/Video<br />Scotland, 2024",
-    descriptionZh: "伦敦国际创意大赛（LICC）<br />入围 摄影/视频类<br />苏格兰，2024年。",
+    description: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">London International Creative Competition (LICC)</a><br />Shortlist, Photo/Video<br />Scotland, 2024`,
+    descriptionZh: `<a href="https://licc.uk/" target="_blank" rel="noreferrer">伦敦国际创意大赛（LICC）</a><br />入围 摄影/视频类<br />苏格兰，2024年。`,
     printInfo: '23 × 30 cm fine art matte paper print or framed 30 × 46 cm fine art matte paper print',
     printInfoZh: '23 × 30 厘米精细艺术哑光纸印刷品或裱框30 × 46 厘米精细艺术哑光纸印刷品',
     printPrice: 10,
@@ -242,8 +253,8 @@ export const photographyWorks: PhotographyWork[] = [
     year: "2022",
     medium: "Photography",
     mediumZh: "摄影作品",
-    description: `Catalogue Prize winner, 2021 Passepartout Photo Prize Catalogue.`,
-    descriptionZh: `2021 Passepartout 摄影奖图录奖得主。`,
+    description: `Catalogue Prize winner, <a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout Photo Prize Catalogue</a>.`,
+    descriptionZh: `<a href="https://www.passepartoutprize.com/fourth-edition-winners" target="_blank" rel="noreferrer">2021 Passepartout 摄影奖图录奖</a>得主。`,
   },
   {
     id: "12",
@@ -364,6 +375,10 @@ export const photographyWorks: PhotographyWork[] = [
     series: "II",
     showInStorefront: false,
     notForSale: true,
+    // Hidden at her word, 2026-12-09, the same way as /photography/8:
+    // every other setting stays in place underneath; the hidden flag
+    // governs.
+    hidden: true,
     printInCatalog: false,
     year: "2019",
     medium: "Photography",
