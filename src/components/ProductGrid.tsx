@@ -121,9 +121,14 @@ interface ProductGridProps {
    * Hidden Items) keep the single-column phone layout.
    */
   mobileTwoColumns?: boolean;
+  /**
+   * The host renders the search field itself (IndexViews puts it right
+   * aligned under the view switcher), so the grid skips its own.
+   */
+  hideSearch?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, showSfmomaFilter = false, mobileTwoColumns = false }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, showSfmomaFilter = false, mobileTwoColumns = false, hideSearch = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -352,6 +357,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   return (
     <section id="shop" className="bg-background">
       <div className={`max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 ${lockedCategory ? "xl:px-24" : ""}`}>
+        {!hideSearch && (
         <div ref={gridTopRef} className={compactTop ? "max-w-xl mb-12" : "max-w-xl mx-auto pt-16 mb-16"}>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -369,6 +375,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
             </p>
           )}
         </div>
+        )}
 
         <div className="lg:flex lg:items-start lg:gap-14 pb-20 lg:pb-28">
           {/* Filters, left sidebar on desktop, collapsible panel on mobile */}

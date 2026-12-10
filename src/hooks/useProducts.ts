@@ -184,6 +184,8 @@ function buildCatalogProducts(showAll: boolean) {
         name: w.title,
         title: w.title,
         title_zh: w.titleZh ?? null,
+        searchKeywords: w.searchKeywords,
+        searchKeywordsZh: w.searchKeywordsZh,
         description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : originalOnly ? (w.description ?? "") : buildDescription(w.description, printInfo),
         description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, printInfoZh),
         price: (w.purchaseOptions?.length === 1 ? w.purchaseOptions[0].price : undefined) ?? w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,

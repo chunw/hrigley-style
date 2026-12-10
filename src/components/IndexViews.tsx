@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import ProductGrid from "@/components/ProductGrid";
 import CatalogPrintButtons from "@/components/CatalogPrintButtons";
 import StreamView from "@/components/StreamView";
@@ -164,7 +166,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
     <button
       type="button"
       onClick={() => setView(mode)}
-      className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors ${
+      className={`border border-foreground/60 px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] transition-colors ${
         view === mode ? "bg-foreground text-background" : "hover:bg-foreground hover:text-background"
       }`}
     >
@@ -174,45 +176,62 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
 
   return (
     <>
-      <section className={headerClassName}>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
-            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-              {view === "stream"
+      <section className={`${headerClassName} ${view === "grid" ? "pb-12" : ""}`}>
+        {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
+        <div className={`flex flex-wrap items-center gap-2.5 ${title ? "mt-6" : ""}`}>
+          <span className="mr-1 text-sm font-semibold uppercase tracking-[0.14em]">{zh ? "切换视图" : "Switch view"}</span>
+          {toggleButton("stream", zh ? "河流" : "Stream")}
+          {toggleButton("timeline", zh ? "时间线" : "Timeline")}
+          {toggleButton("grid", zh ? "网格" : "Grid")}
+          {toggleButton("index", zh ? "母题" : "Motifs")}
+          {toggleButton("map", zh ? "地图" : "Map")}
+          {catalogButtons && (
+            <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
+              <CatalogPrintButtons />
+            </div>
+          )}
+        </div>
+        <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+          <p className="max-w-xl text-sm text-muted-foreground">
+            {view === "stream"
+              ? zh
+                ? "全店系列，按年份流动。把光标移到图上，查看所选年份的作品。"
+                : "The shop's series, flowing by year. Move cursor on the graph to view works by the selected year."
+              : view === "timeline"
                 ? zh
-                  ? "全店系列，按年份流动。把光标移到图上，查看所选年份的作品。"
-                  : "The shop's series, flowing by year. Move cursor on the graph to view works by the selected year."
-                : view === "timeline"
+                  ? "精选项目，及其展览与获奖记录。"
+                  : "Selected projects, with their exhibition and award history"
+                : view === "grid"
                   ? zh
-                    ? "精选项目，及其展览与获奖记录。"
-                    : "Selected projects, with their exhibition and award history"
-                  : view === "grid"
-                    ? zh
-                      ? "全店作品，一张网格看全。"
-                      : "Every work in the shop, in one grid."
-                    : view === "map"
-                        ? zh
-                          ? "全店作品，一张图。我在中心。拖动看，滚轮缩放。"
-                          : "The whole shop as one map, the artist at the centre. Drag to explore, scroll to zoom."
-                        : zh
-                        ? "全店作品，按母题重新排。"
-                        : "Every work in the shop, filed by motif."}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">{zh ? "切换视图" : "Switch view"}</span>
-            {toggleButton("stream", zh ? "河流" : "Stream")}
-            {toggleButton("timeline", zh ? "时间线" : "Timeline")}
-            {toggleButton("grid", zh ? "网格" : "Grid")}
-            {toggleButton("index", zh ? "母题" : "Motifs")}
-            {toggleButton("map", zh ? "地图" : "Map")}
-            {catalogButtons && (
-              <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
-                <CatalogPrintButtons />
+                    ? "全店作品，一张网格看全。"
+                    : "Every work in the shop, in one grid."
+                  : view === "map"
+                      ? zh
+                        ? "全店作品，一张图。我在中心。拖动看，滚轮缩放。"
+                        : "The whole shop as one map, the artist at the centre. Drag to explore, scroll to zoom."
+                      : zh
+                      ? "全店作品，按母题重新排。"
+                      : "Every work in the shop, filed by motif."}
+          </p>
+          {view === "grid" && (
+            <div className="ml-auto w-full max-w-sm">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  type="text"
+                  aria-label={t.productGrid.searchPlaceholder}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 rounded-none font-helvetica text-sm bg-transparent border-x-0 border-t-0 border-b border-border transition-colors duration-300 ease-out focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-foreground"
+                />
               </div>
-            )}
-          </div>
+              {searchQuery.trim() && (
+                <p className="mt-2 font-helvetica text-xs text-muted-foreground text-right">
+                  {matchedCount} {matchedCount === 1 ? t.productGrid.matchedProduct : t.productGrid.matchedProducts}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </section>
       {view === "stream" ? (
@@ -236,6 +255,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
           hideOrderButton
           hideShippingLabel
           compactTop
+          hideSearch
           showHighlightFilter
           showSfmomaFilter
           mobileTwoColumns

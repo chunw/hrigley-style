@@ -34,6 +34,8 @@ export interface SearchableGridItem {
   title_zh?: string | null;
   description?: string | null;
   description_zh?: string | null;
+  searchKeywords?: string | null;
+  searchKeywordsZh?: string | null;
   category?: string | null;
   category_zh?: string | null;
   categories?: string[];
@@ -52,6 +54,7 @@ const searchFieldsFor = (item: SearchableGridItem, lang: "en" | "zh"): string[] 
       ? [
           item.title_zh,
           item.description_zh,
+          item.searchKeywordsZh,
           ...getProductCategoriesZh(item),
           ...getProductCollectionsZh(item),
         ]
@@ -59,6 +62,7 @@ const searchFieldsFor = (item: SearchableGridItem, lang: "en" | "zh"): string[] 
           item.name,
           item.title,
           item.description,
+          item.searchKeywords,
           ...getProductCategories(item),
           ...getProductCollections(item),
         ];

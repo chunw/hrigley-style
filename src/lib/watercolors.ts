@@ -127,6 +127,11 @@ export interface Watercolor {
   dimensionsZh?: string;
   description?: string;
   descriptionZh?: string;
+  /** Invisible search aliases (former titles, subject words), matched
+      by site search in the matching language only; never displayed.
+      Renamed works keep their old names findable this way. */
+  searchKeywords?: string;
+  searchKeywordsZh?: string;
   /** Travel-note text (Notes from the Road), shown on the detail page
       under the series-name heading. */
   background?: string;
@@ -936,6 +941,8 @@ to blow up my inhale.`,
     title: "Breakfast Residuals No. 2",
     highlight: true,
     titleZh: "早餐残留 其二",
+    searchKeywords: "fermented tofu three pieces of fermented tofu",
+    searchKeywordsZh: "腐乳 三块腐乳",
     series: "I",
     printInCatalog: false,
     showInStorefront: true,
