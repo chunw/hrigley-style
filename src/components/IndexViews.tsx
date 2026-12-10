@@ -4,12 +4,13 @@ import ProductGrid from "@/components/ProductGrid";
 import CatalogPrintButtons from "@/components/CatalogPrintButtons";
 import StreamView from "@/components/StreamView";
 import GalleryBookView from "@/components/GalleryBookView";
+import MindMapView from "@/components/MindMapView";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProducts } from "@/hooks/useProducts";
 import { motifs, type Motif } from "@/lib/motifIndex";
 
-// The shop's five views of itself (Stream / Timeline / Grid / Motifs / Book),
+// The shop's six views of itself (Stream / Timeline / Grid / Motifs / Gallery / Map),
 // shared by the /index page and the homepage shop section (her call,
 // 2026-12-08: the homepage grid becomes these four views, reusing this
 // one component rather than a second copy). The header row carries the
@@ -31,11 +32,11 @@ interface ShopItem {
   detailPath?: string;
 }
 
-const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" | "book"; catalogButtons?: boolean }) => {
+const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" | "book" | "map"; catalogButtons?: boolean }) => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline" | "book">(defaultView);
+  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline" | "book" | "map">(defaultView);
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -160,7 +161,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
     );
   };
 
-  const toggleButton = (mode: "index" | "grid" | "stream" | "timeline" | "book", label: string) => (
+  const toggleButton = (mode: "index" | "grid" | "stream" | "timeline" | "book" | "map", label: string) => (
     <button
       type="button"
       onClick={() => setView(mode)}
@@ -195,7 +196,11 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
                       ? zh
                         ? "全店作品，装成一本书。翻页看。"
                         : "Every work in the shop, bound as a book. Turn the pages."
-                      : zh
+                      : view === "map"
+                        ? zh
+                          ? "全店作品，一张图。我在中心。拖动看，滚轮缩放。"
+                          : "The whole shop as one map, the artist at the centre. Drag to explore, scroll to zoom."
+                        : zh
                         ? "全店作品，按母题重新排。"
                         : "Every work in the shop, filed by motif."}
             </p>
@@ -206,7 +211,8 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
             {toggleButton("timeline", zh ? "时间线" : "Timeline")}
             {toggleButton("grid", zh ? "网格" : "Grid")}
             {toggleButton("index", zh ? "母题" : "Motifs")}
-            {toggleButton("book", zh ? "书" : "Book")}
+            {toggleButton("book", zh ? "画廊" : "Gallery")}
+            {toggleButton("map", zh ? "地图" : "Map")}
             {catalogButtons && (
               <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
                 <CatalogPrintButtons />
@@ -229,6 +235,8 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
         <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
           <GalleryBookView />
         </section>
+      ) : view === "map" ? (
+        <MindMapView />
       ) : view === "grid" ? (
         <ProductGrid
           searchQuery={searchQuery}

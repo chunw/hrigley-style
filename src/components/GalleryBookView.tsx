@@ -18,7 +18,8 @@ const FLIP_MS = 850;
 interface BookItem {
   id: string;
   title: string;
-  sub: string;
+  desc: string;
+  price: string;
   image: string;
   path: string;
 }
@@ -70,8 +71,21 @@ const PageFace = ({
                 {item.title}
               </Link>
             </div>
-            {item.sub && (
-              <div className={`mt-0.5 text-center text-xs leading-relaxed ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{item.sub}</div>
+            {(item.desc || item.price) && (
+              <div className={`mt-0.5 text-center text-xs leading-relaxed ${dark ? "text-neutral-400" : "text-neutral-500"}`}>
+                {/* Descriptions carry the detail pages' HTML (credit
+                    links for the catalog works), so render them the
+                    way ProductCard and the detail pages do: as HTML
+                    when the text has markup, as plain text otherwise. */}
+                {item.desc &&
+                  (/<[a-z][\s\S]*>/i.test(item.desc) ? (
+                    <span className="description-html" dangerouslySetInnerHTML={{ __html: item.desc }} />
+                  ) : (
+                    item.desc
+                  ))}
+                {item.desc && item.price ? " · " : ""}
+                {item.price}
+              </div>
             )}
           </div>
           <div
@@ -110,7 +124,8 @@ const GalleryBookView = () => {
     return {
       id: item.id as string,
       title,
-      sub: [desc, price].filter(Boolean).join(" · "),
+      desc: desc ?? "",
+      price,
       image: item.image_url as string,
       path: detailPath(item.id as string),
     };
