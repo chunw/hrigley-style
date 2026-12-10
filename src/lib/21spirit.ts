@@ -98,6 +98,7 @@ export const spiritWorks: SpiritWork[] = [
     id: "1",
     title: "Alone Together",
     titleZh: "我们之间的距离",
+    highlight: true,
     printInCatalog: true,
     doubleSidedPrint: true,
     image: "/21spirit/01/cover-card-20261209.jpg",
