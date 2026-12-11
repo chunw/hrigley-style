@@ -994,8 +994,10 @@ to blow up my inhale.`,
 
 {
     id: "26",
-     title: "Lunch Residuals No. 5: Egg Fossil",
-    titleZh: "午餐残留 其五：蛋的化石",
+     title: "Lunch Residuals No. 5: Thousand-Year Egg",
+    titleZh: "午餐残留 其五：皮蛋",
+    searchKeywords: "egg fossil preserved egg",
+    searchKeywordsZh: "蛋的化石",
     series: "I",
     includeInArtbox: false,
     printInCatalog: false,

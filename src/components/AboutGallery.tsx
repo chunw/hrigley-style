@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
@@ -17,6 +17,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
  */
 interface GalleryPhoto {
   src: string;
+  /** Instagram post/reel embed URL (…/p/<code>/embed or …/reel/<code>/embed).
+   *  When set, the book page embeds the Instagram post instead of the
+   *  image; src stays the grid thumbnail. Stories and highlights have no
+   *  embeddable permalink, so those use videoSrc instead. */
+  instagramEmbedUrl?: string;
+  /** Self-hosted video (her own story/highlight videos, which Instagram
+   *  will not embed). src is the poster frame and grid thumbnail. */
+  videoSrc?: string;
   captionEn: string;
   captionZh: string;
   /** When the photo shows her wearing a shop product, the caption says so
@@ -126,6 +134,29 @@ const PHOTOS: GalleryPhoto[] = [
     captionPrefixZh: "手工捏塑的黏土吊坠：",
     captionLink: "/product/spiked-strawberry-shortcake-choker",
   },
+  {
+    // Her Instagram highlight video (2026-09-12): Slightly Useful Objects
+    // in the making, inspiration beside result. Highlights have no
+    // embeddable permalink, so the video is hosted here and the caption
+    // links back to the highlight. Her caption; the Chinese is
+    // Beignet's rendering, pending her review.
+    src: "/about/gallery-suo-making-20260912-poster.webp",
+    videoSrc: "/about/gallery-suo-making-20260912.mp4",
+    captionEn: "Slightly Useful Objects in the making.",
+    captionZh: "微用之物，制作中。",
+    captionLink:
+      "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTM3NjA5NzY4MjczMjk4?story_media_id=3984857551321577884",
+  },
+  {
+    // Her Instagram story screenshot announcing the series (2026-09-12),
+    // blurred screenshot border cropped off the top and sides, her story
+    // text kept whole. Caption polished with her and chosen by her
+    // (2026-12-11, version 1); the Chinese is the rendering she picked.
+    src: "/about/gallery-suo-debut-20260912.webp",
+    captionEn:
+      "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
+    captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
@@ -140,7 +171,7 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   const prefix = (zh ? photo.captionPrefixZh : photo.captionPrefixEn)?.trim();
   if (photo.wearing) {
     return (
-      <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+      <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
         {zh ? (
           <>
             Chun Wang 戴着
@@ -161,7 +192,7 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   }
   if (!caption) return null;
   return (
-    <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+    <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
       {photo.captionLink ? (
         <>
           {prefix ? (
@@ -205,11 +236,31 @@ const PageFace = ({
     >
       {photo && (
         <>
-          <img
-            src={photo.src}
-            alt=""
-            className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
-          />
+          {photo.instagramEmbedUrl ? (
+            <iframe
+              src={photo.instagramEmbedUrl}
+              title={zh ? photo.captionZh : photo.captionEn}
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="block h-[76%] w-[86%] max-w-[420px] border-0 bg-white shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+            />
+          ) : photo.videoSrc ? (
+            <video
+              src={photo.videoSrc}
+              poster={photo.src}
+              controls
+              playsInline
+              preload="none"
+              className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+            />
+          ) : (
+            <img
+              src={photo.src}
+              alt=""
+              className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+            />
+          )}
           <div className="absolute inset-x-0 bottom-7 flex justify-center px-6">
             <Caption photo={photo} zh={zh} />
           </div>
@@ -309,7 +360,12 @@ const AboutGallery = () => {
             onClick={() => openPhoto(i)}
             className="rounded-md border border-white/20 bg-white/5 p-[0.7rem] pb-[0.55rem] text-left transition duration-200 hover:-translate-y-[3px] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
           >
-            <span className="flex aspect-[4/3.4] items-center justify-center overflow-hidden">
+            <span className="relative flex aspect-[4/3.4] items-center justify-center overflow-hidden">
+              {(photo.videoSrc || photo.instagramEmbedUrl) && (
+                <span className="absolute bottom-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white">
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                </span>
+              )}
               <img
                 src={photo.src}
                 alt=""
