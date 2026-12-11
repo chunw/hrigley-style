@@ -171,7 +171,7 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   const prefix = (zh ? photo.captionPrefixZh : photo.captionPrefixEn)?.trim();
   if (photo.wearing) {
     return (
-      <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+      <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
         {zh ? (
           <>
             Chun Wang 戴着
@@ -192,7 +192,7 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
   }
   if (!caption) return null;
   return (
-    <div className="pointer-events-auto text-center text-sm leading-relaxed text-neutral-700">
+    <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
       {photo.captionLink ? (
         <>
           {prefix ? (
