@@ -157,6 +157,15 @@ const PHOTOS: GalleryPhoto[] = [
       "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
     captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
   },
+  {
+    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed on the
+    // wall with its exhibition label. Caption is the work's title,
+    // linking to its page, same as the first gallery photo.
+    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
+    captionEn: "Breakfast Residuals No. 1",
+    captionZh: "早餐残留 其一",
+    captionLink: "/watercolors/1",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
