@@ -44,7 +44,30 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
-    // A framed original, FIRST in the gallery (her call, 2026-12-07):
+    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
+    // framed original with its certificate of authenticity, put at the
+    // front of the gallery as the newest photo. The caption states the
+    // option shown, framed original with certificate, linking to its page.
+    src: "/about/gallery-holding-breakfast-no1-20261212.webp",
+    captionEn:
+      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
+    captionZh: "早餐残留 其一，装框原作，附真品证书",
+    captionLink: "/watercolors/1",
+  },
+  {
+    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 2
+    // framed original with its certificate of authenticity, second in
+    // the gallery after the No. 1 holding photo. The caption states the
+    // option shown, framed original with certificate, linking to its page.
+    src: "/about/gallery-holding-breakfast-no2-20261212.webp",
+    captionEn:
+      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
+    captionZh: "早餐残留 其二：三块腐乳，装框原作，附真品证书",
+    captionLink: "/watercolors/7",
+  },
+  {
+    // A framed original, first in the gallery from 2026-12-07 (her call)
+    // until the two holding photos took the front slots on 2026-12-12:
     // the Breakfast Residuals No. 1 original in its white frame on the
     // wall, the straight-on shot from that work's own photo set. The
     // caption is the work's title, linking to its page, same as the
@@ -162,8 +185,8 @@ const PHOTOS: GalleryPhoto[] = [
   },
   {
     // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
-    // on the wall with its exhibition label. Kept here as folio 14 and
-    // also shown at folio 4, on her call (2026-12-12). The caption
+    // on the wall with its exhibition label. Kept here as the last folio
+    // and also shown near the front, on her call (2026-12-12). The caption
     // states the option shown, framed original, linking to its page.
     src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
     captionEn: "Breakfast Residuals No. 1, framed original",
