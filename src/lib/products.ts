@@ -1179,7 +1179,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "cover-prev-2026-12-04.webp"],
+  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
