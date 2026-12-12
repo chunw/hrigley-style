@@ -865,7 +865,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷", "艺术礼盒"],
     edition_info_zh: "",
-    price: 40,
+    price: 45,
     currency: "USD",
     description: "A packet of eighteen postcards: small watercolor observations from the road, ready to mail or keep.",
     detailed_description_html: `<p><i>Notes from the Road</i> is a set of watercolor observations made in transit - each piece being a page torn from somewhere in between.</p><p>This packet gathers eighteen images from the series, made on roads across Mexico, Thailand, Colombia, Japan, Norway, Costa Rica, China and USA, printed as postcards with a blank, writable back. Send them, or keep them for yourself.</p>`,
