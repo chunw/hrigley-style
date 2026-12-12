@@ -13,7 +13,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
  *
  * Captions are hers to write: a photo's caption renders only once its
  * text exists here, in the current language only, never substituted
- * from the other language.
+ * from the other language. Every caption must state what option the
+ * photo shows (print, framed print, framed original, object, video),
+ * in both languages (her rule, 2026-12-12).
  */
 interface GalleryPhoto {
   src: string;
@@ -48,8 +50,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption is the work's title, linking to its page, same as the
     // framed No. 2 photo further down.
     src: "/about/gallery-framed-original-20261207.webp",
-    captionEn: "Breakfast Residuals No. 1",
-    captionZh: "早餐残留 其一",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
     captionLink: "/watercolors/1",
   },
   {
@@ -69,17 +71,18 @@ const PHOTOS: GalleryPhoto[] = [
     // opening spread until 2026-12-07, when the framed original took
     // the first slot and this photo moved to third.
     src: "/about/gallery-2026-12-04.webp",
-    captionEn: "9x12 fine art prints from the studio",
-    captionZh: "来自工作室的 9×12 艺术微喷",
+    captionEn: "9x12 fine art prints and framed prints from the studio",
+    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
   },
   {
-    // Her photo (2026-12-06) of the framed Breakfast Residuals No. 2 print with
-    // its Residuals certificate (CW-RESIDUALS-013) on magenta cloth. The
-    // caption is the work's title, linking to its page, as she asked.
-    src: "/about/gallery-framed-residuals-20261206.webp",
-    captionEn: "Breakfast Residuals No. 3",
-    captionZh: "早餐残留 其三",
-    captionLink: "/watercolors/3",
+    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
+    // on the wall with its exhibition label. Replaced the magenta-cloth
+    // framed print photo here on her call (2026-12-12); the caption
+    // states the option shown, framed original, linking to its page.
+    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
+    captionLink: "/watercolors/1",
   },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
@@ -156,6 +159,16 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn:
       "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
     captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
+  },
+  {
+    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
+    // on the wall with its exhibition label. Kept here as folio 14 and
+    // also shown at folio 4, on her call (2026-12-12). The caption
+    // states the option shown, framed original, linking to its page.
+    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
+    captionLink: "/watercolors/1",
   },
 ];
 
