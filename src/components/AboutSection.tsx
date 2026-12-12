@@ -52,9 +52,10 @@ const AboutSection = () => {
           <div className="flex-[0_1_560px] max-w-[560px]">
             {/* The large photo beside the gallery: Breakfast Residuals
                 No. 1 framed original on the wall with its exhibition
-                label, the same photo as the gallery wall folio (her
-                call, 2026-12-12; it replaces the magenta-cloth framed
-                print photo that used to stand here). No caption is
+                label (her call, 2026-12-12; it replaces the
+                magenta-cloth framed print photo that used to stand
+                here, and the gallery folio of this same photo was
+                deleted on her call the same day). No caption is
                 shown under it. */}
             <img
               src="/about/gallery-breakfast-residuals-wall-20261212.webp"

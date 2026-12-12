@@ -162,20 +162,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionLink: "/product/spiked-strawberry-shortcake-choker",
   },
   {
-    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
-    // on the wall with its exhibition label, folio 14 (her call,
-    // 2026-12-12). The same photo is the large image beside the
-    // gallery on the About page. The two Slightly Useful Objects
-    // pages follow it so the red cloth photo stays folio 4 and
-    // this wall photo stays folio 14 with the holding photos added
-    // at the front. The caption
-    // states the option shown, framed original, linking to its page.
-    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
-    captionLink: "/watercolors/1",
-  },
-  {
     // Her Instagram highlight video (2026-09-12): Slightly Useful Objects
     // in the making, inspiration beside result. Highlights have no
     // embeddable permalink, so the video is hosted here and the caption
