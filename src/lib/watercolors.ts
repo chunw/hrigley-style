@@ -22,6 +22,12 @@ export interface WatercolorSeries {
   descriptionZh?: string;
   intro?: string;
   introZh?: string;
+  /** Render the intro as a quotation (quote marks around it). */
+  introQuote?: boolean;
+  /** Source line shown under a quoted intro, smaller than the quote. */
+  introAttribution?: string;
+  introAttributionZh?: string;
+  introAttributionUrl?: string;
   /** Exhibition credit lines for the series catalog page (her CV and
    *  exhibitions records; name, venue, year per line). */
   exhibitions?: { en: string; zh: string }[];
@@ -65,12 +71,12 @@ Journeys end, one after another. An experience is never left whole, only in frag
     slug: "residuals",
     englishName: "Residuals",
     chineseName: "残留",
-    intro: `I keep what the world calls disposable.
-
-A stain is never staged, and decay never lies. What remains is the entropy of human activity, made visible: slow, one-way, everywhere, unwatched.
-
-To decide what is worth keeping is to take autonomy back. There is a quiet power in leftovers: they are evidence that a life was lived here.`,
-    introZh: `我留住世人说可以丢弃的东西。污渍从不摆拍，衰败从不说谎。留下的，是人类活动的熵，变得可见：缓慢、单向、无处不在、无人观看。由自己决定什么值得留，是把自主拿回来。残留里有一种安静的力量：它是一个证据，证明有一种生活曾经在这里发生过。`,
+    intro: `Chun Wang's *Breakfast Residuals* focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.`,
+    introZh: `王淳的《早餐残留》聚焦日常生活里最细微的残余：早餐后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。`,
+    introQuote: true,
+    introAttribution: `Excerpted from Maria Hill, “Forms Before Dissolving: An Exhibition on Perceptual Structures,” Artist Weekly, May 29, 2026.`,
+    introAttributionZh: `节选自 Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026 年 5 月 29 日。`,
+    introAttributionUrl: "https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/",
     exhibitions: [
       { en: "Forms Before Dissolving, Apsara Studio Gallery, London, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026" },
       { en: "Global Horizons 2026, online, 2026", zh: "《全球视野 2026》，线上，2026" },
@@ -1005,11 +1011,11 @@ to blow up my inhale.`,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
+    dimensions: "23 × 31 cm",
+    dimensionsZh: "23 × 31 厘米",
     description: "",
     descriptionZh: "",
-    price: 35,
+    price: 100,
     originalArt: true,
     noPrintChip: true,
     printInfo: "Original art",
@@ -1039,12 +1045,12 @@ to blow up my inhale.`,
     // Her call (2026-12-06): this work sells as a 4x6 print only, at
     // the site-wide $4 for a single 4x6 print; every other offer is off.
     purchaseOptions: [
-      { key: "framed-print", labelEn: "Framed art print", labelZh: "装框艺术微喷印刷品", price: 40 },
+      { key: "framed-print", labelEn: "16 × 25 cm framed art print, light wood frame with wide white mat", labelZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边", price: 40 },
     ],
     cardImage: "/watercolors/54/cover-framed-20261212.webp",
     price: 40,
-    printInfo: "Framed art print",
-    printInfoZh: "装框艺术微喷印刷品",
+    printInfo: "16 × 25 cm framed art print, light wood frame with wide white mat",
+    printInfoZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边",
     title: "Lunch Residuals No. 1",
     titleZh: "午餐残留 其一",
     series: "I",
@@ -1055,8 +1061,8 @@ to blow up my inhale.`,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
-    dimensions: "8 × 14 cm",
-    dimensionsZh: "8 × 14 厘米",
+    dimensions: "9 × 16 cm",
+    dimensionsZh: "9 × 16 厘米",
     description: "",
     descriptionZh: "",
   },
@@ -1206,8 +1212,8 @@ to blow up my inhale.`,
     // already made (print, framed original) and adds the third.
     purchaseOptions: [
       { key: "print-9x12", labelEn: '23 × 30 cm fine art print', labelZh: "23 × 30 厘米艺术微喷印刷品", price: 10 },
-      { key: "framed-original", labelEn: "Framed original 13 × 18 cm", labelZh: "原作（已装裱）13 × 18 厘米", price: 100 },
-      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 100 },
+      { key: "framed-original", labelEn: "Framed original 13 × 18 cm", labelZh: "原作（已装裱）13 × 18 厘米", price: 80 },
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 80 },
     ],
     imageCaptions: {
       "main.jpg": { en: "The original watercolor", zh: "水彩原作" },
@@ -1287,7 +1293,7 @@ to blow up my inhale.`,
     framed: true,
     description: "",
     descriptionZh: "",
-    price: 75,
+    price: 130,
     originalArt: true,
     noPrintChip: true,
     printInfo: "Set of 2 original watercolor paintings, framed together in one frame, 20 × 25 cm",

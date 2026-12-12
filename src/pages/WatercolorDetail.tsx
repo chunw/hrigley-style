@@ -434,6 +434,7 @@ const WatercolorDetail = () => {
 
         {((lang === "zh" ? work.backgroundZh : work.background) || work.instagramPost) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            {(lang === "zh" ? work.backgroundZh : work.background) && (
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {/* Notes from the Road works carry the series name as this
                   section's title instead of Background (her call,
@@ -446,6 +447,7 @@ const WatercolorDetail = () => {
                   ? "作品背景"
                   : "Background"}
             </h2>
+            )}
             {(lang === "zh" ? work.noteDateZh : work.noteDate) && (
               <p className="mt-6 text-sm text-muted-foreground">
                 {lang === "zh" ? work.noteDateZh : work.noteDate}
