@@ -271,7 +271,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "原作",
     categories_zh: ["原作", FRAMED_ART_CATEGORY_ZH],
     edition_info_zh: "",
-    price: 100,
+    price: 80,
     currency: "USD",
     description: "Original watercolor from the Residuals series.",
     detailed_description_html: `<p>Watercolor on paper, framed and ready to hang.</p>`,

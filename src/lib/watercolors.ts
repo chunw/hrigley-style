@@ -1212,8 +1212,8 @@ to blow up my inhale.`,
     // already made (print, framed original) and adds the third.
     purchaseOptions: [
       { key: "print-9x12", labelEn: '23 × 30 cm fine art print', labelZh: "23 × 30 厘米艺术微喷印刷品", price: 10 },
-      { key: "framed-original", labelEn: "Framed original 13 × 18 cm", labelZh: "原作（已装裱）13 × 18 厘米", price: 100 },
-      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 100 },
+      { key: "framed-original", labelEn: "Framed original 13 × 18 cm", labelZh: "原作（已装裱）13 × 18 厘米", price: 80 },
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 80 },
     ],
     imageCaptions: {
       "main.jpg": { en: "The original watercolor", zh: "水彩原作" },
