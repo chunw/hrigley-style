@@ -50,9 +50,19 @@ const AboutSection = () => {
             above this was removed the same evening. */}
         <div className="about-columns mt-14">
           <div className="flex-[0_1_560px] max-w-[560px]">
+            {/* The large photo beside the gallery: Breakfast Residuals
+                No. 1 framed original on the wall with its exhibition
+                label, the same photo as the gallery wall folio (her
+                call, 2026-12-12; it replaces the magenta-cloth framed
+                print photo that used to stand here). No caption is
+                shown under it. */}
             <img
-              src="/about/studio-1.jpg"
-              alt=""
+              src="/about/gallery-breakfast-residuals-wall-20261212.webp"
+              alt={
+                lang === "zh"
+                  ? "早餐残留 其一，装框原作"
+                  : "Breakfast Residuals No. 1, framed original"
+              }
               className="block w-full h-auto"
             />
           </div>
