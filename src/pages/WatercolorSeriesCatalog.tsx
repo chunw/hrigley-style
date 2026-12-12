@@ -84,6 +84,20 @@ const WatercolorSeriesCatalog = () => {
   // the catalog pages' catalogMeta overview). Any series with intro text
   // gets the block; currently Notes from the Road and Residuals have one.
   const seriesIntro = series ? (lang === "zh" ? series.introZh : series.intro) : undefined;
+  const introAttribution = series
+    ? lang === "zh"
+      ? series.introAttributionZh
+      : series.introAttribution
+    : undefined;
+  // Intro text is plain, with *...* marking italics (work titles in a quote).
+  const renderIntroText = (text: string) =>
+    text.split(/(\*[^*]+\*)/g).map((part, i) =>
+      part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+        <em key={i}>{part.slice(1, -1)}</em>
+      ) : (
+        part
+      )
+    );
   usePageMeta({
     title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
@@ -137,10 +151,30 @@ const WatercolorSeriesCatalog = () => {
           {seriesIntro && (
             <div className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
               <div className="space-y-5">
-                {seriesIntro.split("\n\n").map((para, i) => (
-                  <p key={i} className="whitespace-pre-line">{para}</p>
+                {seriesIntro.split("\n\n").map((para, i, paras) => (
+                  <p key={i} className="whitespace-pre-line">
+                    {series.introQuote && i === 0 ? "“" : ""}
+                    {renderIntroText(para)}
+                    {series.introQuote && i === paras.length - 1 ? "”" : ""}
+                  </p>
                 ))}
               </div>
+              {introAttribution && (
+                <p className="mt-7 text-sm font-normal leading-relaxed tracking-normal text-white/70 md:text-base">
+                  {series.introAttributionUrl ? (
+                    <a
+                      href={series.introAttributionUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline-offset-4 hover:text-white hover:underline"
+                    >
+                      {introAttribution}
+                    </a>
+                  ) : (
+                    introAttribution
+                  )}
+                </p>
+              )}
             </div>
           )}
         </header>
