@@ -1039,11 +1039,12 @@ to blow up my inhale.`,
     // Her call (2026-12-06): this work sells as a 4x6 print only, at
     // the site-wide $4 for a single 4x6 print; every other offer is off.
     purchaseOptions: [
-      { key: "print-4x6", labelEn: "10 × 15 cm fine art print", labelZh: "10 × 15 厘米艺术微喷印刷品", price: 4 },
+      { key: "framed-print", labelEn: "Framed art print", labelZh: "装框艺术微喷印刷品", price: 40 },
     ],
-    price: 4,
-    printInfo: "10 × 15 cm fine art print",
-    printInfoZh: "10 × 15 厘米艺术微喷",
+    cardImage: "/watercolors/54/cover-framed-20261212.webp",
+    price: 40,
+    printInfo: "Framed art print",
+    printInfoZh: "装框艺术微喷印刷品",
     title: "Lunch Residuals No. 1",
     titleZh: "午餐残留 其一",
     series: "I",
