@@ -44,7 +44,30 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
-    // A framed original, FIRST in the gallery (her call, 2026-12-07):
+    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
+    // framed original with its certificate of authenticity, put at the
+    // front of the gallery as the newest photo. The caption states the
+    // option shown, framed original with certificate, linking to its page.
+    src: "/about/gallery-holding-breakfast-no1-20261212.webp",
+    captionEn:
+      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
+    captionZh: "早餐残留 其一，装框原作，附真品证书",
+    captionLink: "/watercolors/1",
+  },
+  {
+    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 2
+    // framed original with its certificate of authenticity, second in
+    // the gallery after the No. 1 holding photo. The caption states the
+    // option shown, framed original with certificate, linking to its page.
+    src: "/about/gallery-holding-breakfast-no2-20261212.webp",
+    captionEn:
+      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
+    captionZh: "早餐残留 其二：三块腐乳，装框原作，附真品证书",
+    captionLink: "/watercolors/7",
+  },
+  {
+    // A framed original, first in the gallery from 2026-12-07 (her call)
+    // until the two holding photos took the front slots on 2026-12-12:
     // the Breakfast Residuals No. 1 original in its white frame on the
     // wall, the straight-on shot from that work's own photo set. The
     // caption is the work's title, linking to its page, same as the
@@ -53,6 +76,17 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Breakfast Residuals No. 1, framed original",
     captionZh: "早餐残留 其一，装框原作",
     captionLink: "/watercolors/1",
+  },
+  {
+    // Folio 4 (her call, 2026-12-12): the red cloth photo, a framed
+    // print with its certificate on the magenta cloth, restored here
+    // after the wall photo briefly stood at folio 4. The caption is
+    // the one it carried before, stating the option shown, framed
+    // print, linking to its page.
+    src: "/about/gallery-framed-residuals-20261206.webp",
+    captionEn: "Breakfast Residuals No. 3, framed print",
+    captionZh: "早餐残留 其三，装框艺术微喷",
+    captionLink: "/watercolors/3",
   },
   {
     // Her photo (2026-12-06): 4x6 prints from the studio in their sleeves,
@@ -73,16 +107,6 @@ const PHOTOS: GalleryPhoto[] = [
     src: "/about/gallery-2026-12-04.webp",
     captionEn: "9x12 fine art prints and framed prints from the studio",
     captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
-  },
-  {
-    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
-    // on the wall with its exhibition label. Replaced the magenta-cloth
-    // framed print photo here on her call (2026-12-12); the caption
-    // states the option shown, framed original, linking to its page.
-    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
-    captionLink: "/watercolors/1",
   },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
@@ -159,16 +183,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn:
       "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
     captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
-  },
-  {
-    // Her photo (2026-12-12): Breakfast Residuals No. 1 framed original
-    // on the wall with its exhibition label. Kept here as folio 14 and
-    // also shown at folio 4, on her call (2026-12-12). The caption
-    // states the option shown, framed original, linking to its page.
-    src: "/about/gallery-breakfast-residuals-wall-20261212.webp",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
-    captionLink: "/watercolors/1",
   },
 ];
 
