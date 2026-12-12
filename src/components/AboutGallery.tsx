@@ -180,9 +180,8 @@ const PHOTOS: GalleryPhoto[] = [
     // text kept whole. Caption polished with her and chosen by her
     // (2026-12-11, version 1); the Chinese is the rendering she picked.
     src: "/about/gallery-suo-debut-20260912.webp",
-    captionEn:
-      "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
-    captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
+    captionEn: "Slightly Useful Objects debuted on September 12, 2026.",
+    captionZh: "微用之物于 2026 年 9 月 12 日首发。",
   },
 ];
 
