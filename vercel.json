@@ -2,6 +2,7 @@
   "git": {
     "deploymentEnabled": {
       "**": false,
+      "standing/hrigley-style": true,
       "main": true
     }
   },
