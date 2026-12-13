@@ -5,22 +5,22 @@
  *  grouped by section under the part's closing Exhibitions list). */
 export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
   "spirit": [
-    { en: "Drawings In A Time Of Social Distancing, LiC-A at the Plaxall Gallery, Long Island City, NY, June 12 – August 12, 2020", zh: "《社交距离时代的绘画》，LiC-A（Plaxall Gallery），长岛市，纽约，2020年6月12日 – 8月12日" },
-    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, November 12 – 28, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，2020年11月12 – 28日" },
+    { en: "Drawings In A Time Of Social Distancing, LiC-A at the Plaxall Gallery, Long Island City, USA, June 12 – August 12, 2020", zh: "《社交距离时代的绘画》，LiC-A（Plaxall Gallery），长岛市，美国，2020年6月12日 – 8月12日" },
+    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA, November 12 – 28, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，美国，2020年11月12 – 28日" },
     { en: "Imprints: Past & Present, Vacant Museum, online, December 2020", zh: "《印迹：过去与现在》，Vacant Museum，线上，2020年12月" },
-    { en: "Light of Day (Black Mirror), Lodger Gallery, digital, March 30, 2022", zh: "《日光》（《黑镜》），Lodger Gallery，线上，2022年3月30日" },
+    { en: "Light of Day (Black Mirror), Lodger Gallery, Kansas City, USA, online, March 30, 2022", zh: "《日光》（《黑镜》），Lodger Gallery，堪萨斯城，美国，线上，2022年3月30日" },
     { en: "We Are Sorry To Inform You That (Black Mirror), LAPSUS, Timișoara, Romania, and New Art City, August – September 2022", zh: "《我们很抱歉地通知您》（《黑镜》），LAPSUS，蒂米什瓦拉，罗马尼亚，及 New Art City，2022年8 – 9月" },
   ],
   "remains": [
-    { en: "Fun In Progress, Times Square, New York & HMVC Gallery New York virtual showroom, February 1 – 28, 2026", zh: "《进行中的乐趣》，时代广场，纽约，及 HMVC Gallery 纽约虚拟展厅，2026年2月1 – 28日" },
+    { en: "Fun In Progress, Times Square, New York, USA & HMVC Gallery New York virtual showroom, New York, USA, February 1 – 28, 2026", zh: "《进行中的乐趣》，时代广场，纽约，美国，及 HMVC Gallery 纽约虚拟展厅，纽约，美国，2026年2月1 – 28日" },
   ],
   "residuals": [
-    { en: "Forms Before Dissolving, Apsara Studio Gallery, London, May 23 – 25, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026年5月23 – 25日" },
+    { en: "Forms Before Dissolving, Apsara Studio Gallery, London, UK, May 23 – 25, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国，2026年5月23 – 25日" },
     { en: "Global Horizons 2026, online, April 17 – May 17, 2026", zh: "《全球视野 2026》，线上，2026年4月17日 – 5月17日" },
   ],
   "shop": [
-    { en: "POP UP GALLERY NEW YORK, Hotel Alameda High Line, New York, July 11, 2026", zh: "POP UP GALLERY NEW YORK，Hotel Alameda High Line，纽约，2026年7月11日" },
-    { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, New York, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，纽约，2026年5月13 – 17日" },
+    { en: "POP UP GALLERY NEW YORK, Hotel Alameda High Line, New York, USA, July 11, 2026", zh: "POP UP GALLERY NEW YORK，Hotel Alameda High Line，纽约，美国，2026年7月11日" },
+    { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, USA, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，美国，2026年5月13 – 17日" },
   ],
   "photography": [
     { en: "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary, March 10 – April 2, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022年3月10日 – 4月2日" },
@@ -57,19 +57,19 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "İz Dünyası: The Waste Land, Istanbul, Turkey, October 2022", zh: "《İz Dünyası：荒原》，伊斯坦布尔，土耳其，2022年10月" },
   ],
   "series:unfinished": [
-    { en: "Creating Beyond Words, :iidrr Gallery, New York, April 15 – 25, 2023", zh: "《超越文字的创造》，:iidrr Gallery，纽约，2023年4月15 – 25日" },
+    { en: "Creating Beyond Words, :iidrr Gallery, New York, USA, April 15 – 25, 2023", zh: "《超越文字的创造》，:iidrr Gallery，纽约，美国，2023年4月15 – 25日" },
   ],
   "series:feedscanner": [
-    { en: "Stanford Arts Departmental Show, Stanford Art Gallery, Stanford, California, May 2018", zh: "斯坦福艺术系展，Stanford Art Gallery，斯坦福，加州，2018年5月" },
+    { en: "Stanford Arts Departmental Show, Stanford Art Gallery, Stanford, USA, May 2018", zh: "斯坦福艺术系展，Stanford Art Gallery，斯坦福，美国，2018年5月" },
   ],
   "series:cavedance": [
-    { en: "Harvard CAMLab Cave, Harvard University, Cambridge, MA, 2022 – permanent", zh: "哈佛 CAMLab Cave，哈佛大学，剑桥，马萨诸塞州，2022 – 长期" },
-    { en: "Kaimu Theater: Form, Shadow, Mind, Cheng's Ancestral Hall, Panlong Tiandi, Shanghai, October 27, 2023 – March 31, 2024", zh: "《开目剧场：形·影·神》，程祠故里，蟠龙天地，上海，2023年10月27日 – 2024年3月31日" },
-    { en: "Civilizations in Fusion: The Sound of Camel Bells, Silk Road Art Exhibition, Beijing Minsheng Art Museum, Beijing, January 13 – July 13, 2024", zh: "《文明的融合：驼铃声响，丝绸之路艺术大展》，北京民生现代美术馆，北京，2024年1月13日 – 7月13日" },
+    { en: "Harvard CAMLab Cave, Harvard University, Cambridge, USA, 2022 – permanent", zh: "哈佛 CAMLab Cave，哈佛大学，剑桥，美国，2022 – 长期" },
+    { en: "Kaimu Theater: Form, Shadow, Mind, Cheng's Ancestral Hall, Panlong Tiandi, Shanghai, China, October 27, 2023 – March 31, 2024", zh: "《开目剧场：形·影·神》，程祠故里，蟠龙天地，上海，中国，2023年10月27日 – 2024年3月31日" },
+    { en: "Civilizations in Fusion: The Sound of Camel Bells, Silk Road Art Exhibition, Beijing Minsheng Art Museum, Beijing, China, January 13 – July 13, 2024", zh: "《文明的融合：驼铃声响，丝绸之路艺术大展》，北京民生现代美术馆，北京，中国，2024年1月13日 – 7月13日" },
   ],
   "series:artempath": [
-    { en: "Art.empath.io, San Francisco Museum of Modern Art, San Francisco, May 6, 2018", zh: "Art.empath.io，旧金山现代艺术博物馆，旧金山，2018年5月6日" },
-    { en: "Art.empath.io, Anderson Collection at Stanford University, Stanford, May 11, 2018", zh: "Art.empath.io，斯坦福大学 Anderson Collection，斯坦福，2018年5月11日" },
+    { en: "Art.empath.io, San Francisco Museum of Modern Art, San Francisco, USA, May 6, 2018", zh: "Art.empath.io，旧金山现代艺术博物馆，旧金山，美国，2018年5月6日" },
+    { en: "Art.empath.io, Anderson Collection at Stanford University, Stanford, USA, May 11, 2018", zh: "Art.empath.io，斯坦福大学 Anderson Collection，斯坦福，美国，2018年5月11日" },
   ],
   "series:interview": [
     { en: "Artist Interview: Shoutout Atlanta, published February 7, 2024", zh: "艺术家访谈：Shoutout Atlanta，2024年2月7日发表" },

@@ -603,13 +603,13 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Chun Wang Photography Artbox",
     name: "Chun Wang Photography Artbox",
     title_zh: "王淳摄影艺术礼盒",
-    description_zh: "一盒23 × 30 厘米摄影印刷品，人物、风景，以及凝视本身。",
+    description_zh: "一盒摄影印刷品。签名版号。",
     detailed_description_html_zh: `<p>精选自《另一个，同一个》、《登场》与《苏格兰高地：视域的英雄主义》三个摄影系列，以23 × 30 厘米档案级哑光艺术纸印刷，可直接装框。收于硬质礼盒之中。每张印刷品均有签名和限量版号。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
     price: 65,
     currency: "USD",
-    description: "Photography prints in a box, figures, landscapes, and the long look between them. Signed Edition.",
+    description: "Photography prints in a box. Signed Edition.",
     detailed_description_html: `<p>A curated selection of 23 × 30 cm archival matte fine art paper prints from the <em>El Otro, El Mismo</em>, <em>Theater</em>, and <em>Scottish Highlands</em> photography series. Each image is a proposition: that the camera is a philosophical instrument, and looking long enough changes what you see. Presented in a rigid artbox and ready to frame. Each art box is signed and editioned.</p>`,
     dimensions: `Box: 34 × 25 × 5 cm Prints: 31 × 23 cm`,
     dimensions_zh: `礼盒：34 × 25 × 5 厘米 印刷品：31 × 23 厘米`,
@@ -666,7 +666,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
-    price: 20,
+    price: 18,
     currency: "USD",
     description: "A packet of fine art prints from Remains, ancient terracotta figures recombined into the present tense.",
     detailed_description_html: `<p><i>Remains</i> was <a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Officially Selected</a> for the 2024 London International Creative Competition (LICC) in the Create/Art category. Remains borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p><p>This packet gathers six images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
@@ -1183,7 +1183,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp"],
+  // Her photo (2026-12-12): the postcards spread out, one in hand.
+  // Her call later that night: this one goes last in the gallery.
+  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp", "postcards-spread-20261212.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
@@ -1216,6 +1218,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "notes-from-the-road-postcard-packet": {
+    // Chinese is a Beignet draft awaiting her review.
+    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
+  },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
     "front.jpg": { en: "Front: Alone Together", zh: "正面：《我们之间的距离》" },

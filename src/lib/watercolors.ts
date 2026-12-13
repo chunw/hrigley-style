@@ -78,7 +78,7 @@ Journeys end, one after another. An experience is never left whole, only in frag
     introAttributionZh: `节选自 Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026 年 5 月 29 日。`,
     introAttributionUrl: "https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/",
     exhibitions: [
-      { en: "Forms Before Dissolving, Apsara Studio Gallery, London, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026" },
+      { en: "Forms Before Dissolving, Apsara Studio Gallery, London, UK, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国，2026" },
       { en: "Global Horizons 2026, online, 2026", zh: "《全球视野 2026》，线上，2026" },
     ],
   },
@@ -163,6 +163,10 @@ export interface Watercolor {
   /** Numbered gallery files to keep off the detail page (the file
       itself stays in place). */
   hiddenGalleryImages?: string[];
+  /** Extra gallery photos beyond the numbered scans, shown right
+      after the cover (her call, 2026-12-12: the framed 4x6 print
+      photo she sent for Breakfast Residuals No. 3). */
+  extraGalleryImages?: string[];
   printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
@@ -908,13 +912,22 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her call (2026-12-12): the unframed painting photo she sent is the
     // cover, and the white frame standing photo (3.jpg) comes off this
-    // page. main.jpg is the older unframed scan of the same painting, so
-    // it hides behind the new cover instead of showing twice. Files stay
-    // in place, the book keeps main.jpg.
-    cardImage: "/watercolors/03/cover-20261212.webp",
-    hiddenGalleryImages: ["main.jpg", "3.jpg"],
+    // page. Later the same evening she sent a wider crop of the same
+    // painting, signature showing, as the cover instead
+    // (cover-20261212b.webp); the earlier portrait cover and main.jpg
+    // are the same content, so both hide behind it instead of showing
+    // twice. Files stay in place, the book keeps main.jpg.
+    cardImage: "/watercolors/03/cover-20261212b.webp",
+    // Her call (2026-12-12): the framed print photo she sent that
+    // evening (white frame on the magenta cloth, certificate at the
+    // side) replaces the older photo of the same scene (1.jpg),
+    // which hides instead of showing twice. File stays in place.
+    // Caption names the option it shows, framed 4x6 print; Chinese
+    // is a Beignet draft awaiting her review.
+    extraGalleryImages: ["/watercolors/03/framed-4x6-20261212.webp"],
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp", "1.jpg"],
     imageCaptions: {
-      "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
+      "framed-4x6-20261212.webp": { en: '4x6" framed art print', zh: "10 × 15 厘米装框艺术印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",
@@ -924,14 +937,14 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     framed: true,
-    // Her four offers, in her order (2026-12-06). Unframed prices are
-    // the site rules ($10 / $4). The two framed prices are prices set by her
-    // 2026-12-06: framed 5x7 $12, framed 8x10 $35.
+    printInfo: "20 × 20 cm square fine art print",
+    printInfoZh: "20 × 20 厘米方形艺术微喷印刷品",
+    // Her two offers, in her order (2026-12-12): square print 8x8 in
+    // $10, framed 4x6 in print $15. All other options removed the same
+    // evening. Chinese labels are Beignet drafts awaiting her review.
     purchaseOptions: [
-      { key: "framed-print-5x7", labelEn: "13 \u00d7 18 cm framed art print", labelZh: "13 \u00d7 18 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 12 },
-      { key: "framed-print-8x10", labelEn: "20 \u00d7 25 cm framed art print", labelZh: "20 \u00d7 25 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 35 },
-      { key: "print-9x12", labelEn: "23 \u00d7 30 cm fine art print", labelZh: "23 \u00d7 30 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 10 },
-      { key: "print-4x6", labelEn: "10 \u00d7 15 cm fine art print", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 4 },
+      { key: "print-square-8x8", labelEn: "20 × 20 cm square fine art print", labelZh: "20 × 20 厘米方形艺术微喷印刷品", price: 10 },
+      { key: "framed-print-4x6", labelEn: "10 × 15 cm framed art print", labelZh: "10 × 15 厘米装框艺术微喷印刷品", price: 15 },
     ],
   },
   {
@@ -1039,10 +1052,16 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     price: 100,
+    // Her call (2026-12-12): this original is framed (Black Mirrors is
+    // not). Frame size is not on record, so the label names no size.
+    purchaseOptions: [
+      { key: "framed-original", labelEn: "Framed original", labelZh: "装框原作", price: 100 },
+    ],
     originalArt: true,
     noPrintChip: true,
-    printInfo: "Original art",
-    printInfoZh: "原作",
+    framed: true,
+    printInfo: "Framed original",
+    printInfoZh: "装框原作",
   },
 
 {
@@ -1092,34 +1111,36 @@ to blow up my inhale.`,
 
   {
     id: "69",
-    // Her call (2026-12-12): Lunch Residuals No. 7, original only, no
-    // print. Price pending: the dimensions are not on record, so the
-    // formula price cannot be computed yet. The record stays hidden
-    // until she gives the size and approves the price. Do not unhide
-    // without adding the framed-original purchase option at her
-    // approved price.
+    // Her calls (2026-12-12): Lunch Residuals No. 7, original only, no
+    // print, and the single offer is the floating frame, sized like
+    // the shop's other floating frame (Still Things #8, 13 × 18 cm).
+    // Price $90, set by her.
     title: "Lunch Residuals No. 7: Lingering Hot Pot",
     titleZh: "午餐残留 其七：火锅余韵",
     searchKeywords: "Lunch Residuals No. 7 lingering hot pot",
     searchKeywordsZh: "午餐残留 其七 火锅余韵",
     series: "I",
     includeInArtbox: false,
-    printInCatalog: false,
-    showInStorefront: false,
-    hidden: true,
+    printInCatalog: true,
+    showInStorefront: true,
     cardImage: "/watercolors/69/main.webp",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
-    dimensions: "",
-    dimensionsZh: "",
+    dimensions: "13 × 18 cm",
+    dimensionsZh: "13 × 18 厘米",
     description: "",
     descriptionZh: "",
+    purchaseOptions: [
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 90 },
+    ],
     originalArt: true,
     noPrintChip: true,
     framed: true,
-    availabilityText: "Original art, framed",
-    availabilityTextZh: "原作，已装框",
+    framedDimensions: "13 × 18 cm",
+    framedDimensionsZh: "13 × 18 厘米",
+    availabilityText: "Original art, floating frame",
+    availabilityTextZh: "原作，悬浮框",
   },
 
   // 静物

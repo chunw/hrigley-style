@@ -12,17 +12,23 @@ export interface OptionFact {
   kind: "original" | "print";
   /** Undefined when the record does not state framed or unframed. */
   framed?: boolean;
+  /** The floating-frame offer, named as such on the card. */
+  floating?: boolean;
 }
 
 const factLabel = (fact: OptionFact, zh: boolean): string => {
+  if (fact.floating) return zh ? "悬浮框原作" : "Floating-frame original";
   if (zh) {
-    const kind = fact.kind === "original" ? "原作" : "印品";
-    if (fact.framed === undefined) return kind;
-    return `${fact.framed ? "已装框" : "未装框"}${kind}`;
+    // Her wording (2026-12-12): a print is 艺术微喷, framed or not.
+    if (fact.kind === "print") return fact.framed ? "装框艺术微喷" : "艺术微喷";
+    if (fact.framed === undefined) return "原作";
+    return fact.framed ? "装框原作" : "未装框原作";
   }
-  const kind = fact.kind === "original" ? "original" : "print";
-  if (fact.framed === undefined) return kind[0].toUpperCase() + kind.slice(1);
-  return `${fact.framed ? "Framed" : "Unframed"} ${kind}`;
+  // Her wording (2026-12-12): a print is a giclée print, framed or not,
+  // matching 艺术微喷 on the Chinese card.
+  if (fact.kind === "print") return fact.framed ? "Framed giclée print" : "Giclée print";
+  if (fact.framed === undefined) return "Original";
+  return fact.framed ? "Framed original" : "Unframed original";
 };
 
 /** One quiet line naming every distinct option, in option order. */
@@ -30,19 +36,18 @@ export function formatOptionSummary(facts: OptionFact[], zh: boolean): string | 
   const seen = new Set<string>();
   const labels: string[] = [];
   for (const fact of facts) {
-    const key = `${fact.kind}:${fact.framed ?? "?"}`;
+    const key = `${fact.kind}:${fact.framed ?? "?"}:${fact.floating ? "floating" : ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
     labels.push(factLabel(fact, zh));
   }
   if (labels.length === 0) return undefined;
-  if (labels.length === 1) return labels[0];
-  if (zh) return labels.join("和");
-  const lowered = labels.map((label, i) => (i === 0 ? label : label[0].toLowerCase() + label.slice(1)));
-  return `${lowered.slice(0, -1).join(", ")} and ${lowered[lowered.length - 1]}`;
+  // Her call (2026-12-12): separate options with a slash, no "and".
+  return labels.join(" / ");
 }
 
 const factFromOptionKey = (key: string): OptionFact | undefined => {
+  if (key === "framed-original-floating") return { kind: "original", framed: true, floating: true };
   if (key.startsWith("framed-original")) return { kind: "original", framed: true };
   if (key.startsWith("framed-print")) return { kind: "print", framed: true };
   if (key.startsWith("print") || key === "postcard") return { kind: "print", framed: false };

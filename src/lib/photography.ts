@@ -19,10 +19,10 @@ export const catalogMeta = {
     { en: "Published in the 5×7 Photo Book Volume II by Artsin Square, 2026", zh: "收录于 Artsin Square 出版的《5×7 Photo Book Volume II》，2026", href: "https://artsinsquare.com/photo-book-2" },
   ],
   exhibitions: [
-    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，2022" },
-    { en: "Monochrome, PH21 Gallery, Budapest, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，2022" },
-    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, 2024", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，2024" },
-    { en: "Significant Colour, PH21 Gallery, Budapest, 2025", zh: "《重要的色彩》，PH21 Gallery，布达佩斯，2025" },
+    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, Hungary, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022" },
+    { en: "Monochrome, PH21 Gallery, Budapest, Hungary, 2022", zh: "《单色》，PH21 Gallery，布达佩斯，匈牙利，2022" },
+    { en: "Personality: Contemporary Portraiture, PH21 Gallery, Budapest, Hungary, 2024", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2024" },
+    { en: "Significant Colour, PH21 Gallery, Budapest, Hungary, 2025", zh: "《重要的色彩》，PH21 Gallery，布达佩斯，匈牙利，2025" },
   ],
 };
 

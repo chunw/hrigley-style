@@ -9,12 +9,11 @@ export const catalogMeta = {
     { en: "London International Creative Competition (LICC) 2021 Finalist, Create/Art", zh: "伦敦国际创意大赛（LICC）2021 入围决赛，艺术创作类", href: "https://licc.uk/" },
   ],
 exhibitions: [
-    { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，2020" },
-    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，2020" },
-    { en: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, 2021", zh: "LiC-A@Atlantic Spring 2021，Atlantic Gallery，2021" },
-    { en: "Imprints: Past & Present, Vacant Museum, 2020", zh: "《印迹：过去与现在》，Vacant Museum，2020" },
-    { en: "Light of Day, Lodger Gallery, 2022", zh: "《日光》，Lodger Gallery，2022" },
-    { en: "We Are Sorry To Inform You That, LAPSUS, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，2022" },
+    { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, Long Island City, USA, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，长岛市，美国，2020" },
+    { en: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，美国，2020" },
+    { en: "Imprints: Past & Present, Vacant Museum, online, 2020", zh: "《印迹：过去与现在》，Vacant Museum，线上，2020" },
+    { en: "Light of Day, Lodger Gallery, Kansas City, USA, 2022", zh: "《日光》，Lodger Gallery，堪萨斯城，美国，2022" },
+    { en: "We Are Sorry To Inform You That, LAPSUS, Timișoara, Romania, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，蒂米什瓦拉，罗马尼亚，2022" },
   ],
 };
 
