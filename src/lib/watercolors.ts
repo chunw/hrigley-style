@@ -163,6 +163,10 @@ export interface Watercolor {
   /** Numbered gallery files to keep off the detail page (the file
       itself stays in place). */
   hiddenGalleryImages?: string[];
+  /** Extra gallery photos beyond the numbered scans, shown right
+      after the cover (her call, 2026-12-12: the framed 4x6 print
+      photo she sent for Breakfast Residuals No. 3). */
+  extraGalleryImages?: string[];
   printInfo?: string;
   printInfoZh?: string;
   // Optional override for the print option's button label on multi-option
@@ -914,9 +918,16 @@ to blow up my inhale.`,
     // are the same content, so both hide behind it instead of showing
     // twice. Files stay in place, the book keeps main.jpg.
     cardImage: "/watercolors/03/cover-20261212b.webp",
-    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
+    // Her call (2026-12-12): the framed print photo she sent that
+    // evening (white frame on the magenta cloth, certificate at the
+    // side) replaces the older photo of the same scene (1.jpg),
+    // which hides instead of showing twice. File stays in place.
+    // Caption names the option it shows, framed 4x6 print; Chinese
+    // is a Beignet draft awaiting her review.
+    extraGalleryImages: ["/watercolors/03/framed-4x6-20261212.webp"],
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp", "1.jpg"],
     imageCaptions: {
-      "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
+      "framed-4x6-20261212.webp": { en: '4x6" framed fine art print', zh: "10 × 15 厘米装框艺术微喷印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",

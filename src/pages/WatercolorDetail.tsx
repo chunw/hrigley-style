@@ -70,11 +70,13 @@ const WatercolorDetail = () => {
         ? [work.cardImage]
         : [
             work.cardImage,
+            ...(work.extraGalleryImages ?? []),
             `/watercolors/${paddedId}/main.jpg`,
             ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
           ]
       : [
           `/watercolors/${paddedId}/main.jpg`,
+          ...(work?.extraGalleryImages ?? []),
           ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
         ];
 
