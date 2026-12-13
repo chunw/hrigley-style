@@ -39,10 +39,8 @@ export function formatOptionSummary(facts: OptionFact[], zh: boolean): string | 
     labels.push(factLabel(fact, zh));
   }
   if (labels.length === 0) return undefined;
-  if (labels.length === 1) return labels[0];
-  if (zh) return labels.join("和");
-  const lowered = labels.map((label, i) => (i === 0 ? label : label[0].toLowerCase() + label.slice(1)));
-  return `${lowered.slice(0, -1).join(", ")} and ${lowered[lowered.length - 1]}`;
+  // Her call (2026-12-12): separate options with a slash, no "and".
+  return labels.join(" / ");
 }
 
 const factFromOptionKey = (key: string): OptionFact | undefined => {
