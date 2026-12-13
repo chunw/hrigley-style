@@ -420,7 +420,7 @@ function chapterPages(lang: Lang2): ReactNode[] {
       noteEn="End of Chapter II. Still things, made permanent." noteZh="第二章终。静物，由此留存。" />,
 
     /* III: Remains (23–28) */
-    <ChapterDivider key="p23" n={23} roman="III" lang={lang} titleEn="Remains" titleZh="遗迹" subEn="Mixed media LICC Official Selection 2024" subZh="综合媒材 2024 LICC 官方入选" left={M[0].src} right={M[1].src} plateRange="15–20" />,
+    <ChapterDivider key="p23" n={23} roman="III" lang={lang} titleEn="Remains" titleZh="遗迹" subEn="Mixed media London International Creative Competition (LICC) Official Selection 2024" subZh="综合媒材 2024 伦敦国际创意大赛（LICC）官方入选" left={M[0].src} right={M[1].src} plateRange="15–20" />,
     <EssayPage key="p24" n={24} side="verso" runhead={rhIII} eyebrow={zh ? "第三章 遗迹" : "Chapter III Remains"} title={zh ? "办公室里的陶俑" : "Terracotta figures in the office"}
       footer={<p className="book-caption border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>{zh ? "2024年伦敦国际创意大赛（LICC）官方入选 艺术创作类" : "2024 London International Creative Competition (LICC) Official Selection Create/Art"}</p>}>
       <p>{plain(zh ? remainsMeta.descriptionZh : remainsMeta.description)}</p>
@@ -447,7 +447,7 @@ function chapterPages(lang: Lang2): ReactNode[] {
     </Page>,
 
     /* IV: In the Spirit of the 21st Century (29–34) */
-    <ChapterDivider key="p29" n={29} roman="IV" lang={lang} titleEn="In the Spirit of the 21st Century" titleZh="21世纪精神" subEn="Mixed media LICC Finalist 2021" subZh="综合媒材 2021 LICC 决赛入围" left={P[0].src} right={P[1].src} plateRange="21–24" />,
+    <ChapterDivider key="p29" n={29} roman="IV" lang={lang} titleEn="In the Spirit of the 21st Century" titleZh="21世纪精神" subEn="Mixed media London International Creative Competition (LICC) Finalist 2021" subZh="综合媒材 2021 伦敦国际创意大赛（LICC）决赛入围" left={P[0].src} right={P[1].src} plateRange="21–24" />,
     <EssayPage key="p30" n={30} side="verso" runhead={rhIV} eyebrow={zh ? "第四章 21世纪精神" : "Chapter IV In the Spirit of the 21st Century"} title={zh ? "让看不见的被看见" : "Making the invisible visible"}
       footer={
         <div className="border-t pt-[4%]" style={{ borderColor: "var(--book-rule)" }}>
@@ -594,7 +594,7 @@ function backPages(lang: Lang2): ReactNode[] {
             {zh ? "“它们需要那种当代生活鲜少容许的凝视。”" : "“Demanding the kind of looking that contemporary life rarely permits.”"}
           </p>
           <p className="book-caption mt-[4%]" style={{ color: "rgba(255,255,255,0.65)" }}>
-            {zh ? "七年绘画，四个系列：残留 静物 遗迹 21世纪精神。《遗迹》2024 LICC 官方入选；《21世纪精神》2021 LICC 决赛入围。" : "Seven years of painting in four series: Residuals Still Things Remains In the Spirit of the 21st Century. Remains: LICC Official Selection 2024. Spirit: LICC Finalist 2021."}
+            {zh ? "七年绘画，四个系列：残留 静物 遗迹 21世纪精神。《遗迹》2024 伦敦国际创意大赛（LICC）官方入选；《21世纪精神》2021 伦敦国际创意大赛（LICC）决赛入围。" : "Seven years of painting in four series: Residuals Still Things Remains In the Spirit of the 21st Century. Remains: London International Creative Competition (LICC) Official Selection 2024. Spirit: London International Creative Competition (LICC) Finalist 2021."}
           </p>
           <div className="mt-[6%] flex items-end justify-between gap-4 border-t border-white/20 pt-[4%]">
             <div>

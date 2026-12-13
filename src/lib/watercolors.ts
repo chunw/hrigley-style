@@ -78,7 +78,7 @@ Journeys end, one after another. An experience is never left whole, only in frag
     introAttributionZh: `节选自 Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026 年 5 月 29 日。`,
     introAttributionUrl: "https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/",
     exhibitions: [
-      { en: "Forms Before Dissolving, Apsara Studio Gallery, London, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026" },
+      { en: "Forms Before Dissolving, Apsara Studio Gallery, London, UK, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国，2026" },
       { en: "Global Horizons 2026, online, 2026", zh: "《全球视野 2026》，线上，2026" },
     ],
   },
