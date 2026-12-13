@@ -260,6 +260,9 @@ const WatercolorDetail = () => {
       if (o.key.startsWith("print") || o.key.startsWith("framed-print")) {
         o.noteEn = "Printed on matte fine art paper.";
         o.noteZh = "哑光艺术纸印制。";
+      } else if (o.key === "framed-original-floating") {
+        o.noteEn = "Original artwork in a floating frame, ready to hang, with a certificate of authenticity signed by the artist.";
+        o.noteZh = "原作，悬浮框装裱，随时可挂，附艺术家亲笔签名的真品证书。";
       } else if (o.key.startsWith("framed-original")) {
         o.noteEn = "Original artwork, framed and ready to hang, with a certificate of authenticity signed by the artist.";
         o.noteZh = "原作，已装裱，随时可挂，附艺术家亲笔签名的真品证书。";

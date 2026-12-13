@@ -12,9 +12,12 @@ export interface OptionFact {
   kind: "original" | "print";
   /** Undefined when the record does not state framed or unframed. */
   framed?: boolean;
+  /** The floating-frame offer, named as such on the card. */
+  floating?: boolean;
 }
 
 const factLabel = (fact: OptionFact, zh: boolean): string => {
+  if (fact.floating) return zh ? "悬浮框原作" : "Floating-frame original";
   if (zh) {
     const kind = fact.kind === "original" ? "原作" : "印品";
     if (fact.framed === undefined) return kind;
@@ -30,7 +33,7 @@ export function formatOptionSummary(facts: OptionFact[], zh: boolean): string | 
   const seen = new Set<string>();
   const labels: string[] = [];
   for (const fact of facts) {
-    const key = `${fact.kind}:${fact.framed ?? "?"}`;
+    const key = `${fact.kind}:${fact.framed ?? "?"}:${fact.floating ? "floating" : ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
     labels.push(factLabel(fact, zh));
@@ -43,6 +46,7 @@ export function formatOptionSummary(facts: OptionFact[], zh: boolean): string | 
 }
 
 const factFromOptionKey = (key: string): OptionFact | undefined => {
+  if (key === "framed-original-floating") return { kind: "original", framed: true, floating: true };
   if (key.startsWith("framed-original")) return { kind: "original", framed: true };
   if (key.startsWith("framed-print")) return { kind: "print", framed: true };
   if (key.startsWith("print") || key === "postcard") return { kind: "print", framed: false };

@@ -182,7 +182,7 @@ function buildCatalogProducts(showAll: boolean) {
         ? [...new Set(w.purchaseOptions.map((o) => o.price))].sort((a, b) => a - b)
         : [];
       const cardPriceLabel = w.priceLabel ?? (optionPrices.length >= 2 ? optionPrices.map((p) => `$${p}`).join(" / ") : undefined);
-      const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key === "framed-original");
+      const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key.startsWith("framed-original"));
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
       const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
       const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
