@@ -52,10 +52,10 @@ export const seriesList: WatercolorSeries[] = [
     slug: "notes-from-the-road",
     englishName: "Notes from the Road",
     chineseName: "行旅拾记",
-    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; standing in Iceland where the blue was so pure it made me cry. I have cooked with a chef in Rome and walked the cobblestones of Seville on my way to learn flamenco guitar. I have watched the Quiraing turn green in the fog, highland cattle standing in it unreal and still, and moved through Bangkok, city of temples.
+    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; in Iceland, made to cry by the purity of the blue. In Rome I cooked with a chef, and in Seville I walked the cobblestones to learn flamenco guitar. Watching the Quiraing in the fog, highland cattle standing in the green, unreal, motionless.
 
 Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
-    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；站在冰岛，被那里的蓝纯净到哭。 在罗马，和大厨一起做饭；在塞维利亚，踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里转绿，高山牦牛站在里面，超现实，一动不动；穿过曼谷，佛寺之城。
+    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；在冰岛被蓝色纯净到哭。 在罗马和大厨一起做饭，在塞维利亚踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里，高山牦牛站在绿里，超现实般一动不动。
 
 旅程一次次散场。
 一段经历不会整段留下来，而总是以碎片的方式：
@@ -246,22 +246,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -291,22 +283,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -336,22 +320,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -588,14 +564,10 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
     background: `Inside the Arctic Circle, Norway's Lofoten Islands. Living in the mountains and eating from the sea, it is easy to grow a spacious feeling. We stayed in a rorbu, a cabin in the style of the traditional fishermen's lodgings; opening the door, we faced Lofoten's most breathtaking fjord view: where the glaciers passed, pyramid-shaped peaks rise sheer from the sea, their black-grey bodies Precambrian gneiss, ochre-red fishermen's cabins clustered along the shore, gulls crying in the mix, wind, rain and fog beyond prediction day and night. Our unending wonder at the islands' landscape kept driving us back onto the road, all day, never tiring of it.
 
-Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly, that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing, roughly this: no need to reach some other shore; here is already a complete place to dwell.
-
-P.S. I also made a zine recording the best experiences of this Norway trip (Oslo, Bergen, the Lofoten Islands) with practical details; it works as a travel guide; friends who'd like one are welcome to take it from photo 9.`,
+Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly, that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing, roughly this: no need to reach some other shore; here is already a complete place to dwell.`,
     backgroundZh: `北极圈内，挪威罗弗敦群岛。山居海食，很容易生出一种辽阔的心情。我们住在传统渔民宿舍形制的"罗布"木屋，推门即见罗弗敦最摄人心魄的峡湾景象：冰川过处，金字塔形高山削立海中，黑灰山体为前寒武纪片麻岩，赭红渔屋沿海密集展开，鸥声杂沓其间，风雨雾日夜不可捉摸。对群岛景观的惊叹不置驱策我们不断上路，竟日不厌。
 
-总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。
-
-另：顺手做了份 zine，记下此次挪威旅途中（奥斯陆、卑尔根、罗弗敦群岛）最佳体验的具体信息，可做旅行指南用，有需要的朋友欢迎图9自取～`,    title: "Lofoten Islands, Norway",
+总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。`,    title: "Lofoten Islands, Norway",
     titleZh: "罗弗敦群岛，挪威",
     city: "Lofoten Islands",
     cityZh: "罗弗敦群岛",
@@ -619,8 +591,35 @@ P.S. I also made a zine recording the best experiences of this Norway trip (Oslo
   {
     id: "57",
 
-    background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes, within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
-    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Chiang Mai, Thailand",
+    background: `Upturned eaves like peaks galloping toward the moon, forever setting off at a run, striking at the void. Winding among the pagoda finials, examining the sculptures covering the buildings' surfaces, the yakshas wear solemn expressions, the monkey god shows all the human feelings. From a roadside Hindu temple comes the murmur of chanting. So the immersion that multimedia art labors so hard to seek is only this: four syllables, forever and ever. Bangkok's temples are like climbing a lush fruit tree; the more you pick, the more you find. Their forms and colors are both ethereal and awakened, displaying an appearance beyond the dust of the world.
+
+A thick nostalgia and an unfamiliar air of prosperity fit together seamlessly. Walking in the hot atmosphere of Bangkok's streets, I let the feeling of this city of pagodas, smoke and clouds, at once strange and illusory, brew in my chest. This may be the place to realize the truth of suffering. Or it may simply, when a person needs rest, take him in with tolerance, and let him receive, amid the kindly smoke and fire of daily life, the gift of forgetting.
+
+Some things will still happen,
+only where, and what,
+when, and who,
+in how many forms, with what intent.
+If he could choose,
+perhaps he would not become his own enemy.
+
+--
+Thai food looks pure and innocent, but take care. Green papaya shreds cover a few plump pieces of drunken crab; one chopstickful down, the heat rushes in at once, mouth and tongue swell, the whole body turns transparent. Street stalls sell tender glutinous rice with skewers rich in sweet meat juices; breakfast is settled for a few dozen cents. Fish sauce egg fried rice softly cradles large shrimp, especially fine. Braised rice noodles, the broth fresh and the noodles supple, a delicacy of the moment.`,
+    backgroundZh: `飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。路边印度教寺庙中传来诵咒呢喃之声，原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颍悟，表彰出尘之象。
+
+浓浓的怀旧情绪与陌生的兴旺气象浑然相契，在曼谷街头热力的气氛里走着，任这佛塔烟云之城亦奇亦幻之感在胸中酝酿。这里也许是证悟苦谛的所在，也许只是在一个人需要休息时，宽容地接纳他，使其在慈眉善目的烟火气中领受遗忘的天赋。
+
+一些事情仍会发生，
+只是在何地，是何事，
+在何时，是何人，
+以多少种形式，带着什么意图。
+如果可以选择，
+或许他不会成为自己的敌人。
+
+——
+泰菜长相清纯，却要留神。青木瓜丝掩着几块肥美的醉蟹，一筷子下去，辣意迅速袭来，口舌肿胀，浑体通透。街边摊卖嫩糯米搭配肉汁甜润的烤串，解决早饭不过几十美分。鱼露蛋炒饭松软地扣住大虾，尤美。卤味米线，汤鲜丝柔，乃一时佳味也。`,
+    noteDate: "November 16, 2024",
+    noteDateZh: "2024 年 11 月 16 日",
+    title: "Chiang Mai, Thailand",
     titleZh: "清迈，泰国",
     city: "Chiang Mai",
     cityZh: "清迈",
@@ -659,10 +658,12 @@ to blow up my inhale.`,
 田园即是 雨林即是 热带的凝视；
 色即是 空即是 纯粹生活是
 我试图用我的呼
-吹鼓我的吸。`,    title: "Manuel Antonio National Park, Costa Rica",
-    titleZh: "曼努埃尔安东尼奥国家公园，哥斯达黎加",
-    city: "Manuel Antonio National Park",
-    cityZh: "曼努埃尔安东尼奥国家公园",
+吹鼓我的吸。`,    title: "Quepos, Costa Rica",
+    titleZh: "克波斯，哥斯达黎加",
+    searchKeywords: "Manuel Antonio National Park Manuel Antonio",
+    searchKeywordsZh: "曼努埃尔安东尼奥国家公园 曼努埃尔安东尼奥",
+    city: "Quepos",
+    cityZh: "克波斯",
     country: "Costa Rica",
     countryZh: "哥斯达黎加",
     cardImage: "/watercolors/58/card-front-20261204.jpg",
@@ -1660,8 +1661,8 @@ The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park on
     dimensionsZh: "",
     description: "Nagano, Japan.<br />长野，日本。",
     descriptionZh: "长野，日本。",
-    background: `After more than half a month of wandering from place to place, I thank the relatives and friends who treated me with such warmth all along the way. Wintering in the old way in Nagano, Shibu Onsen, Takayama and the Hida region, I stumbled into the undisturbed peace of a Japan of folk crafts, wide robes and large sleeves, few traces of people, and a slow sense of time.`,
-    backgroundZh: `大半月兜转，多谢亲友们一路热忱相待。在长野 / 涩温泉 / 高山 / 飞騨地区古法过冬，闯入一种民艺、宽袍大袖、人迹鲜至、缓慢时间感的日本那未受搅扰的安宁。`,
+    background: `Wintering in the old way in Nagano, Shibu Onsen, Takayama and the Hida region, I stumbled into the undisturbed peace of a Japan of folk crafts, wide robes and large sleeves, few traces of people, and a slow sense of time.`,
+    backgroundZh: `在长野 / 涩温泉 / 高山 / 飞騨地区古法过冬，闯入一种民艺、宽袍大袖、人迹鲜至、缓慢时间感的日本那未受搅扰的安宁。`,
     noteDate: "December 29, 2025",
     noteDateZh: "2025 年 12 月 29 日",
     printInfo: `10 × 15 cm print on matte fine art paper`,
