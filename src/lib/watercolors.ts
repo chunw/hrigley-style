@@ -908,11 +908,13 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her call (2026-12-12): the unframed painting photo she sent is the
     // cover, and the white frame standing photo (3.jpg) comes off this
-    // page. main.jpg is the older unframed scan of the same painting, so
-    // it hides behind the new cover instead of showing twice. Files stay
-    // in place, the book keeps main.jpg.
-    cardImage: "/watercolors/03/cover-20261212.webp",
-    hiddenGalleryImages: ["main.jpg", "3.jpg"],
+    // page. Later the same evening she sent a wider crop of the same
+    // painting, signature showing, as the cover instead
+    // (cover-20261212b.webp); the earlier portrait cover and main.jpg
+    // are the same content, so both hide behind it instead of showing
+    // twice. Files stay in place, the book keeps main.jpg.
+    cardImage: "/watercolors/03/cover-20261212b.webp",
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
       "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
     },
@@ -924,14 +926,14 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     framed: true,
-    // Her four offers, in her order (2026-12-06). Unframed prices are
-    // the site rules ($10 / $4). The two framed prices are prices set by her
-    // 2026-12-06: framed 5x7 $12, framed 8x10 $35.
+    printInfo: "20 × 20 cm square fine art print",
+    printInfoZh: "20 × 20 厘米方形艺术微喷印刷品",
+    // Her two offers, in her order (2026-12-12): square print 8x8 in
+    // $10, framed 4x6 in print $15. All other options removed the same
+    // evening. Chinese labels are Beignet drafts awaiting her review.
     purchaseOptions: [
-      { key: "framed-print-5x7", labelEn: "13 \u00d7 18 cm framed art print", labelZh: "13 \u00d7 18 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 12 },
-      { key: "framed-print-8x10", labelEn: "20 \u00d7 25 cm framed art print", labelZh: "20 \u00d7 25 \u5398\u7c73\u88c5\u88f1\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 35 },
-      { key: "print-9x12", labelEn: "23 \u00d7 30 cm fine art print", labelZh: "23 \u00d7 30 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 10 },
-      { key: "print-4x6", labelEn: "10 \u00d7 15 cm fine art print", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u5370\u5237\u54c1", price: 4 },
+      { key: "print-square-8x8", labelEn: "20 × 20 cm square fine art print", labelZh: "20 × 20 厘米方形艺术微喷印刷品", price: 10 },
+      { key: "framed-print-4x6", labelEn: "10 × 15 cm framed art print", labelZh: "10 × 15 厘米装框艺术微喷印刷品", price: 15 },
     ],
   },
   {
