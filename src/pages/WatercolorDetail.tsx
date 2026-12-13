@@ -32,6 +32,22 @@ const WatercolorDetail = () => {
   const work = id ? getWatercolor(id) : undefined;
   const paddedId = id?.padStart(2, "0") ?? "";
   const desc = work ? descriptionForLang(work, lang) : undefined;
+  // Notes from the Road background text is always bilingual, whatever
+  // the site language (her call, 2026-12-12): Chinese first, then
+  // English, showing whichever versions exist. Every other series
+  // keeps following the language switch.
+  const backgroundTexts =
+    work?.series === "IV"
+      ? [work.backgroundZh, work.background].filter((text): text is string => Boolean(text))
+      : [lang === "zh" ? work?.backgroundZh : work?.background].filter(
+          (text): text is string => Boolean(text),
+        );
+  const noteDates =
+    work?.series === "IV"
+      ? [work.noteDateZh, work.noteDate].filter((text): text is string => Boolean(text))
+      : [lang === "zh" ? work?.noteDateZh : work?.noteDate].filter(
+          (text): text is string => Boolean(text),
+        );
   // Notes from the Road detail titles match the road catalog: the
   // place title ("City, Country"), not the recorded work title (her
   // correction, 2026-12-08). One shared derivation, in the lib.
@@ -437,30 +453,29 @@ const WatercolorDetail = () => {
           </div>
         </div>
 
-        {((lang === "zh" ? work.backgroundZh : work.background) || work.instagramPost) && (
+        {(backgroundTexts.length > 0 || work.instagramPost) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
-            {(lang === "zh" ? work.backgroundZh : work.background) && (
+            {backgroundTexts.length > 0 && (
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               {/* Notes from the Road works carry the series name as this
                   section's title instead of Background (her call,
-                  2026-12-04); every other series keeps Background. */}
+                  2026-12-04), in both languages like the text below;
+                  every other series keeps Background. */}
               {work.series === "IV"
-                ? lang === "zh"
-                  ? "行旅拾记"
-                  : "Notes from the Road"
+                ? "行旅拾记 Notes from the Road"
                 : lang === "zh"
                   ? "作品背景"
                   : "Background"}
             </h2>
             )}
-            {(lang === "zh" ? work.noteDateZh : work.noteDate) && (
+            {noteDates.length > 0 && (
               <p className="mt-6 text-sm text-muted-foreground">
-                {lang === "zh" ? work.noteDateZh : work.noteDate}
+                {noteDates.join(" / ")}
               </p>
             )}
-            {(lang === "zh" ? work.backgroundZh : work.background) && (
-            <div className="mt-6 space-y-4">
-              {((lang === "zh" ? work.backgroundZh : work.background) ?? "")
+            {backgroundTexts.map((text, textIndex) => (
+            <div key={textIndex} className="mt-6 space-y-4">
+              {text
                 .split("\n\n")
                 .map((para, i) => (
                   <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
@@ -468,7 +483,7 @@ const WatercolorDetail = () => {
                   </p>
                 ))}
             </div>
-            )}
+            ))}
             {work.instagramPost && (
               <div className="mt-8">
                 <InstagramEmbed url={work.instagramPost} />
