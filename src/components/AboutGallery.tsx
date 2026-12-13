@@ -51,7 +51,7 @@ const PHOTOS: GalleryPhoto[] = [
     src: "/about/gallery-holding-breakfast-no1-20261212.webp",
     captionEn:
       "Breakfast Residuals No. 1, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其一，装框原作，附真品证书",
+    captionZh: "早餐残留 其一，装框原作和真品证书",
     captionLink: "/watercolors/1",
   },
   {
@@ -62,7 +62,7 @@ const PHOTOS: GalleryPhoto[] = [
     src: "/about/gallery-holding-breakfast-no2-20261212.webp",
     captionEn:
       "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其二：三块腐乳，装框原作，附真品证书",
+    captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书",
     captionLink: "/watercolors/7",
   },
   {
