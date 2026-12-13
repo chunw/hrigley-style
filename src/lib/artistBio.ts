@@ -20,7 +20,7 @@ export const artistBioSegments = {
     intro:
       "王淳 Chun Wang是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案和网络项目。她的创作主要关注技术、权力结构与日常生活经验的交织，探讨个体如何在系统性力量中感知、记录与协商。她也通过 Chun Wang Studio SHOP，把艺术做成日常生活中有点用的小物件。<br><br>她是《",
     mid: "》（2025–2026 The Wrong 双年展的官方单元，并获第 21 届 w3 Awards 艺术与文化类网站银奖）与《",
-    outro: "》的策展人兼开发者，后者获得2021年 Webby Awards 最佳文化网站官方提名。她的策展工作始终以时代的动荡中的个体为核心，记录他们理解、吸纳并转化外部冲击的历程。她曾任哈佛大学文理学院 CAMLab首席创意技术专家与战略研究员。<br><br>她的作品曾在国际范围内展出，展出机构包括联合国纽约总部、旧金山现代艺术博物馆、斯坦福大学安德森收藏馆（Anderson Collection at Stanford University）、布达佩斯 PH21 摄影画廊、哈佛大学 CAVE 沉浸式实验室，并获得多项国际荣誉，包括IPA国际摄影奖、伦敦国际创意大赛、锡耶纳国际摄影奖、国际彩色摄影奖及莫斯科国际摄影奖等。她的作品亦收录于多部出版物，包括 Artsin Square《5x7 Photobook》（第一辑，2025；第二辑，2026）与《Passepartout Photo Prize Catalogue》。",
+    outro: "》的策展人兼开发者，后者获得2021年 Webby Awards 最佳文化网站官方提名。她的策展工作始终以时代的动荡中的个体为核心，记录他们理解、吸纳并转化外部冲击的历程。她曾任哈佛大学文理学院 CAMLab首席创意技术专家与战略研究员。<br><br>她的作品曾在国际范围内展出，展出机构包括联合国纽约总部、旧金山现代艺术博物馆、斯坦福大学安德森收藏馆（Anderson Collection at Stanford University）、布达佩斯 PH21 摄影画廊、哈佛大学 CAVE 沉浸式实验室等，并获得多项国际荣誉，包括IPA国际摄影奖、伦敦国际创意大赛、锡耶纳国际摄影奖、国际彩色摄影奖及莫斯科国际摄影奖等。她的作品亦收录于多部出版物，包括 Artsin Square《5x7 Photobook》（第一辑，2025；第二辑，2026）与《Passepartout Photo Prize Catalogue》。",
   },
 } as const;
 
