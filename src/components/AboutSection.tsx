@@ -122,6 +122,10 @@ const AboutSection = () => {
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   发邮件给我
                 </button>
+                ，或者在 Instagram 上找我{" "}
+                <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                  @chunwang.art
+                </a>
                 。预计 2 个工作日内回复。
               </>
             ) : (
@@ -129,7 +133,11 @@ const AboutSection = () => {
                 Questions, or say hi? Please{" "}
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   email me
-                </button>{" "}
+                </button>
+                , or find me on Instagram{" "}
+                <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                  @chunwang.art
+                </a>{" "}
                 (please expect a reply within 2 business days).
               </>
             )}
