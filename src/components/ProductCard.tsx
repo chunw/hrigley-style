@@ -42,9 +42,14 @@ interface ProductCardProps {
   soldOut?: boolean;
   notForSale?: boolean;
   is_active?: boolean;
+  /** Quiet option line under the title (original or print, framed
+      or not), derived in useProducts from the listing's own option
+      setup. Absent for listings it does not describe. */
+  optionSummary?: string;
+  optionSummary_zh?: string;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, is_active }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -195,6 +200,9 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           <div className="space-y-2">
             <p className="text-[11px] font-helvetica uppercase tracking-[0.15em] text-muted-foreground">{displayCategory ? renderHighlightedText(displayCategory) : null}</p>
             <h3 className="text-base leading-tight product-title text-foreground">{renderHighlightedText(displayTitle)}{highlighted && <span className="ml-1 leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>}</h3>
+            {(zh ? optionSummary_zh : optionSummary) && (
+              <p className="text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">{zh ? optionSummary_zh : optionSummary}</p>
+            )}
             {displayDescription && (
               <p className="text-sm font-helvetica text-muted-foreground">{renderDescription(displayDescription)}</p>
             )}
