@@ -249,7 +249,10 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,
+    noteDate: "July 25, 2026",
+    noteDateZh: "2026 年 7 月 25 日",
+    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -286,7 +289,10 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,
+    noteDate: "July 25, 2026",
+    noteDateZh: "2026 年 7 月 25 日",
+    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -323,7 +329,10 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,
+    noteDate: "July 25, 2026",
+    noteDateZh: "2026 年 7 月 25 日",
+    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -364,7 +373,10 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
 三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
 
-不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Medellín, Colombia",
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,
+    noteDate: "March 21, 2026",
+    noteDateZh: "2026 年 3 月 21 日",
+    title: "Medellín, Colombia",
     titleZh: "麦德林，哥伦比亚",
     city: "Medellín",
     cityZh: "麦德林",
@@ -455,7 +467,10 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
 三十年的时间能发生什么，不能发生什么。从废墟中重塑文明，绝非不可能。正因如此，在麦德林，仅仅只是在宁静的社区里走路，心灵也是极受震撼的。政府将扶梯、缆车、图书馆等资源强力落脚在当年枪声最密的街角，以极大的意志力完成了城市手术。满街壁画作为记忆的武器，早已将历史转化为叙事艺术，对抗曾经的沉默文化。
 
-不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,    title: "Medellín, Colombia",
+不由想起几天前从机场接我们的Uber司机，两年前，他尝试经由酷热的沙漠进入美国，二十人的队伍，走到最后竟只幸存五人，他是五人之一。冥冥薄暮，我望着车窗外山城可爱的剪影说不出话，城市的伟大，最终归于其如何庇佑这些坚韧如丝、亦脆弱如纸的赤子，还他们劫后的平静。`,
+    noteDate: "March 21, 2026",
+    noteDateZh: "2026 年 3 月 21 日",
+    title: "Medellín, Colombia",
     titleZh: "麦德林，哥伦比亚",
     city: "Medellín",
     cityZh: "麦德林",
@@ -522,6 +537,8 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
     descriptionZh: "纽约市，美国。",
     background: `An ordinary weekend afternoon. On my way to play taiko, I happened upon a large Orthodox Jewish neighborhood, and on the subway back I talked the whole way with a new drumming partner, an Azerbaijani girl who plays the Turkish version of the zheng, about each other's folk music. Like this, every so often, I am quietly amazed by the feeling of New York as a melting pot. Seeing a way of life, wondering about a way of life, understanding a way of life: all of it seems to happen without my noticing, and it makes me feel I can dare to do a great many things.`,
     backgroundZh: `一个普普通通的周末下午，去玩太鼓的路上偶遇一大片正统犹太教徒居民区，并在回程的地铁上与新结识的打鼓搭档 — 一位弹土耳其版’筝‘的阿塞拜疆姑娘 — 一路交流彼此的民族音乐。如此，不时被纽约文化熔炉的感觉小小惊艳。看见一种生活，好奇一种生活，理解一种生活，仿佛都在不经意间发生了，这让人觉得自己能斗胆去做很多事。`,
+    noteDate: "December 7, 2019",
+    noteDateZh: "2019 年 12 月 7 日",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
@@ -563,7 +580,10 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly, that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing, roughly this: no need to reach some other shore; here is already a complete place to dwell.`,
     backgroundZh: `北极圈内，挪威罗弗敦群岛。山居海食，很容易生出一种辽阔的心情。我们住在传统渔民宿舍形制的"罗布"木屋，推门即见罗弗敦最摄人心魄的峡湾景象：冰川过处，金字塔形高山削立海中，黑灰山体为前寒武纪片麻岩，赭红渔屋沿海密集展开，鸥声杂沓其间，风雨雾日夜不可捉摸。对群岛景观的惊叹不置驱策我们不断上路，竟日不厌。
 
-总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。`,    title: "Lofoten Islands, Norway",
+总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。`,
+    noteDate: "October 8, 2026",
+    noteDateZh: "2026 年 10 月 8 日",
+    title: "Lofoten Islands, Norway",
     titleZh: "罗弗敦群岛，挪威",
     city: "Lofoten Islands",
     cityZh: "罗弗敦群岛",
@@ -654,7 +674,10 @@ to blow up my inhale.`,
 田园即是 雨林即是 热带的凝视；
 色即是 空即是 纯粹生活是
 我试图用我的呼
-吹鼓我的吸。`,    title: "Quepos, Costa Rica",
+吹鼓我的吸。`,
+    noteDate: "April 9, 2024",
+    noteDateZh: "2024 年 4 月 9 日",
+    title: "Quepos, Costa Rica",
     titleZh: "克波斯，哥斯达黎加",
     searchKeywords: "Manuel Antonio National Park Manuel Antonio",
     searchKeywordsZh: "曼努埃尔安东尼奥国家公园 曼努埃尔安东尼奥",
@@ -723,6 +746,8 @@ to blow up my inhale.`,
     descriptionZh: "中国，北京。",
     background: `Back in Beijing, I spent a few days living in seclusion in the midst of the human world. Postmodern culture, once meaning has dissolved, no longer tries to rebuild it. As Liang Qichao said of the mood of the Wei and Jin dynasties, this is dangerous: 'for once you have seen through everything, you still cannot find anywhere for the heart to settle and life to stand, and nine times out of ten you drift into decadence.' Whether it is the infinite universe or the sacred in religion, the predicament and absurdity that arise when an authority higher than an individual life presses down on a finite one are bound to accompany humanity through its whole course. A person whose self has awakened still has to look for a way out, even if only at the level of poetry. For me, playing with things for no purpose, trying out different instruments, is one of my ways of working through the crisis. Along the way I happened to meet the guqin. Honestly, it was the first time I had seen an instrument like it. What made me curious was not only its physical character, a deep sound with a long, slow resonance, or the fingertip craft of gou, ti, mo, tiao, yin, nao, dun and cuo, but also the unforced ease of the people who play it, unlike anyone else. Truth be told, I have been indifferent to classical Chinese culture and know little of it; my interest is recent (which of course has to do with how out of touch I am with life in China. Back here, talking with friends, I felt even more that distance makes beauty is a truth that never fails). Yet weariness with the world has flourished since the time of Confucius, and the anxiety of the crisis of existence was sung ten thousand times in ancient China. Searching here, I might find a useful way through.`,
     backgroundZh: `回北京过了几天结庐人境的日子。后现代的文化，意义消解之后不再试图重建，可如梁启超（评两晋时风时）所言，是危险的，’因为万事看破了，实际上仍找不出个安心立命所在，十有八九便趋于颓废’ 。不论无限的宇宙还是宗教神圣，高于人的个体生命的权威之于有限人生的压迫所产生的困境与背谬注定要伴随人类的全部进程。个性觉醒了的人终归也还要寻找解脱方式，哪怕只是诗意层面上的。对我而言，进行无所为而为的玩索，比如体验不同的乐器，是化解危机的努力之一。这过程中刚好碰到古琴，老实讲，还是第一次见到这样的乐器：引人好奇的不仅是其本身音色深沉、余音悠远的物理特性，或者勾踢抹挑、吟猱顿挫的指尖功夫，更包括琴人身上异于旁人的洒落气质。说起来，我对于中国古典文化其实冷漠而无知，产生兴趣还算最近的事（这当然跟我与国内实况脱节有关 — 回国和朋友聊聊，更觉距离产生美是颠扑不破的真理）。然而厌世主义自孔子时代便有盛行，存在危机的焦虑在中国古代也早被吟咏了万遍，在这里寻寻或许能发现有用的解决之道。`,
+    noteDate: "June 29, 2019",
+    noteDateZh: "2019 年 6 月 29 日",
     printInfo: `10 × 15 cm print on matte fine art paper`,
     printInfoZh: "10 × 15 厘米哑光艺术微喷",
     price: 4,
