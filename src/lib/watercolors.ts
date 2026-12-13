@@ -1090,6 +1090,38 @@ to blow up my inhale.`,
     descriptionZh: "",
   },
 
+  {
+    id: "69",
+    // Her call (2026-12-12): Lunch Residuals No. 7, original only, no
+    // print. Price pending: the dimensions are not on record, so the
+    // formula price cannot be computed yet. The record stays hidden
+    // until she gives the size and approves the price. Do not unhide
+    // without adding the framed-original purchase option at her
+    // approved price.
+    title: "Lunch Residuals No. 7: Lingering Hot Pot",
+    titleZh: "午餐残留 其七：火锅余韵",
+    searchKeywords: "Lunch Residuals No. 7 lingering hot pot",
+    searchKeywordsZh: "午餐残留 其七 火锅余韵",
+    series: "I",
+    includeInArtbox: false,
+    printInCatalog: false,
+    showInStorefront: false,
+    hidden: true,
+    cardImage: "/watercolors/69/main.webp",
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    originalArt: true,
+    noPrintChip: true,
+    framed: true,
+    availabilityText: "Original art, framed",
+    availabilityTextZh: "原作，已装框",
+  },
+
   // 静物
 
   {
