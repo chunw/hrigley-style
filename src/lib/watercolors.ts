@@ -52,12 +52,8 @@ export const seriesList: WatercolorSeries[] = [
     slug: "notes-from-the-road",
     englishName: "Notes from the Road",
     chineseName: "行旅拾记",
-    intro: `For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; in Iceland, made to cry by the purity of the blue. In Rome I cooked with a chef, and in Seville I walked the cobblestones to learn flamenco guitar. Watching the Quiraing in the fog, highland cattle standing in the green, unreal, motionless.
-
-Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
-    introZh: `十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；在冰岛被蓝色纯净到哭。 在罗马和大厨一起做饭，在塞维利亚踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里，高山牦牛站在绿里，超现实般一动不动。
-
-旅程一次次散场。
+    intro: `Journeys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.`,
+    introZh: `旅程一次次散场。
 一段经历不会整段留下来，而总是以碎片的方式：
 一个颜色，一件普通到成不了纪念品的东西，
 一组相邻的关系：什么恰好挨着什么 --
