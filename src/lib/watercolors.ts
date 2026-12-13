@@ -1052,10 +1052,16 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     price: 100,
+    // Her call (2026-12-12): this original is framed (Black Mirrors is
+    // not). Frame size is not on record, so the label names no size.
+    purchaseOptions: [
+      { key: "framed-original", labelEn: "Framed original", labelZh: "装框原作", price: 100 },
+    ],
     originalArt: true,
     noPrintChip: true,
-    printInfo: "Original art",
-    printInfoZh: "原作",
+    framed: true,
+    printInfo: "Framed original",
+    printInfoZh: "装框原作",
   },
 
 {
