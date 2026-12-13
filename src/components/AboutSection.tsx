@@ -57,7 +57,7 @@ const AboutSection = () => {
                 here, and the gallery folio of this same photo was
                 deleted on her call the same day). Caption and link
                 under it (her call, 2026-12-13). */}
-            <a href="/watercolors/1" className="block">
+            <div>
               <img
                 src="/about/gallery-breakfast-residuals-wall-20261212.webp"
                 alt={
@@ -67,12 +67,15 @@ const AboutSection = () => {
                 }
                 className="block w-full h-auto"
               />
-              <span className="mt-3 block text-sm leading-relaxed text-white/75 underline underline-offset-4">
+              <a
+                href="/watercolors/1"
+                className="mt-3 block text-sm leading-relaxed text-white/75 underline underline-offset-4"
+              >
                 {lang === "zh"
                   ? "早餐残留 其一，装框原作"
                   : "Breakfast Residuals No. 1, framed original"}
-              </span>
-            </a>
+              </a>
+            </div>
           </div>
 
           <div className="min-w-0 flex-1">
