@@ -24,9 +24,11 @@ const factLabel = (fact: OptionFact, zh: boolean): string => {
     if (fact.framed === undefined) return "原作";
     return fact.framed ? "装框原作" : "未装框原作";
   }
-  const kind = fact.kind === "original" ? "original" : "print";
-  if (fact.framed === undefined) return kind[0].toUpperCase() + kind.slice(1);
-  return `${fact.framed ? "Framed" : "Unframed"} ${kind}`;
+  // Her wording (2026-12-12): a print is a giclée print, framed or not,
+  // matching 艺术微喷 on the Chinese card.
+  if (fact.kind === "print") return fact.framed ? "Framed giclée print" : "Giclée print";
+  if (fact.framed === undefined) return "Original";
+  return fact.framed ? "Framed original" : "Unframed original";
 };
 
 /** One quiet line naming every distinct option, in option order. */
