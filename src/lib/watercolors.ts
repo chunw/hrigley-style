@@ -927,7 +927,7 @@ to blow up my inhale.`,
     extraGalleryImages: ["/watercolors/03/framed-4x6-20261212.webp"],
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp", "1.jpg"],
     imageCaptions: {
-      "framed-4x6-20261212.webp": { en: '4x6" framed fine art print', zh: "10 × 15 厘米装框艺术微喷印刷品" },
+      "framed-4x6-20261212.webp": { en: '4x6" framed art print', zh: "10 × 15 厘米装框艺术印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",
