@@ -591,8 +591,35 @@ Always we could return to the dry pine cabin, watching the peaks rise and roll a
   {
     id: "57",
 
-    background: `Ancient temples share the frame with night-market swimwear; Maitreya Buddha competes with Ultraman; rock-and-roll youths keep company with dragon-dance troupes, within the absurdity, something profound shows through. Without these mixtures of different layers, Thailand would not be an ideal place to live and travel. Like a child's toy box, it holds everything at once, and that is exactly the endless fun it offers the curious among us.`,
-    backgroundZh: `古刹与夜市泳衣同框，弥勒佛与奥特曼相竞，摇滚乐青年与舞龙大队为伍，无稽之中透露一种深刻。如果没有这些不同层次的混搭，泰国就不会是一个理想的旅居地，它像小朋友的玩具筐般兼容并蓄，刚好能够提供我们这些好奇心分子所看中的趣味迭出。`,    title: "Chiang Mai, Thailand",
+    background: `Upturned eaves like peaks galloping toward the moon, forever setting off at a run, striking at the void. Winding among the pagoda finials, examining the sculptures covering the buildings' surfaces, the yakshas wear solemn expressions, the monkey god shows all the human feelings. From a roadside Hindu temple comes the murmur of chanting. So the immersion that multimedia art labors so hard to seek is only this: four syllables, forever and ever. Bangkok's temples are like climbing a lush fruit tree; the more you pick, the more you find. Their forms and colors are both ethereal and awakened, displaying an appearance beyond the dust of the world.
+
+A thick nostalgia and an unfamiliar air of prosperity fit together seamlessly. Walking in the hot atmosphere of Bangkok's streets, I let the feeling of this city of pagodas, smoke and clouds, at once strange and illusory, brew in my chest. This may be the place to realize the truth of suffering. Or it may simply, when a person needs rest, take him in with tolerance, and let him receive, amid the kindly smoke and fire of daily life, the gift of forgetting.
+
+Some things will still happen,
+only where, and what,
+when, and who,
+in how many forms, with what intent.
+If he could choose,
+perhaps he would not become his own enemy.
+
+--
+Thai food looks pure and innocent, but take care. Green papaya shreds cover a few plump pieces of drunken crab; one chopstickful down, the heat rushes in at once, mouth and tongue swell, the whole body turns transparent. Street stalls sell tender glutinous rice with skewers rich in sweet meat juices; breakfast is settled for a few dozen cents. Fish sauce egg fried rice softly cradles large shrimp, especially fine. Braised rice noodles, the broth fresh and the noodles supple, a delicacy of the moment.`,
+    backgroundZh: `飞檐如奔月的群峰，永恒地起跑，向虚空一击。辗转于塔刹间考究建筑表皮布满的雕塑，夜叉神色俨然，神猴七情六欲。路边印度教寺庙中传来诵咒呢喃之声，原来煞费工事的多媒体艺术索寻的沉浸感也不过是这样，永永远远的四个音节而已。曼谷的寺庙如攀缘茂盛的果树，越摘越见其多，造型与色泽皆空灵颍悟，表彰出尘之象。
+
+浓浓的怀旧情绪与陌生的兴旺气象浑然相契，在曼谷街头热力的气氛里走着，任这佛塔烟云之城亦奇亦幻之感在胸中酝酿。这里也许是证悟苦谛的所在，也许只是在一个人需要休息时，宽容地接纳他，使其在慈眉善目的烟火气中领受遗忘的天赋。
+
+一些事情仍会发生，
+只是在何地，是何事，
+在何时，是何人，
+以多少种形式，带着什么意图。
+如果可以选择，
+或许他不会成为自己的敌人。
+
+——
+泰菜长相清纯，却要留神。青木瓜丝掩着几块肥美的醉蟹，一筷子下去，辣意迅速袭来，口舌肿胀，浑体通透。街边摊卖嫩糯米搭配肉汁甜润的烤串，解决早饭不过几十美分。鱼露蛋炒饭松软地扣住大虾，尤美。卤味米线，汤鲜丝柔，乃一时佳味也。`,
+    noteDate: "November 16, 2024",
+    noteDateZh: "2024 年 11 月 16 日",
+    title: "Chiang Mai, Thailand",
     titleZh: "清迈，泰国",
     city: "Chiang Mai",
     cityZh: "清迈",
