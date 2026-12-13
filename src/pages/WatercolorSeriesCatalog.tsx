@@ -28,22 +28,20 @@ const WatercolorSeriesCatalog = () => {
   // No. 1 print listing, then records 1, 3, and 7. Highlighted works
   // follow, then the rest.
   const RESIDUALS_FIRST = ["breakfast-residuals-no-1-print", "1", "3", "7"];
-  // Notes from the Road runs as one geographic string (her call,
-  // 2026-12-12: neighbouring countries sit together). Same country
-  // together, neighbouring countries next to each other: the United
-  // States, then Mexico, Costa Rica and Colombia down the Americas,
-  // Norway across the Atlantic, then China, Japan and Thailand across
-  // Asia. The postcard packet leads, as the set that holds them all.
+  // Notes from the Road country order is hers (2026-12-13): Colombia,
+  // Japan, Costa Rica, Thailand, Norway, Mexico, the United States,
+  // China. Same country together, in that sequence. The postcard
+  // packet leads, as the set that holds them all.
   const ROAD_ORDER = [
     "notes-from-the-road-postcard-packet",
-    "55", "66", // New York City, Hawaii, United States
-    "59", "53", "45", "46", "47", // Mexico City, Oaxaca, San Cristóbal de las Casas, Mexico
-    "58", // Quepos, Costa Rica
     "49", "52", // Medellín, Colombia
-    "56", // Lofoten Islands, Norway
-    "60", // Beijing, China
     "67", "68", // Tokyo, Nagano, Japan
+    "58", // Quepos, Costa Rica
     "50", "51", "57", // Chiang Mai, Thailand
+    "56", // Lofoten Islands, Norway
+    "59", "53", "45", "46", "47", // Mexico City, Oaxaca, San Cristóbal de las Casas, Mexico
+    "55", "66", // New York City, Hawaii, United States
+    "60", // Beijing, China
   ];
   const gridScore = (w: Watercolor) =>
     series?.slug === "residuals"
