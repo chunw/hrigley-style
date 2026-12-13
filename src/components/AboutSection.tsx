@@ -55,17 +55,27 @@ const AboutSection = () => {
                 label (her call, 2026-12-12; it replaces the
                 magenta-cloth framed print photo that used to stand
                 here, and the gallery folio of this same photo was
-                deleted on her call the same day). No caption is
-                shown under it. */}
-            <img
-              src="/about/gallery-breakfast-residuals-wall-20261212.webp"
-              alt={
-                lang === "zh"
+                deleted on her call the same day). Caption and link
+                under it (her call, 2026-12-13). */}
+            <div>
+              <img
+                src="/about/gallery-breakfast-residuals-wall-20261212.webp"
+                alt={
+                  lang === "zh"
+                    ? "早餐残留 其一，装框原作"
+                    : "Breakfast Residuals No. 1, framed original"
+                }
+                className="block w-full h-auto"
+              />
+              <a
+                href="/watercolors/1"
+                className="mt-3 block text-sm leading-relaxed text-white/75 underline underline-offset-4"
+              >
+                {lang === "zh"
                   ? "早餐残留 其一，装框原作"
-                  : "Breakfast Residuals No. 1, framed original"
-              }
-              className="block w-full h-auto"
-            />
+                  : "Breakfast Residuals No. 1, framed original"}
+              </a>
+            </div>
           </div>
 
           <div className="min-w-0 flex-1">
@@ -115,6 +125,10 @@ const AboutSection = () => {
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   发邮件给我
                 </button>
+                ，或者在 Instagram 上找我{" "}
+                <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                  @chunwang.art
+                </a>
                 。预计 2 个工作日内回复。
               </>
             ) : (
@@ -122,7 +136,11 @@ const AboutSection = () => {
                 Questions, or say hi? Please{" "}
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
                   email me
-                </button>{" "}
+                </button>
+                , or find me on Instagram{" "}
+                <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                  @chunwang.art
+                </a>{" "}
                 (please expect a reply within 2 business days).
               </>
             )}
