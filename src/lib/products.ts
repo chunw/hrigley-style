@@ -1183,7 +1183,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp"],
+  // Her photo (2026-12-12): the postcards spread out, one in hand,
+  // second in the gallery after the linen box cover.
+  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "postcards-spread-20261212.webp", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
@@ -1216,6 +1218,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "notes-from-the-road-postcard-packet": {
+    // Chinese is a Beignet draft awaiting her review.
+    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
+  },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
     "front.jpg": { en: "Front: Alone Together", zh: "正面：《我们之间的距离》" },
