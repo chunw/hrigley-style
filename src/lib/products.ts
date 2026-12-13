@@ -666,7 +666,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "艺术微喷",
     edition_info_zh: "",
-    price: 20,
+    price: 18,
     currency: "USD",
     description: "A packet of fine art prints from Remains, ancient terracotta figures recombined into the present tense.",
     detailed_description_html: `<p><i>Remains</i> was <a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Officially Selected</a> for the 2024 London International Creative Competition (LICC) in the Create/Art category. Remains borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p><p>This packet gathers six images from the series, printed as fine art prints on matte archival paper. Small enough to collect, frame, or pass along.</p>`,
