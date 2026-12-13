@@ -103,7 +103,16 @@ const WatercolorSeriesCatalog = () => {
   // Series intro, rendered as the black overview block (same presentation as
   // the catalog pages' catalogMeta overview). Any series with intro text
   // gets the block; currently Notes from the Road and Residuals have one.
-  const seriesIntro = series ? (lang === "zh" ? series.introZh : series.intro) : undefined;
+  // Notes from the Road intro always shows both languages, Chinese first,
+  // regardless of the language toggle (her 2026-12-13 instruction); other
+  // series intros follow the toggle.
+  const seriesIntro = series
+    ? isRoad && series.introZh && series.intro
+      ? `${series.introZh}\n\n${series.intro}`
+      : lang === "zh"
+        ? series.introZh
+        : series.intro
+    : undefined;
   const introAttribution = series
     ? lang === "zh"
       ? series.introAttributionZh
