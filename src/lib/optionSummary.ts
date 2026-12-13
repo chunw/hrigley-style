@@ -19,9 +19,10 @@ export interface OptionFact {
 const factLabel = (fact: OptionFact, zh: boolean): string => {
   if (fact.floating) return zh ? "悬浮框原作" : "Floating-frame original";
   if (zh) {
-    const kind = fact.kind === "original" ? "原作" : "印品";
-    if (fact.framed === undefined) return kind;
-    return `${fact.framed ? "已装框" : "未装框"}${kind}`;
+    // Her wording (2026-12-12): a print is 艺术微喷, framed or not.
+    if (fact.kind === "print") return fact.framed ? "装框艺术微喷" : "艺术微喷";
+    if (fact.framed === undefined) return "原作";
+    return fact.framed ? "装框原作" : "未装框原作";
   }
   const kind = fact.kind === "original" ? "original" : "print";
   if (fact.framed === undefined) return kind[0].toUpperCase() + kind.slice(1);
