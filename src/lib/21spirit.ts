@@ -11,7 +11,6 @@ export const catalogMeta = {
 exhibitions: [
     { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，2020" },
     { en: "LIC-A@Atlantic 2020, Atlantic Gallery, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，2020" },
-    { en: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, 2021", zh: "LiC-A@Atlantic Spring 2021，Atlantic Gallery，2021" },
     { en: "Imprints: Past & Present, Vacant Museum, 2020", zh: "《印迹：过去与现在》，Vacant Museum，2020" },
     { en: "Light of Day, Lodger Gallery, 2022", zh: "《日光》，Lodger Gallery，2022" },
     { en: "We Are Sorry To Inform You That, LAPSUS, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，2022" },
