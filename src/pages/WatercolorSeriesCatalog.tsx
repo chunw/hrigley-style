@@ -38,7 +38,7 @@ const WatercolorSeriesCatalog = () => {
     "notes-from-the-road-postcard-packet",
     "55", "66", // New York City, Hawaii, United States
     "59", "53", "45", "46", "47", // Mexico City, Oaxaca, San Cristóbal de las Casas, Mexico
-    "58", // Manuel Antonio National Park, Costa Rica
+    "58", // Quepos, Costa Rica
     "49", "52", // Medellín, Colombia
     "56", // Lofoten Islands, Norway
     "60", // Beijing, China

@@ -658,10 +658,12 @@ to blow up my inhale.`,
 田园即是 雨林即是 热带的凝视；
 色即是 空即是 纯粹生活是
 我试图用我的呼
-吹鼓我的吸。`,    title: "Manuel Antonio National Park, Costa Rica",
-    titleZh: "曼努埃尔安东尼奥国家公园，哥斯达黎加",
-    city: "Manuel Antonio National Park",
-    cityZh: "曼努埃尔安东尼奥国家公园",
+吹鼓我的吸。`,    title: "Quepos, Costa Rica",
+    titleZh: "克波斯，哥斯达黎加",
+    searchKeywords: "Manuel Antonio National Park Manuel Antonio",
+    searchKeywordsZh: "曼努埃尔安东尼奥国家公园 曼努埃尔安东尼奥",
+    city: "Quepos",
+    cityZh: "克波斯",
     country: "Costa Rica",
     countryZh: "哥斯达黎加",
     cardImage: "/watercolors/58/card-front-20261204.jpg",
