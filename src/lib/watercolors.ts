@@ -564,14 +564,10 @@ I cannot help thinking of the Uber driver who picked us up from the airport a fe
 
     background: `Inside the Arctic Circle, Norway's Lofoten Islands. Living in the mountains and eating from the sea, it is easy to grow a spacious feeling. We stayed in a rorbu, a cabin in the style of the traditional fishermen's lodgings; opening the door, we faced Lofoten's most breathtaking fjord view: where the glaciers passed, pyramid-shaped peaks rise sheer from the sea, their black-grey bodies Precambrian gneiss, ochre-red fishermen's cabins clustered along the shore, gulls crying in the mix, wind, rain and fog beyond prediction day and night. Our unending wonder at the islands' landscape kept driving us back onto the road, all day, never tiring of it.
 
-Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly, that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing, roughly this: no need to reach some other shore; here is already a complete place to dwell.
-
-P.S. I also made a zine recording the best experiences of this Norway trip (Oslo, Bergen, the Lofoten Islands) with practical details; it works as a travel guide; friends who'd like one are welcome to take it from photo 9.`,
+Always we could return to the dry pine cabin, watching the peaks rise and roll away into the distance, fading vast at the edge of sight, the sea running fast below, the cabin as if sailing; the stove fire licking lazily at the fish pudding on the pot, crackling softly, that is what Norwegian calls kos, a heartfelt coziness. If someone had asked my wish that night, I would have wished only that tomorrow be just like today. The fullest contentment belongs to a blank, quiet wanting-nothing, roughly this: no need to reach some other shore; here is already a complete place to dwell.`,
     backgroundZh: `北极圈内，挪威罗弗敦群岛。山居海食，很容易生出一种辽阔的心情。我们住在传统渔民宿舍形制的"罗布"木屋，推门即见罗弗敦最摄人心魄的峡湾景象：冰川过处，金字塔形高山削立海中，黑灰山体为前寒武纪片麻岩，赭红渔屋沿海密集展开，鸥声杂沓其间，风雨雾日夜不可捉摸。对群岛景观的惊叹不置驱策我们不断上路，竟日不厌。
 
-总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。
-
-另：顺手做了份 zine，记下此次挪威旅途中（奥斯陆、卑尔根、罗弗敦群岛）最佳体验的具体信息，可做旅行指南用，有需要的朋友欢迎图9自取～`,    title: "Lofoten Islands, Norway",
+总能回到干爽的松木小屋，弥望群峰怎样起伏远引，怎样在视线终点苍茫隐去，脚下海水疾走，木屋仿若航行，炉火温吞地舔食锅上的鱼肉布丁，噼啪细响，便是挪威语里的 kos（窝心的惬意）。那晚若有人问我愿望，我只愿明天仍是今天。极致的满足归于无欲无求的空白与平静，大抵如此 - 不必抵达所谓彼岸，此处已是饱满的居留。`,    title: "Lofoten Islands, Norway",
     titleZh: "罗弗敦群岛，挪威",
     city: "Lofoten Islands",
     cityZh: "罗弗敦群岛",
