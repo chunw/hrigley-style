@@ -100,6 +100,12 @@ export const translations = {
       artistCta: "Read about the artist",
       artistNote: "Biography, markets & pop-ups, and a note from the studio.",
     },
+    reviews: {
+      title: "Reviews",
+      reviewOne: "review",
+      reviewMany: "reviews",
+      emptyNote: "No reviews yet.",
+    },
     footer: {
       copyright: "All rights reserved.",
       locationShipping: "All works are designed & shipped from New York City. Ships worldwide.",
@@ -401,6 +407,12 @@ export const translations = {
       artistBody: "王淳是现居纽约的多学科艺术家，创作涵盖绘画、摄影、艺术物件、档案和网络项目。她的作品曾在联合国纽约总部、旧金山现代艺术博物馆和斯坦福大学安德森收藏馆展出。这里的所有作品都在她的纽约工作室设计，并从纽约发货，全球配送。",
       artistCta: "了解艺术家",
       artistNote: "简历、线下市集与工作室手记。",
+    },
+    reviews: {
+      title: "评论",
+      reviewOne: "条评论",
+      reviewMany: "条评论",
+      emptyNote: "还没有评论。",
     },
     footer: {
       copyright: "版权所有。",
