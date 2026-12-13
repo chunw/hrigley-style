@@ -8,6 +8,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { WorkCard } from "@/pages/WatercolorCatalog";
 import { products } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { productOptionSummary } from "@/lib/optionSummary";
 
 const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
   "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
@@ -193,6 +194,7 @@ const WatercolorSeriesCatalog = () => {
                   linkTo={`/product/${extra.id}`}
                   image={extra.image_url}
                   headerCode=""
+                  optionSummary={productOptionSummary(extra, lang === "zh")}
                 />
               ) : (
                 <WorkCard key={work.id} work={work} showCityTitle={isRoad} />

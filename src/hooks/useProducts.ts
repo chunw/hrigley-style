@@ -4,6 +4,7 @@ import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImag
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
 import { spiritWorks, spiritCatalogOrder, spiritCoverImage } from "@/lib/21spirit";
+import { formatOptionSummary, productOptionSummary, watercolorOptionSummary } from "@/lib/optionSummary";
 
 const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
@@ -85,6 +86,8 @@ function buildCatalogProducts(showAll: boolean) {
         notForSale: p.notForSale === true,
         soldOut: p.soldOut,
         detailPath: `/photography/${p.id}`,
+        optionSummary: p.notForSale || p.postcard ? undefined : formatOptionSummary([{ kind: "print", framed: false }], false),
+        optionSummary_zh: p.notForSale || p.postcard ? undefined : formatOptionSummary([{ kind: "print", framed: false }], true),
         is_active: true,
         created_at: new Date().toISOString(),
       };
@@ -111,6 +114,8 @@ function buildCatalogProducts(showAll: boolean) {
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
       detailPath: `/remains/${w.id}`,
+      optionSummary: formatOptionSummary([{ kind: "print", framed: false }], false),
+      optionSummary_zh: formatOptionSummary([{ kind: "print", framed: false }], true),
       is_active: true,
       created_at: new Date().toISOString(),
     };
@@ -139,6 +144,8 @@ function buildCatalogProducts(showAll: boolean) {
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
       detailPath: `/21spirit/${w.id}`,
+      optionSummary: w.postcard ? undefined : formatOptionSummary([{ kind: "print", framed: false }], false),
+      optionSummary_zh: w.postcard ? undefined : formatOptionSummary([{ kind: "print", framed: false }], true),
       is_active: true,
       created_at: new Date().toISOString(),
     };
@@ -216,6 +223,8 @@ function buildCatalogProducts(showAll: boolean) {
         showInStorefront: w.showInStorefront !== false,
         soldOut: w.soldOut || allOptionsSoldOut,
         detailPath: `/watercolors/${w.id}`,
+        optionSummary: watercolorOptionSummary(w, false),
+        optionSummary_zh: watercolorOptionSummary(w, true),
         is_active: true,
         created_at: new Date().toISOString(),
       };
@@ -326,7 +335,13 @@ export const useProducts = (showAll: boolean = false) => {
       // Products flagged hidden (the product counterpart of the catalog
       // works' hidden flag) leave every surface this list feeds, in all
       // modes; their selling setup stays in the data untouched.
-      const visibleProducts = products.filter((p) => !(p as { hidden?: boolean }).hidden);
+      const visibleProducts = products
+        .filter((p) => !(p as { hidden?: boolean }).hidden)
+        .map((p) => ({
+          ...p,
+          optionSummary: productOptionSummary(p, false),
+          optionSummary_zh: productOptionSummary(p, true),
+        }));
       return [...visibleProducts, ...printProducts, ...cardProducts, ...stationeryProducts];
     },
   });

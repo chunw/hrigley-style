@@ -7,9 +7,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { watercolorOptionSummary } from "@/lib/optionSummary";
 
 
-export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
+export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optionSummary }: {
   work: Watercolor;
   showCityTitle?: boolean;
   /** Overrides for a product listing shown in the same grid (the series
@@ -18,6 +19,10 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
   linkTo?: string;
   image?: string;
   headerCode?: string;
+  /** Option line for an extra product listing, derived from the
+      product's own categories by the caller; work cards derive
+      theirs from the work record. */
+  optionSummary?: string;
 }) => {
   const { lang, t } = useLanguage();
   const padded = work.id.padStart(2, "0");
@@ -117,6 +122,11 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
             ? watercolorPlaceTitle(work, lang === "zh")
             : watercolorShopTitle(work, lang === "zh")}
         </h3>
+        {(optionSummary ?? watercolorOptionSummary(work, lang === "zh")) && (
+          <p className="mt-1 text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">
+            {optionSummary ?? watercolorOptionSummary(work, lang === "zh")}
+          </p>
+        )}
       </div>
 
       {hovered && (

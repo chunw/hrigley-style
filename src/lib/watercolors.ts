@@ -997,9 +997,9 @@ to blow up my inhale.`,
     id: "13",
      // Her call (2026-12-12): this work is Lunch Residuals No. 6.
      title: "Lunch Residuals No. 6: Three Oils",
-    titleZh: "午餐残留 其六：三瓶油",
+    titleZh: "午餐残留 其六：油",
     searchKeywords: "Oil, Vinegar, Soup",
-    searchKeywordsZh: "油、醋、汤",
+    searchKeywordsZh: "油、醋、汤 三瓶油",
     series: "I",
     printInCatalog: false,
     showInStorefront: true,
@@ -1088,6 +1088,38 @@ to blow up my inhale.`,
     dimensionsZh: "9 × 16 厘米",
     description: "",
     descriptionZh: "",
+  },
+
+  {
+    id: "69",
+    // Her call (2026-12-12): Lunch Residuals No. 7, original only, no
+    // print. Price pending: the dimensions are not on record, so the
+    // formula price cannot be computed yet. The record stays hidden
+    // until she gives the size and approves the price. Do not unhide
+    // without adding the framed-original purchase option at her
+    // approved price.
+    title: "Lunch Residuals No. 7: Lingering Hot Pot",
+    titleZh: "午餐残留 其七：火锅余韵",
+    searchKeywords: "Lunch Residuals No. 7 lingering hot pot",
+    searchKeywordsZh: "午餐残留 其七 火锅余韵",
+    series: "I",
+    includeInArtbox: false,
+    printInCatalog: false,
+    showInStorefront: false,
+    hidden: true,
+    cardImage: "/watercolors/69/main.webp",
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "",
+    dimensionsZh: "",
+    description: "",
+    descriptionZh: "",
+    originalArt: true,
+    noPrintChip: true,
+    framed: true,
+    availabilityText: "Original art, framed",
+    availabilityTextZh: "原作，已装框",
   },
 
   // 静物
@@ -1462,7 +1494,7 @@ to blow up my inhale.`,
     // caption reads this record, so the 2026-12-12 Lunch Residuals
     // No. 6 rename lands here too.
     title: "Lunch Residuals No. 6: Three Oils",
-    titleZh: "午餐残留 其六：三瓶油",
+    titleZh: "午餐残留 其六：油",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
