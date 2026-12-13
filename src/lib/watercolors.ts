@@ -891,10 +891,15 @@ to blow up my inhale.`,
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
-    cardImage: "/watercolors/03/3.jpg",
+    // Her call (2026-12-12): the unframed painting photo she sent is the
+    // cover, and the white frame standing photo (3.jpg) comes off this
+    // page. main.jpg is the older unframed scan of the same painting, so
+    // it hides behind the new cover instead of showing twice. Files stay
+    // in place, the book keeps main.jpg.
+    cardImage: "/watercolors/03/cover-20261212.webp",
+    hiddenGalleryImages: ["main.jpg", "3.jpg"],
     imageCaptions: {
       "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
-      "3.jpg": { en: '8x10" framed fine art print', zh: "20 × 25 厘米装裱艺术微喷印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",
