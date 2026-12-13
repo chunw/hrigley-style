@@ -739,6 +739,56 @@ All colors MUST be HSL.
   width: 100%;
   min-width: 0;
 }
+
+/* About page in light mode (her call, 2026-12-13): the page follows the
+   site toggle instead of forcing dark. Dark mode keeps the original
+   black backdrop and white text; light mode swaps the backdrop to the
+   theme background and the hard-coded white text/borders to foreground
+   tones at matching strengths. */
+:root:not(.theme-dark) .about-hero {
+  background: hsl(var(--background));
+}
+:root:not(.theme-dark) .about-hero .about-bio-heading {
+  color: hsl(var(--foreground));
+  text-shadow: none;
+}
+:root:not(.theme-dark) .about-hero .about-bio-text {
+  color: hsl(var(--foreground) / 0.92);
+  text-shadow: none;
+}
+:root:not(.theme-dark) .about-hero .text-white {
+  color: hsl(var(--foreground));
+}
+:root:not(.theme-dark) .about-hero .text-white\/75 {
+  color: hsl(var(--foreground) / 0.75);
+}
+:root:not(.theme-dark) .about-hero .text-white\/60 {
+  color: hsl(var(--foreground) / 0.6);
+}
+:root:not(.theme-dark) .about-hero .text-white\/55 {
+  color: hsl(var(--foreground) / 0.55);
+}
+:root:not(.theme-dark) .about-hero .text-white\/50 {
+  color: hsl(var(--foreground) / 0.5);
+}
+:root:not(.theme-dark) .about-hero .text-white\/45 {
+  color: hsl(var(--foreground) / 0.45);
+}
+:root:not(.theme-dark) .about-hero .text-white\/40 {
+  color: hsl(var(--foreground) / 0.4);
+}
+:root:not(.theme-dark) .about-hero .border-white\/25 {
+  border-color: hsl(var(--foreground) / 0.25);
+}
+:root:not(.theme-dark) .about-hero .border-white\/20 {
+  border-color: hsl(var(--foreground) / 0.2);
+}
+:root:not(.theme-dark) .about-hero .border-white\/10 {
+  border-color: hsl(var(--foreground) / 0.1);
+}
+:root:not(.theme-dark) .about-hero .bg-white\/5 {
+  background-color: hsl(var(--foreground) / 0.05);
+}
 /* Markets & pop-ups block: the flex basis is its old column width, kept
    for the record; .about-markets-bottom below sets its standalone size. */
 .about-markets-column {

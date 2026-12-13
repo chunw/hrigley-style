@@ -1,6 +1,4 @@
-import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AboutSection from "@/components/AboutSection";
@@ -8,7 +6,6 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 
 const About = () => {
   const { t } = useLanguage();
-  const { forceDark } = useTheme();
 
   usePageMeta({
     title: t.about.title,
@@ -16,10 +13,9 @@ const About = () => {
     path: "/about",
   });
 
-  useEffect(() => {
-    forceDark(true);
-    return () => forceDark(false);
-  }, []);
+  // Follows the site light/dark toggle (her call, 2026-12-13); the
+  // light-mode colors for this page live in index.css under
+  // :root:not(.theme-dark) .about-hero.
 
   return (
     <div className="min-h-screen bg-background">
