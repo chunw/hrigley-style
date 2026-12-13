@@ -863,8 +863,11 @@ to blow up my inhale.`,
 
   {
     id: "8",
-     title: "Lunch Residuals No. 3: Lanzhou Lamian",
+     // Her call (2026-12-12): English subtitle Lanzhou Lamian
+     // becomes Lanzhou Pulled Noodles. Chinese title unchanged.
+     title: "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
     titleZh: "午餐残留 其三：兰州拉面",
+    searchKeywords: "Lanzhou Lamian",
    series: "I",
     printInCatalog: true,
     showInStorefront: false,
@@ -993,8 +996,8 @@ to blow up my inhale.`,
 {
     id: "13",
      // Her call (2026-12-12): this work is Lunch Residuals No. 6.
-     title: "Lunch Residuals No. 6: Oil, Vinegar, Soup",
-    titleZh: "午餐残留 其六：油、醋、汤",
+     title: "Lunch Residuals No. 6: Three Oils",
+    titleZh: "午餐残留 其六：三瓶油",
     searchKeywords: "Oil, Vinegar, Soup",
     searchKeywordsZh: "油、醋、汤",
     series: "I",
@@ -1458,8 +1461,8 @@ to blow up my inhale.`,
     // Same work as record 13 (merged into it); the book's facsimile
     // caption reads this record, so the 2026-12-12 Lunch Residuals
     // No. 6 rename lands here too.
-    title: "Lunch Residuals No. 6: Oil, Vinegar, Soup",
-    titleZh: "午餐残留 其六：油、醋、汤",
+    title: "Lunch Residuals No. 6: Three Oils",
+    titleZh: "午餐残留 其六：三瓶油",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
