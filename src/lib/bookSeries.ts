@@ -162,7 +162,7 @@ export const BOOK_SERIES: BookSeries[] = [
     // punctuation reworked at the joins (draft translation, pending
     // her review). Third paragraph unchanged in both languages.
     textEn: "For ten years I have been on the road: painting on a hostel roof in Milan in the blue hour; crossing a river inside a Slovenian cave that felt like the edge of the sky; in Iceland, made to cry by the purity of the blue. In Rome I cooked with a chef, and in Seville I walked the cobblestones to learn flamenco guitar. Watching the Quiraing in the fog, highland cattle standing in the green, unreal, motionless.\n\nJourneys end, one after another. An experience is never left whole, only in fragments: a color, an object too ordinary to be a souvenir, a slew of adjacencies: what chanced to lie beside what, touching for a brief moment. That is how history actually exists. Beneath it, people shop, eat, drive, and leave, most of them never bothering to look back.",
-    textZh: "十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；在冰岛被蓝色纯净到哭。 在罗马和大厨一起做饭，在塞维利亚踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里，高山牦牛站在绿里，超现实般一动不动。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么 --<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
+    textZh: "十年，我一直在路上：在米兰青色的清晨，青旅屋顶上画画；在斯洛文尼亚宛如天际的岩洞中过河；在冰岛被蓝色纯净到哭。 在罗马和大厨一起做饭，在塞维利亚踏着石板路去学弗拉门戈吉他。看 Quiraing 在雾里，高山牦牛站在绿里，超现实般一动不动。\n\n旅程一次次散场。<br />一段经历不会整段留下来，而总是以碎片的方式：<br />一个颜色，一件普通到成不了纪念品的东西，<br />一组相邻的关系：什么恰好挨着什么<br />也只挨了那么一会儿，就散了。<br />历史实际就是这样存在的，<br />人们在它底下买东西、吃饭、开车、离开，<br />多半头都不抬。",
     mergedInto: "watercolor-split",
   },
   {
