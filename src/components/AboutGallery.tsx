@@ -180,9 +180,8 @@ const PHOTOS: GalleryPhoto[] = [
     // text kept whole. Caption polished with her and chosen by her
     // (2026-12-11, version 1); the Chinese is the rendering she picked.
     src: "/about/gallery-suo-debut-20260912.webp",
-    captionEn:
-      "Slightly Useful Objects debuted on September 12, 2026. Wearable, or somehow useful in everyday life. Hand-sculpted one at a time in my New York studio.",
-    captionZh: "微用之物 2026 年 9 月 12 日首发。可以戴。或者在日常里多少有点用。在纽约工作室一件一件手捏。",
+    captionEn: "Slightly Useful Objects debuted on September 12, 2026.",
+    captionZh: "微用之物于 2026 年 9 月 12 日首发。",
   },
 ];
 
@@ -258,37 +257,42 @@ const PageFace = ({
       : "linear-gradient(to left, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)";
   return (
     <div
-      className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#f5f2ea]"
+      className="absolute inset-0 flex flex-col overflow-hidden bg-[#f5f2ea] px-8 pb-10 pt-8"
       style={{ backgroundImage: spineShade }}
     >
       {photo && (
         <>
-          {photo.instagramEmbedUrl ? (
-            <iframe
-              src={photo.instagramEmbedUrl}
-              title={zh ? photo.captionZh : photo.captionEn}
-              loading="lazy"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-              className="block h-[76%] w-[86%] max-w-[420px] border-0 bg-white shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
-            />
-          ) : photo.videoSrc ? (
-            <video
-              src={photo.videoSrc}
-              poster={photo.src}
-              controls
-              playsInline
-              preload="none"
-              className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
-            />
-          ) : (
-            <img
-              src={photo.src}
-              alt=""
-              className="block max-h-[76%] max-w-[86%] object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
-            />
-          )}
-          <div className="absolute inset-x-0 bottom-7 flex justify-center px-6">
+          {/* Photo takes all height left after the caption, so vertical
+              photos fill the page instead of floating small in the
+              middle with wide cream margins (her 2026-12-12 note). */}
+          <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+            {photo.instagramEmbedUrl ? (
+              <iframe
+                src={photo.instagramEmbedUrl}
+                title={zh ? photo.captionZh : photo.captionEn}
+                loading="lazy"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="block h-full w-full max-w-[420px] border-0 bg-white shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+              />
+            ) : photo.videoSrc ? (
+              <video
+                src={photo.videoSrc}
+                poster={photo.src}
+                controls
+                playsInline
+                preload="none"
+                className="block max-h-full max-w-full object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+              />
+            ) : (
+              <img
+                src={photo.src}
+                alt=""
+                className="block max-h-full max-w-full object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+              />
+            )}
+          </div>
+          <div className="mt-4 flex shrink-0 justify-center">
             <Caption photo={photo} zh={zh} />
           </div>
           <div
