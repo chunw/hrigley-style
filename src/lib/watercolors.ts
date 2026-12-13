@@ -1014,6 +1014,8 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
+    background: `In painting food from life, rather than painting the whole container, I prefer to pull my gaze in without limit, staring at those local blocks of color, and let them be the subject of the picture. Freed from the container, the flowing shape of the fermented tofu shows itself. “Watercolor itself is beautiful.” The miniature world made of Indian red and lemon yellow is itself a visual pleasure.`,
+    backgroundZh: `在食物写生中，比起画出完整的容器，我更偏好把视线无限拉近，去盯着那些局部的色块看，并且让它们作为画面主体。没有了容器的束缚，腐乳流淌的外型得以彰显。“水彩本身就好看”，印度红和柠檬黄构成的微型世界，本身就是一种视觉享受。`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     // Her call (2026-12-07): the print option comes off this page. The
     // framed original (already sold) is the only offer left, so the
