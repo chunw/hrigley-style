@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
-import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImage } from "@/lib/watercolors";
+import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImage, watercolorShopTitle } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
 import { spiritWorks, spiritCatalogOrder, spiritCoverImage } from "@/lib/21spirit";
@@ -181,9 +181,9 @@ function buildCatalogProducts(showAll: boolean) {
       const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
-        name: w.title,
-        title: w.title,
-        title_zh: w.titleZh ?? null,
+        name: watercolorShopTitle(w, false),
+        title: watercolorShopTitle(w, false),
+        title_zh: w.shopTitleZh ?? w.titleZh ?? null,
         searchKeywords: w.searchKeywords,
         searchKeywordsZh: w.searchKeywordsZh,
         description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : originalOnly ? (w.description ?? "") : buildDescription(w.description, printInfo),

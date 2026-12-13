@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang, watercolorPlaceTitle } from "@/lib/watercolors";
+import { getWatercolor, seriesList, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorMainImage, descriptionForLang, watercolorPlaceTitle, watercolorShopTitle } from "@/lib/watercolors";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { withInches } from "@/lib/dimensions";
 import { buyableNavigableItems, watercolorSeriesNavigableItems } from "@/hooks/useProducts";
@@ -35,8 +35,8 @@ const WatercolorDetail = () => {
   // Notes from the Road detail titles match the road catalog: the
   // place title ("City, Country"), not the recorded work title (her
   // correction, 2026-12-08). One shared derivation, in the lib.
-  const titleEn = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, false) ?? work.title) : work.title) : undefined;
-  const titleZh = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, true) ?? work.titleZh) : work.titleZh) : undefined;
+  const titleEn = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, false) ?? watercolorShopTitle(work, false)) : watercolorShopTitle(work, false)) : undefined;
+  const titleZh = work ? (work.series === "IV" ? (watercolorPlaceTitle(work, true) ?? watercolorShopTitle(work, true)) : watercolorShopTitle(work, true)) : undefined;
 
   usePageMeta({
     title: work ? (titleEn ?? work.title) : "Watercolor",

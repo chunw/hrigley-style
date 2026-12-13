@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CatalogCardHeader } from "@/components/CatalogCardHeader";
-import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorThumbImage, watercolorPlaceTitle, type Watercolor } from "@/lib/watercolors";
+import { watercolors, seriesList, catalogMeta, watercolorMainImage, watercolorThumbImage, watercolorPlaceTitle, watercolorShopTitle, type Watercolor } from "@/lib/watercolors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useRef, useState } from "react";
@@ -115,7 +115,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode }: {
         <h3 className="text-sm leading-snug product-title">
           {showCityTitle && watercolorPlaceTitle(work, lang === "zh")
             ? watercolorPlaceTitle(work, lang === "zh")
-            : (lang === "zh" ? work.titleZh : work.title)}
+            : watercolorShopTitle(work, lang === "zh")}
         </h3>
       </div>
 

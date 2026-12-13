@@ -101,6 +101,14 @@ export interface Watercolor {
   id: string;
   title: string;
   titleZh?: string;
+  /** Shop listing title when it differs from the work's own title
+      (her call, 2026-12-12: the Breakfast Residuals No. 1 original
+      listing reads "Breakfast Residuals No. 1 Original" so it is not
+      confused with the print listing of the same work). Shop
+      surfaces use this; the book and print catalog keep the work
+      title. */
+  shopTitle?: string;
+  shopTitleZh?: string;
   /** City/place the work is of (Notes from the Road postcards show it on
       their catalog cards in place of the series number). Taken from the
       work's own recorded location in its description. */
@@ -817,6 +825,10 @@ to blow up my inhale.`,
   }, {
     id: "1",
     title: "Breakfast Residuals No. 1",
+    shopTitle: "Breakfast Residuals No. 1 Original",
+    shopTitleZh: "早餐残留 其一 原作",
+    searchKeywords: "Breakfast Residuals No. 1",
+    searchKeywordsZh: "早餐残留 其一",
     highlight: true,
     titleZh: "早餐残留 其一",
     cardImage: "/watercolors/01/cover-wall-20261208.webp",
@@ -851,8 +863,11 @@ to blow up my inhale.`,
 
   {
     id: "8",
-     title: "Lunch Residuals No. 3: Lanzhou Lamian",
+     // Her call (2026-12-12): English subtitle Lanzhou Lamian
+     // becomes Lanzhou Pulled Noodles. Chinese title unchanged.
+     title: "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
     titleZh: "午餐残留 其三：兰州拉面",
+    searchKeywords: "Lanzhou Lamian",
    series: "I",
     printInCatalog: true,
     showInStorefront: false,
@@ -891,10 +906,15 @@ to blow up my inhale.`,
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
-    cardImage: "/watercolors/03/3.jpg",
+    // Her call (2026-12-12): the unframed painting photo she sent is the
+    // cover, and the white frame standing photo (3.jpg) comes off this
+    // page. main.jpg is the older unframed scan of the same painting, so
+    // it hides behind the new cover instead of showing twice. Files stay
+    // in place, the book keeps main.jpg.
+    cardImage: "/watercolors/03/cover-20261212.webp",
+    hiddenGalleryImages: ["main.jpg", "3.jpg"],
     imageCaptions: {
       "1.jpg": { en: '5x7" framed fine art print', zh: "13 × 18 厘米装裱艺术微喷印刷品" },
-      "3.jpg": { en: '8x10" framed fine art print', zh: "20 × 25 厘米装裱艺术微喷印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",
@@ -975,8 +995,11 @@ to blow up my inhale.`,
 
 {
     id: "13",
-     title: "Oil, Vinegar, Soup",
-    titleZh: "油、醋、汤",
+     // Her call (2026-12-12): this work is Lunch Residuals No. 6.
+     title: "Lunch Residuals No. 6: Three Oils",
+    titleZh: "午餐残留 其六：三瓶油",
+    searchKeywords: "Oil, Vinegar, Soup",
+    searchKeywordsZh: "油、醋、汤",
     series: "I",
     printInCatalog: false,
     showInStorefront: true,
@@ -1435,8 +1458,11 @@ to blow up my inhale.`,
   },
   {
     id: "63",
-    title: "Oil, Vinegar, Soup",
-    titleZh: "油、醋、汤",
+    // Same work as record 13 (merged into it); the book's facsimile
+    // caption reads this record, so the 2026-12-12 Lunch Residuals
+    // No. 6 rename lands here too.
+    title: "Lunch Residuals No. 6: Three Oils",
+    titleZh: "午餐残留 其六：三瓶油",
     series: "I",
     printInCatalog: false,
     showInStorefront: false,
@@ -1636,6 +1662,14 @@ export function watercolorPlaceTitle(work: Watercolor, zh: boolean): string | un
   const country = zh ? work.countryZh : work.country;
   if (!country) return city;
   return zh ? `${city}，${country}` : `${city}, ${country}`;
+}
+
+/* The title a work carries on shop surfaces: its shop listing title
+   when one is set, otherwise the work title. The book keeps reading
+   the work title directly. */
+export function watercolorShopTitle(work: Watercolor, zh: boolean): string {
+  if (zh) return work.shopTitleZh ?? work.titleZh ?? "";
+  return work.shopTitle ?? work.title;
 }
 
 export function watercolorThumbImage(work: Watercolor): string {

@@ -292,9 +292,13 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 
   {
     id: "breakfast-residuals-no-1-print",
-    title: "Breakfast Residuals No. 1",
-    name: "Breakfast Residuals No. 1",
-    title_zh: "早餐残留 其一",
+    // Her call (2026-12-12): this print listing and the framed
+    // original listing (/watercolors/1) sat side by side with the
+    // same title. The listing titles now say which is which; the
+    // work's own title is unchanged.
+    title: "Breakfast Residuals No. 1 Print",
+    name: "Breakfast Residuals No. 1 Print",
+    title_zh: "早餐残留 其一 印品",
     description_zh: "《残留》系列的艺术微喷印刷品。艺术家亲笔签名，编号版数。",
     detailed_description_html_zh: `<p>23 × 30 厘米艺术微喷，哑光艺术纸印制。</p>`,
     category_zh: "艺术微喷",
