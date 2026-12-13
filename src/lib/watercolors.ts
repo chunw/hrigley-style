@@ -246,22 +246,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -291,22 +283,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
@@ -336,22 +320,14 @@ The exquisite textiles before us are the accumulation of more than ten years of 
 
 The colonizers tore down the pyramids, so the villagers took the mountain that could not be torn down as their pyramid. The colonizers said only Catholicism could save their lives, so the villagers built a church: inside, no pews, but a floor covered in pine needles, candlelight, smoke, chickens, Coca-Cola and pox liquor: cultural camouflage and hidden resistance (as a scene, quite startling). Before the Spanish colonizers arrived, the trade routes of the Zinacantán villagers reached the Aztecs in the north and Guatemala in the south; of that past glory, no trace remains in this small valley village. The frenzied plunder of people and resources produced the paradox described in Open Veins of Latin America: the richer the land, the poorer its people. Chiapas is one of Mexico's most resource-rich states (fresh water, hydropower, coffee, oil palm are all here) yet it is the poorest region in the country.
 
-The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.
-
-(Watercolor sketches of traditional food and folk customs encountered on the road.)
-
-Travel is turning yourself into a transparent jellyfish clinging to the land beneath your feet; what is projected onto you is not only the colors around you, but also pain.`,
+The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tzeltal, Ch'ol, Tojolabal, Mam) who prepared in secret in the jungle and the mountains for ten years. On the day the North American Free Trade Agreement took effect in 1994, thousands of EZLN members occupied San Cristóbal de las Casas and several other towns, demanding work, land, housing, food, health care, education, independence, freedom, democracy, justice and peace, the very things promised in the constitution but never delivered.`,
     backgroundZh: `《墨西哥恰帕斯州玛雅原住民区》
 
 眼前这些极其精美的纺织品，是村中妇女十余年劳动的累积，一个月只能做完一件。做完一件接着做第二件，一件又一件。导游说，这些"家庭生活"是对女性人身自由的掠夺。一件织物能卖1000多比索，但是大公司过来，把纹样直接抄走，用机器织出一模一样的，一件卖80比索。拉美理论中的"双重暴力"，如此显形。
 
 殖民者拆了金字塔，村民便把拆不毁的山当做金字塔。殖民者说信天主教才能保住性命，村民便建起教堂，堂里没有长椅，但有满地松针、烛火、烟雾、鸡、可乐、pox酒这些文化伪装与隐秘抵抗（作为场景相当触目惊心）。西班牙殖民者到来之前，锡纳坎坦村民的商路北抵阿兹特克，南至危地马拉，那种昔日辉煌的面影，在这山谷间的小村落里踪迹已无。对人力物力的疯狂掠夺，造成《拉丁美洲被切开的血管》里描述的悖谬：越是富饶之地，越是赤贫之乡。恰帕斯是墨西哥资源最丰沛的州之一，淡水、水电、咖啡、油棕都在这里，却是全国最穷困的地区。
 
-萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。
-
-（水彩速写旅途所遇传统饮食、民俗若干）
-
-旅行就是把自己变成透明的海蜇吸附于足下的土地，投射在身上的不止周围的色彩，也有疼痛。`,    title: "San Cristóbal de las Casas, Mexico",
+萨帕塔运动EZLN的主体是tzotzil、tzeltal、ch'ol、tojolabal、mam等玛雅族裔农民，他们在丛林和山区里秘密筹备了10年。1994年北美自贸协定生效当天，数千名EZLN成员占领了San Cristóbal de Las Casas等几个城镇，要求工作、土地、住房、粮食、医疗、教育、独立、自由、民主、正义、和平，这些，就是宪法里许诺，但从没兑现过的东西。`,    title: "San Cristóbal de las Casas, Mexico",
     titleZh: "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
     city: "San Cristóbal de las Casas",
     cityZh: "圣克里斯托瓦尔-德拉斯卡萨斯",
