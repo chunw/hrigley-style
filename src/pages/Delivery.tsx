@@ -3,14 +3,14 @@ import deliveryJpg from "@/assets/delivery.jpg";
 import deliveryExampleOrderPng from "@/assets/delivery_example order.png";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-// Gong Chen order, shipped 2026-12-14 (USPS Priority Mail International, taxes prepaid)
-const customerName = "Chen";
+// Placeholder template: replace name, message and product names per order
+const customerName = "[Customer Name]";
 const trackingNumber = "CH263909760US";
 const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
 const carrier = "USPS Priority Mail International";
 const estimatedArrival = "7-14 business days";
-const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18), Scottish Highlands print";
-const quantity = "3";
+const itemName = "[Product Name]";
+const quantity = "[Quantity]";
 
 const deliveryHtml = `<!DOCTYPE html>
 <!-- saved from url=(0065)file:///Users/chunwangpersonallaptop/Downloads/package-email.html -->
@@ -470,15 +470,16 @@ const deliveryHtml = `<!DOCTYPE html>
 
         <div class="email-greeting"><span style="font-family: Helvetica, Arial, sans-serif;">Hi ${customerName},</span></div>
         <div class="email-headline">Your order<br>has <span>shipped</span> 📦</div>
+        <div class="email-body-text">[Your message here]</div>
        
         <a href="${trackingLink}" target="_blank" rel="noopener noreferrer" class="cta-btn">Track Your Package</a>
 
         <div class="attached-note">
           <div class="attached-note-label">📦 In this package</div>
           <div class="attached-note-body">
-            <strong>Breakfast Residuals No. 2: Three Pieces of Fermented Tofu</strong>, framed original<br>
-            <strong>Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)</strong><br>
-            <strong>Scottish Highlands</strong>, print ♡
+            <strong>[Product Name 1]</strong><br>
+            <strong>[Product Name 2]</strong><br>
+            <strong>[Product Name 3]</strong> ♡
           </div>
         </div>
 
