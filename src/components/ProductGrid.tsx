@@ -32,6 +32,16 @@ const COLLECTION_ORDER = [
   "Slightly Useful Object",
 ];
 
+// Product records tag this series with the short collection name
+// "21 Spirit", while the catalog series above carries the long name.
+// They are one series (owner call, 2026-12-14: one category, 13 pieces),
+// so the sidebar normalizes the short name onto the long one instead of
+// listing the same series twice, once per spelling.
+const COLLECTION_ALIASES: Record<string, string> = {
+  "21 Spirit": "In the Spirit of the 21st Century",
+};
+const normalizeCollection = (name: string) => COLLECTION_ALIASES[name] ?? name;
+
 // Series whose works live in the catalog data files, not in product
 // `collections` fields, so they never appear in the product-derived
 // Collections list on their own. The sidebar merges them in from their
@@ -135,7 +145,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
+  const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? normalizeCollection(searchParams.get("category") ?? "ALL"));
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [highlightOnly, setHighlightOnly] = useState(false);
   const [sfmomaOnly, setSfmomaOnly] = useState(false);
@@ -169,7 +179,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   // (deep link navigation, browser back/forward).
   useEffect(() => {
     if (lockedCategory) return;
-    const fromUrl = searchParams.get("category") ?? "ALL";
+    const fromUrl = normalizeCollection(searchParams.get("category") ?? "ALL");
     if (fromUrl !== selectedCategory) setSelectedCategory(fromUrl);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
@@ -197,7 +207,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   });
   const categories = ["ALL", ...Array.from(new Set(visibleProducts?.flatMap(p => getProductCategories(p)) || [])).sort((a, b) => a.localeCompare(b))];
   const collections = Array.from(new Set([
-    ...(visibleProducts?.flatMap(p => getProductCollections(p)) || []),
+    ...(visibleProducts?.flatMap(p => getProductCollections(p).map(normalizeCollection)) || []),
     ...Object.keys(SERIES_COLLECTION_COUNTS),
   ])).sort((a, b) => {
     const indexA = COLLECTION_ORDER.indexOf(a);
@@ -248,8 +258,14 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     // series name; product collections keep the product-count label.
     const seriesCount = SERIES_COLLECTION_COUNTS[col];
     if (seriesCount !== undefined) {
+      // Visible products tagged with the series' short alias name (the
+      // Black Mirrors original under "21 Spirit") belong to the same
+      // series and add to its count: 12 catalog works + 1 = 13.
+      const aliasCount = visibleProducts?.filter(p =>
+        getProductCollections(p).some(c => c !== col && normalizeCollection(c) === col)
+      ).length ?? 0;
       const label = pickLang(lang, (SERIES_COLLECTION_ZH[col] ?? col), col);
-      return <>{label} <span className="font-helvetica">({seriesCount})</span></>;
+      return <>{label} <span className="font-helvetica">({seriesCount + aliasCount})</span></>;
     }
     return tagLabel(col, getProductCollections, getProductCollectionsZh, tagCount(col, getProductCollections));
   };
@@ -289,7 +305,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const sfmomaCount = visibleProducts?.filter((p) => isFeaturedBySfmomaItem(p.id)).length ?? 0;
 
   const filteredProducts = visibleProducts?.filter(product => {
-    const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
+    const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).map(normalizeCollection).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
