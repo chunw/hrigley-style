@@ -9,7 +9,7 @@ const trackingNumber = "CH263909760US";
 const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
 const carrier = "USPS Priority Mail International";
 const estimatedArrival = "7-14 business days";
-const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road: Postcard Packet (Set of 18), Scottish Highlands print";
+const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18), Scottish Highlands print";
 const quantity = "3";
 
 const deliveryHtml = `<!DOCTYPE html>
@@ -477,7 +477,7 @@ const deliveryHtml = `<!DOCTYPE html>
           <div class="attached-note-label">📦 In this package</div>
           <div class="attached-note-body">
             <strong>Breakfast Residuals No. 2: Three Pieces of Fermented Tofu</strong>, framed original<br>
-            <strong>Notes from the Road: Postcard Packet (Set of 18)</strong><br>
+            <strong>Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)</strong><br>
             <strong>Scottish Highlands</strong>, print ♡
           </div>
         </div>
