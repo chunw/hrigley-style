@@ -571,14 +571,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     name: "Leaky Boundaries: After Hours Altar",
     title_zh: "渗漏的边界：下班后的祭坛",
     description_zh: "小职员在电脑旁睡去，粉色蜡烛在头顶燃烧，加班时光延伸进了另一个维度。",
-    detailed_description_html_zh: `<p>我的陶瓷作品从实用器型起步，烛台、杯子、碗，而后渗入超现实的景观。</p><p>以泥板手工搭建，施以釉料，每件作品都邀请了非陶瓷的客人：干燥植物、皮毛、玻璃与微型塑料小人。一个小职员在粉色蜡烛下靠着电脑睡着了；一头猪站在盛满花朵的玻璃杯上；一个婴儿在摇摇晃晃的巢碗里等待吐司。这些是功能性容器，也属于梦境逻辑与荒诞，在实用、雕塑与故事之间制造出渗漏的边界。</p><p>手建炻器，釉料，蜡烛，干草，微型电脑及人偶。约 13 × 20 × 46 厘米。</p><p>这一件已售出。</p><p>手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。</p><p>很喜欢看它现在这个样子，点着粉色的长烛，在桌上微微歪着。</p><p>曾展于纽约第 13 届 LIC Open Art Festival 的陶瓷群展《Leaky Boundaries》。</p>`,
+    detailed_description_html_zh: `<p>我的陶瓷作品从实用器型起步，烛台、杯子、碗，而后渗入超现实的景观。</p><p>以泥板手工搭建，施以釉料，每件作品都邀请了非陶瓷的客人：干燥植物、皮毛、玻璃与微型塑料小人。一个小职员在粉色蜡烛下靠着电脑睡着了；一头猪站在盛满花朵的玻璃杯上；一个婴儿在摇摇晃晃的巢碗里等待吐司。这些是功能性容器，也属于梦境逻辑与荒诞，在实用、雕塑与故事之间制造出渗漏的边界。</p><p>这一件已售出。</p><p>手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。</p><p>很喜欢看它现在这个样子，点着粉色的长烛，在桌上微微歪着。</p><p>曾展于纽约第 13 届 LIC Open Art Festival 的陶瓷群展《Leaky Boundaries》。</p>`,
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 55,
+    price: 60,
     currency: "USD",
     description: "A tiny worker asleep at his desk, beneath a pink candle, overtime extended into another dimension.",
-    detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>Hand-built in clay with glazes, each piece invites non-ceramic guests: dried plants, fur, glass, and miniature plastic figures. A tiny worker sleeps beside his computer under a pink candle. A pig balances on a flower-filled glass. A baby waits for toast in a wobbly nest-bowl. These are functional containers, but also of dream logic and absurdity, creating leaky boundaries between utility, sculpture, and story.</p><p>Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure. Approx. 13 × 20 × 46 cm.</p><p>Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p><p>Exhibited in Leaky Boundaries, the ceramics group exhibition of the 13th LIC Open Art Festival, New York.</p>`,
+    detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>Hand-built in clay with glazes, each piece invites non-ceramic guests: dried plants, fur, glass, and miniature plastic figures. A tiny worker sleeps beside his computer under a pink candle. A pig balances on a flower-filled glass. A baby waits for toast in a wobbly nest-bowl. These are functional containers, but also of dream logic and absurdity, creating leaky boundaries between utility, sculpture, and story.</p><p>Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p><p>Exhibited in Leaky Boundaries, the ceramics group exhibition of the 13th LIC Open Art Festival, New York.</p>`,
     dimensions: "Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure Approx. 13 × 20 × 46 cm.",
     dimensions_zh: "手建炻器，釉料，蜡烛，干草，微型电脑及人偶 约 13 × 20 × 46 厘米。",
     edition_info: null,
@@ -1176,6 +1176,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The magenta linen-box photograph (3.JPG): removed from the gallery
   // at her word, 2026-12-09; the file stays in the folder.
   "notes-from-the-road-mini-artbox": ["3.JPG"],
+  // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
+  // photo as the cover-cali-20261207.webp cover, and After Hours
+  // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
+  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1217,7 +1221,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
   // then the rest in their usual order.
-  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp"],
+  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
