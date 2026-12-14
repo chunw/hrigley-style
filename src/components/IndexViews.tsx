@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
@@ -74,13 +75,13 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
 
   const factsLine = (items: ShopItem[]) => {
     const forSale = items.filter((p) => !p.soldOut);
-    const parts = [zh ? `共 ${items.length} 件` : `${items.length} works`];
-    parts.push(zh ? `${forSale.length} 件可买` : `${forSale.length} for sale`);
+    const parts = [pickLang(lang, `共 ${items.length} 件`, `${items.length} works`)];
+    parts.push(pickLang(lang, `${forSale.length} 件可买`, `${forSale.length} for sale`));
     if (forSale.length > 0) {
       const lowest = Math.min(...forSale.map((p) => p.price));
-      parts.push(zh ? `$${lowest} 起` : `from $${lowest}`);
+      parts.push(pickLang(lang, `$${lowest} 起`, `from $${lowest}`));
     }
-    return parts.join(zh ? "，" : ", ");
+    return parts.join(pickLang(lang, "，", ", "));
   };
 
   const renderMotif = (motif: Motif) => {
@@ -88,7 +89,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
       .map((id) => itemsById.get(id))
       .filter((p): p is ShopItem => Boolean(p));
     if (items.length === 0) return null;
-    const name = zh ? motif.nameZh : motif.nameEn;
+    const name = pickLang(lang, motif.nameZh, motif.nameEn);
     return (
       <section
         key={motif.id}
@@ -104,7 +105,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {zh ? "参见" : "See also"}
+              {pickLang(lang, "参见", "See also")}
             </span>
             {motif.seeAlso.map((otherId) => {
               const other = motifById.get(otherId);
@@ -116,14 +117,14 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
                   onClick={() => jumpTo(otherId)}
                   className="border border-border px-2.5 py-1 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
                 >
-                  {zh ? other.nameZh : other.nameEn}
+                  {pickLang(lang, other.nameZh, other.nameEn)}
                 </button>
               );
             })}
           </div>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {items.map((p) => {
-              const title = zh ? p.title_zh : p.title || p.name;
+              const title = pickLang(lang, p.title_zh, p.title) || p.name;
               return (
                 <Link key={p.id} to={p.detailPath ?? `/product/${p.id}`} className="group block">
                   <div className="relative aspect-square overflow-hidden bg-muted">
@@ -153,7 +154,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
                 to="/featured-by-sfmoma"
                 className="inline-block border border-border px-3 py-2 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background"
               >
-                {zh ? "看完整目录" : "View the full catalog"}
+                {pickLang(lang, "看完整目录", "View the full catalog")}
               </Link>
             </div>
           )}
@@ -179,12 +180,12 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
       <section className={`${headerClassName} ${view === "grid" ? "pb-12" : ""}`}>
         {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
         <div className={`flex flex-wrap items-center gap-2.5 ${title ? "mt-6" : ""}`}>
-          <span className="mr-1 text-sm font-semibold uppercase tracking-[0.14em]">{zh ? "切换视图" : "Switch view"}</span>
-          {toggleButton("stream", zh ? "河流" : "Stream")}
-          {toggleButton("timeline", zh ? "时间线" : "Timeline")}
-          {toggleButton("grid", zh ? "网格" : "Grid")}
-          {toggleButton("index", zh ? "母题" : "Motifs")}
-          {toggleButton("map", zh ? "地图" : "Map")}
+          <span className="mr-1 text-sm font-semibold uppercase tracking-[0.14em]">{pickLang(lang, "切换视图", "Switch view")}</span>
+          {toggleButton("stream", pickLang(lang, "河流", "Stream"))}
+          {toggleButton("timeline", pickLang(lang, "时间线", "Timeline"))}
+          {toggleButton("grid", pickLang(lang, "网格", "Grid"))}
+          {toggleButton("index", pickLang(lang, "母题", "Motifs"))}
+          {toggleButton("map", pickLang(lang, "地图", "Map"))}
           {catalogButtons && (
             <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
               <CatalogPrintButtons />

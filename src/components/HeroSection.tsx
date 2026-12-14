@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -60,7 +61,7 @@ const HeroSection = ({
       )}
       <div className="cargo-hero-inner">
         {!hideTitle && (
-          <h1 className={`hidden sm:block shop-title cargo-hero-title ${lang === "en" ? "gloria-title" : ""} ${titleBlack ? "!text-black" : ""}`}>
+          <h1 className={`hidden sm:block shop-title cargo-hero-title ${pickLang(lang, "", "gloria-title")} ${titleBlack ? "!text-black" : ""}`}>
             {titleOverride ? (
               <span className="hero-title-brand block">{titleOverride}</span>
             ) : (

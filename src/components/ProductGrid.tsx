@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -9,9 +10,11 @@ import { isHighlightedGridItem } from "@/lib/highlighted";
 import { isFeaturedBySfmomaItem } from "@/lib/motifIndex";
 
 import { getCollectionCatalogLink } from "@/lib/collectionLinks";
-import { spiritWorks, catalogMeta as spiritCatalogMeta } from "@/lib/21spirit";
-import { photographyWorks, catalogMeta as photoCatalogMeta } from "@/lib/photography";
-import { watercolors, seriesList as watercolorSeriesList } from "@/lib/watercolors";
+import { catalogMeta as spiritCatalogMeta } from "@/lib/21spirit";
+import { catalogMeta as photoCatalogMeta } from "@/lib/photography";
+import { seriesList as watercolorSeriesList } from "@/lib/watercolors";
+import { catalogMeta as remainsCatalogMeta } from "@/lib/remains";
+import { SERIES_CATALOG_COUNTS } from "@/lib/seriesCounts";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -31,6 +34,16 @@ const COLLECTION_ORDER = [
   "Slightly Useful Object",
 ];
 
+// Product records tag this series with the short collection name
+// "21 Spirit", while the catalog series above carries the long name.
+// They are one series (owner call, 2026-12-14: one category only),
+// so the sidebar normalizes the short name onto the long one instead of
+// listing the same series twice, once per spelling.
+const COLLECTION_ALIASES: Record<string, string> = {
+  "21 Spirit": "In the Spirit of the 21st Century",
+};
+const normalizeCollection = (name: string) => COLLECTION_ALIASES[name] ?? name;
+
 // Series whose works live in the catalog data files, not in product
 // `collections` fields, so they never appear in the product-derived
 // Collections list on their own. The sidebar merges them in from their
@@ -39,18 +52,11 @@ const COLLECTION_ORDER = [
 // lib/collectionLinks, like the product collections do. The count is the
 // number of works that series' own catalog page lists, the same number
 // printed on that page; the ZH label comes from the same data files.
-const watercolorSeriesCount = (seriesId: string) =>
-  watercolors.filter((w) => w.series === seriesId && !w.hidden).length;
 const watercolorSeriesZh = (englishName: string) =>
   watercolorSeriesList.find((s) => s.englishName === englishName)?.chineseName;
-const SERIES_COLLECTION_COUNTS: Record<string, number> = {
-  "In the Spirit of the 21st Century": spiritWorks.length,
-  "Inner Wilderness": photographyWorks.length,
-  "Residuals": watercolorSeriesCount("I"),
-  "Still Things": watercolorSeriesCount("II"),
-  "Notes from the Road": watercolorSeriesCount("IV"),
-};
+const SERIES_COLLECTION_COUNTS = SERIES_CATALOG_COUNTS;
 const SERIES_COLLECTION_ZH: Record<string, string | undefined> = {
+  "Remains": remainsCatalogMeta.zh,
   "In the Spirit of the 21st Century": spiritCatalogMeta.zh,
   "Inner Wilderness": photoCatalogMeta.zh,
   "Residuals": watercolorSeriesZh("Residuals"),
@@ -134,7 +140,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? searchParams.get("category") ?? "ALL");
+  const [selectedCategory, setSelectedCategory] = useState(() => lockedCategory ?? normalizeCollection(searchParams.get("category") ?? "ALL"));
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [highlightOnly, setHighlightOnly] = useState(false);
   const [sfmomaOnly, setSfmomaOnly] = useState(false);
@@ -158,17 +164,20 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     );
   };
 
+  // Switching any filter returns the page to the top (her call,
+  // 2026-12-14), so the new result set is read from its first card.
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const handleFilterSelect = (value: string) => {
     setSelectedCategory(value);
     if (!lockedCategory) setCategoryParam(value);
-    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToTop();
   };
 
   // Pick up ?category= changes that didn't come from a sidebar click
   // (deep link navigation, browser back/forward).
   useEffect(() => {
     if (lockedCategory) return;
-    const fromUrl = searchParams.get("category") ?? "ALL";
+    const fromUrl = normalizeCollection(searchParams.get("category") ?? "ALL");
     if (fromUrl !== selectedCategory) setSelectedCategory(fromUrl);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
@@ -196,7 +205,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   });
   const categories = ["ALL", ...Array.from(new Set(visibleProducts?.flatMap(p => getProductCategories(p)) || [])).sort((a, b) => a.localeCompare(b))];
   const collections = Array.from(new Set([
-    ...(visibleProducts?.flatMap(p => getProductCollections(p)) || []),
+    ...(visibleProducts?.flatMap(p => getProductCollections(p).map(normalizeCollection)) || []),
     ...Object.keys(SERIES_COLLECTION_COUNTS),
   ])).sort((a, b) => {
     const indexA = COLLECTION_ORDER.indexOf(a);
@@ -230,14 +239,15 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   ) => {
     const label = (() => {
       if (tag === "ALL") return t.productGrid.categoryAll;
-      if (zh) {
-        for (const product of visibleProducts || []) {
-          const index = getTags(product).indexOf(tag);
-          if (index !== -1) return getTagsZh(product)[index] || tag;
+      let zhLabel: string | undefined;
+      for (const product of visibleProducts || []) {
+        const index = getTags(product).indexOf(tag);
+        if (index !== -1 && getTagsZh(product)[index]) {
+          zhLabel = getTagsZh(product)[index];
+          break;
         }
-        return tag;
       }
-      return tag;
+      return pickLang(lang, zhLabel ?? tag, tag);
     })();
     return <>{label} <span className="font-helvetica">({count})</span></>;
   };
@@ -247,7 +257,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     // series name; product collections keep the product-count label.
     const seriesCount = SERIES_COLLECTION_COUNTS[col];
     if (seriesCount !== undefined) {
-      const label = zh ? (SERIES_COLLECTION_ZH[col] ?? col) : col;
+      const label = pickLang(lang, (SERIES_COLLECTION_ZH[col] ?? col), col);
       return <>{label} <span className="font-helvetica">({seriesCount})</span></>;
     }
     return tagLabel(col, getProductCollections, getProductCollectionsZh, tagCount(col, getProductCollections));
@@ -288,7 +298,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const sfmomaCount = visibleProducts?.filter((p) => isFeaturedBySfmomaItem(p.id)).length ?? 0;
 
   const filteredProducts = visibleProducts?.filter(product => {
-    const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).includes(selectedCategory);
+    const categoryMatch = selectedCategory === "ALL" || getProductCategories(product).includes(selectedCategory) || getProductCollections(product).map(normalizeCollection).includes(selectedCategory);
     const searchText = buildProductSearchText(product as Record<string, unknown>);
     const searchMatch = !normalizedSearchQuery || searchText.includes(normalizedSearchQuery.toLowerCase());
     const sizeMatch = !selectedSize || getPrintSizes(product).includes(selectedSize);
@@ -399,7 +409,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {showHighlightFilter && highlightedCount > 0 && (
                       <button
                         type="button"
-                        onClick={() => setHighlightOnly((prev) => !prev)}
+                        onClick={() => { setHighlightOnly((prev) => !prev); scrollToTop(); }}
                         aria-pressed={highlightOnly}
                         className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
                       >
@@ -412,7 +422,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                         to="/featured-by-sfmoma"
                         className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
                       >
-                        {lang === "zh" ? "旧金山现代艺术博物馆 (SFMOMA) 精选" : "Featured by San Francisco Museum of Modern Art (SFMOMA)"} <span className="font-helvetica">({sfmomaCount})</span>
+                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
                       </Link>
                     )}
                   </nav>
@@ -445,7 +455,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       {t.productGrid.sizeHeading}
                     </p>
                     <button
-                      onClick={() => setSelectedSize(null)}
+                      onClick={() => { setSelectedSize(null); scrollToTop(); }}
                       className={`${FILTER_BUTTON_BASE} ${
                         selectedSize === null
                           ? FILTER_BUTTON_ACTIVE
@@ -457,14 +467,14 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {sizeOptions.map(([size, count]) => (
                       <button
                         key={size}
-                        onClick={() => setSelectedSize(size === selectedSize ? null : size)}
+                        onClick={() => { setSelectedSize(size === selectedSize ? null : size); scrollToTop(); }}
                         className={`${FILTER_BUTTON_BASE} ${
                           selectedSize === size
                             ? FILTER_BUTTON_ACTIVE
                             : FILTER_BUTTON_IDLE
                         }`}
                       >
-                        {zh ? withInches(`${size} 厘米`, "zh") : withInches(`${size} cm`, "en")} <span className="font-helvetica">({count})</span>
+                        {pickLang(lang, withInches(`${size} 厘米`, "zh"), withInches(`${size} cm`, "en"))} <span className="font-helvetica">({count})</span>
                       </button>
                     ))}
                   </nav>

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -12,6 +13,8 @@ import { getProductCategories, getProductCategoriesZh, getProductCollections, ge
 import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
+import ProductReviews from "@/components/ProductReviews";
+import { aggregateRating, approvedReviews } from "@/lib/productReviews";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { SHOP_URL } from "@/lib/constants";
 import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
@@ -61,6 +64,18 @@ const ProductDetails = () => {
           description: (product.description || "").replace(/<[^>]*>/g, " ").trim() || undefined,
           image: product.image_url,
           category: getProductCategories(product).join(", ") || undefined,
+          ...(aggregateRating(id ?? "")
+            ? {
+                aggregateRating: aggregateRating(id ?? ""),
+                review: approvedReviews(id ?? "").map((rev) => ({
+                  "@type": "Review",
+                  author: rev.author,
+                  datePublished: rev.date,
+                  reviewBody: rev.textEn,
+                  reviewRating: { "@type": "Rating", ratingValue: rev.rating },
+                })),
+              }
+            : {}),
           offers: {
             "@type": "Offer",
             url: `${SHOP_URL.replace(/\/$/, "")}/product/${id ?? ""}`,
@@ -130,20 +145,20 @@ const ProductDetails = () => {
 
   // Language fields never fall back across languages: in Chinese mode a field
   // without a Chinese version is not shown at all (no English mixed in).
-  const displayTitle = zh ? product.title_zh : (product.title || product.name);
+  const displayTitle = pickLang(lang, product.title_zh, (product.title || product.name));
   // Same highlight marker as the catalog works: a small pink star by the title.
   const highlighted = !!(product as { highlight?: boolean }).highlight;
   const englishCategories = getProductCategories(product);
-  const displayCategories = zh ? getProductCategoriesZh(product) : englishCategories;
+  const displayCategories = pickLang(lang, getProductCategoriesZh(product), englishCategories);
   const englishCollections = getProductCollections(product);
-  const displayCollections = zh ? getProductCollectionsZh(product) : englishCollections;
+  const displayCollections = pickLang(lang, getProductCollectionsZh(product), englishCollections);
   const seriesCollection = englishCollections.find((name) => COLLECTION_CATALOGS[name]);
-  const displayDescription = zh ? product.description_zh : product.description;
-  const displayDetailedHtml = zh ? product.detailed_description_html_zh : product.detailed_description_html;
-  const displayContextHtml = zh ? (product as { context_html_zh?: string }).context_html_zh : (product as { context_html?: string }).context_html;
-  const displayEditionInfo = zh ? product.edition_info_zh : product.edition_info;
+  const displayDescription = pickLang(lang, product.description_zh, product.description);
+  const displayDetailedHtml = pickLang(lang, product.detailed_description_html_zh, product.detailed_description_html);
+  const displayContextHtml = pickLang(lang, (product as { context_html_zh?: string }).context_html_zh, (product as { context_html?: string }).context_html);
+  const displayEditionInfo = pickLang(lang, product.edition_info_zh, product.edition_info);
   const artboxPrintCount = getArtboxPrintCount(product.id);
-  const displayDimensions = zh ? (product as any).dimensions_zh : product.dimensions;
+  const displayDimensions = pickLang(lang, (product as any).dimensions_zh, product.dimensions);
   const seriesPageLink = SERIES_PAGE_LINKS[product.id];
 
   return (
@@ -160,7 +175,7 @@ const ProductDetails = () => {
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
-                {lang === "zh" ? "上一件" : "Previous work"}
+                {pickLang(lang, "上一件", "Previous work")}
               </button>
             )}
             {nextItem && (
@@ -169,7 +184,7 @@ const ProductDetails = () => {
                 onClick={() => navigate(nextItem.path)}
                 className="prev-next-btn inline-flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
-                {lang === "zh" ? "下一件" : "Next work"}
+                {pickLang(lang, "下一件", "Next work")}
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}
@@ -221,7 +236,7 @@ const ProductDetails = () => {
               </div>
               {(() => {
                 const caption = product && allImages[selectedIndex]
-                  ? productImageCaption(product.id, allImages[selectedIndex].image_url, zh ? "zh" : "en")
+                  ? productImageCaption(product.id, allImages[selectedIndex].image_url, pickLang(lang, "zh", "en"))
                   : null;
                 return caption ? (
                   <p className="mt-2 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">{caption}</p>
@@ -280,19 +295,19 @@ const ProductDetails = () => {
                 (her call, 2026-12-04). */}
             {englishCategories.includes(ORIGINAL_ART_CATEGORY) && (
               <p className="text-sm text-muted-foreground font-helvetica">
-                {zh ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}
+                {pickLang(lang, "原作，附艺术家亲笔签名的真品证书。", "Original artwork, with a certificate of authenticity signed by the artist.")}
               </p>
             )}
 
             {displayDescription && (
               <div className="space-y-2">
-                <p className="text-muted-foreground font-helvetica">{withInches(displayDescription, zh ? "zh" : "en")}</p>
+                <p className="text-muted-foreground font-helvetica">{withInches(displayDescription, pickLang(lang, "zh", "en"))}</p>
               </div>
             )}
 
             {artboxPrintCount > 0 && (
               <p className="text-sm text-muted-foreground">
-                {artboxPrintCount} {zh ? "张印刷品" : "prints included"}
+                {artboxPrintCount} {pickLang(lang, "张印刷品", "prints included")}
               </p>
             )}
 
@@ -301,14 +316,14 @@ const ProductDetails = () => {
                 <h3 className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">{t.productDetails.details}</h3>
                 <div
                   className="text-muted-foreground font-helvetica whitespace-pre-wrap product-details-html"
-                  dangerouslySetInnerHTML={{ __html: withInches(displayDetailedHtml, zh ? "zh" : "en") }}
+                  dangerouslySetInnerHTML={{ __html: withInches(displayDetailedHtml, pickLang(lang, "zh", "en")) }}
                 />
               </div>
             )}
 
             {displayDimensions && (
               <div className="space-y-2">
-                <p className="text-muted-foreground font-helvetica">{withInches(displayDimensions, zh ? "zh" : "en")}</p>
+                <p className="text-muted-foreground font-helvetica">{withInches(displayDimensions, pickLang(lang, "zh", "en"))}</p>
               </div>
             )}
 
@@ -343,7 +358,7 @@ const ProductDetails = () => {
             {product.soldOut && (
               <div className="pt-4">
                 <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
-                  {zh ? "售罄" : "Sold Out"}
+                  {pickLang(lang, "售罄", "Sold Out")}
                 </div>
               </div>
             )}
@@ -354,7 +369,7 @@ const ProductDetails = () => {
                   to={seriesPageLink.path}
                   className="font-helvetica text-sm text-foreground underline underline-offset-4 hover:opacity-70 transition-opacity"
                 >
-                  {zh ? `查看完整系列：${seriesPageLink.labelZh}` : `View the full series: ${seriesPageLink.labelEn}`} →
+                  {pickLang(lang, `查看完整系列：${seriesPageLink.labelZh}`, `View the full series: ${seriesPageLink.labelEn}`)} →
                 </Link>
               </div>
             )}
@@ -365,13 +380,17 @@ const ProductDetails = () => {
         {displayContextHtml && (
           <section className="mt-20 border-t border-border pt-10">
             <div className="max-w-3xl space-y-2">
-              <h3 className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">{zh ? "源起" : "Provenance"}</h3>
+              <h3 className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">{pickLang(lang, "源起", "Provenance")}</h3>
               <div
                 className="text-base leading-relaxed text-muted-foreground font-helvetica whitespace-pre-wrap product-details-html"
-                dangerouslySetInnerHTML={{ __html: withInches(displayContextHtml, zh ? "zh" : "en") }}
+                dangerouslySetInnerHTML={{ __html: withInches(displayContextHtml, pickLang(lang, "zh", "en")) }}
               />
             </div>
           </section>
+        )}
+
+        {id === "tote" && (
+          <ProductReviews productId="tote" />
         )}
       </main>
 

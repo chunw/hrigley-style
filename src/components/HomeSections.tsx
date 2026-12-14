@@ -1,3 +1,4 @@
+import { pickLang, type Lang } from "@/lib/bilingual";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight } from "lucide-react";
@@ -12,8 +13,8 @@ const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 /** A work's fields in the current language only; absent stays absent. */
-const inLang = (zh: boolean, en?: string | null, cn?: string | null) =>
-  (zh ? cn : en)?.trim() || null;
+const inLang = (lang: Lang, en?: string | null, cn?: string | null) =>
+  (pickLang(lang, cn, en))?.trim() || null;
 
 const ROTATE_MS = 6000;
 
@@ -224,7 +225,7 @@ export const HomeBook = () => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const printed = products.find((p) => p.id === "book-paintings-2019-2026");
-  const printedTitle = printed ? inLang(zh, printed.title, printed.title_zh) : null;
+  const printedTitle = printed ? inLang(lang, printed.title, printed.title_zh) : null;
 
   return (
     <section id="book" className="scroll-mt-6 bg-primary text-black">

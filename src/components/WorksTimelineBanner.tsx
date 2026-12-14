@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SITE_URL } from "@/lib/constants";
 
@@ -40,7 +41,7 @@ const WorksTimelineBanner = ({
         <div className={innerClassName}>
           <div>
             <p className="small-title text-3xl md:text-4xl">
-              {lang === "zh" ? "作品时间线" : "Works Timeline"}
+              {pickLang(lang, "作品时间线", "Works Timeline")}
             </p>
             <p className="mt-2 text-sm text-white/70">
               {lang === "zh"

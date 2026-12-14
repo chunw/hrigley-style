@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import { BookImage, Frame } from "lucide-react";
 import Header from "@/components/Header";
@@ -113,7 +114,7 @@ const Catalogs = () => {
     return {
       to: `/watercolor-catalog/${s.slug}`,
       image: firstWork ? watercolorThumbImage(firstWork) : "",
-      label: lang === "zh" ? s.chineseName : s.englishName,
+      label: pickLang(lang, s.chineseName, s.englishName),
     };
   });
   const tiles = [
@@ -138,7 +139,7 @@ const Catalogs = () => {
             className="sans-label font-normal inline-flex items-center gap-2 transition-colors text-xs uppercase tracking-widest px-3 py-2 hover:text-primary"
           >
             <Frame className="h-4 w-4" />
-            {lang === "zh" ? "在墙上看看" : "View on Your Wall"}
+            {pickLang(lang, "在墙上看看", "View on Your Wall")}
           </Link>
         </div>
       </div>

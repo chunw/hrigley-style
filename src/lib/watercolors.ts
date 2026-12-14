@@ -125,6 +125,12 @@ export interface Watercolor {
       the work's regular print option (her call, 2026-12-04, for the two
       Still Things works moved into Notes from the Road). */
   postcardPrice?: number;
+  /** Sold and labelled as a postcard / stationery (her call,
+      2026-12-14, for Still Things #14 and #18): the grid card
+      category is Stationery, the detail page carries the Postcards
+      chip, and the 10 x 15 option reads as a postcard. The work
+      title stays the work title. */
+  postcard?: boolean;
   series: string;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
@@ -807,8 +813,8 @@ to blow up my inhale.`,
     price: 4,
     priceLabel: "$4 / $100",
     printPrice: 100,
-    printOptionLabel: "10 × 15 cm fine art print",
-    printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
+    printOptionLabel: "10 × 15 cm giclée postcard, printed on matte art paper",
+    printOptionLabelZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
     framedDimensions: "20 × 25 cm",
     framedDimensionsZh: "20 × 25 厘米",
     framed: true,
@@ -1014,6 +1020,14 @@ to blow up my inhale.`,
     titleZh: "早餐残留 其二：三块腐乳",
     searchKeywords: "fermented tofu three pieces of fermented tofu",
     searchKeywordsZh: "腐乳 三块腐乳",
+    // Her call (2026-12-14): the unframed original photo she sent is
+    // the second gallery image. It is the same content as 4.jpg, so
+    // 4.jpg hides instead of showing twice. File stays in place.
+    extraGalleryImages: ["/watercolors/07/original-20261214.jpg"],
+    hiddenGalleryImages: ["4.jpg"],
+    imageCaptions: {
+      "original-20261214.jpg": { en: "The original watercolor", zh: "水彩原作" },
+    },
     series: "I",
     printInCatalog: false,
     showInStorefront: true,
@@ -1024,8 +1038,8 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    background: `In painting food from life, rather than painting the whole container, I prefer to pull my gaze in without limit, staring at those local blocks of color, and let them be the subject of the picture. Freed from the container, the flowing shape of the fermented tofu shows itself. “Watercolor itself is beautiful.” The miniature world made of Indian red and lemon yellow is itself a visual pleasure.`,
-    backgroundZh: `在食物写生中，比起画出完整的容器，我更偏好把视线无限拉近，去盯着那些局部的色块看，并且让它们作为画面主体。没有了容器的束缚，腐乳流淌的外型得以彰显。“水彩本身就好看”，印度红和柠檬黄构成的微型世界，本身就是一种视觉享受。`,
+    background: `In painting food from life, rather than painting the whole container, I prefer to pull my gaze in without limit, staring at those local blocks of color, and let them be the subject of the picture. Freed from the container, the flowing shape of the fermented tofu shows itself. The miniature world made of Indian red and lemon yellow is itself a visual pleasure.`,
+    backgroundZh: `在食物写生中，比起画出完整的容器，我更偏好把视线无限拉近，去盯着那些局部的色块看，并且让它们作为画面主体。没有了容器的束缚，腐乳流淌的外型得以彰显。印度红和柠檬黄构成的微型世界，本身就是一种视觉享受。`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     // Her call (2026-12-07): the print option comes off this page. The
     // framed original (already sold) is the only offer left, so the
@@ -1197,14 +1211,15 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    printInfo: "10 × 15 cm print",
-    printInfoZh: "10 × 15 厘米印刷品",
+    postcard: true,
+    printInfo: "10 × 15 cm giclée postcard, printed on matte art paper",
+    printInfoZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
     price: 4,
     priceLabel: "$4 / $10",
     printPrice: 10,
     printOnlyOptions: true,
-    printOptionLabel: "10 × 15 cm fine art print",
-    printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
+    printOptionLabel: "10 × 15 cm giclée postcard, printed on matte art paper",
+    printOptionLabelZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
   },
 
 {
@@ -1350,8 +1365,9 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    printInfo: "10 × 15 cm print on matte fine art paper",
-    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    postcard: true,
+    printInfo: "10 × 15 cm giclée postcard, printed on matte art paper",
+    printInfoZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
     price: 4,
   },
 {
@@ -1720,7 +1736,13 @@ export function watercolorMainImage(work: Watercolor): string {
     Ordinary single-language descriptions pass through untouched: the
     segment picking applies only when every <br /> segment is purely
     one script and both scripts are present. */
-export function descriptionForLang(work: Watercolor, lang: "en" | "zh"): string | undefined {
+export function descriptionForLang(work: Watercolor, lang: "en" | "zh" | "bi"): string | undefined {
+  if (lang === "bi") {
+    const zhText = descriptionForLang(work, "zh");
+    const enText = descriptionForLang(work, "en");
+    if (zhText && enText && zhText !== enText) return `${zhText}<br />${enText}`;
+    return zhText ?? enText;
+  }
   const raw = (lang === "zh" ? work.descriptionZh : work.description) ?? undefined;
   if (!raw) return raw;
   const segs = raw.split(/<br\s*\/?>/i).filter((s) => s.trim());

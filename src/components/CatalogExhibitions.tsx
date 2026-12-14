@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface CatalogCreditLine {
@@ -30,11 +31,11 @@ const CreditBlock = ({
   return (
     <section className="mt-16 pt-2 max-w-3xl">
       <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        {lang === "zh" ? titleZh : title}
+        {pickLang(lang, titleZh, title)}
       </h2>
       <ul className="mt-6 space-y-2">
         {lines.map((line, i) => {
-          const text = lang === "zh" ? line.zh : line.en;
+          const text = pickLang(lang, line.zh, line.en);
           return (
             <li key={i} className="font-helvetica text-base leading-relaxed text-muted-foreground">
               {line.href ? (

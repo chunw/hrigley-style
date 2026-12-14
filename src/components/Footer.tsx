@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { Instagram, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -17,7 +18,7 @@ const Footer = () => {
   const exploreLinks = [
     { href: "/#products", label: t.footer.navShop },
     { href: "/catalogs", label: t.footer.navCatalogs },
-    { href: "/index", label: lang === "zh" ? "索引" : "Index" },
+    { href: "/index", label: pickLang(lang, "索引", "Index") },
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
     { href: "/room-preview", label: t.footer.navPreviewRoom },

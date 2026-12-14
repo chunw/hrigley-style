@@ -1,3 +1,4 @@
+import { pickLang, mergeBilingual, type Lang } from "@/lib/bilingual";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductGrid from "@/components/ProductGrid";
@@ -231,8 +232,8 @@ function priceText(item: ShopItem): string {
 // Grid-card title, with no fallback across languages: in Chinese mode the
 // title is the item's own title_zh, and when it is missing the card shows
 // no title, just as the grid handles it.
-function displayTitle(item: ShopItem, zh: boolean): string {
-  return zh ? (item.title_zh ?? "") : (item.title || item.name || "");
+function displayTitle(item: ShopItem, lang: Lang): string {
+  return pickLang(lang, (item.title_zh ?? ""), (item.title || item.name || ""));
 }
 
 export const MAP_CARD_W = 136;
@@ -367,7 +368,7 @@ type Camera = { scale: number; dx: number; dy: number };
 const MindMapView = () => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
-  const strings = STRINGS[zh ? "zh" : "en"];
+  const strings = lang === "bi" ? mergeBilingual(STRINGS.zh, STRINGS.en) : STRINGS[lang];
   const { data, isLoading } = useProducts(true);
   const [view, setView] = useState<"map" | "grid">("map");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
@@ -529,7 +530,7 @@ const MindMapView = () => {
 
 
   usePageMeta({
-    title: zh ? "思维导图 - Chun Wang Studio Shop" : "Mind Map - Chun Wang Studio Shop",
+    title: pickLang(lang, "思维导图 - Chun Wang Studio Shop", "Mind Map - Chun Wang Studio Shop"),
     description: zh
       ? "全店作品在一张导图上呈现：艺术家在中心，系列是分支，每一件作品挂在自己的分支上。"
       : "The whole shop as one mind map: the artist at the centre, each series a branch, every work hanging on its own branch.",
@@ -726,7 +727,7 @@ const MindMapView = () => {
     return { x: p.x + o.dx, y: p.y + o.dy };
   };
   const activeBranchDef = activeBranch ? branches.find((b) => b.key === activeBranch) : undefined;
-  const branchLabel = (b: Branch) => (zh ? b.labelZh : b.labelEn);
+  const branchLabel = (b: Branch) => (pickLang(lang, b.labelZh, b.labelEn));
 
   return (
     <div className="relative">
@@ -867,7 +868,7 @@ const MindMapView = () => {
                         </button>
                         {branchCards.map((card) => {
                           const item = card.item;
-                          const title = displayTitle(item, zh);
+                          const title = displayTitle(item, lang);
                           const detailTo = item.detailPath ?? `/product/${item.id}`;
                           // The longest titles wrap to five lines in the
                           // display face; they get a shorter image area and
@@ -908,7 +909,7 @@ const MindMapView = () => {
                                   />
                                   {item.soldOut && (
                                     <span className="absolute left-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 p-1 text-center shadow-lg">
-                                      <span className={`font-helvetica uppercase leading-tight text-white ${zh ? "text-[13px] tracking-[0.08em]" : "text-[8px] tracking-[0.1em]"}`}>
+                                      <span className={`font-helvetica uppercase leading-tight text-white ${pickLang(lang, "text-[13px] tracking-[0.08em]", "text-[8px] tracking-[0.1em]")}`}>
                                         {t.productDetails.soldOut}
                                       </span>
                                     </span>

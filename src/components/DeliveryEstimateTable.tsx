@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Estimated arrival by destination region, shown in the cart under the
@@ -16,13 +17,13 @@ export default function DeliveryEstimateTable() {
   return (
     <div className="border-t border-border pt-3">
       <p className="uppercase tracking-[0.15em] text-muted-foreground font-helvetica text-sm mb-2">
-        {zh ? "各地区预计送达" : "Estimated arrival by region"}
+        {pickLang(lang, "各地区预计送达", "Estimated arrival by region")}
       </p>
       <div className="space-y-1.5">
         {DELIVERY_TIERS.map((row) => (
           <div key={row.en} className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
-            <span className="text-muted-foreground">{zh ? row.zh : row.en}</span>
-            <span className="tracking-wide text-right">{zh ? row.daysZh : row.daysEn}</span>
+            <span className="text-muted-foreground">{pickLang(lang, row.zh, row.en)}</span>
+            <span className="tracking-wide text-right">{pickLang(lang, row.daysZh, row.daysEn)}</span>
           </div>
         ))}
       </div>

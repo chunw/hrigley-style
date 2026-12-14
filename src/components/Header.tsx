@@ -91,6 +91,16 @@ const Header = () => {
               >
                 中文
               </button>
+              <span aria-hidden="true" className={`fangsong-nav ${controlColor} opacity-40`}>/</span>
+              <button
+                type="button"
+                onClick={() => setLang("bi")}
+                aria-label="双语 Bilingual"
+                aria-pressed={lang === "bi"}
+                className={`fangsong-nav transition-opacity ${controlColor} ${lang === "bi" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
+              >
+                双语
+              </button>
             </div>
 
             <Tooltip>
@@ -251,6 +261,16 @@ const Header = () => {
                       className={`transition-opacity text-foreground ${lang === "zh" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
                       中文
+                    </button>
+                    <span aria-hidden="true" className="text-foreground opacity-40">/</span>
+                    <button
+                      type="button"
+                      onClick={() => setLang("bi")}
+                      aria-label="双语 Bilingual"
+                      aria-pressed={lang === "bi"}
+                      className={`transition-opacity text-foreground ${lang === "bi" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
+                    >
+                      双语
                     </button>
                   </div>
                 </div>

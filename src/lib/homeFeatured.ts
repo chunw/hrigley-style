@@ -1,9 +1,11 @@
+import { pickLang } from "@/lib/bilingual";
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
 import { watercolors, seriesList, watercolorMainImage, watercolorPlaceTitle } from "./watercolors";
 import { products } from "./products";
 import { featuredBySfmomaItems } from "./motifIndex";
+import { watercolorCatalogCount } from "./seriesCounts";
 
 /**
  * Homepage curation only: which existing works open the site, and which image
@@ -110,6 +112,17 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
   // A road work fronts the stage under its place title, the same
   // derivation the road catalog and its detail page use (2026-12-08).
   const wc = catalog === "watercolorCatalog" ? watercolors.find((w) => w.id === id) : undefined;
+  // Caption series line from the work's own series, never the catalog
+  // name: the NYC road postcard read "水彩视界" (the watercolor
+  // catalog's name) instead of 行旅拾记 (her catch, 2026-12-14).
+  const wcSeries = wc ? seriesList.find((s) => s.id === wc.series) : undefined;
+  const seriesLine: Record<string, { en: string; zh: string }> = {
+    remainsCatalog: { en: "Remains", zh: "遗迹" },
+    spirit21Catalog: { en: "In the Spirit of the 21st Century", zh: "21世纪精神" },
+    photographyCatalog: { en: "Inner Wilderness", zh: "内在荒原" },
+  };
+  const subtitleEn = wcSeries?.englishName ?? seriesLine[catalog]?.en;
+  const subtitleZh = wcSeries?.chineseName ?? seriesLine[catalog]?.zh;
   const titleEn = wc ? (watercolorPlaceTitle(wc, false) ?? wc.title) : work.title;
   const titleZh = wc ? (watercolorPlaceTitle(wc, true) ?? wc.titleZh) : work.titleZh;
   return [
@@ -120,6 +133,8 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
       image: work.cardImage ?? work.coverImage ?? `${source.imageDir}/${pad(id)}/main.jpg`,
       path: `${source.detailBase}/${id}`,
       catalog,
+      ...(subtitleEn ? { subtitleEn } : {}),
+      ...(subtitleZh ? { subtitleZh } : {}),
       ...(award ? { awardEn: award.en, awardZh: award.zh } : {}),
     },
   ];
@@ -180,11 +195,11 @@ export interface LocalizedFeaturedWork extends FeaturedWork {
  * fill a gap in the Chinese view (or the other way round): a work the catalog
  * has not translated simply isn't featured in that language.
  */
-export const featuredWorksFor = (lang: "en" | "zh"): LocalizedFeaturedWork[] =>
+export const featuredWorksFor = (lang: "en" | "zh" | "bi"): LocalizedFeaturedWork[] =>
   featuredWorks.flatMap((work) => {
-    const title = lang === "zh" ? work.titleZh : work.titleEn;
-    const award = lang === "zh" ? work.awardZh : work.awardEn;
-    const subtitle = lang === "zh" ? work.subtitleZh : work.subtitleEn;
+    const title = pickLang(lang, work.titleZh, work.titleEn);
+    const award = pickLang(lang, work.awardZh, work.awardEn);
+    const subtitle = pickLang(lang, work.subtitleZh, work.subtitleEn);
     return title ? [{ ...work, title, ...(award ? { award } : {}), ...(subtitle ? { subtitle } : {}) }] : [];
   });
 
@@ -260,7 +275,7 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
       focus: "object-center",
       titleEn: s.englishName,
       titleZh: s.chineseName,
-      count: works.length,
+      count: watercolorCatalogCount(s.slug),
     };
   });
 

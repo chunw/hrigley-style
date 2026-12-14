@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -56,7 +57,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
   const selected = options[selectedIndex] ?? options[0];
   if (!selected) return null;
 
-  const optionLabel = (option: ArtworkCartOption) => (zh ? option.labelZh : option.labelEn);
+  const optionLabel = (option: ArtworkCartOption) => (pickLang(lang, option.labelZh, option.labelEn));
 
   const handleAddToCart = () => {
     addItem({
@@ -99,7 +100,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
 
       {(selected.noteEn || selected.noteZh) && (
         <p className="text-sm text-muted-foreground">
-          {zh ? selected.noteZh ?? selected.noteEn : selected.noteEn}
+          {pickLang(lang, selected.noteZh ?? selected.noteEn, selected.noteEn)}
         </p>
       )}
 
@@ -113,7 +114,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
         disabled={soldOut || selected.soldOut}
         className={`shop-btn-primary w-full ${soldOut || selected.soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
       >
-        {soldOut || selected.soldOut ? t.productDetails.soldOut : zh ? "加入购物车" : "Add to Cart"}
+        {soldOut || selected.soldOut ? t.productDetails.soldOut : pickLang(lang, "加入购物车", "Add to Cart")}
       </button>
 
     </div>

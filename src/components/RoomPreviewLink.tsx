@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { roomPreviewRecords } from "@/room/catalogAdapter";
@@ -36,7 +37,7 @@ export const RoomPreviewLink = ({
         to={`/room-preview?print=${encodeURIComponent(target)}`}
         className="text-foreground font-semibold"
       >
-        {zh ? "在墙上试试" : "Preview on a wall"}
+        {pickLang(lang, "在墙上试试", "Preview on a wall")}
       </Link>
     </p>
   );

@@ -273,7 +273,7 @@ export const spiritWorks: SpiritWork[] = [
     hideMainImage: true,
     thumbImage: "/21spirit/09/cover-inscribed-20261208.jpg",
     printInCatalog: false,
-    year: "2021",
+    year: "2017",
     medium: "",
     mediumZh: "",
     dimensions: "",

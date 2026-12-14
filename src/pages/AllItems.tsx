@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -24,7 +25,7 @@ const AllItems = () => {
         <h1 className="shop-title text-3xl md:text-4xl leading-none">{t.productGrid.showAllItems}</h1>
         <p className="mt-3">
           <Link to="/mind-map" className="home-inline-link">
-            {lang === "zh" ? "查看思维导图" : "View the mind map"}
+            {pickLang(lang, "查看思维导图", "View the mind map")}
           </Link>
         </p>
       </section>

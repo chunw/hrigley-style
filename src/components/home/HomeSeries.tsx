@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -46,7 +47,7 @@ const HomeSeries = () => {
               <span className="home-tile-scrim" aria-hidden="true" />
               <span className="home-tile-body">
                 <span className="home-tile-title">
-                  {tile.titleEn ? (lang === "zh" ? tile.titleZh : tile.titleEn) : t[tile.catalog].subtitle}
+                  {tile.titleEn ? (pickLang(lang, tile.titleZh, tile.titleEn)) : t[tile.catalog].subtitle}
                 </span>
                 {tile.count !== undefined && (
                   <span className="home-tile-count">

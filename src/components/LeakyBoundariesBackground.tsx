@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useLanguage } from "@/contexts/LanguageContext";
 import altarImg from "@/assets/products/mixologyplanter4/main.webp";
 import aperitifImg from "@/assets/products/mixologyplanter3/main.jpg";
@@ -71,12 +72,12 @@ const LeakyBoundariesBackground = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-24 py-16">
         <div className="max-w-3xl">
           <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            {zh ? "作品背景" : "Conceptual Background"}
+            {pickLang(lang, "作品背景", "Conceptual Background")}
           </h2>
           <p className="mt-4 font-helvetica text-2xl">
-            {zh ? "渗漏的边界" : "Leaky Boundaries"}
+            {pickLang(lang, "渗漏的边界", "Leaky Boundaries")}
           </p>
-          {(zh ? STATEMENT.zh : STATEMENT.en).map((para, i) => (
+          {(pickLang(lang, STATEMENT.zh, STATEMENT.en)).map((para, i) => (
             <p key={i} className="mt-4 text-base leading-relaxed text-muted-foreground">
               {para}
             </p>
@@ -88,9 +89,9 @@ const LeakyBoundariesBackground = () => {
             <figure key={plate.alt}>
               <img src={plate.img} alt={plate.alt} className="w-full h-auto" loading="lazy" />
               <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                <span className="text-foreground">{zh ? plate.nameZh : plate.nameEn}</span>
-                {zh ? "。" : ". "}
-                {zh ? plate.captionZh : plate.captionEn}
+                <span className="text-foreground">{pickLang(lang, plate.nameZh, plate.nameEn)}</span>
+                {pickLang(lang, "。", ". ")}
+                {pickLang(lang, plate.captionZh, plate.captionEn)}
               </figcaption>
             </figure>
           ))}

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -81,7 +82,7 @@ const RemainsDetail = () => {
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
-      toast(lang === "zh" ? "邮箱已复制到剪贴板" : "Email copied to clipboard", { description: INQUIRY_EMAIL });
+      toast(pickLang(lang, "邮箱已复制到剪贴板", "Email copied to clipboard"), { description: INQUIRY_EMAIL });
     });
   };
 
@@ -112,7 +113,7 @@ const RemainsDetail = () => {
     ? navItems[currentIndex + 1]
     : undefined;
 
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
 
   const detailChips: { en: string; zh: string }[] = [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
@@ -189,35 +190,35 @@ const RemainsDetail = () => {
               {detailChips.map((chip) => (
                 <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
                   <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                    {lang === "zh" ? chip.zh : chip.en}
+                    {pickLang(lang, chip.zh, chip.en)}
                   </Badge>
                 </Link>
               ))}
             </div>
 
-            {(lang === "zh" ? work.descriptionZh : work.description) && (
+            {(pickLang(lang, work.descriptionZh, work.description)) && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, work.descriptionZh, work.description)) ?? "" }}
               />
             )}
 
-            <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
-              {(lang === "zh" ? work.mediumZh : work.medium) && (
-                <p>{lang === "zh" ? work.mediumZh : work.medium}</p>
+            <div className={`space-y-1 text-muted-foreground ${pickLang(lang, "text-sm", "text-xs")}`}>
+              {(pickLang(lang, work.mediumZh, work.medium)) && (
+                <p>{pickLang(lang, work.mediumZh, work.medium)}</p>
               )}
-              {(lang === "zh" ? work.dimensionsZh : work.dimensions) && (
-                <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
+              {(pickLang(lang, work.dimensionsZh, work.dimensions)) && (
+                <p>{withInches(pickLang(lang, work.dimensionsZh, work.dimensions), lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
               <SeriesLine nameEn={catalogMeta.en} nameZh={catalogMeta.zh} path="/remains-catalog" />
               {/* Individual Remains prints are not room records of their
                   own; they hang in the room as the print packet's pieces,
                   so the preview link preselects the packet. */}
-              {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
-                <p>{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
+              {(pickLang(lang, work.figurineZh, work.figurineEn)) && (
+                <p>{pickLang(lang, work.figurineZh, work.figurineEn)}</p>
               )}
-              <p>{withInches(lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`, lang)}</p>
+              <p>{withInches(pickLang(lang, "现提供10 × 15 厘米精细艺术哑光纸印刷品", `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
             </div>
 
             <ArtworkPurchase

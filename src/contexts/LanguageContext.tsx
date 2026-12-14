@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { translations, type Lang, type Translations } from "@/lib/translations";
+import { mergeBilingual } from "@/lib/bilingual";
+
+const bilingualTranslations = { ...mergeBilingual(translations.zh, translations.en), shopTitle: translations.en.shopTitle } as Translations;
 
 interface LanguageContextValue {
   lang: Lang;
@@ -13,7 +16,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "cw-lang";
 
-const isLang = (value: string | null): value is Lang => value === "en" || value === "zh";
+const isLang = (value: string | null): value is Lang => value === "en" || value === "zh" || value === "bi";
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [searchParams] = useSearchParams();
@@ -44,7 +47,7 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
     setLangParam(next);
   };
 
-  const toggleLang = () => setLang(lang === "en" ? "zh" : "en");
+  const toggleLang = () => setLang(lang === "en" ? "zh" : lang === "zh" ? "bi" : "en");
 
   // Pick up ?lang= changes that didn't come from setLang (deep link nav, back/forward).
   useEffect(() => {
@@ -63,7 +66,7 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   }, [lang]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t: translations[lang] }}>
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t: lang === "bi" ? bilingualTranslations : translations[lang] }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -59,7 +60,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
       <CatalogCardHeader
         code={headerCode ?? `P${padded}`}
         highlighted={highlighted}
-        seriesName={series ? (lang === "zh" ? series.chineseName : series.englishName) : `Series ${work.series}`}
+        seriesName={series ? (pickLang(lang, series.chineseName, series.englishName)) : `Series ${work.series}`}
       />
 
       <Link
@@ -111,7 +112,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
 
         {soldOutBadge && (
           <div className="absolute top-2 right-2 w-11 h-11 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
-            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{lang === "zh" ? "售罄" : "SOLD OUT"}</span>
+            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{pickLang(lang, "售罄", "SOLD OUT")}</span>
           </div>
         )}
       </Link>
@@ -152,7 +153,7 @@ const WatercolorCatalog = () => {
   const { lang, t } = useLanguage();
 
   usePageMeta({
-    title: lang === "zh" ? catalogMeta.zh : `${catalogMeta.en} - Original Watercolor Fine Art Prints`,
+    title: pickLang(lang, catalogMeta.zh, `${catalogMeta.en} - Original Watercolor Fine Art Prints`),
     description: "Original watercolor paintings and fine art prints by Chun Wang, whimsical, one-of-a-kind wall art from the Residuals, Still Things, and Notes from the Road series.",
     image: "/watercolors/01/main.jpg",
     path: "/watercolor-catalog",
@@ -175,22 +176,22 @@ const WatercolorCatalog = () => {
           <div>
             <p className="small-title mt-3 text-4xl ">{t.watercolorCatalog.subtitle}</p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
+              {pickLang(lang, catalogMeta.mediumZh, catalogMeta.medium)}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
               {watercolors.filter((w) => !w.hidden).length} {t.watercolorCatalog.works}
             </p>
-            {(lang === "zh" ? catalogMeta.descriptionHtmlZh : catalogMeta.descriptionHtml) ? (
+            {(pickLang(lang, catalogMeta.descriptionHtmlZh, catalogMeta.descriptionHtml)) ? (
               <div
                 className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose space-y-3 [&_em]:italic"
                 dangerouslySetInnerHTML={{
-                  __html: (lang === "zh" ? catalogMeta.descriptionHtmlZh : catalogMeta.descriptionHtml) ?? "",
+                  __html: (pickLang(lang, catalogMeta.descriptionHtmlZh, catalogMeta.descriptionHtml)) ?? "",
                 }}
               />
-            ) : (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ? (
+            ) : (pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) ? (
               <p
                 className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) ?? "" }}
               />
             ) : null}
           </div>
@@ -212,7 +213,7 @@ const WatercolorCatalog = () => {
                     {cover && (
                       <img
                         src={watercolorThumbImage(cover)}
-                        alt={lang === "zh" ? srs.chineseName : srs.englishName}
+                        alt={pickLang(lang, srs.chineseName, srs.englishName)}
                         className="absolute inset-0 w-full h-full object-cover"
                         onError={(e) => {
                           (e.target as HTMLImageElement).style.display = "none";
@@ -223,7 +224,7 @@ const WatercolorCatalog = () => {
                   <div className="mt-3">
                     <Link to={`/watercolor-catalog/${srs.slug}`} className="hover:opacity-70 transition-opacity">
                       <h3 className="text-xl leading-snug product-title">
-                        {lang === "zh" ? srs.chineseName : srs.englishName}
+                        {pickLang(lang, srs.chineseName, srs.englishName)}
                       </h3>
                     </Link>
                     <p className="text-xs mt-1 text-muted-foreground">

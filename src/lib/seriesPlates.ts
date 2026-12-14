@@ -1209,8 +1209,8 @@ export const SPIRIT_EXHIBITION_PLATES: CatalogItem[] = [
  * first (the crisis itself), then Bubbles on Red (the people inside
  * it). They are book plates only, emitted in paginate() like the
  * Residuals tofu diptych, not through the chapter's item run, and
- * they are not shop works. Her records give Air Strike no year and
- * no medium, and neither work a size, so its caption prints the
+ * they are not shop works. Air Strike is 2017 (her call,
+ * 2026-12-14) with no medium recorded, and neither work a size, so its caption prints the
  * title and her sentence only, and Bubbles on Red's prints the title
  * and the medium with the year; a missing field omits only its own
  * line. Air Strike carries no Chinese title in her records, and
@@ -1221,7 +1221,7 @@ export const SPIRIT_NEW_PLATES: CatalogItem[] = [
   {
     title: "Air Strike",
     titleZh: null,
-    year: "",
+    year: "2017",
     description: "<p>In War, the first casualty is truth.</p>",
     category: "In the Spirit of the 21st Century",
     image_url: "/book/spirit/air-strike.jpg",
