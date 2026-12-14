@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -13,6 +14,12 @@ import CatalogExhibitions from "@/components/CatalogExhibitions";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
 
 const printPacket = products.find((p) => p.id === "spirit-21-fine-art-print-packet");
+// The Black Mirrors oil painting set belongs to this series (owner call,
+// 2026-12-14) and shows in this catalog beside the Black Mirror work
+// itself. It is added here, on the catalog page only, not to spiritWorks:
+// that data file is shared with the book, and the book chapter stays as
+// it is.
+const blackMirrors = products.find((p) => p.id === "black-mirrors");
 
 const WorkCard = ({ work }: { work: SpiritWork }) => {
   const { lang } = useLanguage();
@@ -114,7 +121,7 @@ const Spirit21Catalog = () => {
               {pickLang(lang, catalogMeta.mediumZh, catalogMeta.medium)}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {spiritWorks.filter((w) => !w.hidden).length} {t.spirit21Catalog.works}
+              {spiritWorks.filter((w) => !w.hidden).length + (blackMirrors ? 1 : 0)} {t.spirit21Catalog.works}
             </p>
             {(pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) && (
               <div
@@ -156,7 +163,28 @@ const Spirit21Catalog = () => {
               .filter((w) => !w.hidden)
               .sort(spiritCatalogOrder)
               .map((work) => (
-                <WorkCard key={work.id} work={work} />
+                <Fragment key={work.id}>
+                  <WorkCard work={work} />
+                  {work.id === "6" && blackMirrors && (
+                    <ProductCard
+                      id={blackMirrors.id}
+                      name={blackMirrors.name}
+                      title={blackMirrors.title}
+                      title_zh={blackMirrors.title_zh}
+                      description={blackMirrors.description}
+                      description_zh={blackMirrors.description_zh}
+                      price={blackMirrors.price}
+                      currency={blackMirrors.currency}
+                      image_url={blackMirrors.image_url}
+                      category={blackMirrors.category}
+                      category_zh={blackMirrors.category_zh}
+                      paylink={blackMirrors.paylink}
+                      is_active={blackMirrors.is_active}
+                      optionSummary="Original"
+                      optionSummary_zh="原作"
+                    />
+                  )}
+                </Fragment>
               ))}
           </div>
         </section>
