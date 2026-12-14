@@ -21,6 +21,7 @@ import { spiritWorks, spiritCoverImage } from "@/lib/21spirit";
 import { products } from "@/lib/products";
 import { motifs } from "@/lib/motifIndex";
 import { TIMELINE_PARTS, TIMELINE_SERIES, TIMELINE_YEARS, type TimelineSeries } from "@/lib/bookTimeline";
+import { REMAINS_CLAY_FIGURE } from "@/lib/remainsClayFigure";
 
 // ── Book geometry ─────────────────────────────────────────────────────────────
 // US Letter trim so the PDF prints 1:1 on a home/office printer, and matches the standard
@@ -86,6 +87,7 @@ interface Chapter {
 
 type PageSpec =
   | { kind: "title" }
+  | { kind: "clay-figure" }
   | { kind: "colophon" }
   | { kind: "contents"; chunk: number }
   | { kind: "preface"; chunk: number }
@@ -1941,6 +1943,14 @@ function paginate(chapters: Chapter[], prefaceChunkCount: number, paintingChunkC
   };
 
   specs.push({ kind: "title" });
+  // The clay-figure card stands right after the title page (her
+  // direction, 2026-12-14): white ground, the Remains figurine over
+  // her bilingual text, Chinese first. One added page would flip
+  // every facing pair in the book, so a guard blank follows it and
+  // all later spreads keep their facing; folios after it shift by
+  // two. Front matter, like the title and colophon: no folio.
+  specs.push({ kind: "clay-figure" });
+  specs.push({ kind: "blank" });
   specs.push({ kind: "colophon" });
   // Her direction (2026-11-24): the Spirit chapter's slowness sentence
   // — in the black statement treatment since PR #405 — moves to the
@@ -4284,6 +4294,17 @@ export function InteriorPageView({ page, ctx, pages }: { page: InteriorPage; ctx
                   ? "十年选集 2017–2026"
                   : "十年选集 2017–2026 A Ten-Year Anthology, 2017–2026"}
             </div>
+          </div>
+        </Page>
+      );
+
+    case "clay-figure":
+      return (
+        <Page id={pageId} side={side} bg={bg} ctl={ctlAll} className={`bk-clay-figure-page${bgImgCls}`}>{bgImgLayer}
+          <div className="bk-clay-figure-body">
+            <img src={REMAINS_CLAY_FIGURE.image} alt="Remains clay figure" />
+            {ctx.capLang !== "en" && <p>{REMAINS_CLAY_FIGURE.zh}</p>}
+            {ctx.capLang !== "zh" && <p>{REMAINS_CLAY_FIGURE.en}</p>}
           </div>
         </Page>
       );

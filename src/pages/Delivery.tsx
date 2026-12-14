@@ -3,16 +3,14 @@ import deliveryJpg from "@/assets/delivery.jpg";
 import deliveryExampleOrderPng from "@/assets/delivery_example order.png";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-// UPDATE WITH REAL DATA BEFORE SENDING
-const customerName = "Ms. Wang";
-const customerMessage = "亲爱的妈咪，感谢您惠顾 <a href='https://www.chunwangshop.com/' target='_blank' rel='noopener noreferrer' style='color:#d42b1a;text-decoration:none;'>Chun Wang 创意工作室商店</a>。您的包裹已经开始配送，详情可查询邮件中附上的USPS tracking number及详细清单/收据（含赠品）。请注意这批寄送中不包含您所订购的10本画册 - 由于画册内容日前正在增订中，制作周期较长，请您耐心等待。再次感谢您的大力支持！";
-const trackingNumber = "4202014880029505514887756261648296";
-const trackingLink = `https://tools.usps.com/tracking/?tLabels=${trackingNumber}`;
-const carrier = "USPS";
-const estimatedArrival = "7-10 business days";
-const itemName = "Remains Tote Bag";
-const quantity = "1";
-const customerMessageHtml = customerMessage.replace(/\n/g, "<br>");
+// Gong Chen order, shipped 2026-12-14 (USPS Priority Mail International, taxes prepaid)
+const customerName = "Chen";
+const trackingNumber = "CH263909760US";
+const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
+const carrier = "USPS Priority Mail International";
+const estimatedArrival = "7-14 business days";
+const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road postcard packet, Scottish Highlands print";
+const quantity = "3";
 
 const deliveryHtml = `<!DOCTYPE html>
 <!-- saved from url=(0065)file:///Users/chunwangpersonallaptop/Downloads/package-email.html -->
@@ -454,23 +452,6 @@ const deliveryHtml = `<!DOCTYPE html>
 </head>
 <body style="margin:0;padding:20px 0;background:#ffffff;">
 
-  <!-- HOW TO SEND NOTICE (remove before sending) -->
-  <div class="how-to-use">
-    <span style="font-size: 16px; line-height: 1;">📬</span> <br>
-    <br>
-    <span style="font-family: Helvetica, Arial, sans-serif;">Dear ${customerName},</span> <br><br>
-    <div style="line-height: 1.8;">${customerMessageHtml}</div>
-    <br>
-    <br>
-    <br>
-    
-    
-    <div style="line-height: 1.8;">Warmly,
-    <br>
-    Chun</div>
-    
-  </div>
-
   <div class="email-wrapper">
     <div class="email-container">
 
@@ -487,16 +468,17 @@ const deliveryHtml = `<!DOCTYPE html>
 
       
 
-        <div class="email-greeting"><span style="font-family: Helvetica, Arial, sans-serif;">Dear ${customerName},</span></div>
+        <div class="email-greeting"><span style="font-family: Helvetica, Arial, sans-serif;">Hi ${customerName},</span></div>
         <div class="email-headline">Your order<br>has <span>shipped</span> 📦</div>
        
         <a href="${trackingLink}" target="_blank" rel="noopener noreferrer" class="cta-btn">Track Your Package</a>
 
         <div class="attached-note">
-          <div class="attached-note-label">📎 Attached to this email</div>
+          <div class="attached-note-label">📦 In this package</div>
           <div class="attached-note-body">
-            Your <strong>shipped items list</strong> and <strong>receipt</strong> &mdash;
-            complimentary gifts included. ♡
+            <strong>Breakfast Residuals No. 2: Three Pieces of Fermented Tofu</strong>, framed original<br>
+            <strong>Notes from the Road</strong>, postcard packet<br>
+            <strong>Scottish Highlands</strong>, print ♡
           </div>
         </div>
 

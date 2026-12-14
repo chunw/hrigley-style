@@ -1046,7 +1046,7 @@ to blow up my inhale.`,
     // priceLabel pair and its paylink go, replaced by the single
     // explicit option; noPrintChip drops the Fine Art Prints chip.
     purchaseOptions: [
-      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 35 },
+      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 90 },
     ],
     originalArt: true,
     noPrintChip: true,

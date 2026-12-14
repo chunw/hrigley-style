@@ -1280,6 +1280,31 @@
   letter-spacing: 0.22em;
 }
 
+/* The clay-figure card after the title page (her direction,
+   2026-12-14): white ground in every paper stock, the figurine
+   image over her bilingual text in the card's grey. */
+.bk-clay-figure-page {
+  background: #ffffff;
+  color: #767066;
+}
+
+.bk-clay-figure-body {
+  max-width: 4.9in;
+  margin: 0 auto;
+}
+
+.bk-clay-figure-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bk-clay-figure-body p {
+  margin-top: 0.22in;
+  font-size: 9.5pt;
+  line-height: 1.75;
+}
+
 .bk-colophon-body {
   margin-top: auto;
   max-width: 3.7in;

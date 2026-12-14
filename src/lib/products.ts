@@ -571,14 +571,16 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     name: "Leaky Boundaries: After Hours Altar",
     title_zh: "渗漏的边界：下班后的祭坛",
     description_zh: "小职员在电脑旁睡去，粉色蜡烛在头顶燃烧，加班时光延伸进了另一个维度。",
-    detailed_description_html_zh: `<p>我的陶瓷作品从实用器型起步，烛台、杯子、碗，而后渗入超现实的景观。</p><p>以泥板手工搭建，施以釉料，每件作品都邀请了非陶瓷的客人：干燥植物、皮毛、玻璃与微型塑料小人。一个小职员在粉色蜡烛下靠着电脑睡着了；一头猪站在盛满花朵的玻璃杯上；一个婴儿在摇摇晃晃的巢碗里等待吐司。这些是功能性容器，也属于梦境逻辑与荒诞，在实用、雕塑与故事之间制造出渗漏的边界。</p><p>手建炻器，釉料，蜡烛，干草，微型电脑及人偶。约 13 × 20 × 46 厘米。</p><p>这一件已售出。</p><p>手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。</p><p>很喜欢看它现在这个样子，点着粉色的长烛，在桌上微微歪着。</p><p>曾展于纽约第 13 届 LIC Open Art Festival 的陶瓷群展《Leaky Boundaries》。</p>`,
+    detailed_description_html_zh: `<p>我的陶瓷作品从实用器型起步，烛台、杯子、碗，而后渗入超现实的景观。</p><p>以泥板手工搭建，施以釉料，每件作品都邀请了非陶瓷的客人：干燥植物、皮毛、玻璃与微型塑料小人。一个小职员在粉色蜡烛下靠着电脑睡着了；一头猪站在盛满花朵的玻璃杯上；一个婴儿在摇摇晃晃的巢碗里等待吐司。这些是功能性容器，也属于梦境逻辑与荒诞，在实用、雕塑与故事之间制造出渗漏的边界。</p><p>这一件已售出。</p><p>手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。</p><p>很喜欢看它现在这个样子，点着粉色的长烛，在桌上微微歪着。</p>`,
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 55,
+    price: 60,
     currency: "USD",
     description: "A tiny worker asleep at his desk, beneath a pink candle, overtime extended into another dimension.",
-    detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>Hand-built in clay with glazes, each piece invites non-ceramic guests: dried plants, fur, glass, and miniature plastic figures. A tiny worker sleeps beside his computer under a pink candle. A pig balances on a flower-filled glass. A baby waits for toast in a wobbly nest-bowl. These are functional containers, but also of dream logic and absurdity, creating leaky boundaries between utility, sculpture, and story.</p><p>Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure. Approx. 13 × 20 × 46 cm.</p><p>Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p><p>Exhibited in Leaky Boundaries, the ceramics group exhibition of the 13th LIC Open Art Festival, New York.</p>`,
+    detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>Hand-built in clay with glazes, each piece invites non-ceramic guests: dried plants, fur, glass, and miniature plastic figures. A tiny worker sleeps beside his computer under a pink candle. A pig balances on a flower-filled glass. A baby waits for toast in a wobbly nest-bowl. These are functional containers, but also of dream logic and absurdity, creating leaky boundaries between utility, sculpture, and story.</p><p>Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p>`,
+    context_html_zh: `<p>曾展于纽约第 13 届 <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a> 的陶瓷群展《<a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>》。</p><p><em>展览文字。文字：Eric Lawrence。</em></p><blockquote><p>你从哪里开始做陶瓷并不重要，你的想法、方向或抱负都不重要。最终，还有历史。数不清的杯子、碗、油灯、神像、首饰……房子。在某个时刻，也许你会想，一切是不是都已经被做过了。</p><p>所以，这个展览讲的是直面这件事。谁能说碗是什么？盘子又有什么关系？如果我们谈的只是容器，那么神像的模型所承载的，比一只杯子更多。</p><p>边界是非常渗漏的。</p></blockquote><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026.webp" alt="Leaky Boundaries 展厅" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> 展厅，Metropolitan Building，2026 年 5 月。</p>`,
+    context_html: `<p>Exhibited in <a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>, the ceramics group exhibition of the 13th <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a>, New York.</p><p><em>Exhibition text. Words by Eric Lawrence.</em></p><blockquote><p>It doesn't matter where you begin with ceramics, your ideas, direction, or ambitions. Eventually, there's the history. Countless cups, bowls, oil lamps, deities, jewelry...houses. At some point maybe you wonder if everything has already been done.</p><p>So, this show is about facing up to it. Who's to say what a bowl is? What does a plate have to do? If we're just talking containers then the model of a deity holds more than a cup.</p><p>There are very leaky boundaries.</p></blockquote><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026.webp" alt="Leaky Boundaries gallery view" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> gallery view, the Metropolitan Building, May 2026.</p>`,
     dimensions: "Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure Approx. 13 × 20 × 46 cm.",
     dimensions_zh: "手建炻器，釉料，蜡烛，干草，微型电脑及人偶 约 13 × 20 × 46 厘米。",
     edition_info: null,
@@ -1176,6 +1178,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The magenta linen-box photograph (3.JPG): removed from the gallery
   // at her word, 2026-12-09; the file stays in the folder.
   "notes-from-the-road-mini-artbox": ["3.JPG"],
+  // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
+  // photo as the cover-cali-20261207.webp cover, and After Hours
+  // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
+  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1217,7 +1223,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
   // then the rest in their usual order.
-  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp"],
+  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
