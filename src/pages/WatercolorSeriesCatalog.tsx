@@ -37,7 +37,7 @@ const WatercolorSeriesCatalog = () => {
     "52", "49", // Medellín, Colombia (her call, 2026-12-13: the two Medellín works swap places)
     "67", "68", // Tokyo, Nagano, Japan
     "58", // Quepos, Costa Rica
-    "50", "51", "57", // Chiang Mai, Thailand
+    "57", "50", "51", // Bangkok, Chiang Mai, Thailand (her call, 2026-12-13: 57 leads Thailand)
     "56", // Lofoten Islands, Norway
     "59", "53", "45", "46", "47", // Mexico City, Oaxaca, San Cristóbal de las Casas, Mexico
     "55", "66", // New York City, Hawaii, United States
