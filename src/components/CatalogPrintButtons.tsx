@@ -57,9 +57,11 @@ const PrintThemeMenu = ({
 
 /**
  * The two catalog print buttons from the /catalogs page, as one
- * shared component: Print Shop Catalog (the vendor catalog) and Print
- * Complete Catalog (the combined catalog), each opening the Light /
- * Dark theme menu and generating the print page from current data.
+ * shared component: Print Shop Catalog (the vendor catalog, improved
+ * 2026-12-14 to read the shop records directly with the bio merged
+ * in) and Print Complete Catalog (the combined catalog). Her call
+ * (2026-12-14): keep both entries. Each opens the Light / Dark theme
+ * menu and generates the print page from current data.
  * The /index view switch carries the same pair (her direction,
  * 2026-12-09: reuse these buttons as they are, no second copy).
  */

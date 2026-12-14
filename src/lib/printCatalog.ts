@@ -1,5 +1,6 @@
 import { artistBioHTML, artistBioSegments } from "./artistBio";
-import { watercolors, catalogMeta as watercolorMeta } from "./watercolors";
+import { watercolors, catalogMeta as watercolorMeta, watercolorShopTitle } from "./watercolors";
+import { watercolorOptionSummary } from "./optionSummary";
 import { remainsWorks, catalogMeta as remainsMeta } from "./remains";
 import { spiritWorks, catalogMeta as spiritMeta } from "./21spirit";
 import { photographyWorks, catalogMeta as photographyMeta } from "./photography";
@@ -202,31 +203,33 @@ function vcProductPage(
     </div>`;
 }
 
-function vcBioSpread(brand: CatalogBrand, page: number, total: number, muted: string): string {
-  const enBio = artistBioHTML("en");
-  const zhBio = artistBioHTML("zh");
-  const left = `
+function vcBioSpread(brand: CatalogBrand, page: number, total: number, muted: string, lang: "en" | "zh" | "bi"): string {
+  // Bio text is the source of truth in artistBio.ts, verbatim, in the
+  // catalog's language mode: Chinese only, English only, or the
+  // two-page bilingual spread (her call, 2026-12-14).
+  const zhPage = `
     <div class="vc-page vc-page-left">
       ${vcEyebrow(brand.eyebrow1, brand.eyebrow2)}
       ${vcTagTop("#关于")}
       <div class="vc-cover-body">
         <div class="vc-cover-sub" style="margin-bottom:14px;">关于艺术家</div>
         <div class="vc-cover-title" style="font-size:36px;margin-bottom:20px;">王淳</div>
-        <div class="vc-prod-desc" style="max-width:340px;font-size:10px;line-height:1.8;">${zhBio}</div>
+        <div class="vc-prod-desc" style="max-width:340px;font-size:10px;line-height:1.8;">${artistBioHTML("zh")}</div>
       </div>
       ${vcFooter(`${brand.footerWord} | 关于`, page, total, muted)}
     </div>`;
-  const right = `
+  const enPage = `
     <div class="vc-page vc-page-right">
       ${vcTagTop("#ABOUT")}
       <div class="vc-cover-body">
         <div class="vc-cover-sub" style="margin-bottom:14px;">About the Artist</div>
         <div class="vc-cover-title" style="font-size:36px;margin-bottom:20px;">Chun Wang</div>
-        <div class="vc-prod-desc" style="max-width:340px;font-size:10px;line-height:1.8;">${enBio}</div>
+        <div class="vc-prod-desc" style="max-width:340px;font-size:10px;line-height:1.8;">${artistBioHTML("en")}</div>
       </div>
       ${vcFooter(`${brand.footerWord} | ABOUT`, page + 1, total, muted)}
     </div>`;
-  return spread(left, right);
+  if (lang === "bi") return spread(zhPage, enPage);
+  return spread(lang === "zh" ? zhPage : enPage.replace("vc-page-right", "vc-page-left"), "");
 }
 
 function getCatalogCSS(isDark: boolean): string {
@@ -410,9 +413,9 @@ function getCatalogCSS(isDark: boolean): string {
   }
 `;}
 
-export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme: PrintTheme = "light"): string {
+export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi", theme: PrintTheme = "light"): string {
   const isDark = theme === "dark";
-  const isZh = lang === "zh";
+  const isZh = lang !== "en";
   const muted = isDark ? "#8f887a" : "#767066";
   const brand = vcBrand(isZh, "vendor");
 
@@ -420,7 +423,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
     label ? `${currency ?? "USD"} ${label}` : price != null ? `${currency ?? "USD"} $${price}` : (isZh ? "询价" : "Price on request");
 
   const rawItems: CatalogItem[] = [
-    ...doubleSidedLast(products, (product) => product.doubleSided === true).filter((product) => product.showInStorefront !== false).map((product) => ({
+    ...doubleSidedLast(products, (product) => product.doubleSided === true).filter((product) => product.showInStorefront !== false && !(product as { hidden?: boolean }).hidden).map((product) => ({
       title: isZh ? (product.title_zh ?? product.title) : product.title,
       metaLine: priceLine(product.price, product.currency, product.priceLabel),
       description: isZh ? (product.description_zh ?? product.description) : product.description,
@@ -428,40 +431,64 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
       category: isZh ? (product.category_zh ?? product.category ?? "Product") : (product.category ?? "Product"),
       image_url: normalizePrintAsset(origin, product.image_url),
     })),
-    ...photographyWorks.filter((work) => work.showInStorefront !== false).map((work) => ({
+    ...photographyWorks.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
-      metaLine: priceLine(work.printPrice ?? 10, "USD", work.printPrice && work.printPrice12x18 ? `$${work.printPrice} / $${work.printPrice12x18}` : undefined),
+      // A not-for-sale work carries no price here either (her rule,
+      // 2026-12-14: the catalog reads the shop record, never a
+      // hardcoded print price).
+      metaLine: work.notForSale ? (isZh ? "非卖" : "Not for sale") : priceLine(work.printPrice ?? 10, "USD", work.printPrice && work.printPrice12x18 ? `$${work.printPrice} / $${work.printPrice12x18}` : undefined),
       description: isZh ? (work.descriptionZh || photographyMeta.descriptionZh) : (work.description || photographyMeta.description),
       dimensions: isZh ? (work.dimensionsZh || work.printInfoZh) : (work.dimensions || work.printInfo),
-      category: isZh ? "版画" : "Fine Art Prints",
-      image_url: normalizePrintAsset(origin, `/photography/${work.id.padStart(2, "0")}/main.jpg`),
+      category: work.notForSale ? (isZh ? "非卖作品" : "Not for Sale") : (isZh ? "艺术微喷" : "Giclée Prints"),
+      image_url: normalizePrintAsset(origin, work.coverImage ?? `/photography/${work.id.padStart(2, "0")}/main.jpg`),
     })),
-    ...remainsWorks.filter((work) => work.showInStorefront !== false).map((work) => ({
+    ...remainsWorks.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
       metaLine: priceLine(work.price ?? 4, "USD"),
       description: isZh ? (work.descriptionZh || remainsMeta.descriptionZh) : (work.description || remainsMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
-      category: isZh ? "版画" : "Fine Art Prints",
+      category: isZh ? "艺术微喷" : "Giclée Prints",
       image_url: normalizePrintAsset(origin, `/remains/${work.id.padStart(2, "0")}/main.jpg`),
     })),
-    ...doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true).filter((work) => work.showInStorefront !== false).map((work) => ({
+    ...doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true).filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
       metaLine: priceLine(work.price ?? 4, "USD", work.priceLabel),
       description: isZh ? (work.descriptionZh || spiritMeta.descriptionZh) : (work.description || spiritMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
-      category: isZh ? "版画" : "Fine Art Prints",
+      category: isZh ? "艺术微喷" : "Giclée Prints",
       // A work's shop-facing cover override wins (the double-sided prints'
       // front/back collages, her call 2026-12-07); others keep main.jpg.
       image_url: normalizePrintAsset(origin, work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`),
     })),
-    ...watercolors.filter((work) => work.showInStorefront !== false).map((work) => ({
-      title: isZh ? (work.titleZh ?? work.title) : work.title,
-      metaLine: priceLine(work.price ?? work.printPrice ?? 10, "USD", work.priceLabel),
-      description: isZh ? (work.descriptionZh || watercolorMeta.descriptionZh) : (work.description || watercolorMeta.description),
-      dimensions: isZh ? (work.dimensionsZh || work.printInfoZh) : (work.dimensions || work.printInfo),
-      category: work.series === "III" ? (isZh ? "卡片" : "Cards") : (isZh ? "版画" : "Fine Art Prints"),
-      image_url: normalizePrintAsset(origin, `/watercolors/${work.id.padStart(2, "0")}/main.jpg`),
-    })),
+    // Watercolors read the same shop record the detail page sells by
+    // (her hard rule, 2026-12-14: no hardcoded catalog copies). Title,
+    // cover image, option line and price all come from the record, so
+    // a rename, reprice or new cover in the shop follows here on its
+    // own. Before this, every watercolor was hardcoded as a $10 print
+    // with a main.jpg that some records do not have.
+    ...watercolors.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => {
+      const optionPrices = work.purchaseOptions?.length
+        ? [...new Set(work.purchaseOptions.map((o) => o.price))].sort((a, b) => a - b)
+        : [];
+      const soldOut = work.soldOutOptions?.length
+        ? (isZh ? "（已售）" : " (Sold out)")
+        : "";
+      const metaLine = (optionPrices.length
+        ? priceLine(optionPrices[0], "USD", optionPrices.length > 1 ? optionPrices.map((n) => `$${n}`).join(" / ") : undefined)
+        : priceLine(work.price ?? work.printPrice ?? 10, "USD", work.priceLabel)) + soldOut;
+      return {
+        title: watercolorShopTitle(work, isZh),
+        metaLine,
+        description: isZh ? (work.descriptionZh || watercolorMeta.descriptionZh) : (work.description || watercolorMeta.description),
+        dimensions: isZh ? (work.dimensionsZh || work.printInfoZh) : (work.dimensions || work.printInfo),
+        category: work.series === "III"
+          ? (isZh ? "卡片" : "Cards")
+          : work.series === "IV"
+            ? (isZh ? "明信片" : "Postcards")
+            : (watercolorOptionSummary(work, isZh) ?? (isZh ? "艺术微喷" : "Giclée Prints")),
+        image_url: normalizePrintAsset(origin, work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`),
+      };
+    }),
   ];
 
   const groups: { category: string; items: CatalogItem[] }[] = [];
@@ -474,12 +501,12 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
     group.items.push(item);
   }
 
-  let totalPages = 2;
+  let totalPages = 4; // cover spread (2) + bio spread (2)
   for (const group of groups) {
     totalPages += 1 + group.items.length;
   }
 
-  const about = translations[lang].about;
+  const about = translations[isZh ? "zh" : "en"].about;
   const intro = `<p>${about.body.split("\n\n")[0]}</p>`;
   const heroImage = rawItems[0]?.image_url ?? "";
 
@@ -496,6 +523,9 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
     totalPages,
     muted,
   );
+  pageCounter += 2;
+
+  const bioHtml = vcBioSpread(brand, pageCounter, totalPages, muted, lang);
   pageCounter += 2;
 
   let sectionsHtml = "";
@@ -530,6 +560,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh", theme:
 </head>
 <body>
   ${coverHtml}
+  ${bioHtml}
   ${sectionsHtml}
 </body>
 </html>`;
@@ -549,7 +580,16 @@ export interface CatalogSection {
  * HTML print catalog below and the /catalogs/book art-book page, so both always list the same
  * works with the same titles, metadata and images.
  */
-export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): CatalogSection[] {
+export function getCombinedCatalogSections(
+  origin: string,
+  lang: "en" | "zh",
+  options?: { excludeShopHidden?: boolean },
+): CatalogSection[] {
+  // Her hard rule (2026-12-14): a work hidden in the shop must not
+  // appear in any catalog. The Complete Catalog print passes
+  // excludeShopHidden; the book keeps the default so its plates are
+  // untouched.
+  const excludeShopHidden = options?.excludeShopHidden === true;
   const isZh = lang === "zh";
 
   const artMetaLine = (year: string, medium?: string | null): string => `${year}${medium ? ` ${medium}` : ""}`;
@@ -567,6 +607,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
     descriptionZh?: string;
     printInCatalog?: boolean;
     printInCatalogImage?: string;
+    hidden?: boolean;
     series?: string;
     /** Shop-facing cover override (spirit double-sided print collages). */
     image?: string;
@@ -579,7 +620,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
   }
 
   const artItems = (works: ArtWork[], meta: ArtMeta, dir: string): CatalogItem[] =>
-    works.filter((work) => work.printInCatalog !== false).map((work) => {
+    works.filter((work) => work.printInCatalog !== false && !(excludeShopHidden && work.hidden)).map((work) => {
       const padded = work.id.padStart(2, "0");
       const medium = isZh
         ? (work.mediumZh || meta.mediumZh || meta.medium)
@@ -599,12 +640,12 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
         // Spirit works with a shop-facing cover override (the double-sided
         // prints' collages) use it here too; all other works keep the
         // printInCatalogImage convention.
-        image_url: normalizePrintAsset(origin, dir === "21spirit" && work.image ? work.image : `/${dir}/${padded}/${work.printInCatalogImage ?? "main"}.jpg`),
+        image_url: normalizePrintAsset(origin, dir === "21spirit" && work.image ? work.image : `/${dir}/${padded}/${work.printInCatalogImage ? (work.printInCatalogImage.includes(".") ? work.printInCatalogImage : `${work.printInCatalogImage}.jpg`) : "main.jpg"}`),
         fallback_image_url: normalizePrintAsset(origin, `/${dir}/${padded}/main.jpg`),
       };
     });
 
-  const shopItems: CatalogItem[] = doubleSidedLast(products, (p) => p.doubleSided === true).filter((p) => p.printInCatalog !== false).map((p) => {
+  const shopItems: CatalogItem[] = doubleSidedLast(products, (p) => p.doubleSided === true).filter((p) => p.printInCatalog !== false && !(excludeShopHidden && (p as { hidden?: boolean }).hidden)).map((p) => {
     const imgs = productImages.filter((img) => img.product_id === p.id);
     const imgSrc = imgs.length > 0 ? imgs[0].image_url : p.image_url;
     return {
@@ -627,13 +668,13 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
   ];
 }
 
-export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme: PrintTheme = "light"): string {
+export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh" | "bi", theme: PrintTheme = "light"): string {
   const isDark = theme === "dark";
-  const isZh = lang === "zh";
+  const isZh = lang !== "en";
   const muted = isDark ? "#8f887a" : "#767066";
   const brand = vcBrand(isZh, "combined");
 
-  const sections = getCombinedCatalogSections(origin, lang);
+  const sections = getCombinedCatalogSections(origin, isZh ? "zh" : "en", { excludeShopHidden: true });
   const sectionItems = (key: CatalogSectionKey) => sections.find((s) => s.key === key)?.items ?? [];
 
   const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0);
@@ -643,7 +684,7 @@ export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme:
     totalPages += 1 + section.items.length;
   }
 
-  const bioIntro = `<p>${artistBioSegments[lang].intro.split("<br><br>")[0]}</p>`;
+  const bioIntro = `<p>${artistBioSegments[isZh ? "zh" : "en"].intro.split("<br><br>")[0]}</p>`;
   const heroImage = sectionItems("watercolor")[0]?.image_url || sectionItems("spirit")[0]?.image_url || sectionItems("remains")[0]?.image_url || sectionItems("photography")[0]?.image_url || "";
 
   let pageCounter = 1;
@@ -661,7 +702,7 @@ export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme:
   );
   pageCounter += 2;
 
-  const bioHtml = vcBioSpread(brand, pageCounter, totalPages, muted);
+  const bioHtml = vcBioSpread(brand, pageCounter, totalPages, muted, lang);
   pageCounter += 2;
 
   let sectionsHtml = "";

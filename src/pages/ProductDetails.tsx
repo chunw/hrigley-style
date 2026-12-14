@@ -13,8 +13,6 @@ import { getProductCategories, getProductCategoriesZh, getProductCollections, ge
 import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
-import ProductReviews from "@/components/ProductReviews";
-import { aggregateRating, approvedReviews } from "@/lib/productReviews";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { SHOP_URL } from "@/lib/constants";
 import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
@@ -64,18 +62,6 @@ const ProductDetails = () => {
           description: (product.description || "").replace(/<[^>]*>/g, " ").trim() || undefined,
           image: product.image_url,
           category: getProductCategories(product).join(", ") || undefined,
-          ...(aggregateRating(id ?? "")
-            ? {
-                aggregateRating: aggregateRating(id ?? ""),
-                review: approvedReviews(id ?? "").map((rev) => ({
-                  "@type": "Review",
-                  author: rev.author,
-                  datePublished: rev.date,
-                  reviewBody: rev.textEn,
-                  reviewRating: { "@type": "Rating", ratingValue: rev.rating },
-                })),
-              }
-            : {}),
           offers: {
             "@type": "Offer",
             url: `${SHOP_URL.replace(/\/$/, "")}/product/${id ?? ""}`,
@@ -389,9 +375,6 @@ const ProductDetails = () => {
           </section>
         )}
 
-        {id === "tote" && (
-          <ProductReviews productId="tote" />
-        )}
       </main>
 
       <Footer />
