@@ -506,7 +506,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     totalPages += 1 + group.items.length;
   }
 
-  const about = translations[lang].about;
+  const about = translations[isZh ? "zh" : "en"].about;
   const intro = `<p>${about.body.split("\n\n")[0]}</p>`;
   const heroImage = rawItems[0]?.image_url ?? "";
 
@@ -560,6 +560,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
 </head>
 <body>
   ${coverHtml}
+  ${bioHtml}
   ${sectionsHtml}
 </body>
 </html>`;
@@ -579,7 +580,16 @@ export interface CatalogSection {
  * HTML print catalog below and the /catalogs/book art-book page, so both always list the same
  * works with the same titles, metadata and images.
  */
-export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): CatalogSection[] {
+export function getCombinedCatalogSections(
+  origin: string,
+  lang: "en" | "zh",
+  options?: { excludeShopHidden?: boolean },
+): CatalogSection[] {
+  // Her hard rule (2026-12-14): a work hidden in the shop must not
+  // appear in any catalog. The Complete Catalog print passes
+  // excludeShopHidden; the book keeps the default so its plates are
+  // untouched.
+  const excludeShopHidden = options?.excludeShopHidden === true;
   const isZh = lang === "zh";
 
   const artMetaLine = (year: string, medium?: string | null): string => `${year}${medium ? ` ${medium}` : ""}`;
@@ -597,6 +607,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
     descriptionZh?: string;
     printInCatalog?: boolean;
     printInCatalogImage?: string;
+    hidden?: boolean;
     series?: string;
     /** Shop-facing cover override (spirit double-sided print collages). */
     image?: string;
@@ -609,7 +620,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
   }
 
   const artItems = (works: ArtWork[], meta: ArtMeta, dir: string): CatalogItem[] =>
-    works.filter((work) => work.printInCatalog !== false).map((work) => {
+    works.filter((work) => work.printInCatalog !== false && !(excludeShopHidden && work.hidden)).map((work) => {
       const padded = work.id.padStart(2, "0");
       const medium = isZh
         ? (work.mediumZh || meta.mediumZh || meta.medium)
@@ -634,7 +645,7 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
       };
     });
 
-  const shopItems: CatalogItem[] = doubleSidedLast(products, (p) => p.doubleSided === true).filter((p) => p.printInCatalog !== false).map((p) => {
+  const shopItems: CatalogItem[] = doubleSidedLast(products, (p) => p.doubleSided === true).filter((p) => p.printInCatalog !== false && !(excludeShopHidden && (p as { hidden?: boolean }).hidden)).map((p) => {
     const imgs = productImages.filter((img) => img.product_id === p.id);
     const imgSrc = imgs.length > 0 ? imgs[0].image_url : p.image_url;
     return {
@@ -657,13 +668,13 @@ export function getCombinedCatalogSections(origin: string, lang: "en" | "zh"): C
   ];
 }
 
-export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme: PrintTheme = "light"): string {
+export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh" | "bi", theme: PrintTheme = "light"): string {
   const isDark = theme === "dark";
-  const isZh = lang === "zh";
+  const isZh = lang !== "en";
   const muted = isDark ? "#8f887a" : "#767066";
   const brand = vcBrand(isZh, "combined");
 
-  const sections = getCombinedCatalogSections(origin, lang);
+  const sections = getCombinedCatalogSections(origin, isZh ? "zh" : "en", { excludeShopHidden: true });
   const sectionItems = (key: CatalogSectionKey) => sections.find((s) => s.key === key)?.items ?? [];
 
   const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0);
@@ -673,7 +684,7 @@ export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh", theme:
     totalPages += 1 + section.items.length;
   }
 
-  const bioIntro = `<p>${artistBioSegments[lang].intro.split("<br><br>")[0]}</p>`;
+  const bioIntro = `<p>${artistBioSegments[isZh ? "zh" : "en"].intro.split("<br><br>")[0]}</p>`;
   const heroImage = sectionItems("watercolor")[0]?.image_url || sectionItems("spirit")[0]?.image_url || sectionItems("remains")[0]?.image_url || sectionItems("photography")[0]?.image_url || "";
 
   let pageCounter = 1;

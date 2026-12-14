@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Store } from "lucide-react";
+import { BookOpen, Store } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
+import { buildCombinedPrintHTML, buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
 
 /**
  * One of the two print menus (shop catalog / full catalog): a button
@@ -56,20 +56,23 @@ const PrintThemeMenu = ({
 );
 
 /**
- * The catalog print button from the /catalogs page: Print Shop
- * Catalog, opening the Light / Dark theme menu and generating the
- * print page from current data. Her call (2026-12-14): one shop
- * catalog only, with the bio merged into it; the old Complete
- * Catalog print entry is gone.
+ * The two catalog print buttons from the /catalogs page, as one
+ * shared component: Print Shop Catalog (the vendor catalog, improved
+ * 2026-12-14 to read the shop records directly with the bio merged
+ * in) and Print Complete Catalog (the combined catalog). Her call
+ * (2026-12-14): keep both entries. Each opens the Light / Dark theme
+ * menu and generates the print page from current data.
  * The /index view switch carries the same pair (her direction,
  * 2026-12-09: reuse these buttons as they are, no second copy).
  */
 const CatalogPrintButtons = () => {
   const { lang, t } = useLanguage();
-  const [openMenu, setOpenMenu] = useState<"shop" | null>(null);
+  const [openMenu, setOpenMenu] = useState<"art" | "shop" | null>(null);
 
-  const handlePrint = (theme: PrintTheme) => {
-    const html = buildVendorCatalogHTML(window.location.origin, lang, theme);
+  const handlePrint = (theme: PrintTheme, mode: "combined" | "vendor") => {
+    const html = mode === "vendor"
+      ? buildVendorCatalogHTML(window.location.origin, lang, theme)
+      : buildCombinedPrintHTML(window.location.origin, lang, theme);
     const blob = new Blob([html], { type: "text/html" });
     const url = URL.createObjectURL(blob);
     window.open(url, "_blank");
@@ -84,7 +87,15 @@ const CatalogPrintButtons = () => {
         open={openMenu === "shop"}
         onToggle={() => setOpenMenu((m) => (m === "shop" ? null : "shop"))}
         onClose={() => setOpenMenu(null)}
-        onPrint={handlePrint}
+        onPrint={(theme) => handlePrint(theme, "vendor")}
+      />
+      <PrintThemeMenu
+        icon={<BookOpen className="h-4 w-4" />}
+        label={t.watercolorCatalog.printCatalog}
+        open={openMenu === "art"}
+        onToggle={() => setOpenMenu((m) => (m === "art" ? null : "art"))}
+        onClose={() => setOpenMenu(null)}
+        onPrint={(theme) => handlePrint(theme, "combined")}
       />
     </>
   );
