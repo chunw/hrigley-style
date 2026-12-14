@@ -17,6 +17,7 @@ export interface RemainsWork {
   title: string;
   titleZh?: string;
   showInStorefront?: boolean;
+  hidden?: boolean;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
   includeInArtbox?: boolean;
