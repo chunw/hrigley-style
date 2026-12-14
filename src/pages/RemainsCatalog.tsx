@@ -9,6 +9,7 @@ import { products, getProductCollections } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useImageHoverExpand } from "@/hooks/useImageHoverExpand";
+import { REMAINS_CLAY_FIGURE } from "@/lib/remainsClayFigure";
 
 /* Every product in the Remains collection lives under this catalog
    too (her call, 2026-12-04): the tote, the bath mat, the print
@@ -170,6 +171,22 @@ const RemainsCatalog = () => {
               className="description-html mt-6 text-base leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
               dangerouslySetInnerHTML={{ __html: (pickLang(lang, catalogMeta.backgroundZh, catalogMeta.background)) ?? "" }}
             />
+            {/* The clay-figure card (her direction, 2026-12-14): white
+                ground, figurine over her text, Chinese first in
+                bilingual mode. Same shared copy as the book page. */}
+            <div className="mt-10 bg-white p-6 text-neutral-500 md:p-8">
+              <img
+                src={REMAINS_CLAY_FIGURE.image}
+                alt="Remains clay figure"
+                className="block h-auto w-full max-w-xl"
+              />
+              {lang !== "en" && (
+                <p className="mt-6 max-w-xl text-base leading-relaxed">{REMAINS_CLAY_FIGURE.zh}</p>
+              )}
+              {lang !== "zh" && (
+                <p className="mt-6 max-w-xl text-base leading-relaxed">{REMAINS_CLAY_FIGURE.en}</p>
+              )}
+            </div>
           </section>
         )}
 
