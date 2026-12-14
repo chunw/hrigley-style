@@ -575,7 +575,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 90,
+    price: 60,
     currency: "USD",
     description: "A tiny worker asleep at his desk, beneath a pink candle, overtime extended into another dimension.",
     detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>Hand-built in clay with glazes, each piece invites non-ceramic guests: dried plants, fur, glass, and miniature plastic figures. A tiny worker sleeps beside his computer under a pink candle. A pig balances on a flower-filled glass. A baby waits for toast in a wobbly nest-bowl. These are functional containers, but also of dream logic and absurdity, creating leaky boundaries between utility, sculpture, and story.</p><p>Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure. Approx. 13 × 20 × 46 cm.</p><p>Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p><p>Exhibited in Leaky Boundaries, the ceramics group exhibition of the 13th LIC Open Art Festival, New York.</p>`,
