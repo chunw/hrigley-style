@@ -9,7 +9,7 @@ const trackingNumber = "CH263909760US";
 const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
 const carrier = "USPS Priority Mail International";
 const estimatedArrival = "7-14 business days";
-const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road postcard packet, Scottish Highlands print";
+const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18), Scottish Highlands print";
 const quantity = "3";
 
 const deliveryHtml = `<!DOCTYPE html>
@@ -383,7 +383,7 @@ const deliveryHtml = `<!DOCTYPE html>
     }
     /* Attachment note */
     .attached-note {
-      border: 1px dashed #d42b1a;
+      border: 1px dashed #000000;
       background: #ffffff;
       padding: 14px 18px 16px;
       margin-bottom: 28px;
@@ -395,7 +395,7 @@ const deliveryHtml = `<!DOCTYPE html>
       font-size: 14px;
       letter-spacing: 0.05em;
       text-transform: none;
-      color: #d42b1a;
+      color: #000000;
       margin-bottom: 8px;
     }
     .attached-note-body {
@@ -407,7 +407,7 @@ const deliveryHtml = `<!DOCTYPE html>
       text-transform: none;
       color: #000000;
     }
-    .attached-note-body strong { color: #d42b1a; font-weight: 400; }
+    .attached-note-body strong { color: #000000; font-weight: 400; }
 
     .footer-text {
       font-size: 12px;
@@ -477,7 +477,7 @@ const deliveryHtml = `<!DOCTYPE html>
           <div class="attached-note-label">📦 In this package</div>
           <div class="attached-note-body">
             <strong>Breakfast Residuals No. 2: Three Pieces of Fermented Tofu</strong>, framed original<br>
-            <strong>Notes from the Road</strong>, postcard packet<br>
+            <strong>Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)</strong><br>
             <strong>Scottish Highlands</strong>, print ♡
           </div>
         </div>
