@@ -132,14 +132,15 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
   const cartVariantLabel = (() => {
     const en = lang !== "zh";
     if (id.startsWith("remains-") || id.startsWith("spirit-")) {
-      if (category === "Stationery") return postcardSize ? withInches(en ? `${postcardSize} cm postcard` : `${postcardSize} 厘米明信片`, en ? "en" : "zh") : (en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片");
+      if (category === "Stationery") return postcardSize ? withInches(en ? `${postcardSize} cm giclée postcard` : `${postcardSize} 厘米艺术微喷明信片`, en ? "en" : "zh") : (en ? '10 × 15 cm (4 × 6 in) giclée postcard' : "10 × 15 厘米（4 × 6 英寸）艺术微喷明信片");
       return en ? '10 × 15 cm (4 × 6 in) fine art print' : "10 × 15 厘米（4 × 6 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("photography-")) {
-      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) postcard' : "10 × 15 厘米（4 × 6 英寸）明信片";
+      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) giclée postcard' : "10 × 15 厘米（4 × 6 英寸）艺术微喷明信片";
       return en ? '23 × 30 cm (9 × 12 in) fine art print' : "23 × 30 厘米（9 × 12 英寸）艺术微喷印刷品";
     }
     if (id.startsWith("watercolor-")) {
+      if (category === "Stationery") return en ? '10 × 15 cm (4 × 6 in) giclée postcard' : "10 × 15 厘米（4 × 6 英寸）艺术微喷明信片";
       if (category === "Cards") return en ? "Studio card" : "工作室卡片";
       if (price === 4) return en ? '10 × 15 cm (4 × 6 in) fine art print' : "10 × 15 厘米（4 × 6 英寸）艺术微喷印刷品";
       if (price === 25) return en ? "Framed print" : "装裱印刷品";

@@ -186,8 +186,8 @@ const Spirit21Detail = () => {
         ? [
             {
               key: "postcard-4x6",
-              labelEn: work.postcardSize ? `${work.postcardSize} cm postcard` : '10 × 15 cm postcard',
-              labelZh: work.postcardSize ? `${work.postcardSize} 厘米明信片` : "10 × 15 厘米明信片",
+              labelEn: work.postcardSize ? `${work.postcardSize} cm giclée postcard` : '10 × 15 cm giclée postcard',
+              labelZh: work.postcardSize ? `${work.postcardSize} 厘米艺术微喷明信片` : "10 × 15 厘米艺术微喷明信片",
               price: work.price ?? 4,
             },
           ]
@@ -225,7 +225,7 @@ const Spirit21Detail = () => {
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
   const detailChips: { en: string; zh: string }[] = work.postcard
-    ? [{ en: "Stationery", zh: "文具" }]
+    ? [{ en: "Stationery", zh: "文具" }, { en: "Fine Art Prints", zh: "艺术微喷" }, { en: "Postcards", zh: "明信片" }]
     : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (
@@ -331,7 +331,7 @@ const Spirit21Detail = () => {
                 : work.metallicPrint
                   ? (pickLang(lang, "现提供10 × 15 厘米金属相纸印刷品", `Available as 10 × 15 cm metallic print`))
                 : work.postcard
-                  ? (pickLang(lang, `现提供${work.postcardSize ?? "10 × 15"} 厘米明信片`, `Available as ${work.postcardSize ?? "10 × 15"} cm postcard`))
+                  ? (pickLang(lang, `现提供${work.postcardSize ?? "10 × 15"} 厘米艺术微喷明信片，哑光艺术纸印制`, `Available as ${work.postcardSize ?? "10 × 15"} cm giclée postcard, printed on matte art paper`))
                   : (pickLang(lang, "现提供10 × 15 厘米精细艺术哑光纸印刷品", `Available as 10 × 15 cm fine art matte paper print`)), lang)}</p>
               )}
             </div>

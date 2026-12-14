@@ -81,6 +81,11 @@ function buildCatalogProducts(showAll: boolean) {
         secondImageUrl: p.galleryImages?.[1] ?? `/photography/${paddedId}/1.jpg`,
         category: p.postcard ? "Stationery" : "Fine Art Prints",
         category_zh: p.postcard ? "文具" : "版画 限量版号",
+        // Postcards are also giclée prints (her rule, 2026-12-14):
+        // Stationery and Fine Art Prints both find them. One-way:
+        // non-postcard prints never enter Stationery.
+        categories: p.postcard ? ["Stationery", "Fine Art Prints", POSTCARD_CATEGORY] : undefined,
+        categories_zh: p.postcard ? ["文具", "艺术微喷", POSTCARD_CATEGORY_ZH] : undefined,
         paylink: p.paylink ?? PRINT_9X12_PAYLINK,
         showInStorefront: p.showInStorefront !== false,
         notForSale: p.notForSale === true,
@@ -129,8 +134,8 @@ function buildCatalogProducts(showAll: boolean) {
       name: w.title,
       title: w.title,
       title_zh: w.titleZh ?? null,
-      description: buildDescription(firstBlock(w.description), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? `${w.postcardSize ?? "10 × 15"} cm postcard on matte fine art paper` : '10 × 15 cm print on matte fine art paper'),
-      description_zh: buildDescription(firstBlock(w.descriptionZh), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? `${w.postcardSize ?? "10 × 15"} 厘米明信片，哑光艺术纸印制` : "10 × 15 厘米哑光艺术微喷"),
+      description: buildDescription(firstBlock(w.description), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_EN : w.postcard ? `${w.postcardSize ?? "10 × 15"} cm giclée postcard, printed on matte art paper` : '10 × 15 cm print on matte fine art paper'),
+      description_zh: buildDescription(firstBlock(w.descriptionZh), (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? TWO_PRINTS_ZH : w.postcard ? `${w.postcardSize ?? "10 × 15"} 厘米艺术微喷明信片，哑光艺术纸印制` : "10 × 15 厘米哑光艺术微喷"),
       postcardSize: w.postcardSize,
       price: w.price ?? 4,
       printSizes: (w.priceLabel?.match(/\$/g) ?? []).length === 2 ? ["10 × 15", "23 × 30"] : ["10 × 15"],
@@ -140,6 +145,8 @@ function buildCatalogProducts(showAll: boolean) {
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
       category: w.postcard ? "Stationery" : "Fine Art Prints",
       category_zh: w.postcard ? "文具" : "版画 限量版号",
+      categories: w.postcard ? ["Stationery", "Fine Art Prints", POSTCARD_CATEGORY] : undefined,
+      categories_zh: w.postcard ? ["文具", "艺术微喷", POSTCARD_CATEGORY_ZH] : undefined,
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -193,8 +200,10 @@ function buildCatalogProducts(showAll: boolean) {
         title_zh: w.shopTitleZh ?? w.titleZh ?? null,
         searchKeywords: w.searchKeywords,
         searchKeywordsZh: w.searchKeywordsZh,
-        description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : originalOnly ? (w.description ?? "") : buildDescription(w.description, printInfo),
-        description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, printInfoZh),
+        // Notes from the Road singles are giclée postcards (her rule,
+        // 2026-12-14); their card line says so in both languages.
+        description: isMultiOption ? buildMultiDescription(w.description, multiSegEn) : originalOnly ? (w.description ?? "") : buildDescription(w.description, w.series === "IV" ? "10 × 15 cm giclée postcard, printed on matte art paper" : printInfo),
+        description_zh: isMultiOption ? buildMultiDescription(w.descriptionZh, multiSegZh) : originalOnly ? (w.descriptionZh ?? "") : buildDescription(w.descriptionZh, w.series === "IV" ? "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制" : printInfoZh),
         price: (w.purchaseOptions?.length === 1 ? w.purchaseOptions[0].price : undefined) ?? w.price ?? w.printPrice ?? DEFAULT_PRINT_PRICE,
         printSizes: originalOnly ? [] : printSizes,
         priceLabel: cardPriceLabel,
@@ -205,8 +214,8 @@ function buildCatalogProducts(showAll: boolean) {
         category_zh: baseCategoryZh,
         categories: (() => {
           const cats = [baseCategory];
-          if (w.postcard && isMultiOption) cats.push("Fine Art Prints");
-          if (w.series === "IV") cats.push(POSTCARD_CATEGORY);
+          if (w.postcard) cats.push("Fine Art Prints", POSTCARD_CATEGORY);
+          if (w.series === "IV") cats.push("Stationery", POSTCARD_CATEGORY);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY);
           if (originalOnly) return cats.filter((c) => c !== baseCategory);
@@ -214,8 +223,8 @@ function buildCatalogProducts(showAll: boolean) {
         })(),
         categories_zh: (() => {
           const cats = [baseCategoryZh];
-          if (w.postcard && isMultiOption) cats.push("版画 限量版号");
-          if (w.series === "IV") cats.push(POSTCARD_CATEGORY_ZH);
+          if (w.postcard) cats.push("艺术微喷", POSTCARD_CATEGORY_ZH);
+          if (w.series === "IV") cats.push("文具", POSTCARD_CATEGORY_ZH);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY_ZH);
           if (originalOnly) return cats.filter((c) => c !== baseCategoryZh);

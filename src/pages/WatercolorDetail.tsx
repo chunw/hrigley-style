@@ -233,12 +233,16 @@ const WatercolorDetail = () => {
       ? "Studio card"
       : price === 25
         ? "Framed print"
-        : (work.printInfo ?? (price === 4 ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
+        : work.series === "IV"
+          ? "10 × 15 cm giclée postcard, printed on matte art paper"
+          : (work.printInfo ?? (price === 4 ? '10 × 15 cm fine art print' : '23 × 30 cm fine art print'));
     const labelZh = isStudioCard
       ? "工作室卡片"
       : price === 25
         ? "装裱印刷品"
-        : (work.printInfoZh ?? (price === 4 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
+        : work.series === "IV"
+          ? "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制"
+          : (work.printInfoZh ?? (price === 4 ? "10 × 15 厘米艺术微喷印刷品" : "23 × 30 厘米艺术微喷印刷品"));
     purchaseOptions = [{ key: "standard", labelEn, labelZh, price }];
     // Works that also sell as a single postcard print (postcardPrice):
     // the postcard stands first at its price, the regular option the
@@ -247,7 +251,7 @@ const WatercolorDetail = () => {
     // the same across the series.
     if (work.postcardPrice) {
       purchaseOptions = [
-        { key: "postcard", labelEn: "10 \u00d7 15 cm print on matte fine art paper", labelZh: "10 \u00d7 15 \u5398\u7c73\u54d1\u5149\u827a\u672f\u5fae\u55b7", price: work.postcardPrice },
+        { key: "postcard", labelEn: "10 \u00d7 15 cm gicl\u00e9e postcard, printed on matte art paper", labelZh: "10 \u00d7 15 \u5398\u7c73\u827a\u672f\u5fae\u55b7\u660e\u4fe1\u7247\uff0c\u54d1\u5149\u827a\u672f\u7eb8\u5370\u5236", price: work.postcardPrice },
         ...purchaseOptions,
       ];
     }
@@ -305,7 +309,7 @@ const WatercolorDetail = () => {
 
   const detailChips: { en: string; zh: string }[] = [
     ...(work.noPrintChip ? [] : [work.postcard ? { en: "Stationery", zh: "文具" } : work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
-    ...(work.postcard && isMultiOption ? [{ en: "Fine Art Prints", zh: "版画 限量版号" }] : []),
+    ...(work.postcard ? [{ en: "Fine Art Prints", zh: "艺术微喷" }] : []),
     // Notes from the Road prints are also labelled Postcards (her
     // call, 2026-12-04); the chip links to the Postcards category,
     // which the grid composition in useProducts fills for series IV.
@@ -427,7 +431,7 @@ const WatercolorDetail = () => {
                   matte fine art paper. The Postcards chip above is the
                   label; this line is the product detail. */}
               {work.series === "IV" && (
-                <p>{pickLang(lang, "明信片，哑光艺术纸印制。", "Postcard, printed on matte fine art paper.")}</p>
+                <p>{pickLang(lang, "艺术微喷明信片，哑光艺术纸印制。", "Giclée postcard, printed on matte art paper.")}</p>
               )}
               {/* Every printed work states its print paper in the
                   details block (her call, 2026-12-04). Series IV's
