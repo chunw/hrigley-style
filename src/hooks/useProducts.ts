@@ -184,8 +184,8 @@ function buildCatalogProducts(showAll: boolean) {
       const cardPriceLabel = w.priceLabel ?? (optionPrices.length >= 2 ? optionPrices.map((p) => `$${p}`).join(" / ") : undefined);
       const originalOnly = Boolean(w.purchaseOptions?.length) && w.purchaseOptions!.every((o) => o.key.startsWith("framed-original"));
       const allOptionsSoldOut = originalOnly && w.purchaseOptions!.every((o) => (w.soldOutOptions ?? []).includes(o.key));
-      const baseCategory = w.series === "III" ? "Cards" : "Fine Art Prints";
-      const baseCategoryZh = w.series === "III" ? "卡片" : "版画 限量版号";
+      const baseCategory = w.postcard ? "Stationery" : w.series === "III" ? "Cards" : "Fine Art Prints";
+      const baseCategoryZh = w.postcard ? "文具" : w.series === "III" ? "卡片" : "版画 限量版号";
       return {
         id: `watercolor-${w.id}`,
         name: watercolorShopTitle(w, false),
@@ -205,6 +205,7 @@ function buildCatalogProducts(showAll: boolean) {
         category_zh: baseCategoryZh,
         categories: (() => {
           const cats = [baseCategory];
+          if (w.postcard && isMultiOption) cats.push("Fine Art Prints");
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY);
@@ -213,6 +214,7 @@ function buildCatalogProducts(showAll: boolean) {
         })(),
         categories_zh: (() => {
           const cats = [baseCategoryZh];
+          if (w.postcard && isMultiOption) cats.push("版画 限量版号");
           if (w.series === "IV") cats.push(POSTCARD_CATEGORY_ZH);
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY_ZH);

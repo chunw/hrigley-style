@@ -125,6 +125,12 @@ export interface Watercolor {
       the work's regular print option (her call, 2026-12-04, for the two
       Still Things works moved into Notes from the Road). */
   postcardPrice?: number;
+  /** Sold and labelled as a postcard / stationery (her call,
+      2026-12-14, for Still Things #14 and #18): the grid card
+      category is Stationery, the detail page carries the Postcards
+      chip, and the 10 x 15 option reads as a postcard. The work
+      title stays the work title. */
+  postcard?: boolean;
   series: string;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
@@ -807,8 +813,8 @@ to blow up my inhale.`,
     price: 4,
     priceLabel: "$4 / $100",
     printPrice: 100,
-    printOptionLabel: "10 × 15 cm fine art print",
-    printOptionLabelZh: "10 × 15 厘米艺术微喷印刷品",
+    printOptionLabel: "10 × 15 cm postcard on matte fine art paper",
+    printOptionLabelZh: "10 × 15 厘米明信片，哑光艺术纸印制",
     framedDimensions: "20 × 25 cm",
     framedDimensionsZh: "20 × 25 厘米",
     framed: true,
@@ -1205,8 +1211,9 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    printInfo: "10 × 15 cm print",
-    printInfoZh: "10 × 15 厘米印刷品",
+    postcard: true,
+    printInfo: "10 × 15 cm postcard on matte fine art paper",
+    printInfoZh: "10 × 15 厘米明信片，哑光艺术纸印制",
     price: 4,
     priceLabel: "$4 / $10",
     printPrice: 10,
@@ -1358,8 +1365,9 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    printInfo: "10 × 15 cm print on matte fine art paper",
-    printInfoZh: "10 × 15 厘米哑光艺术微喷",
+    postcard: true,
+    printInfo: "10 × 15 cm postcard on matte fine art paper",
+    printInfoZh: "10 × 15 厘米明信片，哑光艺术纸印制",
     price: 4,
   },
 {

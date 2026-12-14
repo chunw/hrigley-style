@@ -304,11 +304,12 @@ const WatercolorDetail = () => {
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
   const detailChips: { en: string; zh: string }[] = [
-    ...(work.noPrintChip ? [] : [work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
+    ...(work.noPrintChip ? [] : [work.postcard ? { en: "Stationery", zh: "文具" } : work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
+    ...(work.postcard && isMultiOption ? [{ en: "Fine Art Prints", zh: "版画 限量版号" }] : []),
     // Notes from the Road prints are also labelled Postcards (her
     // call, 2026-12-04); the chip links to the Postcards category,
     // which the grid composition in useProducts fills for series IV.
-    ...(work.series === "IV" ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
+    ...((work.series === "IV" || work.postcard) ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
     ...(work.framed ? [{ en: FRAMED_ART_CATEGORY, zh: FRAMED_ART_CATEGORY_ZH }] : []),
     ...(((isMultiOption && !work.printOnlyOptions) || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
   ];

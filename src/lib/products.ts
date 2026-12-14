@@ -173,13 +173,13 @@ One size.</p>
     title: "Remains Sticker Packet",
     name: "Remains Sticker Packet",
     title_zh: "《遗迹》贴纸套装",
-    description_zh: "为日常通勤者和潮流引领者打造的企业超现实主义贴纸套装。",
+    description_zh: "《遗迹》贴纸套装。古代陶俑过现代生活，贴在笔记本、水杯、行李箱上都行。",
     detailed_description_html_zh: `<p><a href="/remains-catalog">《遗迹》系列</a>曾入选2024年伦敦国际创意大赛(LICC) 艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p>`,
     category_zh: "文具",
     edition_info_zh: "",
     price: 5,
     currency: "USD",
-    description: "Ancient office workers, now adhesive.",
+    description: "Remains sticker pack. Ancient clay figures living modern life, for notebooks, bottles, and suitcases.",
     detailed_description_html: `
   <p><a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Official Selection</a> for 2024 London International Creative Competition (LICC) in Create/Art category, <i><a href="/remains-catalog">Remains</a></i> borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p>
     `.trim(),
@@ -459,7 +459,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Studio Magnetic Bookmark",
-    image_url: new URL("../assets/products/studiomagneticbookmark/main.png", import.meta.url).href,
+    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1155,7 +1155,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
-  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png"],
+  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
@@ -1194,7 +1194,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "bubbles-on-red-meanwhile-humans-print": ["main.jpg", "front.jpg", "back.jpg"],
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["doublesided-20261206.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
@@ -1239,7 +1239,7 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "back.jpg": { en: "Back: Meanwhile, Humans", zh: "背面：Meanwhile, Humans" },
   },
   "studio-magnetic-bookmark": {
-    "doublesided-20261206.jpg": { en: "Front and back", zh: "正面与背面" },
+    "cover-20261214.jpg": { en: "Front and back", zh: "正面与背面" },
     "front-20261206.jpg": { en: "Front", zh: "正面" },
     "back-20261206.jpg": { en: "Back", zh: "背面" },
   },

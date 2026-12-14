@@ -164,10 +164,13 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     );
   };
 
+  // Switching any filter returns the page to the top (her call,
+  // 2026-12-14), so the new result set is read from its first card.
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const handleFilterSelect = (value: string) => {
     setSelectedCategory(value);
     if (!lockedCategory) setCategoryParam(value);
-    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToTop();
   };
 
   // Pick up ?category= changes that didn't come from a sidebar click
@@ -406,7 +409,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {showHighlightFilter && highlightedCount > 0 && (
                       <button
                         type="button"
-                        onClick={() => setHighlightOnly((prev) => !prev)}
+                        onClick={() => { setHighlightOnly((prev) => !prev); scrollToTop(); }}
                         aria-pressed={highlightOnly}
                         className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
                       >
@@ -452,7 +455,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       {t.productGrid.sizeHeading}
                     </p>
                     <button
-                      onClick={() => setSelectedSize(null)}
+                      onClick={() => { setSelectedSize(null); scrollToTop(); }}
                       className={`${FILTER_BUTTON_BASE} ${
                         selectedSize === null
                           ? FILTER_BUTTON_ACTIVE
@@ -464,7 +467,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {sizeOptions.map(([size, count]) => (
                       <button
                         key={size}
-                        onClick={() => setSelectedSize(size === selectedSize ? null : size)}
+                        onClick={() => { setSelectedSize(size === selectedSize ? null : size); scrollToTop(); }}
                         className={`${FILTER_BUTTON_BASE} ${
                           selectedSize === size
                             ? FILTER_BUTTON_ACTIVE
