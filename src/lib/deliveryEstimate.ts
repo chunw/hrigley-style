@@ -31,10 +31,13 @@ export function estimatedDeliveryRange(from: Date = new Date()): { start: Date; 
   };
 }
 
-export function formatDeliveryRange(range: { start: Date; end: Date }, lang: "en" | "zh"): string {
-  if (lang === "zh") {
-    const fmt = (d: Date) => `${d.getMonth() + 1}月${d.getDate()}日`;
-    return `${fmt(range.start)} 至 ${fmt(range.end)}`;
+export function formatDeliveryRange(range: { start: Date; end: Date }, lang: "en" | "zh" | "bi"): string {
+  if (lang === "zh" || lang === "bi") {
+    const fmtZh = (d: Date) => `${d.getMonth() + 1}月${d.getDate()}日`;
+    const zhText = `${fmtZh(range.start)} 至 ${fmtZh(range.end)}`;
+    if (lang === "zh") return zhText;
+    const fmtEn = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    return `${zhText} / ${fmtEn(range.start)} – ${fmtEn(range.end)}`;
   }
   const fmt = (d: Date) =>
     d.toLocaleDateString("en-US", { month: "short", day: "numeric" });

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import * as THREE from "three";
@@ -191,7 +192,7 @@ export default function RoomPreview() {
   presetRef.current = activePreset;
 
   usePageMeta({
-    title: zh ? "房间预览" : "Room Preview",
+    title: pickLang(lang, "房间预览", "Room Preview"),
     description: zh
       ? "在配有家具的房间里，把艺术微喷挂上墙面，调整画框与灯光，看看它们在家中的样子。"
       : "Hang fine art prints on the wall of a furnished room, adjust the frame and lighting, and see how each print looks at home.",
@@ -672,7 +673,7 @@ export default function RoomPreview() {
     });
     setWallState(wallRef.current.map(() => null));
     setFocusedSlot(null);
-    setWallStatus(zh ? "墙面已清空。" : "The wall is clear.");
+    setWallStatus(pickLang(lang, "墙面已清空。", "The wall is clear."));
   };
 
   const alignGrid = () => {
@@ -683,7 +684,7 @@ export default function RoomPreview() {
       if (id !== null && api.room.alignSlot(slotId)) aligned = true;
     });
     setFocusedSlot(null);
-    if (aligned) setWallStatus(zh ? "已对齐网格。" : "Frames aligned to the grid.");
+    if (aligned) setWallStatus(pickLang(lang, "已对齐网格。", "Frames aligned to the grid."));
   };
 
   const applyPreset = (key: string) => {
@@ -712,7 +713,7 @@ export default function RoomPreview() {
       ? `装裱（预览）：按图片比例 未注明印刷尺寸 ${hasMat ? `含 ${formatLengthUnit(matWidthCm, unit, true)} 卡纸` : "无卡纸"}`
       : `Framed (preview): follows the loaded image's proportions Print size not stated for this work ${hasMat ? `Mat ${formatLengthUnit(matWidthCm, unit, false)}` : "No mat"}`;
   const selectedTitle = selected ? recordTitle(selected, zh) : "";
-  const selectedPrintInfo = selected ? (zh ? (selected.printInfoZh ?? selected.printInfo) : selected.printInfo) : undefined;
+  const selectedPrintInfo = selected ? (pickLang(lang, (selected.printInfoZh ?? selected.printInfo), selected.printInfo)) : undefined;
 
   return (
     <div className="room-preview min-h-screen bg-background text-foreground flex flex-col">
@@ -723,12 +724,12 @@ export default function RoomPreview() {
             to="/catalogs"
             className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            {zh ? "← 返回作品系列" : "← Back to Catalogs"}
+            {pickLang(lang, "← 返回作品系列", "← Back to Catalogs")}
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
             <div>
               <h1 className="shop-title gloria-title text-4xl leading-none">
-                {zh ? "房间预览" : "Room Preview"}
+                {pickLang(lang, "房间预览", "Room Preview")}
               </h1>
               <p className="description-html text-sm text-muted-foreground leading-relaxed mt-3 max-w-xl">
                 {zh
@@ -748,16 +749,16 @@ export default function RoomPreview() {
             </p>
             <div className="flex flex-wrap gap-4 mt-4 text-sm">
               <Link to="/watercolor-catalog" className="text-primary hover:opacity-80">
-                {zh ? "水彩目录 →" : "Watercolor catalog →"}
+                {pickLang(lang, "水彩目录 →", "Watercolor catalog →")}
               </Link>
               <Link to="/remains-catalog" className="text-primary hover:opacity-80">
-                {zh ? "《遗迹》目录 →" : "Remains catalog →"}
+                {pickLang(lang, "《遗迹》目录 →", "Remains catalog →")}
               </Link>
               <Link to="/21spirit-catalog" className="text-primary hover:opacity-80">
-                {zh ? "《21世纪精神》目录 →" : "21 Spirit catalog →"}
+                {pickLang(lang, "《21世纪精神》目录 →", "21 Spirit catalog →")}
               </Link>
               <Link to="/photography-catalog" className="text-primary hover:opacity-80">
-                {zh ? "摄影目录 →" : "Photography catalog →"}
+                {pickLang(lang, "摄影目录 →", "Photography catalog →")}
               </Link>
             </div>
           </div>
@@ -766,9 +767,9 @@ export default function RoomPreview() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-end gap-2 mb-2">
                 <span className="sans-label text-[11px] uppercase tracking-widest text-muted-foreground">
-                  {zh ? "单位" : "Units"}
+                  {pickLang(lang, "单位", "Units")}
                 </span>
-                <div className="flex" role="group" aria-label={zh ? "选择单位" : "Choose units"}>
+                <div className="flex" role="group" aria-label={pickLang(lang, "选择单位", "Choose units")}>
                   {(["cm", "in"] as const).map((u) => (
                     <button
                       key={u}
@@ -779,7 +780,7 @@ export default function RoomPreview() {
                         unit === u ? "border-primary ring-1 ring-primary" : "border-border hover:border-foreground"
                       }`}
                     >
-                      {u === "cm" ? (zh ? "厘米" : "cm") : zh ? "英寸" : "in"}
+                      {u === "cm" ? (pickLang(lang, "厘米", "cm")) : pickLang(lang, "英寸", "in")}
                     </button>
                   ))}
                 </div>
@@ -788,7 +789,7 @@ export default function RoomPreview() {
                 <div
                   ref={mountRef}
                   className="w-full h-[58vh] min-h-[340px] sm:h-[64vh]"
-                  aria-label={zh ? "三维房间预览，拖动改变视角，双指捏合缩放" : "3D room preview, drag to shift the viewpoint, pinch to zoom"}
+                  aria-label={pickLang(lang, "三维房间预览，拖动改变视角，双指捏合缩放", "3D room preview, drag to shift the viewpoint, pinch to zoom")}
                 />
                 <p className="sr-only" role="status" aria-live="polite">
                   {status === "loading"
@@ -806,14 +807,14 @@ export default function RoomPreview() {
                 {status === "loading" && (
                   <div className="absolute inset-0 flex items-center justify-center bg-black pointer-events-none">
                     <span className="text-xs uppercase tracking-widest text-white/50">
-                      {zh ? "加载中…" : "Loading…"}
+                      {pickLang(lang, "加载中…", "Loading…")}
                     </span>
                   </div>
                 )}
                 {status === "error" && (
                   <div className="absolute inset-0 flex items-center justify-center bg-black px-6">
                     <p className="text-xs text-white/70 text-center">
-                      {zh ? "预览加载失败，请检查网络后刷新。" : "The preview could not load. Check your connection and refresh."}
+                      {pickLang(lang, "预览加载失败，请检查网络后刷新。", "The preview could not load. Check your connection and refresh.")}
                     </p>
                   </div>
                 )}
@@ -822,7 +823,7 @@ export default function RoomPreview() {
                     <p className="text-[11px] uppercase tracking-widest">{selectedTitle}</p>
                     {size.stated && (
                       <p className="text-[11px] text-white/70">
-                        {zh ? "含框" : "Framed"} {dimsTextUnit(framedCm.w, framedCm.h, unit, zh)}
+                        {pickLang(lang, "含框", "Framed")} {dimsTextUnit(framedCm.w, framedCm.h, unit, zh)}
                       </p>
                     )}
                   </div>
@@ -833,13 +834,13 @@ export default function RoomPreview() {
                   className="sans-label absolute top-3 right-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] uppercase tracking-widest px-3 py-2 hover:text-primary transition-colors"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  {zh ? "重置视角" : "Reset view"}
+                  {pickLang(lang, "重置视角", "Reset view")}
                 </button>
                 <div className="absolute bottom-3 right-3 flex gap-2">
                   <button
                     type="button"
                     onClick={() => zoomBy(-1)}
-                    aria-label={zh ? "拉远" : "Zoom out"}
+                    aria-label={pickLang(lang, "拉远", "Zoom out")}
                     className="bg-black/55 text-white p-2.5 hover:text-primary transition-colors"
                   >
                     <ZoomOut className="h-4 w-4" />
@@ -847,7 +848,7 @@ export default function RoomPreview() {
                   <button
                     type="button"
                     onClick={() => zoomBy(1)}
-                    aria-label={zh ? "拉近" : "Zoom in"}
+                    aria-label={pickLang(lang, "拉近", "Zoom in")}
                     className="bg-black/55 text-white p-2.5 hover:text-primary transition-colors"
                   >
                     <ZoomIn className="h-4 w-4" />
@@ -858,7 +859,7 @@ export default function RoomPreview() {
                   className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] px-3 py-2 pointer-events-none"
                 >
                   <Move className="h-3.5 w-3.5" />
-                  {zh ? "拖动换视角 双指捏合或滚轮缩放 拖动画框移动" : "Drag to look around Pinch or scroll to zoom Drag a frame to move it"}
+                  {pickLang(lang, "拖动换视角 双指捏合或滚轮缩放 拖动画框移动", "Drag to look around Pinch or scroll to zoom Drag a frame to move it")}
                 </p>
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
@@ -874,7 +875,7 @@ export default function RoomPreview() {
             {status === "error" ? (
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                  {zh ? "版画" : "Prints"}
+                  {pickLang(lang, "版画", "Prints")}
                 </h2>
                 <p className="text-sm text-muted-foreground mb-6">
                   {zh
@@ -892,7 +893,7 @@ export default function RoomPreview() {
                       )}
                       <span className="block text-xs text-muted-foreground mt-1">
                         ${record.price}
-                        {record.soldOut ? (zh ? " 已售罄" : " Sold out") : ""}
+                        {record.soldOut ? (pickLang(lang, " 已售罄", " Sold out")) : ""}
                       </span>
                     </Link>
                   ))}
@@ -904,9 +905,9 @@ export default function RoomPreview() {
                   <div className="space-y-8">
                     <section>
                       <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                        {zh ? "版画" : "Prints"} {hungCount}
+                        {pickLang(lang, "版画", "Prints")} {hungCount}
                       </h2>
-                      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8" role="group" aria-label={zh ? "选择版画" : "Choose prints"}>
+                      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8" role="group" aria-label={pickLang(lang, "选择版画", "Choose prints")}>
                         {records.map((record) => {
                           const hung = wall.some((id) => id !== null && recordIdOfPiece(id) === record.id);
                           const failed = failedIds.has(record.id);
@@ -932,11 +933,11 @@ export default function RoomPreview() {
                               </span>
                               <span className="product-title block text-xs mt-2 leading-snug h-8 overflow-hidden">
                                 {recordTitle(record, zh)}
-                                {record.soldOut ? (zh ? "（已售罄）" : " (sold out)") : ""}
+                                {record.soldOut ? (pickLang(lang, "（已售罄）", " (sold out)")) : ""}
                               </span>
                               {failed && (
                                 <span className="block text-[11px] text-destructive mt-1">
-                                  {zh ? "加载失败，请重试。" : "Could not load — try again."}
+                                  {pickLang(lang, "加载失败，请重试。", "Could not load — try again.")}
                                 </span>
                               )}
                             </button>
@@ -954,7 +955,7 @@ export default function RoomPreview() {
                         onClick={clearWall}
                         className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
                       >
-                        {zh ? "清空墙面" : "Clear wall"}
+                        {pickLang(lang, "清空墙面", "Clear wall")}
                       </button>
                       <button
                         type="button"
@@ -962,11 +963,11 @@ export default function RoomPreview() {
                         onClick={alignGrid}
                         className="sans-label text-xs uppercase tracking-widest px-3 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-40"
                       >
-                        {zh ? "对齐网格" : "Align grid"}
+                        {pickLang(lang, "对齐网格", "Align grid")}
                       </button>
                     </div>
-                    <h3 className="control-label">{zh ? "画框" : "Frame"}</h3>
-                    <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择画框" : "Choose frame"}>
+                    <h3 className="control-label">{pickLang(lang, "画框", "Frame")}</h3>
+                    <div className="flex gap-2 flex-wrap" role="group" aria-label={pickLang(lang, "选择画框", "Choose frame")}>
                       {FRAME_MATERIALS.map((f) => (
                         <button
                           key={f.id}
@@ -979,7 +980,7 @@ export default function RoomPreview() {
                           }`}
                         >
                           <span className="inline-block w-4 h-4 border border-foreground/30" style={{ backgroundColor: f.hex }} />
-                          {zh ? f.zh : f.en}
+                          {pickLang(lang, f.zh, f.en)}
                         </button>
                       ))}
                     </div>
@@ -989,10 +990,10 @@ export default function RoomPreview() {
                         checked={hasMat}
                         onCheckedChange={setHasMat}
                         disabled={controlsDisabled}
-                        aria-label={zh ? "卡纸装裱" : "Mat"}
+                        aria-label={pickLang(lang, "卡纸装裱", "Mat")}
                       />
                       <label htmlFor="room-preview-mat-toggle" className="sans-label text-xs uppercase tracking-widest cursor-pointer">
-                        {zh ? "卡纸装裱" : "Mat"}
+                        {pickLang(lang, "卡纸装裱", "Mat")}
                       </label>
                       <span className="flex items-center gap-2 ml-auto">
                         <input
@@ -1005,17 +1006,17 @@ export default function RoomPreview() {
                           onChange={(e) =>
                             setMatWidthCm(unit === "cm" ? Number(e.target.value) : Number(e.target.value) * 2.54)
                           }
-                          aria-label={zh ? "卡纸宽度" : "Mat width"}
+                          aria-label={pickLang(lang, "卡纸宽度", "Mat width")}
                         />
                         <output className="text-xs w-12 text-right">{formatLengthUnit(matWidthCm, unit, zh)}</output>
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">{readout}</p>
 
-                    <h3 className="lighting-heading">{zh ? "房间灯光" : "Room Lighting"}</h3>
+                    <h3 className="lighting-heading">{pickLang(lang, "房间灯光", "Room Lighting")}</h3>
                     <div className="space-y-3">
                       <label className="flex items-center gap-3 text-xs">
-                        <span className="w-20 shrink-0">{zh ? "亮度" : "Brightness"}</span>
+                        <span className="w-20 shrink-0">{pickLang(lang, "亮度", "Brightness")}</span>
                         <input
                           type="range"
                           min="0.3"
@@ -1027,13 +1028,13 @@ export default function RoomPreview() {
                             setBrightness(Number(e.target.value));
                             setActivePreset(null);
                           }}
-                          aria-label={zh ? "亮度" : "Brightness"}
+                          aria-label={pickLang(lang, "亮度", "Brightness")}
                           className="flex-1"
                         />
                         <span className="w-10 text-right">{brightness.toFixed(2)}</span>
                       </label>
                       <label className="flex items-center gap-3 text-xs">
-                        <span className="w-20 shrink-0">{zh ? "暖度" : "Warmth"}</span>
+                        <span className="w-20 shrink-0">{pickLang(lang, "暖度", "Warmth")}</span>
                         <input
                           type="range"
                           min="0"
@@ -1045,12 +1046,12 @@ export default function RoomPreview() {
                             setWarmth(Number(e.target.value));
                             setActivePreset(null);
                           }}
-                          aria-label={zh ? "暖度" : "Warmth"}
+                          aria-label={pickLang(lang, "暖度", "Warmth")}
                           className="flex-1"
                         />
                         <span className="w-10 text-right">{warmth.toFixed(2)}</span>
                       </label>
-                      <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "灯光预设" : "Lighting presets"}>
+                      <div className="flex gap-2 flex-wrap" role="group" aria-label={pickLang(lang, "灯光预设", "Lighting presets")}>
                         {(["morning", "afternoon", "evening"] as const).map((key) => (
                           <button
                             key={key}
@@ -1062,7 +1063,7 @@ export default function RoomPreview() {
                               activePreset === key ? "border-primary ring-1 ring-primary" : "border-border hover:border-foreground"
                             }`}
                           >
-                            {key === "morning" ? (zh ? "早晨" : "Morning") : key === "afternoon" ? (zh ? "下午" : "Afternoon") : zh ? "傍晚" : "Evening"}
+                            {key === "morning" ? (pickLang(lang, "早晨", "Morning")) : key === "afternoon" ? (pickLang(lang, "下午", "Afternoon")) : pickLang(lang, "傍晚", "Evening")}
                           </button>
                         ))}
                       </div>
@@ -1071,10 +1072,10 @@ export default function RoomPreview() {
                     {selected && (
                       <div className="border border-border p-5 mt-8 h-fit">
                         <h2 className="sans-label text-xs uppercase tracking-widest mb-4">
-                          {zh ? "所选作品" : "Selected print"}
+                          {pickLang(lang, "所选作品", "Selected print")}
                         </h2>
                         {selected.sizesCm.length > 1 && (
-                          <div className="flex gap-2 flex-wrap mb-4" role="group" aria-label={zh ? "选择印刷尺寸" : "Choose print size"}>
+                          <div className="flex gap-2 flex-wrap mb-4" role="group" aria-label={pickLang(lang, "选择印刷尺寸", "Choose print size")}>
                             {selected.sizesCm.map((option, idx) => (
                               <button
                                 key={`${option.widthCm}x${option.heightCm}`}
@@ -1096,26 +1097,26 @@ export default function RoomPreview() {
                         <dl className="text-xs space-y-2 text-muted-foreground">
                           {selected.contents?.length ? (
                             <div className="flex justify-between gap-4">
-                              <dt>{zh ? "包内" : "In packet"}</dt>
+                              <dt>{pickLang(lang, "包内", "In packet")}</dt>
                               <dd className="text-foreground">
-                                {zh ? `${selected.contents.length} 张` : `${selected.contents.length} prints`}
+                                {pickLang(lang, `${selected.contents.length} 张`, `${selected.contents.length} prints`)}
                               </dd>
                             </div>
                           ) : null}
                           <div className="flex justify-between gap-4">
-                            <dt>{zh ? "印刷" : "Print"}</dt>
+                            <dt>{pickLang(lang, "印刷", "Print")}</dt>
                             <dd className="text-foreground">
-                              {size.stated ? dimsTextUnit(printCm.w, printCm.h, unit, zh) : zh ? "未注明" : "Not stated"}
+                              {size.stated ? dimsTextUnit(printCm.w, printCm.h, unit, zh) : pickLang(lang, "未注明", "Not stated")}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-4">
-                            <dt>{zh ? "含框" : "Framed"}</dt>
+                            <dt>{pickLang(lang, "含框", "Framed")}</dt>
                             <dd className="text-foreground">
-                              {size.stated ? dimsTextUnit(framedCm.w, framedCm.h, unit, zh) : zh ? "预览（按图片比例）" : "Preview (image proportions)"}
+                              {size.stated ? dimsTextUnit(framedCm.w, framedCm.h, unit, zh) : pickLang(lang, "预览（按图片比例）", "Preview (image proportions)")}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-4">
-                            <dt>{zh ? "价格" : "Price"}</dt>
+                            <dt>{pickLang(lang, "价格", "Price")}</dt>
                             <dd className="text-foreground">
                               ${selected.price}
                               {selected.priceLabel ? ` (${selected.priceLabel})` : ""}
@@ -1129,7 +1130,7 @@ export default function RoomPreview() {
                           to={selected.detailPath}
                           className="sans-label inline-block mt-6 text-xs uppercase tracking-widest text-primary hover:opacity-80 transition-opacity"
                         >
-                          {zh ? "查看并购买这件作品 →" : "View & buy this artwork →"}
+                          {pickLang(lang, "查看并购买这件作品 →", "View & buy this artwork →")}
                         </Link>
                       </div>
                     )}

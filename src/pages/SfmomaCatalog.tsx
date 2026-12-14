@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -21,7 +22,7 @@ const SfmomaCatalog = () => {
   const { data } = useProducts(true);
 
   const motif = motifs.find((m) => m.id === "featured-by-sfmoma");
-  const name = zh ? motif?.nameZh : motif?.nameEn;
+  const name = pickLang(lang, motif?.nameZh, motif?.nameEn);
 
   const items = useMemo(() => {
     const byId = new Map((data ?? []).map((p) => [p.id, p]));
@@ -50,14 +51,14 @@ const SfmomaCatalog = () => {
             to="/index"
             className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            ← {zh ? "回到索引" : "Back to Index"}
+            ← {pickLang(lang, "回到索引", "Back to Index")}
           </Link>
         </div>
 
         <header>
           <h1 className="shop-title text-3xl leading-tight md:text-4xl">{name}</h1>
           <p className="text-xs text-muted-foreground/60 mt-2">
-            {zh ? `共 ${items.length} 件` : `${items.length} works`}
+            {pickLang(lang, `共 ${items.length} 件`, `${items.length} works`)}
           </p>
         </header>
 

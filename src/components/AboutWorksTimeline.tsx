@@ -1,3 +1,4 @@
+import { pickLang, type Lang } from "@/lib/bilingual";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   TIMELINE_PARTS,
@@ -40,9 +41,9 @@ const YEAR_COUNT = TIMELINE_YEARS.last - TIMELINE_YEARS.first + 1;
 const yearCentre = (year: number) =>
   ((year - TIMELINE_YEARS.first + 0.5) / YEAR_COUNT) * 100;
 
-const SeriesRow = ({ s, zh }: { s: TimelineSeries; zh: boolean }) => {
-  const name = zh ? s.zh ?? s.en : s.en;
-  const span = `${s.start} – ${s.end}${s.ongoing ? (zh ? " 进行中" : " ongoing") : ""}`;
+const SeriesRow = ({ s, lang }: { s: TimelineSeries; lang: Lang }) => {
+  const name = pickLang(lang, s.zh ?? s.en, s.en);
+  const span = `${s.start} – ${s.end}${s.ongoing ? (pickLang(lang, " 进行中", " ongoing")) : ""}`;
   const link = CATALOG_LINKS[s.chapterKey];
   const from = yearCentre(s.start);
   const to = s.ongoing ? 100 : yearCentre(s.end);
@@ -68,7 +69,7 @@ const SeriesRow = ({ s, zh }: { s: TimelineSeries; zh: boolean }) => {
         </div>
         {s.credits && (
           <div className="mt-1.5 space-y-0.5 pl-6 text-[11px] leading-snug text-white/50">
-            {(zh ? s.credits.zh : s.credits.en).map((line) => (
+            {(pickLang(lang, s.credits.zh, s.credits.en)).map((line) => (
               <div key={line}>{line}</div>
             ))}
           </div>
@@ -105,7 +106,7 @@ const AboutWorksTimeline = () => {
   return (
     <section className="border-y border-white/25 py-6 text-left">
       <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
-        {zh ? "作品时间线" : "Works Timeline"}
+        {pickLang(lang, "作品时间线", "Works Timeline")}
       </h2>
       <div className="mt-6 overflow-x-auto">
         <div className="relative min-w-[760px]">
@@ -138,7 +139,7 @@ const AboutWorksTimeline = () => {
                     {p.part}
                   </span>
                   <span className="text-lg font-bold uppercase tracking-wide text-white">
-                    {zh ? p.zh : p.en}
+                    {pickLang(lang, p.zh, p.en)}
                   </span>
                   <span
                     className="flex-1 border-t-2 border-dotted"
@@ -147,7 +148,7 @@ const AboutWorksTimeline = () => {
                 </div>
                 <div className="mt-2">
                   {TIMELINE_SERIES.filter((s) => s.part === p.part).map((s) => (
-                    <SeriesRow key={s.chapterKey} s={s} zh={zh} />
+                    <SeriesRow key={s.chapterKey} s={s} lang={lang} />
                   ))}
                 </div>
               </div>

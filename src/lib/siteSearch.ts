@@ -48,9 +48,11 @@ export interface SearchableGridItem {
 
 const stripHtml = (text: string): string => text.replace(/<[^>]*>/g, " ");
 
-const searchFieldsFor = (item: SearchableGridItem, lang: "en" | "zh"): string[] => {
+const searchFieldsFor = (item: SearchableGridItem, lang: "en" | "zh" | "bi"): string[] => {
   const parts =
-    lang === "zh"
+    lang === "bi"
+      ? [...searchFieldsFor(item, "zh"), ...searchFieldsFor(item, "en")]
+      : lang === "zh"
       ? [
           item.title_zh,
           item.description_zh,
@@ -71,7 +73,7 @@ const searchFieldsFor = (item: SearchableGridItem, lang: "en" | "zh"): string[] 
     .map((part) => stripHtml(part).toLowerCase());
 };
 
-const searchTextFor = (item: SearchableGridItem, lang: "en" | "zh"): string =>
+const searchTextFor = (item: SearchableGridItem, lang: "en" | "zh" | "bi"): string =>
   searchFieldsFor(item, lang).join(" ");
 
 /** Levenshtein distance over code points (so Chinese characters count once). */
@@ -165,7 +167,7 @@ const fuzzyMatches = (fields: string[], normalized: string): boolean => {
 export const searchGridItems = <T extends SearchableGridItem>(
   items: T[],
   query: string,
-  lang: "en" | "zh"
+  lang: "en" | "zh" | "bi"
 ): T[] => {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return [];

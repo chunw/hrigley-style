@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
 
@@ -1244,12 +1245,12 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
   },
 };
 
-export function productImageCaption(productId: string, imageUrl: string, lang: "en" | "zh"): string | null {
+export function productImageCaption(productId: string, imageUrl: string, lang: "en" | "zh" | "bi"): string | null {
   const captions = PRODUCT_IMAGE_CAPTIONS[productId];
   if (!captions) return null;
   for (const [filename, caption] of Object.entries(captions)) {
     const stem = filename.replace(/\.[a-z0-9]+$/i, "");
-    if (imageUrl.includes(stem)) return lang === "zh" ? caption.zh : caption.en;
+    if (imageUrl.includes(stem)) return pickLang(lang, caption.zh, caption.en);
   }
   return null;
 }

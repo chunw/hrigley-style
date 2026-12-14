@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -72,8 +73,8 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
   const displayImageUrl = (hovered && secondImageReady && secondImageUrl) ? secondImageUrl : image_url;
 
   const zh = lang === "zh";
-  const displayTitle = zh ? title_zh : (title || name);
-  const displayDescription = zh ? description_zh : description;
+  const displayTitle = pickLang(lang, title_zh, (title || name));
+  const displayDescription = pickLang(lang, description_zh, description);
   const displayCategoryList = zh
     ? getProductCategoriesZh({ category_zh, categories_zh })
     : getProductCategories({ category, categories });
@@ -186,7 +187,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           />
           {soldOut && (
             <div className="absolute top-3 left-3 z-10 w-11 h-11 bg-red-600 rounded-full shadow-lg flex items-center justify-center p-1">
-              <span className={`text-white text-center leading-tight ${zh ? "text-[12px]" : "text-[11px]"}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{zh ? "售罄" : "SOLD OUT"}</span>
+              <span className={`text-white text-center leading-tight ${pickLang(lang, "text-[12px]", "text-[11px]")}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{pickLang(lang, "售罄", "SOLD OUT")}</span>
             </div>
           )}
           {!soldOut && notForSale && (
@@ -200,14 +201,14 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           <div className="space-y-2">
             <p className="text-[11px] font-helvetica uppercase tracking-[0.15em] text-muted-foreground">{displayCategory ? renderHighlightedText(displayCategory) : null}</p>
             <h3 className="text-base leading-tight product-title text-foreground">{renderHighlightedText(displayTitle)}{highlighted && <span className="ml-1 leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>}</h3>
-            {(zh ? optionSummary_zh : optionSummary) && (
-              <p className="text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">{zh ? optionSummary_zh : optionSummary}</p>
+            {(pickLang(lang, optionSummary_zh, optionSummary)) && (
+              <p className="text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">{pickLang(lang, optionSummary_zh, optionSummary)}</p>
             )}
             {displayDescription && (
               <p className="text-sm font-helvetica text-muted-foreground">{renderDescription(displayDescription)}</p>
             )}
             {artboxPrintCount !== undefined && artboxPrintCount > 0 && (
-              <p className="text-xs text-muted-foreground">{artboxPrintCount} {zh ? "张印刷品" : "prints included"}</p>
+              <p className="text-xs text-muted-foreground">{artboxPrintCount} {pickLang(lang, "张印刷品", "prints included")}</p>
             )}
           </div>
 

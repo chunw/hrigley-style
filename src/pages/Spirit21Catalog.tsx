@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,7 +17,7 @@ const printPacket = products.find((p) => p.id === "spirit-21-fine-art-print-pack
 const WorkCard = ({ work }: { work: SpiritWork }) => {
   const { lang } = useLanguage();
   const padded = work.id.padStart(2, "0");
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
   const { imgRef, imgStyle, hoverHandlers, wrapperHoverClassName } = useImageHoverExpand("cover");
 
   return (
@@ -85,7 +86,7 @@ const Spirit21Catalog = () => {
   const { lang, t } = useLanguage();
 
   usePageMeta({
-    title: lang === "zh" ? catalogMeta.zh : `${catalogMeta.en} - Mixed-Media Art Prints`,
+    title: pickLang(lang, catalogMeta.zh, `${catalogMeta.en} - Mixed-Media Art Prints`),
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "In the Spirit of the 21st Century, mixed-media paintings translating research into striking, thought-provoking images. Original art and fine art prints by Chun Wang.",
@@ -110,15 +111,15 @@ const Spirit21Catalog = () => {
           <div>
                         <p className="small-title mt-3 text-4xl">{t.spirit21Catalog.subtitle}</p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
+              {pickLang(lang, catalogMeta.mediumZh, catalogMeta.medium)}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
               {spiritWorks.filter((w) => !w.hidden).length} {t.spirit21Catalog.works}
             </p>
-            {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) && (
+            {(pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) && (
               <div
                 className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12 [&_p]:m-0"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) ?? "" }}
               />
             )}
           </div>

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -39,13 +40,13 @@ const WatercolorDetail = () => {
   const backgroundTexts =
     work?.series === "IV"
       ? [work.backgroundZh, work.background].filter((text): text is string => Boolean(text))
-      : [lang === "zh" ? work?.backgroundZh : work?.background].filter(
+      : [pickLang(lang, work?.backgroundZh, work?.background)].filter(
           (text): text is string => Boolean(text),
         );
   const noteDates =
     work?.series === "IV"
       ? [work.noteDateZh, work.noteDate].filter((text): text is string => Boolean(text))
-      : [lang === "zh" ? work?.noteDateZh : work?.noteDate].filter(
+      : [pickLang(lang, work?.noteDateZh, work?.noteDate)].filter(
           (text): text is string => Boolean(text),
         );
   // Notes from the Road detail titles match the road catalog: the
@@ -151,7 +152,7 @@ const WatercolorDetail = () => {
     if (!currentImage || !work.imageCaptions) return undefined;
     const cap = work.imageCaptions[currentImage.split("/").pop() ?? ""];
     if (!cap) return undefined;
-    const text = lang === "zh" ? cap.zh : cap.en;
+    const text = pickLang(lang, cap.zh, cap.en);
     return text ? text : undefined;
   })();
 
@@ -159,7 +160,7 @@ const WatercolorDetail = () => {
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
-      toast(lang === "zh" ? "邮箱已复制到剪贴板" : "Email copied to clipboard", { description: INQUIRY_EMAIL });
+      toast(pickLang(lang, "邮箱已复制到剪贴板", "Email copied to clipboard"), { description: INQUIRY_EMAIL });
     });
   };
 
@@ -384,10 +385,10 @@ const WatercolorDetail = () => {
           <div className="space-y-8">
             <div>
               <p className="text-xs tracking-widest text-muted-foreground uppercase mb-2">
-                {seriesData ? `${lang === "zh" ? seriesData.chineseName : seriesData.englishName}` : `${t.watercolor.seriesPrefix} ${work.series}`}
+                {seriesData ? `${pickLang(lang, seriesData.chineseName, seriesData.englishName)}` : `${t.watercolor.seriesPrefix} ${work.series}`}
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center">
-                <span>{lang === "zh" ? titleZh : titleEn}</span>
+                <span>{pickLang(lang, titleZh, titleEn)}</span>
                 {work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
             </div>
@@ -395,7 +396,7 @@ const WatercolorDetail = () => {
               {detailChips.map((chip) => (
                 <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
                   <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                    {lang === "zh" ? chip.zh : chip.en}
+                    {pickLang(lang, chip.zh, chip.en)}
                   </Badge>
                 </Link>
               ))}
@@ -408,14 +409,14 @@ const WatercolorDetail = () => {
               />
             )}
 
-            <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
-              {(lang === "zh" ? work.mediumZh : work.medium) && <p>{lang === "zh" ? work.mediumZh : work.medium}</p>}
+            <div className={`space-y-1 text-muted-foreground ${pickLang(lang, "text-sm", "text-xs")}`}>
+              {(pickLang(lang, work.mediumZh, work.medium)) && <p>{pickLang(lang, work.mediumZh, work.medium)}</p>}
               <p>{work.year}</p>
               {/* Dimensions line: the data has always carried it, this
                   page never rendered it (her call, 2026-12-07, adding
                   the framed size to watercolors/25). */}
-              {(lang === "zh" ? work.dimensionsZh : work.dimensions) && (
-                <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
+              {(pickLang(lang, work.dimensionsZh, work.dimensions)) && (
+                <p>{withInches(pickLang(lang, work.dimensionsZh, work.dimensions), lang)}</p>
               )}
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
@@ -425,21 +426,21 @@ const WatercolorDetail = () => {
                   matte fine art paper. The Postcards chip above is the
                   label; this line is the product detail. */}
               {work.series === "IV" && (
-                <p>{lang === "zh" ? "明信片，哑光艺术纸印制。" : "Postcard, printed on matte fine art paper."}</p>
+                <p>{pickLang(lang, "明信片，哑光艺术纸印制。", "Postcard, printed on matte fine art paper.")}</p>
               )}
               {/* Every printed work states its print paper in the
                   details block (her call, 2026-12-04). Series IV's
                   postcard line above already states it; original-only
                   works sell no print, so they skip this line. */}
               {work.series !== "IV" && !work.originalArt && !OPTION_NOTES && (
-                <p>{lang === "zh" ? "哑光艺术纸印制。" : "Printed on matte fine art paper."}</p>
+                <p>{pickLang(lang, "哑光艺术纸印制。", "Printed on matte fine art paper.")}</p>
               )}
               {/* An original states clearly that it comes with a
                   certificate of authenticity signed by the artist
                   (her call, 2026-12-04). The same condition drives
                   the Original Art chip above. */}
               {(((isMultiOption && !work.printOnlyOptions) || work.originalArt) && !OPTION_NOTES) && (
-                <p>{lang === "zh" ? "原作，附艺术家亲笔签名的真品证书。" : "Original artwork, with a certificate of authenticity signed by the artist."}</p>
+                <p>{pickLang(lang, "原作，附艺术家亲笔签名的真品证书。", "Original artwork, with a certificate of authenticity signed by the artist.")}</p>
               )}
             </div>
 

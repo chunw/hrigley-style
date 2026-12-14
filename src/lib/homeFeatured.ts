@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { photographyWorks } from "./photography";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
@@ -180,11 +181,11 @@ export interface LocalizedFeaturedWork extends FeaturedWork {
  * fill a gap in the Chinese view (or the other way round): a work the catalog
  * has not translated simply isn't featured in that language.
  */
-export const featuredWorksFor = (lang: "en" | "zh"): LocalizedFeaturedWork[] =>
+export const featuredWorksFor = (lang: "en" | "zh" | "bi"): LocalizedFeaturedWork[] =>
   featuredWorks.flatMap((work) => {
-    const title = lang === "zh" ? work.titleZh : work.titleEn;
-    const award = lang === "zh" ? work.awardZh : work.awardEn;
-    const subtitle = lang === "zh" ? work.subtitleZh : work.subtitleEn;
+    const title = pickLang(lang, work.titleZh, work.titleEn);
+    const award = pickLang(lang, work.awardZh, work.awardEn);
+    const subtitle = pickLang(lang, work.subtitleZh, work.subtitleEn);
     return title ? [{ ...work, title, ...(award ? { award } : {}), ...(subtitle ? { subtitle } : {}) }] : [];
   });
 

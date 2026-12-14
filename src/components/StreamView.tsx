@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -352,7 +353,7 @@ const STR = {
 const StreamView = () => {
   const { lang } = useLanguage();
   const zh = lang === "zh";
-  const L = (s: { en: string; zh: string }) => (zh ? s.zh : s.en);
+  const L = (s: { en: string; zh: string }) => (pickLang(lang, s.zh, s.en));
 
   const allSeries = useMemo(buildSeries, []);
   const [filter, setFilter] = useState<Filter>("all");
@@ -445,7 +446,7 @@ const StreamView = () => {
     const inLabels: PlacedLabel[] = [];
     const outLabels: PlacedLabel[] = [];
     series.forEach((s, si) => {
-      const text = zh ? s.nameZh : s.nameEn;
+      const text = pickLang(lang, s.nameZh, s.nameEn);
       const g = geom[si];
       const peak = Math.max(...g.map((p) => p.thick));
       const peakIdx = g.findIndex((p) => p.thick >= peak - 1e-9);
@@ -613,7 +614,7 @@ const StreamView = () => {
   );
   const seriesName = (key: string) => {
     const s = allSeries.find((x) => x.key === key);
-    return s ? (zh ? s.nameZh : s.nameEn) : "";
+    return s ? (pickLang(lang, s.nameZh, s.nameEn)) : "";
   };
 
   const filters: { id: Filter; label: { en: string; zh: string } }[] = [
@@ -755,7 +756,7 @@ const StreamView = () => {
                 style={{ left: tipPos.left, top: tipPos.top }}
               >
                 <p className="font-helvetica text-xs font-semibold text-neutral-900 whitespace-nowrap">
-                  {zh ? hoverSeries.nameZh : hoverSeries.nameEn}
+                  {pickLang(lang, hoverSeries.nameZh, hoverSeries.nameEn)}
                 </p>
                 <p className="font-helvetica text-xs whitespace-nowrap" style={{ color: LABEL_GREY }}>
                   {zh
@@ -773,7 +774,7 @@ const StreamView = () => {
                     className="inline-block w-3 h-3 rounded-sm"
                     style={{ background: s.color }}
                   />
-                  {zh ? `${s.nameZh}（${s.works.length} 件）` : `${s.nameEn} (${s.works.length} works)`}
+                  {pickLang(lang, `${s.nameZh}（${s.works.length} 件）`, `${s.nameEn} (${s.works.length} works)`)}
                 </span>
               ))}
             </div>
@@ -809,7 +810,7 @@ const StreamView = () => {
                   </span>
                   <span className="min-w-0">
                     <span className="product-title block text-sm leading-snug group-hover:underline">
-                      {zh ? w.titleZh : w.title}
+                      {pickLang(lang, w.titleZh, w.title)}
                     </span>
                     <span className="block font-helvetica text-xs text-muted-foreground mt-0.5">
                       {seriesName(w.seriesKey)}

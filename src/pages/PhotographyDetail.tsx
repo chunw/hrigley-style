@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -88,7 +89,7 @@ const PhotographyDetail = () => {
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
-      toast(lang === "zh" ? "邮箱已复制到剪贴板" : "Email copied to clipboard", { description: INQUIRY_EMAIL });
+      toast(pickLang(lang, "邮箱已复制到剪贴板", "Email copied to clipboard"), { description: INQUIRY_EMAIL });
     });
   };
 
@@ -164,7 +165,7 @@ const PhotographyDetail = () => {
     }
   });
 
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
 
   // Series conceptual background, shown on every work detail page of the
   // series (same mechanism as the watercolor series background fields).
@@ -219,7 +220,7 @@ const PhotographyDetail = () => {
 
             <div className="flex items-center gap-3 ml-auto">
               <span className="font-helvetica text-[10px] uppercase tracking-widest text-muted-foreground/60">
-                {lang === "zh" ? (
+                {pickLang(lang, (
                   <>
                     查看目录：
                     <Link
@@ -229,7 +230,7 @@ const PhotographyDetail = () => {
                       {catalogMeta.zh}
                     </Link>
                   </>
-                ) : (
+                ), (
                   <>
                     View in Catalog:{" "}
                     <Link
@@ -239,7 +240,7 @@ const PhotographyDetail = () => {
                       {catalogMeta.en}
                     </Link>
                   </>
-                )}
+                ))}
               </span>
             </div>
         </div>
@@ -288,33 +289,33 @@ const PhotographyDetail = () => {
                 {detailChips.map((chip) => (
                   <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
                     <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                      {lang === "zh" ? chip.zh : chip.en}
+                      {pickLang(lang, chip.zh, chip.en)}
                     </Badge>
                   </Link>
                 ))}
               </div>
             )}
 
-            {(lang === "zh" ? work.descriptionZh : work.description) && (
+            {(pickLang(lang, work.descriptionZh, work.description)) && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, work.descriptionZh, work.description)) ?? "" }}
               />
             )}
 
-            <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
-              {(lang === "zh" ? work.mediumZh : work.medium) && (
-                <p>{lang === "zh" ? work.mediumZh : work.medium}</p>
+            <div className={`space-y-1 text-muted-foreground ${pickLang(lang, "text-sm", "text-xs")}`}>
+              {(pickLang(lang, work.mediumZh, work.medium)) && (
+                <p>{pickLang(lang, work.mediumZh, work.medium)}</p>
               )}
-              {(lang === "zh" ? work.dimensionsZh : work.dimensions) && (
-                <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
+              {(pickLang(lang, work.dimensionsZh, work.dimensions)) && (
+                <p>{withInches(pickLang(lang, work.dimensionsZh, work.dimensions), lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path="/photography-catalog" />
               )}
               {!work.notForSale && (
-                <p>{withInches(lang === "zh" ? `现提供${work.printInfoZh ?? '23 × 30 厘米精细艺术哑光纸印刷品'}` : `Available as ${work.printInfo ?? '23 × 30 cm fine art matte paper print'}`, lang)}</p>
+                <p>{withInches(pickLang(lang, `现提供${work.printInfoZh ?? '23 × 30 厘米精细艺术哑光纸印刷品'}`, `Available as ${work.printInfo ?? '23 × 30 cm fine art matte paper print'}`), lang)}</p>
               )}
             </div>
 
@@ -333,13 +334,13 @@ const PhotographyDetail = () => {
           </div>
         </div>
 
-        {(lang === "zh" ? workBackgroundZh : workBackground) && (
+        {(pickLang(lang, workBackgroundZh, workBackground)) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Background"}
+              {pickLang(lang, "作品背景", "Background")}
             </h2>
             <div className="mt-6 space-y-4">
-              {((lang === "zh" ? workBackgroundZh : workBackground) ?? "")
+              {((pickLang(lang, workBackgroundZh, workBackground)) ?? "")
                 .split("\n\n")
                 .map((para, i) => (
                   <p key={i} className="text-base leading-relaxed text-muted-foreground whitespace-pre-line">
@@ -353,7 +354,7 @@ const PhotographyDetail = () => {
         {work.backgroundImages && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "幕后" : "Behind the Scenes"}
+              {pickLang(lang, "幕后", "Behind the Scenes")}
             </h2>
             <div className="mt-6 grid grid-cols-2 gap-4">
               {work.backgroundImages.map((src) => (

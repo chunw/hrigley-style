@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MarketsSection from "@/components/MarketsSection";
@@ -88,7 +89,7 @@ const AboutSection = () => {
             tier data is shared with the cart's delivery table. */}
         <div className="mx-auto mt-14 max-w-3xl text-center">
           <h2 className="small-title text-2xl text-white sm:text-3xl">
-            {lang === "zh" ? "寄送与送达" : "Shipping & delivery"}
+            {pickLang(lang, "寄送与送达", "Shipping & delivery")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/75">
             {lang === "zh"
@@ -100,10 +101,10 @@ const AboutSection = () => {
               {DELIVERY_TIERS.map((row) => (
                 <tr key={row.en}>
                   <td className="border border-white/25 px-5 py-4 text-left text-sm text-white/75">
-                    {lang === "zh" ? row.zh : row.en}
+                    {pickLang(lang, row.zh, row.en)}
                   </td>
                   <td className="border border-white/25 px-5 py-4 text-left text-base font-semibold text-white">
-                    {lang === "zh" ? row.daysZh : row.daysEn}
+                    {pickLang(lang, row.daysZh, row.daysEn)}
                   </td>
                 </tr>
               ))}
@@ -119,7 +120,7 @@ const AboutSection = () => {
               printed (her correction). The link opens the same email
               dialog popup as the footer (her call, 2026-12-07). */}
           <p className="mt-4 text-sm leading-relaxed text-white/75">
-            {lang === "zh" ? (
+            {pickLang(lang, (
               <>
                 有问题，或者打个招呼？
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
@@ -131,7 +132,7 @@ const AboutSection = () => {
                 </a>
                 。预计 2 个工作日内回复。
               </>
-            ) : (
+            ), (
               <>
                 Questions, or say hi? Please{" "}
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
@@ -143,7 +144,7 @@ const AboutSection = () => {
                 </a>{" "}
                 (please expect a reply within 2 business days).
               </>
-            )}
+            ))}
           </p>
         </div>
 

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MARKET_EVENTS } from "@/lib/markets";
@@ -85,19 +86,19 @@ const MarketsSection = () => {
                 style={{ fontFamily: "'Gloria Hallelujah', cursive" }}
               >
                 {fmtDate(e.d)}
-                {(zh ? e.holidayZh : e.holidayEn)
+                {(pickLang(lang, e.holidayZh, e.holidayEn))
                   ? zh
                     ? `（${e.holidayZh}）`
                     : ` (${e.holidayEn})`
                   : ""}
               </div>
               <div className="mt-3 border-t-2 border-dashed border-[#2b2b2b]/20 pt-3 text-lg font-bold leading-snug">
-                {linked(zh ? e.nameZh : e.nameEn, e.nameUrl, zh ? e.nameLinkTextZh : e.nameLinkTextEn)}
+                {linked(pickLang(lang, e.nameZh, e.nameEn), e.nameUrl, pickLang(lang, e.nameLinkTextZh, e.nameLinkTextEn))}
               </div>
               <div className="mt-1.5 text-sm text-[#2b2b2b]/65">
-                {linked(zh ? e.venueZh : e.venueEn, e.venueUrl, zh ? e.venueLinkTextZh : e.venueLinkTextEn)}
+                {linked(pickLang(lang, e.venueZh, e.venueEn), e.venueUrl, pickLang(lang, e.venueLinkTextZh, e.venueLinkTextEn))}
               </div>
-              <div className="mt-0.5 text-sm font-medium text-[#dc2626]">{zh ? e.timeZh : e.timeEn}</div>
+              <div className="mt-0.5 text-sm font-medium text-[#dc2626]">{pickLang(lang, e.timeZh, e.timeEn)}</div>
             </article>
           );
         })}

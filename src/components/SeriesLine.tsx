@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -27,7 +28,7 @@ export const SeriesLine = ({
     <p className={className}>
       {t.productDetails.partOfCollectionPrefix}{" "}
       <Link to={path} className="text-foreground font-semibold">
-        {zh ? nameZh : nameEn}
+        {pickLang(lang, nameZh, nameEn)}
       </Link>{" "}
       {t.productDetails.partOfCollectionSuffix}
     </p>

@@ -1,3 +1,4 @@
+import { pickLang, type Lang } from "@/lib/bilingual";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -192,27 +193,27 @@ const FLIP_MS = 850;
 /** One photo's caption, in the current language only (existing rules:
  *  a wearing photo names and links the product; a captionLink photo's
  *  caption text is itself the link; otherwise plain text). */
-const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
-  const caption = (zh ? photo.captionZh : photo.captionEn).trim();
-  const prefix = (zh ? photo.captionPrefixZh : photo.captionPrefixEn)?.trim();
+const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
+  const caption = (pickLang(lang, photo.captionZh, photo.captionEn)).trim();
+  const prefix = (pickLang(lang, photo.captionPrefixZh, photo.captionPrefixEn))?.trim();
   if (photo.wearing) {
     return (
       <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
-        {zh ? (
+        {pickLang(lang, (
           <>
             Chun Wang 戴着
             <a href={photo.wearing.path} className="underline underline-offset-2">
               {photo.wearing.nameZh}
             </a>
           </>
-        ) : (
+        ), (
           <>
             Chun Wang wearing the{" "}
             <a href={photo.wearing.path} className="underline underline-offset-2">
               {photo.wearing.nameEn}
             </a>
           </>
-        )}
+        ))}
       </div>
     );
   }
@@ -244,11 +245,11 @@ const Caption = ({ photo, zh }: { photo: GalleryPhoto; zh: boolean }) => {
 const PageFace = ({
   index,
   side,
-  zh,
+  lang,
 }: {
   index: number;
   side: "left" | "right";
-  zh: boolean;
+  lang: Lang;
 }) => {
   const photo = PHOTOS[index];
   const spineShade =
@@ -269,7 +270,7 @@ const PageFace = ({
             {photo.instagramEmbedUrl ? (
               <iframe
                 src={photo.instagramEmbedUrl}
-                title={zh ? photo.captionZh : photo.captionEn}
+                title={pickLang(lang, photo.captionZh, photo.captionEn)}
                 loading="lazy"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -293,7 +294,7 @@ const PageFace = ({
             )}
           </div>
           <div className="mt-4 flex shrink-0 justify-center">
-            <Caption photo={photo} zh={zh} />
+            <Caption photo={photo} lang={lang} />
           </div>
           <div
             className={`absolute bottom-3 text-[0.68rem] tracking-[0.16em] text-neutral-500 ${
@@ -458,7 +459,7 @@ const AboutGallery = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm bg-[#f5f2ea]">
-              <PageFace index={0} side="left" zh={zh} />
+              <PageFace index={0} side="left" lang={lang} />
             </div>
             <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#f5f2ea]" />
             {Array.from({ length: LEAVES }, (_, k) => {
@@ -480,7 +481,7 @@ const AboutGallery = () => {
                     className="absolute inset-0"
                     style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
                   >
-                    <PageFace index={2 * k + 1} side="right" zh={zh} />
+                    <PageFace index={2 * k + 1} side="right" lang={lang} />
                   </div>
                   <div
                     className="absolute inset-0"
@@ -490,7 +491,7 @@ const AboutGallery = () => {
                       transform: "rotateY(180deg)",
                     }}
                   >
-                    <PageFace index={2 * k + 2} side="left" zh={zh} />
+                    <PageFace index={2 * k + 2} side="left" lang={lang} />
                   </div>
                 </div>
               );
@@ -521,7 +522,7 @@ const AboutGallery = () => {
                   pointerEvents: i === page ? "auto" : "none",
                 }}
               >
-                <PageFace index={i} side="right" zh={zh} />
+                <PageFace index={i} side="right" lang={lang} />
               </div>
             ))}
           </div>

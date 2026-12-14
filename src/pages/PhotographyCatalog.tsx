@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -14,7 +15,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const padded = work.id.padStart(2, "0");
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
   const series = seriesList.find((s) => s.id === work.series);
 
   const [objPos, setObjPos] = useState(work.cropPosition ?? { x: 50, y: 50 });
@@ -86,7 +87,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       <CatalogCardHeader
         code={`PH${padded}`}
         highlighted={!!work.highlight}
-        seriesName={series ? (lang === "zh" ? series.chineseName : series.englishName) : undefined}
+        seriesName={series ? (pickLang(lang, series.chineseName, series.englishName)) : undefined}
       />
 
       <div
@@ -167,7 +168,7 @@ const PhotographyCatalog = () => {
   const [uniformHeight, setUniformHeight] = useState(true);
 
   usePageMeta({
-    title: lang === "zh" ? catalogMeta.zh : `${catalogMeta.en} - Fine Art Photography Prints`,
+    title: pickLang(lang, catalogMeta.zh, `${catalogMeta.en} - Fine Art Photography Prints`),
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "Inner Wilderness, fine art photography prints exploring solitude, time, and landscape. Original wall art and limited-edition prints by Chun Wang.",
@@ -191,14 +192,14 @@ const PhotographyCatalog = () => {
           <div>
                         <p className="small-title mt-3 text-4xl">{t.photographyCatalog.subtitle}</p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
+              {pickLang(lang, catalogMeta.mediumZh, catalogMeta.medium)}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
               {photographyWorks.filter((w) => !w.hidden).length} {t.photographyCatalog.works}
             </p>
-            {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) && (
+            {(pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) && (
               <div className="mt-8 space-y-6 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12">
-                {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description)
+                {(pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description))
                   .split("\n\n")
                   .map((para, i) => (
                     <p key={i} className="description-html" dangerouslySetInnerHTML={{ __html: para }} />
@@ -235,7 +236,7 @@ const PhotographyCatalog = () => {
               const count = photographyWorks.filter((w) => w.series === s.id && !w.hidden).length;
               return (
                 <div key={s.id} className="py-6 px-1 md:px-6">
-                  <span className="text-2xl leading-none">{lang === "zh" ? s.chineseName : s.englishName}</span>
+                  <span className="text-2xl leading-none">{pickLang(lang, s.chineseName, s.englishName)}</span>
                   <p className="text-xs mt-2 text-muted-foreground">{count} {t.photographyCatalog.works}</p>
                 </div>
               );
@@ -254,7 +255,7 @@ const PhotographyCatalog = () => {
                   : "text-muted-foreground hover:text-primary"
               }`}
             >
-              {uniformHeight ? (lang === "zh" ? "查看原图高度" : "View Original Image Height") : (lang === "zh" ? "统一高度" : "Uniform Height")}
+              {uniformHeight ? (pickLang(lang, "查看原图高度", "View Original Image Height")) : (pickLang(lang, "统一高度", "Uniform Height"))}
             </button>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">

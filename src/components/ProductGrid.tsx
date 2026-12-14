@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -247,7 +248,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     // series name; product collections keep the product-count label.
     const seriesCount = SERIES_COLLECTION_COUNTS[col];
     if (seriesCount !== undefined) {
-      const label = zh ? (SERIES_COLLECTION_ZH[col] ?? col) : col;
+      const label = pickLang(lang, (SERIES_COLLECTION_ZH[col] ?? col), col);
       return <>{label} <span className="font-helvetica">({seriesCount})</span></>;
     }
     return tagLabel(col, getProductCollections, getProductCollectionsZh, tagCount(col, getProductCollections));
@@ -412,7 +413,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                         to="/featured-by-sfmoma"
                         className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
                       >
-                        {lang === "zh" ? "旧金山现代艺术博物馆 (SFMOMA) 精选" : "Featured by San Francisco Museum of Modern Art (SFMOMA)"} <span className="font-helvetica">({sfmomaCount})</span>
+                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
                       </Link>
                     )}
                   </nav>
@@ -464,7 +465,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                             : FILTER_BUTTON_IDLE
                         }`}
                       >
-                        {zh ? withInches(`${size} 厘米`, "zh") : withInches(`${size} cm`, "en")} <span className="font-helvetica">({count})</span>
+                        {pickLang(lang, withInches(`${size} 厘米`, "zh"), withInches(`${size} cm`, "en"))} <span className="font-helvetica">({count})</span>
                       </button>
                     ))}
                   </nav>

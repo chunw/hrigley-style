@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -41,7 +42,7 @@ const remainsProducts = products
 const WorkCard = ({ work }: { work: RemainsWork }) => {
   const { lang } = useLanguage();
   const padded = work.id.padStart(2, "0");
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
   const { imgRef, imgStyle, hoverHandlers, wrapperHoverClassName } = useImageHoverExpand("contain");
 
   return (
@@ -99,13 +100,13 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
         {work.year && (
           <p className="text-xs text-muted-foreground mt-1">{work.year}</p>
         )}
-        {(lang === "zh" ? work.figurineZh : work.figurineEn) && (
-          <p className="text-xs text-muted-foreground mt-1">{lang === "zh" ? work.figurineZh : work.figurineEn}</p>
+        {(pickLang(lang, work.figurineZh, work.figurineEn)) && (
+          <p className="text-xs text-muted-foreground mt-1">{pickLang(lang, work.figurineZh, work.figurineEn)}</p>
         )}
-        {(lang === "zh" ? work.descriptionZh : work.description) && (
+        {(pickLang(lang, work.descriptionZh, work.description)) && (
           <div
             className="description-html text-xs text-muted-foreground mt-1"
-            dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+            dangerouslySetInnerHTML={{ __html: (pickLang(lang, work.descriptionZh, work.description)) ?? "" }}
           />
         )}
       </div>
@@ -121,7 +122,7 @@ const RemainsCatalog = () => {
   const { lang, t } = useLanguage();
 
   usePageMeta({
-    title: lang === "zh" ? catalogMeta.zh : `${catalogMeta.en} - Surreal Mixed-Media Wall Art & Prints`,
+    title: pickLang(lang, catalogMeta.zh, `${catalogMeta.en} - Surreal Mixed-Media Wall Art & Prints`),
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "Remains, a humorous, surreal mixed-media series recombining ancient terracotta figures into contemporary life. Original art and fine art prints, perfect as a unique gift.",
@@ -145,29 +146,29 @@ const RemainsCatalog = () => {
           <div>
                         <p className="small-title mt-3 text-4xl">{t.remainsCatalog.subtitle}</p>
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {lang === "zh" ? catalogMeta.mediumZh : catalogMeta.medium}
+              {pickLang(lang, catalogMeta.mediumZh, catalogMeta.medium)}
             </p>
             <p className="text-xs text-muted-foreground/60 mt-1">
               {remainsWorks.length} {t.remainsCatalog.works}
             </p>
-            {(lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) && (
+            {(pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) && (
               <div
                 className="description-html mt-8 rounded-[1.25rem] bg-black p-7 font-helvetica text-[clamp(1.55rem,3.2vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.01em] text-white ring-1 ring-white/20 md:p-12 [&_p]:m-0"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.descriptionZh : catalogMeta.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, catalogMeta.descriptionZh, catalogMeta.description)) ?? "" }}
               />
             )}
           </div>
         </header>
 
         {/* Background notes */}
-        {(lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) && (
+        {(pickLang(lang, catalogMeta.backgroundZh, catalogMeta.background)) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "缘起" : "Provenance"}
+              {pickLang(lang, "缘起", "Provenance")}
             </h2>
             <div
               className="description-html mt-6 text-base leading-relaxed text-muted-foreground [&_p]:mb-4 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: (lang === "zh" ? catalogMeta.backgroundZh : catalogMeta.background) ?? "" }}
+              dangerouslySetInnerHTML={{ __html: (pickLang(lang, catalogMeta.backgroundZh, catalogMeta.background)) ?? "" }}
             />
           </section>
         )}

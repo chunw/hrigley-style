@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import CatalogExhibitions from "@/components/CatalogExhibitions";
@@ -128,7 +129,7 @@ const WatercolorSeriesCatalog = () => {
       )
     );
   usePageMeta({
-    title: series ? (lang === "zh" ? series.chineseName : series.englishName) : (lang === "zh" ? catalogMeta.zh : catalogMeta.en),
+    title: series ? (pickLang(lang, series.chineseName, series.englishName)) : (pickLang(lang, catalogMeta.zh, catalogMeta.en)),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
     image: works[0] ? watercolorMainImage(works[0]) : "/watercolors/01/main.jpg",
     path: `/watercolor-catalog/${seriesSlug ?? ""}`,
@@ -157,15 +158,15 @@ const WatercolorSeriesCatalog = () => {
       <main className="flex-1 max-w-7xl mx-auto w-full px-6 md:px-10 py-10 md:py-14">
         <div className="relative z-10 mb-6">
           <Link to="/watercolor-catalog" className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors">
-            ← {lang === "zh" ? catalogMeta.zh : catalogMeta.en}
+            ← {pickLang(lang, catalogMeta.zh, catalogMeta.en)}
           </Link>
         </div>
 
         <header>
-          <p className="small-title mt-3 text-4xl">{lang === "zh" ? series.chineseName : series.englishName}</p>
+          <p className="small-title mt-3 text-4xl">{pickLang(lang, series.chineseName, series.englishName)}</p>
           {isRoad && works[0] && (
             <p className="text-xs text-muted-foreground/60 mt-1">
-              {lang === "zh" ? works[0].mediumZh : works[0].medium}
+              {pickLang(lang, works[0].mediumZh, works[0].medium)}
             </p>
           )}
           <p className="text-xs text-muted-foreground/60 mt-1">
@@ -174,7 +175,7 @@ const WatercolorSeriesCatalog = () => {
           {series.description && (
             <p
               className="description-html text-base leading-relaxed text-muted-foreground mt-3 max-w-prose"
-              dangerouslySetInnerHTML={{ __html: lang === "zh" ? (series.descriptionZh ?? series.description) : series.description }}
+              dangerouslySetInnerHTML={{ __html: pickLang(lang, (series.descriptionZh ?? series.description), series.description) }}
             />
           )}
           {seriesIntro && (

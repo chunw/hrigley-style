@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
@@ -395,7 +396,7 @@ export default function WallPreview() {
   const outer = framedOuterIn(size, hasMat);
 
   usePageMeta({
-    title: zh ? "在墙上预览" : "View on Your Wall",
+    title: pickLang(lang, "在墙上预览", "View on Your Wall"),
     description: zh
       ? "在真实比例的房间里预览裱框版画，对照沙发判断尺寸。"
       : "Preview a framed print at true scale in a room, next to a sofa, before you buy.",
@@ -651,12 +652,12 @@ export default function WallPreview() {
             to="/catalogs"
             className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            {zh ? "← 返回作品系列" : "← Back to Catalogs"}
+            {pickLang(lang, "← 返回作品系列", "← Back to Catalogs")}
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
             <div>
               <h1 className="shop-title gloria-title text-4xl leading-none">
-                {zh ? "在墙上看看" : "View on Your Wall"}
+                {pickLang(lang, "在墙上看看", "View on Your Wall")}
               </h1>
               <p className="description-html text-sm text-muted-foreground leading-relaxed mt-3 max-w-xl">
                 {zh
@@ -677,7 +678,7 @@ export default function WallPreview() {
             <div
               ref={mountRef}
               className="w-full h-[58vh] min-h-[340px] sm:h-[64vh]"
-              aria-label={zh ? "三维房间预览，拖动以改变视角" : "3D room preview, drag to shift the viewpoint"}
+              aria-label={pickLang(lang, "三维房间预览，拖动以改变视角", "3D room preview, drag to shift the viewpoint")}
             />
             <p className="sr-only" role="status" aria-live="polite">
               {status === "loading"
@@ -695,7 +696,7 @@ export default function WallPreview() {
             {status === "loading" && (
               <div className="absolute inset-0 flex items-center justify-center bg-black pointer-events-none">
                 <span className="text-xs uppercase tracking-widest text-white/50">
-                  {zh ? "加载中…" : "Loading…"}
+                  {pickLang(lang, "加载中…", "Loading…")}
                 </span>
               </div>
             )}
@@ -711,7 +712,7 @@ export default function WallPreview() {
             <div className="absolute top-3 left-3 bg-black/55 text-white px-3 py-2 pointer-events-none">
               <p className="text-[11px] uppercase tracking-widest">{title}</p>
               <p className="text-[11px] text-white/70">
-                {zh ? "含框" : "Framed"} {Math.round(outer.wIn * 2.54)} × {Math.round(outer.hIn * 2.54)} cm
+                {pickLang(lang, "含框", "Framed")} {Math.round(outer.wIn * 2.54)} × {Math.round(outer.hIn * 2.54)} cm
               </p>
             </div>
             <button
@@ -720,14 +721,14 @@ export default function WallPreview() {
               className="sans-label absolute top-3 right-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] uppercase tracking-widest px-3 py-2 hover:text-primary transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              {zh ? "重置视角" : "Reset view"}
+              {pickLang(lang, "重置视角", "Reset view")}
             </button>
             <p
               id="wall-preview-instructions"
               className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-black/55 text-white text-[11px] px-3 py-2 pointer-events-none"
             >
               <Move className="h-3.5 w-3.5" />
-              {zh ? "拖动换视角 滚轮远近" : "Drag to look around Scroll to move closer"}
+              {pickLang(lang, "拖动换视角 滚轮远近", "Drag to look around Scroll to move closer")}
             </p>
           </div>
           <p className="text-[11px] text-muted-foreground mt-2">
@@ -742,9 +743,9 @@ export default function WallPreview() {
             <div className="space-y-8">
               <section>
                 <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                  {zh ? "作品" : "Artwork"}
+                  {pickLang(lang, "作品", "Artwork")}
                 </h2>
-                <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择作品" : "Choose artwork"}>
+                <div className="flex gap-2 flex-wrap" role="group" aria-label={pickLang(lang, "选择作品", "Choose artwork")}>
                   {artworks.map((a) => (
                     <button
                       key={a.id}
@@ -770,9 +771,9 @@ export default function WallPreview() {
 
               <section>
                 <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                  {zh ? "印刷尺寸" : "Print size"}
+                  {pickLang(lang, "印刷尺寸", "Print size")}
                 </h2>
-                <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择印刷尺寸" : "Choose print size"}>
+                <div className="flex gap-2 flex-wrap" role="group" aria-label={pickLang(lang, "选择印刷尺寸", "Choose print size")}>
                   {PRINT_SIZES.map((s) => (
                     <button
                       key={s.id}
@@ -793,9 +794,9 @@ export default function WallPreview() {
 
               <section>
                 <h2 className="sans-label text-xs uppercase tracking-widest mb-3">
-                  {zh ? "画框" : "Frame"}
+                  {pickLang(lang, "画框", "Frame")}
                 </h2>
-                <div className="flex gap-2 flex-wrap" role="group" aria-label={zh ? "选择画框" : "Choose frame"}>
+                <div className="flex gap-2 flex-wrap" role="group" aria-label={pickLang(lang, "选择画框", "Choose frame")}>
                   {FRAME_STYLES.map((f) => (
                     <button
                       key={f.id}
@@ -807,7 +808,7 @@ export default function WallPreview() {
                       }`}
                     >
                       <span className="inline-block w-4 h-4 border border-foreground/30" style={{ backgroundColor: f.hex }} />
-                      {zh ? f.zh : f.en}
+                      {pickLang(lang, f.zh, f.en)}
                     </button>
                   ))}
                 </div>
@@ -816,10 +817,10 @@ export default function WallPreview() {
                     id="mat-toggle"
                     checked={hasMat}
                     onCheckedChange={setHasMat}
-                    aria-label={zh ? "卡纸装裱" : "Mat"}
+                    aria-label={pickLang(lang, "卡纸装裱", "Mat")}
                   />
                   <label htmlFor="mat-toggle" className="sans-label text-xs uppercase tracking-widest cursor-pointer">
-                    {zh ? `卡纸装裱（四边各 ${Math.round(MAT_W_IN * 2.54)} 厘米）` : `Mat (${Math.round(MAT_W_IN * 2.54)} cm border)`}
+                    {pickLang(lang, `卡纸装裱（四边各 ${Math.round(MAT_W_IN * 2.54)} 厘米）`, `Mat (${Math.round(MAT_W_IN * 2.54)} cm border)`)}
                   </label>
                 </div>
               </section>
@@ -827,23 +828,23 @@ export default function WallPreview() {
 
             <aside className="border border-border p-5 h-fit">
               <h2 className="sans-label text-xs uppercase tracking-widest mb-4">
-                {zh ? "尺寸对照" : "At this size"}
+                {pickLang(lang, "尺寸对照", "At this size")}
               </h2>
               <dl className="text-xs space-y-2 text-muted-foreground">
                 <div className="flex justify-between gap-4">
-                  <dt>{zh ? "印刷" : "Print"}</dt>
+                  <dt>{pickLang(lang, "印刷", "Print")}</dt>
                   <dd className="text-foreground">
                     {Math.round(size.wIn * 2.54)} × {Math.round(size.hIn * 2.54)} cm
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt>{zh ? "含框" : "Framed"}</dt>
+                  <dt>{pickLang(lang, "含框", "Framed")}</dt>
                   <dd className="text-foreground">
                     {Math.round(outer.wIn * 2.54)} × {Math.round(outer.hIn * 2.54)} cm
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt>{zh ? "沙发" : "Sofa"}</dt>
+                  <dt>{pickLang(lang, "沙发", "Sofa")}</dt>
                   <dd className="text-foreground">{Math.round(sofaW * 2.54)} cm wide</dd>
                 </div>
               </dl>
@@ -852,14 +853,14 @@ export default function WallPreview() {
                 <div className="h-2 bg-foreground/30 w-full" />
               </div>
               <p className="text-[11px] text-muted-foreground mt-2">
-                {zh ? "上：含框宽度 下：沙发宽度" : "Top: framed width Bottom: sofa width"}
+                {pickLang(lang, "上：含框宽度 下：沙发宽度", "Top: framed width Bottom: sofa width")}
               </p>
               {work && (
                 <Link
                   to={`/watercolors/${work.id}`}
                   className="sans-label inline-block mt-6 text-xs uppercase tracking-widest text-primary hover:opacity-80 transition-opacity"
                 >
-                  {zh ? "查看并购买这件作品 →" : "View & buy this artwork →"}
+                  {pickLang(lang, "查看并购买这件作品 →", "View & buy this artwork →")}
                 </Link>
               )}
             </aside>

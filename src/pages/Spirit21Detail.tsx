@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useState, useEffect, useMemo } from "react";
 import InstagramEmbed from "@/components/InstagramEmbed";
 import { useParams, useNavigate, useLocation, Link, Navigate } from "react-router-dom";
@@ -94,7 +95,7 @@ const Spirit21Detail = () => {
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
-      toast(lang === "zh" ? "邮箱已复制到剪贴板" : "Email copied to clipboard", { description: INQUIRY_EMAIL });
+      toast(pickLang(lang, "邮箱已复制到剪贴板", "Email copied to clipboard"), { description: INQUIRY_EMAIL });
     });
   };
 
@@ -220,7 +221,7 @@ const Spirit21Detail = () => {
     }
   }
 
-  const title = lang === "zh" ? work.titleZh : work.title;
+  const title = pickLang(lang, work.titleZh, work.title);
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
   const detailChips: { en: string; zh: string }[] = work.postcard
@@ -297,41 +298,41 @@ const Spirit21Detail = () => {
               {detailChips.map((chip) => (
                 <Link key={chip.en} to={`/?category=${encodeURIComponent(chip.en)}`}>
                   <Badge variant="outline" className="rounded-none font-helvetica text-[11px] uppercase tracking-[0.1em] border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer transition-colors">
-                    {lang === "zh" ? chip.zh : chip.en}
+                    {pickLang(lang, chip.zh, chip.en)}
                   </Badge>
                 </Link>
               ))}
             </div>
             )}
 
-            {(lang === "zh" ? work.descriptionZh : work.description) && (
+            {(pickLang(lang, work.descriptionZh, work.description)) && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: (lang === "zh" ? work.descriptionZh : work.description) ?? "" }}
+                dangerouslySetInnerHTML={{ __html: (pickLang(lang, work.descriptionZh, work.description)) ?? "" }}
               />
             )}
 
-            <div className={`space-y-1 text-muted-foreground ${lang === "zh" ? "text-sm" : "text-xs"}`}>
-              {(lang === "zh" ? work.mediumZh : work.medium) && (
-                <p>{lang === "zh" ? work.mediumZh : work.medium}</p>
+            <div className={`space-y-1 text-muted-foreground ${pickLang(lang, "text-sm", "text-xs")}`}>
+              {(pickLang(lang, work.mediumZh, work.medium)) && (
+                <p>{pickLang(lang, work.mediumZh, work.medium)}</p>
               )}
-              {(lang === "zh" ? work.dimensionsZh : work.dimensions) && (
-                <p>{withInches(lang === "zh" ? work.dimensionsZh : work.dimensions, lang)}</p>
+              {(pickLang(lang, work.dimensionsZh, work.dimensions)) && (
+                <p>{withInches(pickLang(lang, work.dimensionsZh, work.dimensions), lang)}</p>
               )}
               {work.year && <p>{work.year}</p>}
               <SeriesLine nameEn="In the Spirit of the 21st Century" nameZh="21世纪精神" path="/21spirit-catalog" />
               {!work.catalogOnly && (
               <p>{withInches(work.paylink
-                ? (lang === "zh" ? "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`)
+                ? (pickLang(lang, "现提供23 × 30 厘米或10 × 15 厘米精细艺术哑光纸印刷品", `Available as 23 × 30 cm or 10 × 15 cm fine art matte paper print`))
                 : work.doubleSidedPrint
-                  ? (lang === "zh" ? "现提供双面10 × 15 厘米精细艺术哑光纸印刷品" : `Available as a double-sided 10 × 15 cm fine art matte paper print`)
+                  ? (pickLang(lang, "现提供双面10 × 15 厘米精细艺术哑光纸印刷品", `Available as a double-sided 10 × 15 cm fine art matte paper print`))
                 : work.printSize === "9x12"
-                  ? (lang === "zh" ? "现提供23 × 30 厘米精细艺术哑光纸印刷品" : `Available as 23 × 30 cm fine art matte paper print`)
+                  ? (pickLang(lang, "现提供23 × 30 厘米精细艺术哑光纸印刷品", `Available as 23 × 30 cm fine art matte paper print`))
                 : work.metallicPrint
-                  ? (lang === "zh" ? "现提供10 × 15 厘米金属相纸印刷品" : `Available as 10 × 15 cm metallic print`)
+                  ? (pickLang(lang, "现提供10 × 15 厘米金属相纸印刷品", `Available as 10 × 15 cm metallic print`))
                 : work.postcard
-                  ? (lang === "zh" ? `现提供${work.postcardSize ?? "10 × 15"} 厘米明信片` : `Available as ${work.postcardSize ?? "10 × 15"} cm postcard`)
-                  : (lang === "zh" ? "现提供10 × 15 厘米精细艺术哑光纸印刷品" : `Available as 10 × 15 cm fine art matte paper print`), lang)}</p>
+                  ? (pickLang(lang, `现提供${work.postcardSize ?? "10 × 15"} 厘米明信片`, `Available as ${work.postcardSize ?? "10 × 15"} cm postcard`))
+                  : (pickLang(lang, "现提供10 × 15 厘米精细艺术哑光纸印刷品", `Available as 10 × 15 cm fine art matte paper print`)), lang)}</p>
               )}
             </div>
 
@@ -346,12 +347,12 @@ const Spirit21Detail = () => {
           </div>
         </div>
 
-        {(lang === "zh" ? work.backgroundZh : work.background) && (
+        {(pickLang(lang, work.backgroundZh, work.background)) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Conceptual Background"}
+              {pickLang(lang, "作品背景", "Conceptual Background")}
             </h2>
-            {((lang === "zh" ? work.backgroundZh : work.background) ?? "").split("\n\n").map((para, i) => (
+            {((pickLang(lang, work.backgroundZh, work.background)) ?? "").split("\n\n").map((para, i) => (
               <p key={i} className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {para}
               </p>
@@ -367,11 +368,11 @@ const Spirit21Detail = () => {
         {essay && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              {lang === "zh" ? "作品背景" : "Conceptual Background"}
+              {pickLang(lang, "作品背景", "Conceptual Background")}
             </h2>
-            {(lang === "zh" ? essay.leadZh : essay.leadEn) && (
+            {(pickLang(lang, essay.leadZh, essay.leadEn)) && (
               <p className="mt-4 text-base italic leading-relaxed text-muted-foreground">
-                {lang === "zh" ? essay.leadZh : essay.leadEn}
+                {pickLang(lang, essay.leadZh, essay.leadEn)}
               </p>
             )}
             {work.extraMedia?.map((m, i) =>
@@ -389,7 +390,7 @@ const Spirit21Detail = () => {
               )
             )}
             <div className="mt-6 space-y-4">
-              {(lang === "zh" ? essay.parasZh : essay.paras).map((para, i) =>
+              {(pickLang(lang, essay.parasZh, essay.paras)).map((para, i) =>
                 typeof para === "string" ? (
                   <p key={i} className="text-base leading-relaxed text-muted-foreground">
                     {para}
@@ -401,9 +402,9 @@ const Spirit21Detail = () => {
                 )
               )}
             </div>
-            {(lang === "zh" ? essay.creditZh : essay.creditEn) && (
+            {(pickLang(lang, essay.creditZh, essay.creditEn)) && (
               <p className="mt-6 text-xs text-muted-foreground/70">
-                {lang === "zh" ? essay.creditZh : essay.creditEn}
+                {pickLang(lang, essay.creditZh, essay.creditEn)}
               </p>
             )}
           </section>

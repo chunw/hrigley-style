@@ -1728,7 +1728,13 @@ export function watercolorMainImage(work: Watercolor): string {
     Ordinary single-language descriptions pass through untouched: the
     segment picking applies only when every <br /> segment is purely
     one script and both scripts are present. */
-export function descriptionForLang(work: Watercolor, lang: "en" | "zh"): string | undefined {
+export function descriptionForLang(work: Watercolor, lang: "en" | "zh" | "bi"): string | undefined {
+  if (lang === "bi") {
+    const zhText = descriptionForLang(work, "zh");
+    const enText = descriptionForLang(work, "en");
+    if (zhText && enText && zhText !== enText) return `${zhText}<br />${enText}`;
+    return zhText ?? enText;
+  }
   const raw = (lang === "zh" ? work.descriptionZh : work.description) ?? undefined;
   if (!raw) return raw;
   const segs = raw.split(/<br\s*\/?>/i).filter((s) => s.trim());

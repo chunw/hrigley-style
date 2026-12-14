@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/bilingual";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
@@ -51,11 +52,11 @@ const Useful = () => {
       <HeroSection
         titleOverride={
           <>
-            {lang === "zh" ? (
+            {pickLang(lang, (
               <>微用之<span className="text-primary">物</span></>
-            ) : (
+            ), (
               <>Slightly Useful <span className="text-primary">Objects</span></>
-            )}
+            ))}
           </>
         }
         bordered
