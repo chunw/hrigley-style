@@ -34,7 +34,7 @@ const WatercolorSeriesCatalog = () => {
   // packet leads, as the set that holds them all.
   const ROAD_ORDER = [
     "notes-from-the-road-postcard-packet",
-    "49", "52", // Medellín, Colombia
+    "52", "49", // Medellín, Colombia (her call, 2026-12-13: the two Medellín works swap places)
     "67", "68", // Tokyo, Nagano, Japan
     "58", // Quepos, Costa Rica
     "50", "51", "57", // Chiang Mai, Thailand
