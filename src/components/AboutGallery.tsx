@@ -194,15 +194,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作物件，已售出。手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。",
     captionLink: "/product/mixology-planter-4",
   },
-  {
-    // Her card (2026-12-14): the Remains clay figure over her
-    // bilingual text, added at the end of the gallery. The caption
-    // links to the Remains catalog; the image itself does not.
-    src: "/about/gallery-remains-clay-figure-20261214.webp",
-    captionEn: "Remains: a clay figure is time cut neatly. Her note on the Anahuacalli Museum figurines behind the Remains series, in Chinese and English.",
-    captionZh: "遗迹：陶俑是一种切得整整齐齐的时间。她写 Anahuacalli 博物馆陶俑的文字，《遗迹》系列的源起，中英双语。",
-    captionLink: "/remains-catalog",
-  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
