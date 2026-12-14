@@ -70,6 +70,7 @@ const SfmomaCatalog = () => {
                 {...item}
                 highlighted={isHighlightedGridItem(item.id)}
                 artboxPrintCount={getArtboxPrintCount(item.id)}
+                hideOrderButton
               />
             ))}
           </div>

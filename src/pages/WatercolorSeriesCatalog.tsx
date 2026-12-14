@@ -10,14 +10,8 @@ import { WorkCard } from "@/pages/WatercolorCatalog";
 import { products } from "@/lib/products";
 import { isHighlightedGridItem } from "@/lib/highlighted";
 import { productOptionSummary } from "@/lib/optionSummary";
+import { SERIES_EXTRA_PRODUCTS } from "@/lib/seriesCounts";
 
-const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
-  "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
-  "still-things": ["studio-magnetic-bookmark"],
-  // Her call, 2026-12-07: the #25 original's product listing belongs on
-  // the Residuals catalog too (the work's own page stays hidden).
-  "residuals": ["residuals-25-original", "breakfast-residuals-no-1-print"],
-};
 
 const WatercolorSeriesCatalog = () => {
   const { lang, t } = useLanguage();

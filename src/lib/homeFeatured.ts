@@ -5,6 +5,7 @@ import { spiritWorks } from "./21spirit";
 import { watercolors, seriesList, watercolorMainImage, watercolorPlaceTitle } from "./watercolors";
 import { products } from "./products";
 import { featuredBySfmomaItems } from "./motifIndex";
+import { watercolorCatalogCount } from "./seriesCounts";
 
 /**
  * Homepage curation only: which existing works open the site, and which image
@@ -261,7 +262,7 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
       focus: "object-center",
       titleEn: s.englishName,
       titleZh: s.chineseName,
-      count: works.length,
+      count: watercolorCatalogCount(s.slug),
     };
   });
 

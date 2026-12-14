@@ -152,6 +152,7 @@ const Spirit21Catalog = () => {
               paylink={printPacket.paylink}
               is_active={printPacket.is_active}
               highlighted={isHighlightedGridItem(printPacket.id)}
+              hideOrderButton
             />
           </section>
         )}
@@ -182,6 +183,7 @@ const Spirit21Catalog = () => {
                       is_active={blackMirrors.is_active}
                       optionSummary="Original"
                       optionSummary_zh="原作"
+                      hideOrderButton
                     />
                   )}
                 </Fragment>

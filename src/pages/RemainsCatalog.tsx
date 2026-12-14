@@ -194,6 +194,7 @@ const RemainsCatalog = () => {
                   paylink={p.paylink}
                   is_active={p.is_active}
                   highlighted={!!(p as { highlight?: boolean }).highlight}
+                  hideOrderButton
                 />
               ))}
             </div>
