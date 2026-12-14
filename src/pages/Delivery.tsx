@@ -5,14 +5,12 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 
 // Gong Chen order, shipped 2026-12-14 (USPS Priority Mail International, taxes prepaid)
 const customerName = "Chen";
-const customerMessage = "见字如面！非常感谢你的大力支持。包裹已经寄出，点下面的 USPS tracking 就能查到哪了。税费已经预付，收到时不用再付。希望你能喜欢～ 高中毕业这么多年，还能因为艺术联结，对我来说特别珍贵。有空蒙特利尔或纽约见呀！淳子";
 const trackingNumber = "CH263909760US";
 const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
 const carrier = "USPS Priority Mail International";
 const estimatedArrival = "7-14 business days";
 const itemName = "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu (framed original), Notes from the Road postcard packet, Scottish Highlands print";
 const quantity = "3";
-const customerMessageHtml = customerMessage.replace(/\n/g, "<br>");
 
 const deliveryHtml = `<!DOCTYPE html>
 <!-- saved from url=(0065)file:///Users/chunwangpersonallaptop/Downloads/package-email.html -->
@@ -453,23 +451,6 @@ const deliveryHtml = `<!DOCTYPE html>
   </style>
 </head>
 <body style="margin:0;padding:20px 0;background:#ffffff;">
-
-  <!-- HOW TO SEND NOTICE (remove before sending) -->
-  <div class="how-to-use">
-    <span style="font-size: 16px; line-height: 1;">📬</span> <br>
-    <br>
-    <span style="font-family: Helvetica, Arial, sans-serif;">Hi ${customerName},</span> <br><br>
-    <div style="line-height: 1.8;">${customerMessageHtml}</div>
-    <br>
-    <br>
-    <br>
-    
-    
-    <div style="line-height: 1.8;">Warmly,
-    <br>
-    Chun</div>
-    
-  </div>
 
   <div class="email-wrapper">
     <div class="email-container">
