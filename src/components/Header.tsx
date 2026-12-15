@@ -89,7 +89,7 @@ const Header = () => {
                 aria-pressed={lang === "zh"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "zh" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
-                中文
+                {lang === "bi" ? "Chinese" : "中文"}
               </button>
               <span aria-hidden="true" className={`fangsong-nav ${controlColor} opacity-40`}>/</span>
               <button
@@ -99,7 +99,7 @@ const Header = () => {
                 aria-pressed={lang === "bi"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "bi" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
-                双语
+                {lang === "bi" ? "Bilingual" : "双语"}
               </button>
             </div>
 
@@ -260,7 +260,7 @@ const Header = () => {
                       aria-pressed={lang === "zh"}
                       className={`transition-opacity text-foreground ${lang === "zh" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
-                      中文
+                      {lang === "bi" ? "Chinese" : "中文"}
                     </button>
                     <span aria-hidden="true" className="text-foreground opacity-40">/</span>
                     <button
@@ -270,7 +270,7 @@ const Header = () => {
                       aria-pressed={lang === "bi"}
                       className={`transition-opacity text-foreground ${lang === "bi" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
-                      双语
+                      {lang === "bi" ? "Bilingual" : "双语"}
                     </button>
                   </div>
                 </div>
