@@ -3,10 +3,10 @@ import deliveryJpg from "@/assets/delivery.jpg";
 import deliveryExampleOrderPng from "@/assets/delivery_example order.png";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-// Placeholder template: replace name, message and product names per order
+// Placeholder template: replace name, message, tracking link and product names per order
 const customerName = "[Customer Name]";
-const trackingNumber = "CH263909760US";
-const trackingLink = "https://tools.usps.com/tracking/CH263909760US";
+const trackingNumber = "[Tracking Number]";
+const trackingLink = "[Tracking Link]";
 const carrier = "USPS Priority Mail International";
 const estimatedArrival = "7-14 business days";
 const itemName = "[Product Name]";
