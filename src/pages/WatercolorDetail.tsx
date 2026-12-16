@@ -13,6 +13,7 @@ import { ZoomableImage } from "@/components/ZoomableImage";
 import { useProbedImages } from "@/hooks/useProbedImages";
 import { ImageStateBox } from "@/components/ImageStateBox";
 import { SeriesLine } from "@/components/SeriesLine";
+import { ProvenanceSection } from "@/components/ProvenanceSection";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
@@ -407,7 +408,13 @@ const WatercolorDetail = () => {
               ))}
             </div>
 
-            {desc && (
+            {/* A work with a Provenance block carries its exhibition
+                sentence there, so the description (the same sentence)
+                does not repeat under the title (her call, 2026-12-16,
+                Breakfast Residuals No. 1 in the After Hours Altar
+                format). Grid, search and print catalog still read
+                the description. */}
+            {desc && !work.contextHtml && !work.contextHtmlZh && (
               <p
                 className="description-html text-sm text-muted-foreground leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: withInches(desc, lang) }}
@@ -497,6 +504,8 @@ const WatercolorDetail = () => {
             )}
           </section>
         )}
+
+        <ProvenanceSection htmlEn={work.contextHtml} htmlZh={work.contextHtmlZh} />
       </main>
 
       <Footer />

@@ -11,6 +11,7 @@ import { useProductDetails, useProductImages } from "@/hooks/useProductDetails";
 import { buyableNavigableItems, getArtboxPrintCount } from "@/hooks/useProducts";
 import { getProductCategories, getProductCategoriesZh, getProductCollections, getProductCollectionsZh, ORIGINAL_ART_CATEGORY, productImageCaption } from "@/lib/products";
 import { SeriesLine, COLLECTION_CATALOGS } from "@/components/SeriesLine";
+import { ProvenanceSection } from "@/components/ProvenanceSection";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { ZoomableImage } from "@/components/ZoomableImage";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -141,7 +142,6 @@ const ProductDetails = () => {
   const seriesCollection = englishCollections.find((name) => COLLECTION_CATALOGS[name]);
   const displayDescription = pickLang(lang, product.description_zh, product.description);
   const displayDetailedHtml = pickLang(lang, product.detailed_description_html_zh, product.detailed_description_html);
-  const displayContextHtml = pickLang(lang, (product as { context_html_zh?: string }).context_html_zh, (product as { context_html?: string }).context_html);
   const displayEditionInfo = pickLang(lang, product.edition_info_zh, product.edition_info);
   const artboxPrintCount = getArtboxPrintCount(product.id);
   const displayDimensions = pickLang(lang, (product as any).dimensions_zh, product.dimensions);
@@ -363,17 +363,10 @@ const ProductDetails = () => {
           </div>
         </div>
 
-        {displayContextHtml && (
-          <section className="mt-20 border-t border-border pt-10">
-            <div className="max-w-3xl space-y-2">
-              <h3 className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">{pickLang(lang, "源起", "Provenance")}</h3>
-              <div
-                className="text-base leading-relaxed text-muted-foreground font-helvetica whitespace-pre-wrap product-details-html"
-                dangerouslySetInnerHTML={{ __html: withInches(displayContextHtml, pickLang(lang, "zh", "en")) }}
-              />
-            </div>
-          </section>
-        )}
+        <ProvenanceSection
+          htmlEn={(product as { context_html?: string }).context_html}
+          htmlZh={(product as { context_html_zh?: string }).context_html_zh}
+        />
 
       </main>
 
