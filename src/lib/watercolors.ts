@@ -184,6 +184,11 @@ export interface Watercolor {
   extraGalleryImages?: string[];
   printInfo?: string;
   printInfoZh?: string;
+  /** Frame type and framed size line for the details block, when the
+      frame itself is part of the offer (her call, 2026-12-17, Lunch
+      Residuals No. 1: say what kind of frame it is). */
+  frameInfo?: string;
+  frameInfoZh?: string;
   // Optional override for the print option's button label on multi-option
   // works (defaults to the 23 × 30 cm print label in WatercolorDetail).
   printOptionLabel?: string;
@@ -887,6 +892,11 @@ to blow up my inhale.`,
     highlight: true,
     titleZh: "早餐残留 其一",
     cardImage: "/watercolors/01/cover-wall-20261208.webp",
+    // Her report (2026-12-17): duplicate images in this gallery. The
+    // cover photo and numbered 3.jpg are the same wall shot (frame and
+    // wall label, same framing); the gallery dedupe only catches the
+    // same URL, so 3.jpg hides behind the cover. File stays in place.
+    hiddenGalleryImages: ["3.jpg"],
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
@@ -933,6 +943,10 @@ to blow up my inhale.`,
      title: "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
     titleZh: "午餐残留 其三：兰州拉面",
     searchKeywords: "Lanzhou Lamian",
+    // Her call (2026-12-17): remove this close crop from the gallery.
+    // main.jpg and 1.jpg are the same crop, so the gallery showed it
+    // twice; 1.jpg hides and main.jpg stays as the cover. File stays.
+    hiddenGalleryImages: ["1.jpg"],
    series: "I",
     printInCatalog: true,
     showInStorefront: false,
@@ -1161,6 +1175,8 @@ to blow up my inhale.`,
     price: 40,
     printInfo: "16 × 25 cm framed art print, light wood frame with wide white mat",
     printInfoZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边",
+    frameInfo: "Light wood frame with wide white mat, 16 × 25 cm.",
+    frameInfoZh: "浅木框，宽白边，16 × 25 厘米。",
     title: "Lunch Residuals No. 1",
     titleZh: "午餐残留 其一",
     series: "I",
@@ -1191,14 +1207,16 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: true,
     showInStorefront: true,
-    cardImage: "/watercolors/69/main.webp",
+    // Her order (2026-12-17): the bowl detail with the red seal is the
+    // cover, the framed photo on grey fabric second, then the rest.
+    cardImage: "/watercolors/69/detail.webp",
     extraGalleryImages: [
-      "/watercolors/69/framed-angle.webp",
-      "/watercolors/69/detail.webp",
-      "/watercolors/69/framed-topdown.webp",
       "/watercolors/69/framed-fabric.webp",
+      "/watercolors/69/main.webp",
+      "/watercolors/69/framed-angle.webp",
+      "/watercolors/69/framed-topdown.webp",
     ],
-    printInCatalogImage: "main.webp",
+    printInCatalogImage: "detail.webp",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1231,14 +1249,16 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: true,
     showInStorefront: true,
-    cardImage: "/watercolors/70/main.webp",
+    // Her order (2026-12-17): the framed work with the red dog is the
+    // cover, then the previous cover, close crop, hand, leaning.
+    cardImage: "/watercolors/70/red-dog.webp",
     extraGalleryImages: [
-      "/watercolors/70/hand.webp",
-      "/watercolors/70/red-dog.webp",
+      "/watercolors/70/main.webp",
       "/watercolors/70/detail.webp",
+      "/watercolors/70/hand.webp",
       "/watercolors/70/leather.webp",
     ],
-    printInCatalogImage: "main.webp",
+    printInCatalogImage: "red-dog.webp",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",

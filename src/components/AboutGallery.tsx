@@ -194,6 +194,15 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作物件，已售出。手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。",
     captionLink: "/product/mixology-planter-4",
   },
+  {
+    // Her original photo (2026-12-17), added at the end of the gallery
+    // on her call: unfired clay pieces in the studio. No product link,
+    // the pieces are works in progress with no listing. Caption given
+    // with the photo; the Chinese is a draft pending her review.
+    src: "/about/gallery-clay-before-firing-20261217.webp",
+    captionEn: "In the studio, before firing.",
+    captionZh: "工作室里，烧陶之前。",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
