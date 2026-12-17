@@ -430,6 +430,11 @@ const WatercolorDetail = () => {
               {(pickLang(lang, work.dimensionsZh, work.dimensions)) && (
                 <p>{withInches(pickLang(lang, work.dimensionsZh, work.dimensions), lang)}</p>
               )}
+              {/* Frame type line, when the frame is part of the offer
+                  (her call, 2026-12-17, Lunch Residuals No. 1). */}
+              {(pickLang(lang, work.frameInfoZh, work.frameInfo)) && (
+                <p>{withInches(pickLang(lang, work.frameInfoZh, work.frameInfo), lang)}</p>
+              )}
               {seriesEntry && (
                 <SeriesLine nameEn={seriesEntry.englishName} nameZh={seriesEntry.chineseName} path={`/watercolor-catalog/${seriesEntry.slug}`} />
               )}
