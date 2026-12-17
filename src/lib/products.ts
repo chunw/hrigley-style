@@ -666,6 +666,10 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title_zh: "《遗迹》艺术微喷印刷套装",
     description_zh: "《遗迹》明信片套装。古代陶俑过现代生活，一套明信片，可以寄，也可以留着。6 张一套，每张 10 × 15 厘米，艺术微喷印制。",
     detailed_description_html_zh: `<p>《遗迹》系列曾<a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">入选</a>2024年伦敦国际创意大赛(LICC)艺术创作组别。《遗迹》的视觉语法借自博物馆收藏的、来自不同文明与不同历史时期的陶俑，并把它们不加解释地放进当代日常生活的剧场。通过这些作品，我试图在现代艺术与过去文明多样的美学之间，点燃延续的火花。</p><p>本套装收录 6 张精选画面，做成明信片，以艺术微喷工艺印制于哑光艺术纸，每张 10 × 15 厘米。可以寄，也可以留着。</p>`,
+    // Not exhibition info: the Anahuacalli clay-figure text keeps
+    // the 源起 / Provenance heading (her call, 2026-12-17).
+    context_heading_zh: "源起",
+    context_heading: "Provenance",
     context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷", "明信片"],
