@@ -1183,8 +1183,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // call (2026-12-03), the file stays in the folder.
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
   // The magenta linen-box photograph (3.JPG): removed from the gallery
-  // at her word, 2026-12-09; the file stays in the folder.
-  "notes-from-the-road-mini-artbox": ["3.JPG"],
+  // at her word, 2026-12-09; the file stays in the folder. The fanned
+  // cards (cover-prev-20261209.webp) and the card in the open box
+  // (2.JPG) removed at her word, 2026-12-17; files stay in the folder.
+  "notes-from-the-road-mini-artbox": ["3.JPG", "cover-prev-20261209.webp", "2.JPG"],
   // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
   // photo as the cover-cali-20261207.webp cover, and After Hours
   // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
@@ -1203,7 +1205,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
-  "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
+  "notes-from-the-road-mini-artbox": ["1.JPG"],
   // Her photo (2026-12-12): the postcards spread out, one in hand.
   // Her call later that night: this one goes last in the gallery.
   "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp", "postcards-spread-20261212.webp"],
@@ -1294,7 +1296,15 @@ export const productImages = products.flatMap((product) => {
           !hiddenFilenames.includes(path.split('/').pop() || '')
       )
     : []
-  const coverInFolder = folderEntries.some(([path]) => (path.split('/').pop() || '') === coverFilename)
+  // image_url built with new URL() carries a Vite content hash
+  // (1-AbCd1234.JPG) while folder entries keep the source name (1.JPG),
+  // so match on the stem too or the cover is prepended as a duplicate.
+  const coverStem = coverFilename.replace(/\.[a-z0-9]+$/i, '')
+  const isCoverFile = (file: string) => {
+    const stem = file.replace(/\.[a-z0-9]+$/i, '')
+    return file === coverFilename || stem === coverStem || coverStem.startsWith(`${stem}-`)
+  }
+  const coverInFolder = folderEntries.some(([path]) => isCoverFile(path.split('/').pop() || ''))
   const folderImages = folderEntries
     .sort(([a], [b]) => {
       const aFile = a.split('/').pop() || ''
@@ -1308,8 +1318,8 @@ export const productImages = products.flatMap((product) => {
           if (aOrder !== bOrder) return aOrder - bOrder
         }
       }
-      if (aFile === coverFilename) return -1
-      if (bFile === coverFilename) return 1
+      if (isCoverFile(aFile)) return -1
+      if (isCoverFile(bFile)) return 1
       return a.localeCompare(b)
     })
     .map(([, url]) => url)
