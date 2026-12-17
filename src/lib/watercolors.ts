@@ -1096,15 +1096,10 @@ to blow up my inhale.`,
     descriptionZh: "",
     background: `Painting from life can also be abstract. When we gaze at this sense of distance and uncertainty, the essence of communication may slowly surface.`,
     backgroundZh: `写生也可以抽象。当我们凝视这种距离感和不确定感的时候，交流的本质也许就会慢慢浮现出来。`,
-    // Her call (2026-12-07): add the original at $100, on the record 2/5
-    // pattern — the print the page already sells stays first, the framed
-    // original second (its option carries the signed-certificate note).
+    // Her call (2026-12-17): do not sell the original. The framed
+    // original option added 2026-12-07 comes off; the 23 × 30 cm
+    // print at $10 is the only option left.
     price: 10,
-    priceLabel: "$10 / $100",
-    printPrice: 100,
-    framed: true,
-    framedDimensions: "20 × 25 cm",
-    framedDimensionsZh: "20 × 25 厘米",
   },
 
 {
@@ -1197,6 +1192,52 @@ to blow up my inhale.`,
     printInCatalog: true,
     showInStorefront: true,
     cardImage: "/watercolors/69/main.webp",
+    extraGalleryImages: [
+      "/watercolors/69/framed-angle.webp",
+      "/watercolors/69/detail.webp",
+      "/watercolors/69/framed-topdown.webp",
+      "/watercolors/69/framed-fabric.webp",
+    ],
+    printInCatalogImage: "main.webp",
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "13 × 18 cm",
+    dimensionsZh: "13 × 18 厘米",
+    description: "",
+    descriptionZh: "",
+    purchaseOptions: [
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 90 },
+    ],
+    originalArt: true,
+    noPrintChip: true,
+    framed: true,
+    framedDimensions: "13 × 18 cm",
+    framedDimensionsZh: "13 × 18 厘米",
+    availabilityText: "Original art, floating frame",
+    availabilityTextZh: "原作，悬浮框",
+  },
+
+  {
+    id: "70",
+    // Her calls (2026-12-17): Lunch Residuals No. 8, original only, no
+    // print, single floating frame offer, 13 × 18 cm like all her
+    // floating frames. Price $90, set by her.
+    title: "Lunch Residuals No. 8: A Measuring Cup of Sun-Dried Tomatoes",
+    titleZh: "午餐残留 其八：一量杯晒干番茄",
+    searchKeywords: "Lunch Residuals No. 8 measuring cup sun-dried tomatoes Sun Tom",
+    searchKeywordsZh: "午餐残留 其八 量杯 晒干番茄",
+    series: "I",
+    includeInArtbox: false,
+    printInCatalog: true,
+    showInStorefront: true,
+    cardImage: "/watercolors/70/main.webp",
+    extraGalleryImages: [
+      "/watercolors/70/hand.webp",
+      "/watercolors/70/red-dog.webp",
+      "/watercolors/70/detail.webp",
+      "/watercolors/70/leather.webp",
+    ],
     printInCatalogImage: "main.webp",
     year: "2026",
     medium: "Watercolor on paper",
