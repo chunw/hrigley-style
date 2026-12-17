@@ -1096,15 +1096,10 @@ to blow up my inhale.`,
     descriptionZh: "",
     background: `Painting from life can also be abstract. When we gaze at this sense of distance and uncertainty, the essence of communication may slowly surface.`,
     backgroundZh: `写生也可以抽象。当我们凝视这种距离感和不确定感的时候，交流的本质也许就会慢慢浮现出来。`,
-    // Her call (2026-12-07): add the original at $100, on the record 2/5
-    // pattern — the print the page already sells stays first, the framed
-    // original second (its option carries the signed-certificate note).
+    // Her call (2026-12-17): do not sell the original. The framed
+    // original option added 2026-12-07 comes off; the 23 × 30 cm
+    // print at $10 is the only option left.
     price: 10,
-    priceLabel: "$10 / $100",
-    printPrice: 100,
-    framed: true,
-    framedDimensions: "20 × 25 cm",
-    framedDimensionsZh: "20 × 25 厘米",
   },
 
 {
