@@ -272,7 +272,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "原作",
     categories_zh: ["原作", FRAMED_ART_CATEGORY_ZH],
     edition_info_zh: "",
-    price: 80,
+    price: 90,
     currency: "USD",
     description: "Original watercolor from the Residuals series.",
     detailed_description_html: `<p>Watercolor on paper, framed and ready to hang.</p>`,
@@ -282,6 +282,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_size: null,
     alt_text: "Residuals #25, original watercolor, framed",
     image_url: "/watercolors/25/main.jpg",
+    imageFolder: "residuals-25-original",
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1197,6 +1198,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
+  // cover, then the previous cover, then framed with plant.
+  "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG", "cover-prev-20261209.webp", "2.JPG"],
@@ -1318,7 +1322,7 @@ export const productImages = products.flatMap((product) => {
     const coverIndex = images.indexOf(product.image_url)
     if (coverIndex > 0) {
       images = [images[coverIndex], ...images.slice(0, coverIndex), ...images.slice(coverIndex + 1)]
-    } else if (coverIndex === -1 && seriesImages.length > 0) {
+    } else if (coverIndex === -1) {
       // A print packet's cover can point at a series image that has since
       // been removed from the series list (e.g. the Notes from the Road
       // postcard packet's cover, watercolor #44, after that work was taken
