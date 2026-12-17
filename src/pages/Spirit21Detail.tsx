@@ -19,6 +19,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import { getSpiritEssay } from "@/lib/spiritEssays";
 import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
+import { ProvenanceSection } from "@/components/ProvenanceSection";
 import { Badge } from "@/components/ui/badge";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
@@ -409,6 +410,11 @@ const Spirit21Detail = () => {
             )}
           </section>
         )}
+
+        {/* Exhibition Information, same shared block and placement as
+            the watercolor detail pages: below the product area and
+            the background text (her call, 2026-12-17). */}
+        <ProvenanceSection htmlEn={work.contextHtml} htmlZh={work.contextHtmlZh} />
       </main>
 
       <Footer />
