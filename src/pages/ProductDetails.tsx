@@ -366,6 +366,8 @@ const ProductDetails = () => {
         <ProvenanceSection
           htmlEn={(product as { context_html?: string }).context_html}
           htmlZh={(product as { context_html_zh?: string }).context_html_zh}
+          headingEn={(product as { context_heading?: string }).context_heading}
+          headingZh={(product as { context_heading_zh?: string }).context_heading_zh}
         />
 
       </main>

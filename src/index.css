@@ -371,6 +371,15 @@ All colors MUST be HSL.
     opacity: 0.8;
   }
 
+  /* 参展信息 / Exhibition Information links: italic only, body
+     colour, never the pink primary (her call, 2026-12-17). Scoped
+     to that section; site-wide link style untouched. */
+  .product-details-html.exhibition-info-html a {
+    color: inherit;
+    font-style: italic;
+    font-weight: inherit;
+  }
+
   /* Catalog/product descriptions, plain readable copy, never the cursive handwritten face */
   .description-html {
     font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
