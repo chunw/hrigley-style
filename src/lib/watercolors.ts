@@ -1233,16 +1233,16 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: true,
     showInStorefront: true,
-    // Her order (2026-12-17): cover, close crop of the artwork, framed
-    // work with the red dog, then the rest.
-    cardImage: "/watercolors/70/main.webp",
+    // Her order (2026-12-17): the framed work with the red dog is the
+    // cover, then the previous cover, close crop, hand, leaning.
+    cardImage: "/watercolors/70/red-dog.webp",
     extraGalleryImages: [
+      "/watercolors/70/main.webp",
       "/watercolors/70/detail.webp",
-      "/watercolors/70/red-dog.webp",
       "/watercolors/70/hand.webp",
       "/watercolors/70/leather.webp",
     ],
-    printInCatalogImage: "main.webp",
+    printInCatalogImage: "red-dog.webp",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
