@@ -12,6 +12,7 @@ exhibitions: [
     { en: "Drawings In A Time Of Social Distancing, Plaxall Gallery, Long Island City, USA, 2020", zh: "《社交距离时代的绘画》，Plaxall Gallery，长岛市，美国，2020" },
     { en: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，美国，2020" },
     { en: "Imprints: Past & Present, Vacant Museum, online, 2020", zh: "《印迹：过去与现在》，Vacant Museum，线上，2020" },
+    { en: "Online Flat File, Deanna Evans Projects, online, 2021", zh: "Online Flat File，Deanna Evans Projects，线上，2021" },
     { en: "Light of Day, Lodger Gallery, Kansas City, USA, 2022", zh: "《日光》，Lodger Gallery，堪萨斯城，美国，2022" },
     { en: "We Are Sorry To Inform You That, LAPSUS, Timișoara, Romania, 2022", zh: "《我们很抱歉地通知您》，LAPSUS，蒂米什瓦拉，罗马尼亚，2022" },
   ],

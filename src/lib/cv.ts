@@ -59,6 +59,7 @@ export const CV_SECTIONS: { heading: string; entries: { year: string; head: stri
     { year: "2021", head: "LiC-A@Atlantic Spring 2021, Atlantic Gallery, New York, USA" },
     { year: "2021", head: "Artist Residency Exhibition Vol.9, World of Co, Sofia, Bulgaria (Online)" },
     { year: "2021", head: "Artist-in-Residence Exhibition, Dear Artists (Online)" },
+    { year: "2021", head: "Online Flat File, Deanna Evans Projects (Online)" },
     { year: "2020", head: "Imprints: Past & Present, Vacant Museum (Online)" },
     { year: "2020", head: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA" },
     { year: "2020", head: "Stories From The Room, Center for Contemporary Art Kitakyushu, Kitakyushu, Japan | Rockbund Art Museum, Shanghai, China | TarraWarra Museum of Art, Healesville, Australia" },

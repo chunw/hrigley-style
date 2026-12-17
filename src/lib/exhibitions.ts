@@ -8,6 +8,7 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Drawings In A Time Of Social Distancing, LiC-A at the Plaxall Gallery, Long Island City, USA, June 12 – August 12, 2020", zh: "《社交距离时代的绘画》，LiC-A（Plaxall Gallery），长岛市，美国，2020年6月12日 – 8月12日" },
     { en: "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA, November 12 – 28, 2020", zh: "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，美国，2020年11月12 – 28日" },
     { en: "Imprints: Past & Present, Vacant Museum, online, December 2020", zh: "《印迹：过去与现在》，Vacant Museum，线上，2020年12月" },
+    { en: "Online Flat File (Alone Together), Deanna Evans Projects, online, January 2021", zh: "Online Flat File（《我们之间的距离》），Deanna Evans Projects，线上，2021年1月" },
     { en: "Light of Day (Black Mirror), Lodger Gallery, Kansas City, USA, online, March 30, 2022", zh: "《日光》（《黑镜》），Lodger Gallery，堪萨斯城，美国，线上，2022年3月30日" },
     { en: "We Are Sorry To Inform You That (Black Mirror), LAPSUS, Timișoara, Romania, and New Art City, August – September 2022", zh: "《我们很抱歉地通知您》（《黑镜》），LAPSUS，蒂米什瓦拉，罗马尼亚，及 New Art City，2022年8 – 9月" },
   ],
