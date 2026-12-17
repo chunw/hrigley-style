@@ -1217,6 +1217,46 @@ to blow up my inhale.`,
     availabilityTextZh: "原作，悬浮框",
   },
 
+  {
+    id: "70",
+    // Her calls (2026-12-17): Lunch Residuals No. 8, original only, no
+    // print, single floating frame offer, 13 × 18 cm like all her
+    // floating frames. Price $90, set by her.
+    title: "Lunch Residuals No. 8: A Measuring Cup of Sun-Dried Tomatoes",
+    titleZh: "午餐残留 其八：一量杯晒干番茄",
+    searchKeywords: "Lunch Residuals No. 8 measuring cup sun-dried tomatoes Sun Tom",
+    searchKeywordsZh: "午餐残留 其八 量杯 晒干番茄",
+    series: "I",
+    includeInArtbox: false,
+    printInCatalog: true,
+    showInStorefront: true,
+    cardImage: "/watercolors/70/main.webp",
+    extraGalleryImages: [
+      "/watercolors/70/hand.webp",
+      "/watercolors/70/red-dog.webp",
+      "/watercolors/70/detail.webp",
+      "/watercolors/70/leather.webp",
+    ],
+    printInCatalogImage: "main.webp",
+    year: "2026",
+    medium: "Watercolor on paper",
+    mediumZh: "纸本水彩",
+    dimensions: "13 × 18 cm",
+    dimensionsZh: "13 × 18 厘米",
+    description: "",
+    descriptionZh: "",
+    purchaseOptions: [
+      { key: "framed-original-floating", labelEn: "Framed original 13 × 18 cm, floating frame", labelZh: "原作（已装裱）13 × 18 厘米，悬浮框", price: 90 },
+    ],
+    originalArt: true,
+    noPrintChip: true,
+    framed: true,
+    framedDimensions: "13 × 18 cm",
+    framedDimensionsZh: "13 × 18 厘米",
+    availabilityText: "Original art, floating frame",
+    availabilityTextZh: "原作，悬浮框",
+  },
+
   // 静物
 
   {
