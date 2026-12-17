@@ -9,7 +9,10 @@ export function withInches(
   lang: "en" | "zh" | "bi",
 ): string {
   if (!text) return text ?? "";
-  const pair = /(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*(cm|厘米)/g;
+  // Her verbatim copy may already carry the inch size in parentheses
+  // right after the cm pair (2026-12-17, mini artbox); do not add a
+  // second conversion then.
+  const pair = /(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*(cm|厘米)(?!\s*[（(][^）)]*(?:in|英寸)[）)])/g;
   let out = text.replace(pair, (m, a, b) =>
     lang !== "en"
       ? `${m}（${toInches(parseFloat(a))} × ${toInches(parseFloat(b))} 英寸）`

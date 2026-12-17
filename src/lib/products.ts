@@ -289,7 +289,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category: "Original Art",
     categories: ["Original Art", FRAMED_ART_CATEGORY],
     created_at: new Date().toISOString(),
-    paylink: "https://www.paypal.com/ncp/payment/T259S58429CAL"
+    // Stale paylink removed 2026-12-17: it pointed at Residuals #4.
+    // Cart checkout uses the listing price.
+    paylink: ""
   },
 
   {
@@ -1096,14 +1098,17 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title: "Notes from the Road Mini Fine Art Print Art Box (Mandarin Chinese Version)",
     name: "Notes from the Road Mini Fine Art Print Art Box",
     title_zh: "《行旅拾记》迷你版画礼盒装（中文版）",
-    description_zh: "十二段途中的观察，收进一只亚麻小盒，整个系列，10 × 15 厘米。",
-    detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，车窗边、路旁的小桌、一个途经却未曾真正抵达的地方。每一幅都是旅途中间某处撕下的一页。这只礼盒把整个系列收在掌心大小之内。</p><p>内含12张10 × 15 厘米艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
+    // Her Chinese text verbatim (2026-12-17), split across the two
+    // fields the detail page renders in order, so the page shows her
+    // two paragraphs once, in full.
+    description_zh: "行旅拾记（中文版）是一系列旅行纪念品的水彩速记。这几年走过很多地方，这些纪念品代表其中一小部分。",
+    detailed_description_html_zh: `<p>内含12张10 × 15 厘米 (4 × 6 in)艺术微喷，印制于哑光档案级纸，可随手翻看、装框，或分送他人。外盒为10 × 15 厘米 (4 × 6 in)亚麻带盖防潮硬质礼盒，附收藏证书。</p>`,
     category_zh: "艺术礼盒",
     edition_info_zh: "",
     price: 20,
     currency: "USD",
-    description: "Twelve small observations from the road, boxed, an entire series at 10 × 15 cm. Mandarin Chinese version.",
-    detailed_description_html: `<p><i>Notes from the Road</i> is a set of small watercolor observations made in transit, a window seat, a corner table, a place passed through and not quite arrived at. Each piece is a page torn from somewhere in between. This box holds the whole series in the palm of your hand.</p><p>Inside: 12 fine art prints at 10 × 15 cm, printed on matte archival paper, loose enough to shuffle through, frame, or hand to someone else. Housed in a 10 × 15 cm linen-wrapped rigid box with a moisture-resistant lid. Certificate of authenticity included.</p><p>Mandarin Chinese-language version.</p>`,
+    description: "Notes from the Road (Chinese edition) is a series of watercolor sketches of travel souvenirs. I have been to many places over the past few years, and these souvenirs represent a small part of them.",
+    detailed_description_html: `<p>Contains 12 giclée prints, 10 × 15 cm (4 × 6 in), printed on matte archival paper, to flip through, frame, or give away. The outer box is a 10 × 15 cm (4 × 6 in) linen lidded moisture-proof rigid gift box, with a certificate of authenticity.</p>`,
     dimensions: `Box: 10 × 15 cm linen, lidded 12 fine art prints, 10 × 15 cm`,
     dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 12张10 × 15 厘米艺术微喷`,
     edition_info: null,
