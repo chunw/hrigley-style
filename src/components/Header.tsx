@@ -35,6 +35,11 @@ const Header = () => {
   // since its background now tracks the same toggle.
   const headerIsLight = isSlightlyUsefulObjectPage ? theme === "light" : (theme === "light" || useGloriaTitle);
   const controlColor = headerIsLight ? "text-foreground" : "text-white";
+  // Language toggle labels follow the current mode (her call,
+  // 2026-12-17): Chinese mode EN / 中文 / 双语, English and bilingual
+  // modes EN / Chinese / Bilingual. Shared by desktop and mobile.
+  const zhToggleLabel = lang === "zh" ? "中文" : "Chinese";
+  const biToggleLabel = lang === "zh" ? "双语" : "Bilingual";
 
   return (
     <header className={`${headerIsLight ? "bg-background" : "bg-black"} ${isHomePage ? "home-header-adaptive" : ""}`}>
@@ -89,7 +94,7 @@ const Header = () => {
                 aria-pressed={lang === "zh"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "zh" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
-                {lang === "bi" ? "Chinese" : "中文"}
+                {zhToggleLabel}
               </button>
               <span aria-hidden="true" className={`fangsong-nav ${controlColor} opacity-40`}>/</span>
               <button
@@ -99,7 +104,7 @@ const Header = () => {
                 aria-pressed={lang === "bi"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "bi" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
-                {lang === "bi" ? "Bilingual" : "双语"}
+                {biToggleLabel}
               </button>
             </div>
 
@@ -260,7 +265,7 @@ const Header = () => {
                       aria-pressed={lang === "zh"}
                       className={`transition-opacity text-foreground ${lang === "zh" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
-                      {lang === "bi" ? "Chinese" : "中文"}
+                      {zhToggleLabel}
                     </button>
                     <span aria-hidden="true" className="text-foreground opacity-40">/</span>
                     <button
@@ -270,7 +275,7 @@ const Header = () => {
                       aria-pressed={lang === "bi"}
                       className={`transition-opacity text-foreground ${lang === "bi" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
-                      {lang === "bi" ? "Bilingual" : "双语"}
+                      {biToggleLabel}
                     </button>
                   </div>
                 </div>

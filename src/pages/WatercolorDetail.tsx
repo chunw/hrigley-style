@@ -466,7 +466,7 @@ const WatercolorDetail = () => {
           </div>
         </div>
 
-        {(backgroundTexts.length > 0 || work.instagramPost) && (
+        {(backgroundTexts.length > 0 || (work.instagramPost && !work.instagramLast)) && (
           <section className="mt-16 border-t border-border pt-10 max-w-3xl">
             {backgroundTexts.length > 0 && (
             <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -497,7 +497,7 @@ const WatercolorDetail = () => {
                 ))}
             </div>
             ))}
-            {work.instagramPost && (
+            {work.instagramPost && !work.instagramLast && (
               <div className="mt-8">
                 <InstagramEmbed url={work.instagramPost} />
               </div>
@@ -506,6 +506,15 @@ const WatercolorDetail = () => {
         )}
 
         <ProvenanceSection htmlEn={work.contextHtml} htmlZh={work.contextHtmlZh} />
+
+        {/* IG post last, after the 参展信息 block, for works that
+            ask for it (her call, 2026-12-17, Breakfast Residuals
+            No. 1). Other works keep the post in the section above. */}
+        {work.instagramPost && work.instagramLast && (
+          <section className="mt-16 border-t border-border pt-10 max-w-3xl">
+            <InstagramEmbed url={work.instagramPost} />
+          </section>
+        )}
       </main>
 
       <Footer />

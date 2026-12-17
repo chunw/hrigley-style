@@ -159,7 +159,11 @@ export interface Watercolor {
   /** Instagram post embedded in the detail page's context section
    * (official embed). */
   instagramPost?: string;
-  /** Provenance / 源起 block HTML for the detail page, same format
+  /** Put the Instagram post last on the detail page, after the
+   * 参展信息 block, instead of inside the background section (her
+   * call, 2026-12-17, for Breakfast Residuals No. 1). */
+  instagramLast?: boolean;
+  /** 参展信息 / Exhibition Information block HTML, same format
    * as products.ts context_html: exhibition sentence, quoted
    * excerpt in italic, attribution only at the end (her call,
    * 2026-12-16). Rendered by the shared ProvenanceSection. When set,
@@ -898,8 +902,8 @@ to blow up my inhale.`,
     // italic, attribution only at the end. Excerpt and attribution
     // wording verbatim from RESIDUALS_HILL_REVIEW (bookSeries.ts),
     // as printed in the book; dates from exhibitions.ts.
-    contextHtml: `<p>Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London, UK, May 23 – 25, 2026.</p><blockquote style="font-style:italic"><p>Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.</p></blockquote><p>Excerpted from: <a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026</a>.</p>`,
-    contextHtmlZh: `<p>曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026 年 5 月 23 – 25 日）。</p><blockquote style="font-style:italic"><p>《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。</p></blockquote><p>节选自：<a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日</a>。</p>`,
+    contextHtml: `<p>Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London, UK, May 2026.</p><blockquote style="font-style:italic"><p>Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.</p></blockquote><p>Excerpted from: <a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026</a>.</p>`,
+    contextHtmlZh: `<p>曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026 年 5 月）。</p><blockquote style="font-style:italic"><p>《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。</p></blockquote><p>节选自：<a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日</a>。</p>`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     // Her call (2026-12-07): the print splits off into its own listing
     // (product breakfast-residuals-no-1-print, same 23 x 30 cm print at
@@ -916,6 +920,9 @@ to blow up my inhale.`,
     framedDimensionsZh: "20 × 28 厘米",
     framed: true,
     instagramPost: "https://www.instagram.com/p/DX92uGmOLEm/",
+    // IG post goes last on this page, after the 参展信息 block
+    // (her call, 2026-12-17).
+    instagramLast: true,
   },
   
 
