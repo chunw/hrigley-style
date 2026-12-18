@@ -1001,20 +1001,18 @@ to blow up my inhale.`,
     // are the same content, so both hide behind it instead of showing
     // twice. Files stay in place, the book keeps main.jpg.
     cardImage: "/watercolors/03/cover-20261212b.webp",
-    // Her call (2026-12-12): the framed print photo she sent that
-    // evening (white frame on the magenta cloth, certificate at the
-    // side) replaces the older photo of the same scene (1.jpg),
-    // which hides instead of showing twice. File stays in place.
-    // Caption names the option it shows, framed 4x6 print; Chinese
-    // is a Beignet draft awaiting her review.
-    // Her call (2026-12-18): the framed print photo on the magenta
-    // cloth is the last gallery image, after the framed photo with
-    // plant leaves in the foreground (4.jpg), so it sits in the
-    // numbered sequence as 5.jpg instead of extraGalleryImages,
-    // which renders right after the cover.
-    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp", "1.jpg"],
+    // Her call (2026-12-18): the framed original photo she sent
+    // (white frame on the magenta cloth, Original Artwork
+    // certificate at the side) replaces the earlier framed print
+    // photo of the same scene everywhere it appeared. It is the
+    // last gallery image, after the framed photo with plant leaves
+    // in the foreground (4.jpg), sitting in the numbered sequence
+    // as 6.jpg; the old 5.jpg, the hidden older 1.jpg and the
+    // unreferenced framed-4x6 copy are removed so the old scene
+    // shows nowhere. Caption: framed original.
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
-      "5.jpg": { en: '4x6" framed art print', zh: "10 × 15 厘米装框艺术印刷品" },
+      "6.jpg": { en: "Framed original", zh: "装框原作" },
     },
     year: "2025",
     medium: "Watercolor on paper",

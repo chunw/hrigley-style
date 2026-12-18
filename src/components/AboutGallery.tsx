@@ -92,14 +92,13 @@ const PHOTOS: GalleryPhoto[] = [
     captionLink: "/watercolors/1",
   },
   {
-    // Folio 4 (her call, 2026-12-12): the red cloth photo, a framed
-    // print with its certificate on the magenta cloth, restored here
-    // after the wall photo briefly stood at folio 4. The caption is
-    // the one it carried before, stating the option shown, framed
-    // print, linking to its page.
-    src: "/about/gallery-framed-residuals-20261206.webp",
-    captionEn: "Breakfast Residuals No. 3, framed print",
-    captionZh: "早餐残留 其三，装框艺术微喷",
+    // Folio 4: Breakfast Residuals No. 3 framed original with its
+    // certificate on the magenta cloth. Her call 2026-12-18: this
+    // photo replaces the earlier framed print photo of the same
+    // scene everywhere it appeared, caption now framed original.
+    src: "/about/gallery-framed-residuals-20261218.webp",
+    captionEn: "Breakfast Residuals No. 3, framed original",
+    captionZh: "早餐残留 其三，装框原作",
     captionLink: "/watercolors/3",
   },
   {
