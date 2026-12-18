@@ -258,9 +258,10 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
   );
 };
 
-/** The content of one book page: photo centred, caption along the
- *  bottom, folio number in the outer corner. `side` is the page's side
- *  of the spread, which sets the spine shading and the folio corner. */
+/** The content of one book page: photo centred, plate number and
+ *  caption along the bottom. No folio: the plate number beside the
+ *  caption is the only number on the page (museum catalogue style,
+ *  her 2026-12-18 note on the duplicate 7 / 07). */
 const PageFace = ({
   index,
   side,
@@ -310,13 +311,6 @@ const PageFace = ({
               {index + 1}
             </span>
             <Caption photo={photo} lang={lang} />
-          </div>
-          <div
-            className={`font-body absolute bottom-7 text-[0.64rem] font-normal text-neutral-400 ${
-              side === "right" ? "right-10 sm:right-16" : "left-10 sm:left-16"
-            }`}
-          >
-            {String(index + 1).padStart(2, "0")}
           </div>
         </>
       )}
