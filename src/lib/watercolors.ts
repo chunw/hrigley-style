@@ -1000,19 +1000,21 @@ to blow up my inhale.`,
     // (cover-20261212b.webp); the earlier portrait cover and main.jpg
     // are the same content, so both hide behind it instead of showing
     // twice. Files stay in place, the book keeps main.jpg.
-    cardImage: "/watercolors/03/cover-20261212b.webp",
-    // Her call (2026-12-18): the framed original photo she sent
-    // (white frame on the magenta cloth, Original Artwork
-    // certificate at the side) replaces the earlier framed print
-    // photo of the same scene everywhere it appeared. It is the
-    // last gallery image, after the framed photo with plant leaves
-    // in the foreground (4.jpg), sitting in the numbered sequence
-    // as 6.jpg; the old 5.jpg, the hidden older 1.jpg and the
-    // unreferenced framed-4x6 copy are removed so the old scene
-    // shows nowhere. Caption: framed original.
+    // Her call (2026-12-18): the framed photo she sent that day
+    // (white frame on the magenta cloth, certificate at the side,
+    // 6.jpg) replaces the earlier framed print photo of the same
+    // scene everywhere it appeared, and she then made it the
+    // listing cover itself. The unframed painting photo that used
+    // to lead (cover-20261212b.webp) stays in the gallery right
+    // after it; the numbered sequence dedupes 6.jpg so it shows
+    // once, first. The old 5.jpg and the hidden older 1.jpg are
+    // removed so the old scene shows nowhere. Caption, her
+    // correction the same day: framed giclee print.
+    cardImage: "/watercolors/03/6.jpg",
+    extraGalleryImages: ["/watercolors/03/cover-20261212b.webp"],
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
-      "6.jpg": { en: "Framed original", zh: "装框原作" },
+      "6.jpg": { en: "Framed giclée print", zh: "装框微喷" },
     },
     year: "2025",
     medium: "Watercolor on paper",

@@ -92,13 +92,14 @@ const PHOTOS: GalleryPhoto[] = [
     captionLink: "/watercolors/1",
   },
   {
-    // Folio 4: Breakfast Residuals No. 3 framed original with its
-    // certificate on the magenta cloth. Her call 2026-12-18: this
-    // photo replaces the earlier framed print photo of the same
-    // scene everywhere it appeared, caption now framed original.
+    // Folio 4: Breakfast Residuals No. 3 framed giclee print with
+    // its certificate on the magenta cloth. Her call 2026-12-18:
+    // this photo replaces the earlier framed print photo of the
+    // same scene everywhere it appeared; caption per her
+    // correction the same day, framed giclee print.
     src: "/about/gallery-framed-residuals-20261218.webp",
-    captionEn: "Breakfast Residuals No. 3, framed original",
-    captionZh: "早餐残留 其三，装框原作",
+    captionEn: "Breakfast Residuals No. 3, framed giclée print",
+    captionZh: "早餐残留 其三，装框微喷",
     captionLink: "/watercolors/3",
   },
   {
