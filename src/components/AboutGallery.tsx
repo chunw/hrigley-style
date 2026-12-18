@@ -37,6 +37,19 @@ interface GalleryPhoto {
    *  photo of a product, rather than of her wearing it, points back to the
    *  product page). */
   captionLink?: string;
+  /** When a photo shows two framed works, the caption names both and
+   *  each title links to its own listing; only the titles are links,
+   *  never the whole image (her call, 2026-12-18). captionEn/Zh hold
+   *  the same words as plain text for the overview grid. */
+  captionLinks?: {
+    prefixEn: string;
+    prefixZh: string;
+    joinerEn: string;
+    joinerZh: string;
+    suffixEn: string;
+    suffixZh: string;
+    links: { path: string; nameEn: string; nameZh: string }[];
+  };
   /** Optional plain-text lead-in before a linked caption: the lead-in
    *  renders as text, only the caption itself stays the link. */
   captionPrefixEn?: string;
@@ -203,6 +216,47 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "In the studio, unfired clay pieces before firing.",
     captionZh: "工作室里，烧陶之前的白胚。",
   },
+  {
+    // Her photo (2026-12-18), added at the end of the gallery on her
+    // call: two framed originals in light wood floating frames on a
+    // wood block, Still Things #8 in front and Lunch Residuals No. 1
+    // behind it (matched to the listing artwork). Her caption call:
+    // the caption is about the framed originals and links to both
+    // listings; the Chinese is a draft pending her review.
+    src: "/about/gallery-framed-originals-20261218.webp",
+    captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1.",
+    captionZh: "装框原作：静物 其八与午餐残留 其一。",
+    captionLinks: {
+      prefixEn: "Framed originals: ",
+      prefixZh: "装框原作：",
+      joinerEn: " and ",
+      joinerZh: "与",
+      suffixEn: ".",
+      suffixZh: "。",
+      links: [
+        { path: "/watercolors/14", nameEn: "Still Things #8", nameZh: "静物 其八" },
+        { path: "/watercolors/54", nameEn: "Lunch Residuals No. 1", nameZh: "午餐残留 其一" },
+      ],
+    },
+  },
+  {
+    // Her photo (2026-12-18), added at the end of the gallery on her
+    // call: the two Black Mirror oil paintings on easels, painted in
+    // Palo Alto. Caption links to the set listing; the Chinese is a
+    // draft pending her review.
+    src: "/about/gallery-black-mirrors-easels-20261218.webp",
+    captionEn: "Black Mirrors oil paintings on easels, painted in Palo Alto.",
+    captionZh: "黑镜油画在画架上，画于 Palo Alto。",
+    captionLinks: {
+      prefixEn: "",
+      prefixZh: "",
+      joinerEn: "",
+      joinerZh: "",
+      suffixEn: " oil paintings on easels, painted in Palo Alto.",
+      suffixZh: "油画在画架上，画于 Palo Alto。",
+      links: [{ path: "/product/black-mirrors", nameEn: "Black Mirrors", nameZh: "黑镜" }],
+    },
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
@@ -237,6 +291,36 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
     );
   }
   if (!caption) return null;
+  if (photo.captionLinks) {
+    const cl = photo.captionLinks;
+    const line = (l: "zh" | "en") => (
+      <>
+        {l === "zh" ? cl.prefixZh : cl.prefixEn}
+        {cl.links.map((link, i) => (
+          <span key={link.path}>
+            {i > 0 ? (l === "zh" ? cl.joinerZh : cl.joinerEn) : null}
+            <a href={link.path} className="no-underline transition-colors duration-300 hover:text-neutral-900">
+              {l === "zh" ? link.nameZh : link.nameEn}
+            </a>
+          </span>
+        ))}
+        {l === "zh" ? cl.suffixZh : cl.suffixEn}
+      </>
+    );
+    return (
+      <div className="font-body pointer-events-auto max-w-[24rem] text-left text-[0.64rem] font-normal leading-[1.55] tracking-normal text-neutral-600">
+        {lang === "bi" ? (
+          <>
+            {line("zh")}
+            <br />
+            {line("en")}
+          </>
+        ) : (
+          line(lang)
+        )}
+      </div>
+    );
+  }
   return (
     <div className="font-body pointer-events-auto max-w-[24rem] text-left text-[0.64rem] font-normal leading-[1.55] tracking-normal text-neutral-600">
       {photo.captionLink ? (

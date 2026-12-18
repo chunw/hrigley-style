@@ -1004,10 +1004,14 @@ to blow up my inhale.`,
     // which hides instead of showing twice. File stays in place.
     // Caption names the option it shows, framed 4x6 print; Chinese
     // is a Beignet draft awaiting her review.
-    extraGalleryImages: ["/watercolors/03/framed-4x6-20261212.webp"],
+    // Her call (2026-12-18): the framed print photo on the magenta
+    // cloth is the last gallery image, after the framed photo with
+    // plant leaves in the foreground (4.jpg), so it sits in the
+    // numbered sequence as 5.jpg instead of extraGalleryImages,
+    // which renders right after the cover.
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp", "1.jpg"],
     imageCaptions: {
-      "framed-4x6-20261212.webp": { en: '4x6" framed art print', zh: "10 × 15 厘米装框艺术印刷品" },
+      "5.jpg": { en: '4x6" framed art print', zh: "10 × 15 厘米装框艺术印刷品" },
     },
     year: "2025",
     medium: "Watercolor on paper",
@@ -1020,11 +1024,12 @@ to blow up my inhale.`,
     printInfo: "20 × 20 cm square fine art print",
     printInfoZh: "20 × 20 厘米方形艺术微喷印刷品",
     // Her two offers, in her order (2026-12-12): square print 8x8 in
-    // $10, framed 4x6 in print $15. All other options removed the same
+    // $10, framed 4x6 in print $15, raised to $25 her call
+    // 2026-12-18. All other options removed the same
     // evening. Chinese labels are Beignet drafts awaiting her review.
     purchaseOptions: [
       { key: "print-square-8x8", labelEn: "20 × 20 cm square fine art print", labelZh: "20 × 20 厘米方形艺术微喷印刷品", price: 10 },
-      { key: "framed-print-4x6", labelEn: "10 × 15 cm framed art print", labelZh: "10 × 15 厘米装框艺术微喷印刷品", price: 15 },
+      { key: "framed-print-4x6", labelEn: "10 × 15 cm framed art print", labelZh: "10 × 15 厘米装框艺术微喷印刷品", price: 25 },
     ],
   },
   {
