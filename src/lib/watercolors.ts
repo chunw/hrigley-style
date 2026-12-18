@@ -218,6 +218,9 @@ export interface Watercolor {
   // print offers). When set, the detail page sells exactly these, in
   // this order, each with its own per-option note.
   purchaseOptions?: { key: string; labelEn: string; labelZh: string; price: number }[];
+  // Purchase option preselected on the detail page, by key. Unset
+  // keeps the first option as the default; option order is unchanged.
+  defaultPurchaseOptionKey?: string;
   paylink?: string;
   framed?: boolean;
   // Adds the Original Art category label (shop grid filter + detail-page
@@ -1031,6 +1034,9 @@ to blow up my inhale.`,
       { key: "print-square-8x8", labelEn: "20 × 20 cm square fine art print", labelZh: "20 × 20 厘米方形艺术微喷印刷品", price: 10 },
       { key: "framed-print-4x6", labelEn: "10 × 15 cm framed art print", labelZh: "10 × 15 厘米装框艺术微喷印刷品", price: 25 },
     ],
+    // Her call (2026-12-18): the framed 4x6 print is the option
+    // selected when the page opens.
+    defaultPurchaseOptionKey: "framed-print-4x6",
   },
   {
     id: "2",
