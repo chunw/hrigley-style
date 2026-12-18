@@ -239,6 +239,24 @@ const PHOTOS: GalleryPhoto[] = [
       ],
     },
   },
+  {
+    // Her photo (2026-12-18), added at the end of the gallery on her
+    // call: the two Black Mirror oil paintings on easels, painted in
+    // Palo Alto. Caption links to the set listing; the Chinese is a
+    // draft pending her review.
+    src: "/about/gallery-black-mirrors-easels-20261218.webp",
+    captionEn: "Black Mirrors oil paintings on easels, painted in Palo Alto.",
+    captionZh: "黑镜油画在画架上，画于 Palo Alto。",
+    captionLinks: {
+      prefixEn: "",
+      prefixZh: "",
+      joinerEn: "",
+      joinerZh: "",
+      suffixEn: " oil paintings on easels, painted in Palo Alto.",
+      suffixZh: "油画在画架上，画于 Palo Alto。",
+      links: [{ path: "/product/black-mirrors", nameEn: "Black Mirrors", nameZh: "黑镜" }],
+    },
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
