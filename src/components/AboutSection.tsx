@@ -70,7 +70,7 @@ const AboutSection = () => {
               />
               <a
                 href="/watercolors/1"
-                className="font-body mt-4 block text-[0.8rem] font-light leading-[1.8] tracking-[0.02em] text-white/55 no-underline transition-colors duration-300 hover:text-white"
+                className="font-body mt-4 block text-[0.64rem] font-normal leading-[1.55] text-white/55 no-underline transition-colors duration-300 hover:text-white"
               >
                 {lang === "zh"
                   ? "早餐残留 其一，装框原作"
