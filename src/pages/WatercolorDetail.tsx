@@ -82,7 +82,28 @@ const WatercolorDetail = () => {
   // series"). Any other series' cardImage is a cover photograph (the
   // framed Two Guitars photo, 2026-12-06): it leads the gallery and the
   // painting scans follow.
+  // Redirects are decided before any gallery probing: a hidden or
+  // merged record must leave immediately, in whatever language the
+  // link carried. Probing its 21 candidate images anyway (the old
+  // order) fired a burst of requests that competed with the catalog
+  // on a cold first visit and could leave a blank page for seconds.
+  // #62 is #2's book-catalog record and #2 itself is now hidden, so
+  // #62 goes straight to the catalog instead of hopping through #2.
+  const redirectTo =
+    id === "62"
+      ? "/watercolor-catalog"
+      : id === "64"
+        ? "/watercolors/14"
+        : work?.hidden
+          ? work.mergedInto
+            ? `/watercolors/${work.mergedInto}`
+            : "/watercolor-catalog"
+          : work?.series === "III"
+            ? "/watercolor-catalog"
+            : null;
+
   const candidates = useMemo(() => {
+    if (redirectTo) return [];
     const list = work?.cardImage
       ? work.series === "IV"
         ? [work.cardImage]
@@ -104,7 +125,7 @@ const WatercolorDetail = () => {
     return work?.hiddenGalleryImages?.length
       ? deduped.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
       : deduped;
-  }, [work, paddedId]);
+  }, [work, paddedId, redirectTo]);
 
   const { images, probed } = useProbedImages(candidates, paddedId);
 
@@ -112,26 +133,8 @@ const WatercolorDetail = () => {
     setSelectedIndex(0);
   }, [paddedId]);
 
-  // Shop-only dedupe: #62 is this same painting's book-catalog record
-  // (Residuals #29 / 火锅余韵); the shop sells the work only as #2.
-  if (id === "62") {
-    return <Navigate to="/watercolors/2" replace />;
-  }
-
-  // Shop-only dedupe: #64 is the same painting as #14 (Still Things #8);
-  // the shop sells the work only as #14, whose listing also carries #64's
-  // image and the 9 x 12 in fine art print option.
-  if (id === "64") {
-    return <Navigate to="/watercolors/14" replace />;
-  }
-
-  // Hidden works (merged duplicates, withdrawn pieces, hidden series):
-  // merged pieces go to the surviving listing, the rest to the catalog.
-  if (work?.hidden) {
-    return <Navigate to={work.mergedInto ? `/watercolors/${work.mergedInto}` : "/watercolor-catalog"} replace />;
-  }
-  if (work?.series === "III") {
-    return <Navigate to="/watercolor-catalog" replace />;
+  if (redirectTo) {
+    return <Navigate to={`${redirectTo}?lang=${lang}`} replace />;
   }
 
   if (!work) {
