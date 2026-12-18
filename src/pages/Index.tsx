@@ -120,7 +120,7 @@ const Index = () => {
             <div className="home-section-head">
               <div className="min-w-0">
                 <p className="home-eyebrow">{t.home.shopEyebrow}</p>
-                <h2 className="home-section-title">{t.home.shopTitle}</h2>
+                <h2 id="shop-everything-title" className="home-section-title scroll-mt-24">{t.home.shopTitle}</h2>
                 <p className="home-section-intro">{t.home.shopIntro}</p>
               </div>
             </div>
