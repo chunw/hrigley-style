@@ -472,6 +472,39 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    id: "hand-painted-watercolor-bookmark-set",
+    imageFolder: "handpaintedwatercolorbookmarkset",
+    title: "Hand-Painted Watercolor Bookmark Set",
+    name: "Hand-Painted Watercolor Bookmark Set",
+    title_zh: "手绘水彩书签套装",
+    description_zh: "手绘水彩，手工剪成。每套都不一样。",
+    detailed_description_html_zh: `<p>水彩画在纸上，再手工剪成书签。形状顺着颜色走，每套都不一样。</p>`,
+    category_zh: "文具",
+    collections: [],
+    collections_zh: [],
+    edition_info_zh: "",
+    price: 50,
+    currency: "USD",
+    soldOut: true,
+    description: "Hand-painted watercolor, cut by hand. Every set is different.",
+    detailed_description_html: `<p>Watercolor painted on paper, then cut by hand into bookmarks. The shapes follow the color. Every set is different.</p>`,
+    dimensions: "Watercolor on paper, hand cut",
+    dimensions_zh: "纸上水彩，手工剪裁",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Hand-Painted Watercolor Bookmark Set",
+    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b.webp", import.meta.url).href,
+    is_active: true,
+    printInCatalog: true,
+    showInStorefront: true,
+    category: "Stationery",
+    searchKeywords: "bookmark bookmarks watercolor hand painted hand cut paper Borges",
+    searchKeywordsZh: "书签 水彩 手绘 剪纸 纸",
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "mixology-planter-1",
     imageFolder: "mixologyplanter1",
     title: "Leaky Boundaries Planter #1",
@@ -1205,6 +1238,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
+  // then the previous Borges spread cover, then the rest.
+  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
   // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
   // cover, then the previous cover, then framed with plant.
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],

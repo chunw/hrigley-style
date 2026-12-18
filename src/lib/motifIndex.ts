@@ -146,6 +146,7 @@ export const motifs: Motif[] = [
     items: [
       "every-flush-bath-mat",
       "studio-magnetic-bookmark",
+      "hand-painted-watercolor-bookmark-set",
       "mixology-planter-3",
       "mixology-planter-4",
       "egg-bacon-breakfast-magnet",
