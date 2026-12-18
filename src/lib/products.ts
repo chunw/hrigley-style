@@ -243,7 +243,7 @@ One size.</p>
     collections: ["21 Spirit"],
     collections_zh: ["21世纪精神"],
     edition_info_zh: "",
-    price: 600,
+    price: 750,
     printInCatalog: false,
     showInStorefront: true,
     currency: "USD",
@@ -255,7 +255,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Black Mirrors, set of 2 original paintings",
-    image_url: new URL("../assets/products/blackmirrors/Black Mirror 4.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/blackmirrors/main.jpg", import.meta.url).href,
     is_active: true,
     category: "Original Art",
     created_at: new Date().toISOString(),
@@ -1241,6 +1241,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her order (2026-12-18): the cleaned straight-on photo of the long
+  // painting is the cover, the cleaned small painting second, then the
+  // professional set shot and the exhibition floor shot.
+  "black-mirrors": ["main.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg", "exhibition-floor-20261218.jpg", "2.jpg", "3.jpg"],
   // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
   // then the previous Borges spread cover, then the rest.
   "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
