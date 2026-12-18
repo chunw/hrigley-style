@@ -493,7 +493,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Hand-Painted Watercolor Bookmark Set",
-    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
@@ -1238,6 +1238,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
+  // then the previous Borges spread cover, then the rest.
+  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
   // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
   // cover, then the previous cover, then framed with plant.
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],
