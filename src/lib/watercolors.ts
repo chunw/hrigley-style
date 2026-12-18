@@ -1029,12 +1029,19 @@ to blow up my inhale.`,
   },
   {
     id: "2",
+    // Hidden from the shop entirely (her call, 2026-12-18): no
+    // catalog, grid, search, featured or count, and the detail page
+    // redirects to the catalog like other hidden records. Data and
+    // image files stay. printInCatalog stays true, so the book
+    // keeps its plate (the book build does not exclude shop-hidden
+    // works; only the combined print catalog does).
+    hidden: true,
     title: "Lunch Residuals No. 2: Lingering Hot Pot",
     titleZh: "午餐残留 其二：火锅余韵",
     series: "I",
     includeInArtbox: false,
     printInCatalog: true,
-    showInStorefront: true,
+    showInStorefront: false,
     cardImage: "/watercolors/02/1.jpg",
     year: "2026",
     medium: "Watercolor on paper",
