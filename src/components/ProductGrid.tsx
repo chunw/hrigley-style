@@ -41,6 +41,9 @@ const COLLECTION_ORDER = [
 // listing the same series twice, once per spelling.
 const COLLECTION_ALIASES: Record<string, string> = {
   "21 Spirit": "In the Spirit of the 21st Century",
+  // Postcards merged into Stationery (her call, 2026-12-18); old
+  // ?category=Postcards deep links land on Stationery.
+  "Postcards": "Stationery",
 };
 const normalizeCollection = (name: string) => COLLECTION_ALIASES[name] ?? name;
 
