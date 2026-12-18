@@ -340,14 +340,14 @@ export const seriesTiles: SeriesTileData[] = [
   {
     // The SFMOMA-featured selection gets a homepage tile like every
     // other catalog (her call, 2026-12-08); it stands last among the
-    // series tiles (her call, 2026-12-09). Cover: the Death Valley
-    // packet cover, the lead featured work; hover swap: the Decay
-    // postcard cover. The count reads the motif entry's own list, the
-    // same list the catalog page shows.
+    // series tiles (her call, 2026-12-09). Cover: the Decay
+    // postcard cover (her call, 2026-12-18, after preview); hover
+    // swap: the Death Valley packet cover. The count reads the motif
+    // entry's own list, the same list the catalog page shows.
     to: "/featured-by-sfmoma",
     catalog: "sfmomaCatalog",
-    image: "/photography/06/packet-cover-v3.jpg",
-    hoverImage: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    image: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
+    hoverImage: "/photography/06/packet-cover-v3.jpg",
     focus: "object-center",
     count: featuredBySfmomaItems.size,
   },
