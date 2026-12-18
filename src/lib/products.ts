@@ -243,7 +243,7 @@ One size.</p>
     collections: ["21 Spirit"],
     collections_zh: ["21世纪精神"],
     edition_info_zh: "",
-    price: 750,
+    price: 850,
     printInCatalog: false,
     showInStorefront: true,
     currency: "USD",
