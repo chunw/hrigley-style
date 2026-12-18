@@ -59,6 +59,13 @@ export interface SpiritWork {
    * its own heading (the poster record; her text, 2026-12-06). */
   background?: string;
   backgroundZh?: string;
+  /** Exhibition Information block HTML for the detail page, rendered
+   * by the shared ProvenanceSection the same way as the watercolor
+   * and product records (her call, 2026-12-17: Alone Together, its
+   * poster version and Black Mirror carry their exhibition lines on
+   * their own listings). */
+  contextHtml?: string;
+  contextHtmlZh?: string;
   /** Instagram post embedded on the detail page (official embed). */
   instagramPost?: string;
   /** Background essay in spiritEssays.ts, shown on the detail page. */
@@ -93,6 +100,13 @@ export interface SpiritWork {
   extraMedia?: { kind: "gif" | "video"; src: string }[];
 }
 
+/** Alone Together's exhibition line, shared by the work (id 1) and
+ * its poster version (id 11) so the two listings never drift (her
+ * call, 2026-12-17: the poster carries the same entry). Wording and
+ * date from exhibitions.ts; the flat file launched January 1, 2021. */
+const ALONE_TOGETHER_EXHIBITION_HTML = `<p>Exhibited in <a href="https://www.deannaevansprojects.com/flat-file" target="_blank" rel="noreferrer">Online Flat File</a>, Deanna Evans Projects, online, January 2021.</p>`;
+const ALONE_TOGETHER_EXHIBITION_HTML_ZH = `<p>曾在 Deanna Evans Projects 的线上展览《<a href="https://www.deannaevansprojects.com/flat-file" target="_blank" rel="noreferrer">Online Flat File</a>》中展出（2021 年 1 月）。</p>`;
+
 export const spiritWorks: SpiritWork[] = [
   {
     id: "1",
@@ -121,6 +135,8 @@ export const spiritWorks: SpiritWork[] = [
     descriptionZh: "一张双面 4 × 6 印刷品，正面是《我们之间的距离》，背面是《黑镜》。",
     printNoteEn: "Front: Alone Together. Back: Black Mirror. Printed on matte fine art paper.",
     printNoteZh: "正面是《我们之间的距离》，背面是《黑镜》。哑光艺术纸印制。",
+    contextHtml: ALONE_TOGETHER_EXHIBITION_HTML,
+    contextHtmlZh: ALONE_TOGETHER_EXHIBITION_HTML_ZH,
     essayId: "alonetogether",
   },
   {
@@ -203,6 +219,11 @@ export const spiritWorks: SpiritWork[] = [
     dimensionsZh: "",
     description: `<p><a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">Light of Day</a>, Lodger Gallery, 2022</p><p><a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">We Are Sorry To Inform You That</a>, LAPSUS, 2022</p>`,
     descriptionZh: `<p>《<a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">日光</a>》，Lodger Gallery，2022</p><p>《<a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">我们很抱歉地通知您</a>》，LAPSUS，2022</p>`,
+    // Exhibition lines in the shared format (her call, 2026-12-17);
+    // wording and dates from exhibitions.ts, year and month only.
+    // The description above keeps its inline links for now.
+    contextHtml: `<p>Exhibited in <a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">Light of Day</a>, Lodger Gallery, Kansas City, USA, online, March 2022.</p><p>Exhibited in <a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">We Are Sorry To Inform You That</a>, LAPSUS, Timișoara, Romania, and New Art City, August to September 2022.</p>`,
+    contextHtmlZh: `<p>曾在美国堪萨斯城 Lodger Gallery 的线上展览《<a href="https://www.lodgergallery.com/lightofday" target="_blank" rel="noreferrer">日光</a>》中展出（2022 年 3 月）。</p><p>曾在罗马尼亚蒂米什瓦拉 LAPSUS 与 New Art City 的《<a href="https://fabiofon.com/netart-is-doing-well/we-are-sorry-to-inform-you-that/" target="_blank" rel="noreferrer">我们很抱歉地通知您</a>》展览中展出（2022 年 8 月至 9 月）。</p>`,
   },
   {
     id: "7",
@@ -332,6 +353,8 @@ export const spiritWorks: SpiritWork[] = [
     background: "Thirty years ago we asked what we would use computers for. Now the question is what don’t we use them for. Online, we face moments of temptation. Technology promises to let us do anything from anywhere with anyone. But it also drains us as we try to do everything everywhere. In a surprising twist, relentless connection leads to a new solitude. We turn to new technology to fill the void.",
     instagramPost: "https://www.instagram.com/p/C_HcZjkMBOb/",
     backgroundZh: "三十年前，我们问电脑能用来做什么。现在的问题是，还有什么不是用电脑做的。在网上，我们不断面对诱惑的时刻。技术许诺让我们能随地、和任何人、做任何事。但当我们想在每个地方做完每一件事时，它也把我们耗尽。出人意料的是，不停的连接带来了一种新的孤独。我们又转向新技术，去填这个空。",
+    contextHtml: ALONE_TOGETHER_EXHIBITION_HTML,
+    contextHtmlZh: ALONE_TOGETHER_EXHIBITION_HTML_ZH,
   },
   {
     id: "12",
