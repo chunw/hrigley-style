@@ -70,7 +70,7 @@ const WatercolorDetail = () => {
           year: work.year,
           image: watercolorMainImage(work),
           description: desc,
-          price: work.price ?? work.printPrice,
+          price: work.notForSale ? undefined : work.price ?? work.printPrice,
           soldOut: work.soldOut,
         })
       : undefined,
@@ -308,7 +308,9 @@ const WatercolorDetail = () => {
 
   const seriesEntry = seriesList.find((s) => s.id === work.series);
 
-  const detailChips: { en: string; zh: string }[] = [
+  // Not-for-sale listings carry no shop category label, same as
+  // photography notForSale works (her call, 2026-12-09 there).
+  const detailChips: { en: string; zh: string }[] = work.notForSale ? [] : [
     ...(work.noPrintChip ? [] : [work.postcard ? { en: "Stationery", zh: "文具" } : work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
     ...(work.postcard ? [{ en: "Fine Art Prints", zh: "艺术微喷" }] : []),
     // Notes from the Road prints are also labelled Postcards (her
@@ -456,18 +458,24 @@ const WatercolorDetail = () => {
                   certificate of authenticity signed by the artist
                   (her call, 2026-12-04). The same condition drives
                   the Original Art chip above. */}
-              {(((isMultiOption && !work.printOnlyOptions) || work.originalArt) && !OPTION_NOTES) && (
+              {(((isMultiOption && !work.printOnlyOptions) || work.originalArt) && !OPTION_NOTES && !work.notForSale) && (
                 <p>{pickLang(lang, "原作，附艺术家亲笔签名的真品证书。", "Original artwork, with a certificate of authenticity signed by the artist.")}</p>
               )}
             </div>
 
-            <ArtworkPurchase
-              baseId={`watercolor-${work.id}`}
-              title={titleEn ?? work.title}
-              imageUrl={watercolorMainImage(work)}
-              options={purchaseOptions}
-              soldOut={work.soldOut}
-            />
+            {work.notForSale ? (
+              <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
+                {t.productDetails.notForSale}
+              </div>
+            ) : (
+              <ArtworkPurchase
+                baseId={`watercolor-${work.id}`}
+                title={titleEn ?? work.title}
+                imageUrl={watercolorMainImage(work)}
+                options={purchaseOptions}
+                soldOut={work.soldOut}
+              />
+            )}
           </div>
         </div>
 

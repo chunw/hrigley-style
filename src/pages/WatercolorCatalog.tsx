@@ -110,9 +110,14 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
           }}
         />
 
-        {soldOutBadge && (
+        {soldOutBadge && !work.notForSale && (
           <div className="absolute top-2 right-2 w-11 h-11 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
             <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{pickLang(lang, "售罄", "SOLD OUT")}</span>
+          </div>
+        )}
+        {work.notForSale && (
+          <div className="absolute top-2 right-2 z-10 bg-background/90 border border-foreground/30 px-2 py-1 shadow-lg">
+            <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground">{t.productDetails.notForSale}</span>
           </div>
         )}
       </Link>
@@ -123,7 +128,11 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
             ? watercolorPlaceTitle(work, lang === "zh")
             : watercolorShopTitle(work, lang === "zh")}
         </h3>
-        {(optionSummary ?? watercolorOptionSummary(work, lang === "zh")) && (
+        {work.notForSale ? (
+          <p className="mt-1 text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">
+            {t.productDetails.notForSale}
+          </p>
+        ) : (optionSummary ?? watercolorOptionSummary(work, lang === "zh")) && (
           <p className="mt-1 text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">
             {optionSummary ?? watercolorOptionSummary(work, lang === "zh")}
           </p>

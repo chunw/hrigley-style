@@ -1279,7 +1279,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
   // then the rest in their usual order.
-  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
+  // Her order (2026-12-18): the top-down close-up goes third, after the
+  // cover and the previous cover; the rest keep their order.
+  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
