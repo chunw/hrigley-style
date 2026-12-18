@@ -115,8 +115,8 @@ interface ProductGridProps {
    */
   showHighlightFilter?: boolean;
   /**
-   * Show a "Featured by SFMOMA" toggle directly under the Highlighted
-   * toggle, narrowing the grid to the works in the /index motif entry
+   * Show a "Featured by SFMOMA" entry first in the Collections
+   * section (her call, 2026-12-18), linking to the works in the /index motif entry
    * of the same name, read from lib/motifIndex so the two surfaces
    * always hold the same set. The label is the credit line itself and
    * stays in English in both languages, as on the index entry. The
@@ -443,27 +443,17 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {t.productGrid.clearAllFilters}
                   </button>
                 )}
-                {((showHighlightFilter && highlightedCount > 0) || (showSfmomaFilter && sfmomaCount > 0)) && (
+                {showHighlightFilter && highlightedCount > 0 && (
                   <nav className="flex flex-col items-start gap-3">
-                    {showHighlightFilter && highlightedCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => { setHighlightOnly((prev) => !prev); scrollToShopTitle(); }}
-                        aria-pressed={highlightOnly}
-                        className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
-                      >
-                        <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
-                        {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
-                      </button>
-                    )}
-                    {showSfmomaFilter && sfmomaCount > 0 && (
-                      <Link
-                        to="/featured-by-sfmoma"
-                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
-                      >
-                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
-                      </Link>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => { setHighlightOnly((prev) => !prev); scrollToShopTitle(); }}
+                      aria-pressed={highlightOnly}
+                      className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                    >
+                      <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
+                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
+                    </button>
                   </nav>
                 )}
 
@@ -521,11 +511,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
                 {/* Collections close the sidebar, the original order (restored
                     2026-12-07): Highlighted, Categories, sizes, Collections. */}
-                {collections.length > 0 && (
+                {(collections.length > 0 || (showSfmomaFilter && sfmomaCount > 0)) && (
                   <nav className="flex flex-col items-start gap-3">
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
                       {t.productGrid.collectionsHeading}
                     </p>
+                    {showSfmomaFilter && sfmomaCount > 0 && (
+                      <Link
+                        to="/featured-by-sfmoma"
+                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
+                      >
+                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
+                      </Link>
+                    )}
                     {collections.map((collection) => (
                       <button
                         key={collection}
