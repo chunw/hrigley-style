@@ -1229,6 +1229,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // photo as the cover-cali-20261207.webp cover, and After Hours
   // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
   "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
+  // Duplicate hidden 2026-12-17: 3.webp is the same photo as the
+  // cover-20261217b.webp cover she picked. File kept.
+  "hand-painted-watercolor-bookmark-set": ["3.webp"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1240,7 +1243,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
   // then the previous Borges spread cover, then the rest.
-  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
   // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
   // cover, then the previous cover, then framed with plant.
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],
