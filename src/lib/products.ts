@@ -1128,9 +1128,11 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "notes-from-the-road-mini-artbox",
     imageFolder: "notes-mini-artbox",
-    title: "Notes from the Road Mini Fine Art Print Art Box (Mandarin Chinese Version)",
-    name: "Notes from the Road Mini Fine Art Print Art Box",
-    title_zh: "《行旅拾记》迷你版画礼盒装（中文版）",
+    title: "Notes from the Road Mini Fine Art Print Art Box (Set of 12, Mandarin Chinese Version)",
+    name: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
+    title_zh: "《行旅拾记》迷你版画礼盒装（中文版，12张）",
+    searchKeywords: "Notes from the Road Mini Fine Art Print Art Box Mandarin Chinese Version mini artbox",
+    searchKeywordsZh: "《行旅拾记》迷你版画礼盒装（中文版） 迷你礼盒",
     // Her Chinese text verbatim (2026-12-17), split across the two
     // fields the detail page renders in order, so the page shows her
     // two paragraphs once, in full.
@@ -1146,7 +1148,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 12张10 × 15 厘米艺术微喷`,
     edition_info: null,
     edition_size: null,
-    alt_text: "Notes from the Road Mini Fine Art Print Art Box",
+    alt_text: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
     image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
