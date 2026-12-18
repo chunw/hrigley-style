@@ -324,7 +324,7 @@ export const seriesTiles: SeriesTileData[] = [
     // Hover swap: the After Hours Altar planter's own cover photo, the
     // same file its product page leads with (her settled call,
     // 2026-12-08: cover stays the hands photo, hover is the planter).
-    hoverImage: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
+    hoverImage: new URL("../assets/products/mixologyplanter4/cover-instagram-20261218.jpg", import.meta.url).href,
     focus: "object-center",
   },
   {

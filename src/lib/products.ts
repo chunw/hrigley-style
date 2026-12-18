@@ -622,7 +622,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter #4",
-    image_url: new URL("../assets/products/mixologyplanter4/cover-cali-20261207.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter4/cover-instagram-20261218.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1281,7 +1281,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // then the rest in their usual order.
   // Her order (2026-12-18): the top-down close-up goes third, after the
   // cover and the previous cover; the rest keep their order.
-  "mixology-planter-4": ["cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
+  // Her call (2026-12-18): the Instagram photo of the dark blue form
+  // with the leaning pink candle becomes the cover; the Cali photo
+  // moves to second, the rest keep their order.
+  "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
