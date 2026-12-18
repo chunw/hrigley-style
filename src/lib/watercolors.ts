@@ -1517,13 +1517,19 @@ to blow up my inhale.`,
 
   {
     id: "16",
+    // Hidden from the shop entirely (her call, 2026-12-18): no
+    // catalog, grid, search, featured or count, and the detail page
+    // redirects to the catalog like other hidden records. Data and
+    // image files stay, and the book keeps its plate (the book build
+    // does not exclude shop-hidden works).
+    hidden: true,
     title: "Two Guitars",
     titleZh: "双吉他",
     cardImage: "/watercolors/16/cover-framed-20261206.jpg",
     hiddenGalleryImages: ["1.jpg"],
     series: "II",
     printInCatalog: false,
-    showInStorefront: true,
+    showInStorefront: false,
     year: "2025",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
