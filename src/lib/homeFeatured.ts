@@ -259,6 +259,13 @@ const WATERCOLOR_TILE_HOVER_OVERRIDES: Record<string, string> = {
  * the per-series overrides above), and the visible-work count the
  * series page itself shows.
  */
+/**
+ * Series whose tile cover and hover images trade places, on her call
+ * (2026-12-18): Notes from the Road now fronts the Chiang Mai street
+ * scene (watercolours id 50) and hovers to her car watercolour.
+ */
+const WATERCOLOR_TILE_SWAPPED = new Set(["notes-from-the-road"]);
+
 const watercolorSeriesTiles: SeriesTileData[] = seriesList
   .filter((s) => !s.hidden)
   .map((s) => {
@@ -267,11 +274,14 @@ const watercolorSeriesTiles: SeriesTileData[] = seriesList
     const hoverWork = WATERCOLOR_TILE_HOVER_OVERRIDES[s.slug]
       ? watercolors.find((w) => w.id === WATERCOLOR_TILE_HOVER_OVERRIDES[s.slug])
       : undefined;
+    const cover = WATERCOLOR_TILE_COVER_OVERRIDES[s.slug] ?? img(works[0]);
+    const hover = hoverWork ? img(hoverWork) : img(works[1] ?? works[0]);
+    const swapped = WATERCOLOR_TILE_SWAPPED.has(s.slug);
     return {
       to: `/watercolor-catalog/${s.slug}`,
       catalog: "watercolorCatalog" as CatalogKey,
-      image: WATERCOLOR_TILE_COVER_OVERRIDES[s.slug] ?? img(works[0]),
-      hoverImage: hoverWork ? img(hoverWork) : img(works[1] ?? works[0]),
+      image: swapped ? hover : cover,
+      hoverImage: swapped ? cover : hover,
       focus: "object-center",
       titleEn: s.englishName,
       titleZh: s.chineseName,
@@ -310,21 +320,21 @@ export const seriesTiles: SeriesTileData[] = [
   {
     to: "/photography-catalog",
     catalog: "photographyCatalog",
-    image: "/photography/03/main.jpg",
-    // Hover swap: the Highland cow, Scottish Highlands #3 (photography
-    // work id 15), on her call (2026-12-08). The file she sent is that
-    // work's own main image, so the tile points at the existing path.
-    hoverImage: "/photography/15/main.jpg",
+    // Cover and hover traded places on her call (2026-12-18): the
+    // Highland cow, Scottish Highlands #3 (photography work id 15),
+    // fronts the tile now, and Rebirth (photography work id 3) is
+    // the hover swap.
+    image: "/photography/15/main.jpg",
+    hoverImage: "/photography/03/main.jpg",
     focus: "object-center",
   },
   {
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
     image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
-    // Hover swap: the After Hours Altar planter's own cover photo, the
-    // same file its product page leads with (her settled call,
-    // 2026-12-08: cover stays the hands photo, hover is the planter).
-    hoverImage: new URL("../assets/products/mixologyplanter4/cover-instagram-20261218.jpg", import.meta.url).href,
+    // Hover swap: the spiked cake necklace in hand, the file she sent
+    // on 2026-12-18 as this tile's second image.
+    hoverImage: new URL("../assets/homepage/suo-tile-hover-cake-necklace-20261218.webp", import.meta.url).href,
     focus: "object-center",
   },
   {
