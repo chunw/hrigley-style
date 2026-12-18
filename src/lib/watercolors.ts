@@ -1060,7 +1060,13 @@ to blow up my inhale.`,
     // Her call (2026-12-14): the unframed original photo she sent is
     // the second gallery image. It is the same content as 4.jpg, so
     // 4.jpg hides instead of showing twice. File stays in place.
-    extraGalleryImages: ["/watercolors/07/original-20261214.jpg"],
+    extraGalleryImages: [
+      "/watercolors/07/original-20261214.jpg",
+      "/watercolors/07/detail-bottom-20261217.webp",
+      "/watercolors/07/detail-top-20261217.webp",
+      "/watercolors/07/hand-held-20261217.webp",
+      "/watercolors/07/framed-certificate-20261217.webp",
+    ],
     hiddenGalleryImages: ["4.jpg"],
     imageCaptions: {
       "original-20261214.jpg": { en: "The original watercolor", zh: "水彩原作" },
