@@ -41,6 +41,9 @@ const COLLECTION_ORDER = [
 // listing the same series twice, once per spelling.
 const COLLECTION_ALIASES: Record<string, string> = {
   "21 Spirit": "In the Spirit of the 21st Century",
+  // Postcards merged into Stationery (her call, 2026-12-18); old
+  // ?category=Postcards deep links land on Stationery.
+  "Postcards": "Stationery",
 };
 const normalizeCollection = (name: string) => COLLECTION_ALIASES[name] ?? name;
 
@@ -112,8 +115,8 @@ interface ProductGridProps {
    */
   showHighlightFilter?: boolean;
   /**
-   * Show a "Featured by SFMOMA" toggle directly under the Highlighted
-   * toggle, narrowing the grid to the works in the /index motif entry
+   * Show a "Featured by SFMOMA" entry first in the Collections
+   * section (her call, 2026-12-18), linking to the works in the /index motif entry
    * of the same name, read from lib/motifIndex so the two surfaces
    * always hold the same set. The label is the credit line itself and
    * stays in English in both languages, as on the index entry. The
@@ -148,6 +151,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
   const { data: products, isLoading, error } = useProducts(true);
   const firstMatchedCardRef = useRef<HTMLDivElement | null>(null);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
+  const sidebarRef = useRef<HTMLElement | null>(null);
 
   // Filters are deeplinkable: the active category/collection lives in the
   // ?category= URL param (the same param product detail pages already link to),
@@ -164,13 +168,39 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     );
   };
 
-  // Switching any filter returns the page to the top (her call,
-  // 2026-12-14), so the new result set is read from its first card.
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  // Switching any filter scrolls back to the "Shop everything" title
+  // (her call, 2026-12-18, refining the 2026-12-14 scroll-to-top), so
+  // the new result set is read from its heading, not the hero. Grids
+  // without that title fall back to their own section top.
+  const scrollToShopTitle = () => {
+    // The sticky sidebar scrolls on its own; reset it too, or the
+    // Highlighted toggle and Clear all filters stay hidden above.
+    if (sidebarRef.current) sidebarRef.current.scrollTop = 0;
+    const target =
+      document.getElementById("shop-everything-title") ??
+      document.getElementById("products") ??
+      document.getElementById("shop");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const handleFilterSelect = (value: string) => {
     setSelectedCategory(value);
     if (!lockedCategory) setCategoryParam(value);
-    scrollToTop();
+    scrollToShopTitle();
+  };
+
+  // One reset for the whole sidebar (her call, 2026-12-18): Highlighted
+  // and a category can both be active at once, so clearing takes one
+  // control, back to ALL, landing on the "Shop everything" title.
+  const hasActiveFilters =
+    highlightOnly || sfmomaOnly || selectedSize !== null || selectedCategory !== "ALL";
+  const handleClearAllFilters = () => {
+    setHighlightOnly(false);
+    setSfmomaOnly(false);
+    setSelectedSize(null);
+    setSelectedCategory("ALL");
+    if (!lockedCategory) setCategoryParam("ALL");
+    scrollToShopTitle();
   };
 
   // Pick up ?category= changes that didn't come from a sidebar click
@@ -390,7 +420,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
         <div className="lg:flex lg:items-start lg:gap-14 pb-20 lg:pb-28">
           {/* Filters, left sidebar on desktop, collapsible panel on mobile */}
           {!lockedCategory && (
-            <aside className="filter-sidebar-scroll mb-6 lg:mb-0 lg:w-56 lg:shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+            <aside ref={sidebarRef} className="filter-sidebar-scroll mb-6 lg:mb-0 lg:w-56 lg:shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setFiltersOpen((prev) => !prev)}
@@ -404,27 +434,26 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
               </button>
 
               <div className={`${filtersOpen ? "block" : "hidden"} lg:block mt-4 lg:mt-0 space-y-8 px-3 pb-4 pt-1`}>
-                {((showHighlightFilter && highlightedCount > 0) || (showSfmomaFilter && sfmomaCount > 0)) && (
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleClearAllFilters}
+                    className="font-helvetica text-xs uppercase tracking-[0.15em] text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    {t.productGrid.clearAllFilters}
+                  </button>
+                )}
+                {showHighlightFilter && highlightedCount > 0 && (
                   <nav className="flex flex-col items-start gap-3">
-                    {showHighlightFilter && highlightedCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => { setHighlightOnly((prev) => !prev); scrollToTop(); }}
-                        aria-pressed={highlightOnly}
-                        className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
-                      >
-                        <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
-                        {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
-                      </button>
-                    )}
-                    {showSfmomaFilter && sfmomaCount > 0 && (
-                      <Link
-                        to="/featured-by-sfmoma"
-                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
-                      >
-                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
-                      </Link>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => { setHighlightOnly((prev) => !prev); scrollToShopTitle(); }}
+                      aria-pressed={highlightOnly}
+                      className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
+                    >
+                      <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
+                      {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
+                    </button>
                   </nav>
                 )}
 
@@ -455,7 +484,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       {t.productGrid.sizeHeading}
                     </p>
                     <button
-                      onClick={() => { setSelectedSize(null); scrollToTop(); }}
+                      onClick={() => { setSelectedSize(null); scrollToShopTitle(); }}
                       className={`${FILTER_BUTTON_BASE} ${
                         selectedSize === null
                           ? FILTER_BUTTON_ACTIVE
@@ -467,7 +496,7 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                     {sizeOptions.map(([size, count]) => (
                       <button
                         key={size}
-                        onClick={() => { setSelectedSize(size === selectedSize ? null : size); scrollToTop(); }}
+                        onClick={() => { setSelectedSize(size === selectedSize ? null : size); scrollToShopTitle(); }}
                         className={`${FILTER_BUTTON_BASE} ${
                           selectedSize === size
                             ? FILTER_BUTTON_ACTIVE
@@ -482,11 +511,19 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
 
                 {/* Collections close the sidebar, the original order (restored
                     2026-12-07): Highlighted, Categories, sizes, Collections. */}
-                {collections.length > 0 && (
+                {(collections.length > 0 || (showSfmomaFilter && sfmomaCount > 0)) && (
                   <nav className="flex flex-col items-start gap-3">
                     <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
                       {t.productGrid.collectionsHeading}
                     </p>
+                    {showSfmomaFilter && sfmomaCount > 0 && (
+                      <Link
+                        to="/featured-by-sfmoma"
+                        className={`${FILTER_BUTTON_BASE} ${FILTER_BUTTON_IDLE}`}
+                      >
+                        {pickLang(lang, "旧金山现代艺术博物馆 (SFMOMA) 精选", "Featured by San Francisco Museum of Modern Art (SFMOMA)")} <span className="font-helvetica">({sfmomaCount})</span>
+                      </Link>
+                    )}
                     {collections.map((collection) => (
                       <button
                         key={collection}

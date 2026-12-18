@@ -24,8 +24,6 @@ export const FRAMED_ART_CATEGORY = "Framed Art";
 export const FRAMED_ART_CATEGORY_ZH = "装裱艺术品";
 export const ORIGINAL_ART_CATEGORY = "Original Art";
 export const ORIGINAL_ART_CATEGORY_ZH = "原作";
-export const POSTCARD_CATEGORY = "Postcards";
-export const POSTCARD_CATEGORY_ZH = "明信片";
 
 // A product's category is `category` by default. To put a product in more than
 // one category (e.g. an original painting that's also framed), set `categories`
@@ -708,7 +706,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     context_heading: "Provenance",
     context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "文具",
-    categories_zh: ["文具", "艺术微喷", "明信片"],
+    categories_zh: ["文具", "艺术微喷"],
     edition_info_zh: "",
     price: 18,
     currency: "USD",
@@ -726,7 +724,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     showInStorefront: true,
     highlight: true,
     category: "Stationery",
-    categories: ["Stationery", "Fine Art Prints", "Postcards"],
+    categories: ["Stationery", "Fine Art Prints"],
     collections: ["Remains"],
     collections_zh: ["遗迹"],
     created_at: new Date().toISOString(),
@@ -883,7 +881,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     description_zh: "《自画像》（2017）的 4 × 6 艺术微喷明信片，哑光艺术纸印制。纸本水彩。",
     detailed_description_html_zh: `<p>《自画像》，2017 年。纸本水彩。艺术微喷明信片，哑光艺术纸印制。由 <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/182478280305/decay-self-portrait-watercolor-on-paper-2017" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a> 专题推荐。</p>`,
     category_zh: "文具",
-    categories_zh: ["文具", "艺术微喷", "明信片"],
+    categories_zh: ["文具", "艺术微喷"],
     edition_info_zh: "",
     price: 4,
     currency: "USD",
@@ -900,7 +898,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     printInCatalog: false,
     showInStorefront: true,
     category: "Stationery",
-    categories: ["Stationery", "Fine Art Prints", "Postcards"],
+    categories: ["Stationery", "Fine Art Prints"],
     created_at: new Date().toISOString(),
     paylink: ""
   },
@@ -916,7 +914,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     description_zh: "一套十八张《行旅拾记》艺术微喷明信片，装在亚麻翻盖收纳盒里，全部画于旅途中，哑光艺术纸印制，寄给别人，或者留给自己。",
     detailed_description_html_zh: `<p><i>行旅拾记</i>是一组在途中完成的水彩速记，每一幅都是旅途中间某处撕下的一页。</p><p>本套装收录十八张精选画面，取材于墨西哥、泰国、哥伦比亚、日本、挪威、哥斯达黎加、中国与美国之旅，以艺术微喷印制成明信片，哑光艺术纸，背面留白可书写与邮寄，附亚麻翻盖收纳盒。适合寄给远方的人，或者留在自己的桌上。</p>`,
     category_zh: "文具",
-    categories_zh: ["文具", "艺术微喷", "明信片", "艺术礼盒"],
+    categories_zh: ["文具", "艺术微喷", "艺术礼盒"],
     edition_info_zh: "",
     price: 45,
     currency: "USD",
@@ -933,7 +931,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     showInStorefront: true,
     highlight: true,
     category: "Stationery",
-    categories: ["Stationery", "Fine Art Prints", "Postcards", "Art Boxes"],
+    categories: ["Stationery", "Fine Art Prints", "Art Boxes"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/L84WH6DJPHR3N"
   },
@@ -1128,9 +1126,11 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "notes-from-the-road-mini-artbox",
     imageFolder: "notes-mini-artbox",
-    title: "Notes from the Road Mini Fine Art Print Art Box (Mandarin Chinese Version)",
-    name: "Notes from the Road Mini Fine Art Print Art Box",
-    title_zh: "《行旅拾记》迷你版画礼盒装（中文版）",
+    title: "Notes from the Road Mini Fine Art Print Art Box (Set of 12, Mandarin Chinese Version)",
+    name: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
+    title_zh: "《行旅拾记》迷你版画礼盒装（中文版，12张）",
+    searchKeywords: "Notes from the Road Mini Fine Art Print Art Box Mandarin Chinese Version mini artbox",
+    searchKeywordsZh: "《行旅拾记》迷你版画礼盒装（中文版） 迷你礼盒",
     // Her Chinese text verbatim (2026-12-17), split across the two
     // fields the detail page renders in order, so the page shows her
     // two paragraphs once, in full.
@@ -1146,7 +1146,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     dimensions_zh: `礼盒：10 × 15 厘米亚麻带盖防潮硬盒 12张10 × 15 厘米艺术微喷`,
     edition_info: null,
     edition_size: null,
-    alt_text: "Notes from the Road Mini Fine Art Print Art Box",
+    alt_text: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
     image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
@@ -1245,9 +1245,11 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
   "black-mirrors": ["main.jpg", "long-painting-20261218.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg", "exhibition-floor-20261218.jpg", "2.jpg", "3.jpg"],
-  // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
-  // then the previous Borges spread cover, then the rest.
-  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+  // Her pick (2026-12-17): the close-up cut-paper photo is the cover.
+  // Her order (2026-12-18): the two in-book photos (7.webp, 6.webp)
+  // second and third; the copies she resent that day were the same
+  // frames, so no duplicates were added. Then the rest.
+  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "7.webp", "6.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp"],
   // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
   // cover, then the previous cover, then framed with plant.
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
+import { products, FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH } from "@/lib/products";
 import { watercolors, studioCardPayLink, PRINT_9X12_PAYLINK, watercolorThumbImage, watercolorShopTitle } from "@/lib/watercolors";
 import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
@@ -84,8 +84,8 @@ function buildCatalogProducts(showAll: boolean) {
         // Postcards are also giclée prints (her rule, 2026-12-14):
         // Stationery and Fine Art Prints both find them. One-way:
         // non-postcard prints never enter Stationery.
-        categories: p.postcard ? ["Stationery", "Fine Art Prints", POSTCARD_CATEGORY] : undefined,
-        categories_zh: p.postcard ? ["文具", "艺术微喷", POSTCARD_CATEGORY_ZH] : undefined,
+        categories: p.postcard ? ["Stationery", "Fine Art Prints"] : undefined,
+        categories_zh: p.postcard ? ["文具", "艺术微喷"] : undefined,
         paylink: p.paylink ?? PRINT_9X12_PAYLINK,
         showInStorefront: p.showInStorefront !== false,
         notForSale: p.notForSale === true,
@@ -145,8 +145,8 @@ function buildCatalogProducts(showAll: boolean) {
       secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
       category: w.postcard ? "Stationery" : "Fine Art Prints",
       category_zh: w.postcard ? "文具" : "版画 限量版号",
-      categories: w.postcard ? ["Stationery", "Fine Art Prints", POSTCARD_CATEGORY] : undefined,
-      categories_zh: w.postcard ? ["文具", "艺术微喷", POSTCARD_CATEGORY_ZH] : undefined,
+      categories: w.postcard ? ["Stationery", "Fine Art Prints"] : undefined,
+      categories_zh: w.postcard ? ["文具", "艺术微喷"] : undefined,
       paylink: w.paylink ?? studioCardPayLink(w.title),
       showInStorefront: w.showInStorefront !== false,
       soldOut: w.soldOut,
@@ -214,8 +214,8 @@ function buildCatalogProducts(showAll: boolean) {
         category_zh: baseCategoryZh,
         categories: (() => {
           const cats = [baseCategory];
-          if (w.postcard) cats.push("Fine Art Prints", POSTCARD_CATEGORY);
-          if (w.series === "IV") cats.push("Stationery", POSTCARD_CATEGORY);
+          if (w.postcard) cats.push("Fine Art Prints");
+          if (w.series === "IV" && !cats.includes("Stationery")) cats.push("Stationery");
           if (w.framed) cats.push(FRAMED_ART_CATEGORY);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY);
           if (originalOnly) return cats.filter((c) => c !== baseCategory);
@@ -223,8 +223,8 @@ function buildCatalogProducts(showAll: boolean) {
         })(),
         categories_zh: (() => {
           const cats = [baseCategoryZh];
-          if (w.postcard) cats.push("艺术微喷", POSTCARD_CATEGORY_ZH);
-          if (w.series === "IV") cats.push("文具", POSTCARD_CATEGORY_ZH);
+          if (w.postcard) cats.push("艺术微喷");
+          if (w.series === "IV" && !cats.includes("文具")) cats.push("文具");
           if (w.framed) cats.push(FRAMED_ART_CATEGORY_ZH);
           if (w.originalArt || ((w.priceLabel?.match(/\$/g) ?? []).length >= 2 && !w.printOnlyOptions)) cats.push(ORIGINAL_ART_CATEGORY_ZH);
           if (originalOnly) return cats.filter((c) => c !== baseCategoryZh);

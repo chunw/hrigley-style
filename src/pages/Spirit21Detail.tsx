@@ -226,7 +226,7 @@ const Spirit21Detail = () => {
   const essay = work.essayId ? getSpiritEssay(work.essayId) : undefined;
 
   const detailChips: { en: string; zh: string }[] = work.postcard
-    ? [{ en: "Stationery", zh: "文具" }, { en: "Fine Art Prints", zh: "艺术微喷" }, { en: "Postcards", zh: "明信片" }]
+    ? [{ en: "Stationery", zh: "文具" }, { en: "Fine Art Prints", zh: "艺术微喷" }]
     : [{ en: "Fine Art Prints", zh: "版画 限量版号" }];
 
   return (

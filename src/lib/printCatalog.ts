@@ -484,7 +484,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
         category: work.series === "III"
           ? (isZh ? "卡片" : "Cards")
           : work.series === "IV"
-            ? (isZh ? "明信片" : "Postcards")
+            ? (isZh ? "文具" : "Stationery")
             : (watercolorOptionSummary(work, isZh) ?? (isZh ? "艺术微喷" : "Giclée Prints")),
         image_url: normalizePrintAsset(origin, work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`),
       };

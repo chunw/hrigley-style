@@ -19,7 +19,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { buildArtworkJsonLd } from "@/lib/seo";
 import ArtworkPurchase, { type ArtworkCartOption, SIGNED_EDITIONED_NOTE } from "@/components/ArtworkPurchase";
 import { Badge } from "@/components/ui/badge";
-import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH, POSTCARD_CATEGORY, POSTCARD_CATEGORY_ZH } from "@/lib/products";
+import { FRAMED_ART_CATEGORY, FRAMED_ART_CATEGORY_ZH, ORIGINAL_ART_CATEGORY, ORIGINAL_ART_CATEGORY_ZH } from "@/lib/products";
 
 const INQUIRY_EMAIL = "chunwang.me@gmail.com";
 const MAX_DETAIL_IMAGES = 20;
@@ -316,10 +316,12 @@ const WatercolorDetail = () => {
   const detailChips: { en: string; zh: string }[] = work.notForSale ? [] : [
     ...(work.noPrintChip ? [] : [work.postcard ? { en: "Stationery", zh: "文具" } : work.series === "III" ? { en: "Cards", zh: "卡片" } : { en: "Fine Art Prints", zh: "版画 限量版号" }]),
     ...(work.postcard ? [{ en: "Fine Art Prints", zh: "艺术微喷" }] : []),
-    // Notes from the Road prints are also labelled Postcards (her
-    // call, 2026-12-04); the chip links to the Postcards category,
-    // which the grid composition in useProducts fills for series IV.
-    ...((work.series === "IV" || work.postcard) ? [{ en: POSTCARD_CATEGORY, zh: POSTCARD_CATEGORY_ZH }] : []),
+    // Notes from the Road prints sit in Stationery (Postcards merged
+    // into Stationery, her call 2026-12-18); series IV works whose base
+    // chip is Fine Art Prints carry the Stationery chip too, matching
+    // the grid composition in useProducts. Postcard works already lead
+    // with the Stationery chip above.
+    ...((work.series === "IV" && !work.postcard) ? [{ en: "Stationery", zh: "文具" }] : []),
     ...(work.framed ? [{ en: FRAMED_ART_CATEGORY, zh: FRAMED_ART_CATEGORY_ZH }] : []),
     ...(((isMultiOption && !work.printOnlyOptions) || work.originalArt) ? [{ en: ORIGINAL_ART_CATEGORY, zh: ORIGINAL_ART_CATEGORY_ZH }] : []),
   ];

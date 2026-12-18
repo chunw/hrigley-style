@@ -17,7 +17,6 @@ const Footer = () => {
   const [showEmail, setShowEmail] = useState(false);
   const exploreLinks = [
     { href: "/#products", label: t.footer.navShop },
-    { href: "/catalogs", label: t.footer.navCatalogs },
     { href: "/index", label: pickLang(lang, "索引", "Index") },
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
