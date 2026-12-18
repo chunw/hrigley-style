@@ -200,8 +200,8 @@ const PHOTOS: GalleryPhoto[] = [
     // the pieces are works in progress with no listing. Caption given
     // with the photo; the Chinese is a draft pending her review.
     src: "/about/gallery-clay-before-firing-20261217.webp",
-    captionEn: "In the studio, before firing.",
-    captionZh: "工作室里，烧陶之前。",
+    captionEn: "In the studio, unfired clay pieces before firing.",
+    captionZh: "工作室里，烧陶之前的白胚。",
   },
 ];
 
@@ -217,18 +217,18 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
   const prefix = (pickLang(lang, photo.captionPrefixZh, photo.captionPrefixEn))?.trim();
   if (photo.wearing) {
     return (
-      <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
+      <div className="font-body pointer-events-auto max-w-[27rem] text-left text-[0.8rem] font-light leading-[1.8] tracking-[0.02em] text-neutral-500">
         {pickLang(lang, (
           <>
             Chun Wang 戴着
-            <a href={photo.wearing.path} className="underline underline-offset-2">
+            <a href={photo.wearing.path} className="no-underline transition-colors duration-300 hover:text-neutral-900">
               {photo.wearing.nameZh}
             </a>
           </>
         ), (
           <>
             Chun Wang wearing the{" "}
-            <a href={photo.wearing.path} className="underline underline-offset-2">
+            <a href={photo.wearing.path} className="no-underline transition-colors duration-300 hover:text-neutral-900">
               {photo.wearing.nameEn}
             </a>
           </>
@@ -238,7 +238,7 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
   }
   if (!caption) return null;
   return (
-    <div className="font-body pointer-events-auto mx-auto max-w-[32rem] text-center text-[0.78rem] leading-[1.6] tracking-[0.01em] text-neutral-600 sm:text-[0.82rem]">
+    <div className="font-body pointer-events-auto max-w-[27rem] text-left text-[0.8rem] font-light leading-[1.8] tracking-[0.02em] text-neutral-500">
       {photo.captionLink ? (
         <>
           {prefix ? (
@@ -247,7 +247,7 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
               {/[：:]$/.test(prefix) ? "" : " "}
             </>
           ) : null}
-          <a href={photo.captionLink} className="underline underline-offset-2">
+          <a href={photo.captionLink} className="no-underline transition-colors duration-300 hover:text-neutral-900">
             {caption}
           </a>
         </>
@@ -273,11 +273,11 @@ const PageFace = ({
   const photo = PHOTOS[index];
   const spineShade =
     side === "right"
-      ? "linear-gradient(to right, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)"
-      : "linear-gradient(to left, rgba(60,45,20,0.20) 0%, rgba(60,45,20,0) 14%)";
+      ? "linear-gradient(to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 10%)"
+      : "linear-gradient(to left, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 10%)";
   return (
     <div
-      className="absolute inset-0 flex flex-col overflow-hidden bg-[#f5f2ea] px-8 pb-10 pt-8"
+      className="absolute inset-0 flex flex-col overflow-hidden bg-[#faf9f6] px-9 pb-14 pt-12 sm:px-14 sm:pt-14"
       style={{ backgroundImage: spineShade }}
     >
       {photo && (
@@ -293,7 +293,7 @@ const PageFace = ({
                 loading="lazy"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full max-w-[420px] border-0 bg-white shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+                className="block h-full w-full max-w-[420px] border-0 bg-white ring-1 ring-black/[0.06]"
               />
             ) : photo.videoSrc ? (
               <video
@@ -302,25 +302,25 @@ const PageFace = ({
                 controls
                 playsInline
                 preload="none"
-                className="block max-h-full max-w-full object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+                className="block max-h-full max-w-full object-contain ring-1 ring-black/[0.06]"
               />
             ) : (
               <img
                 src={photo.src}
                 alt=""
-                className="block max-h-full max-w-full object-contain shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
+                className="block max-h-full max-w-full object-contain ring-1 ring-black/[0.06]"
               />
             )}
           </div>
-          <div className="mt-4 flex shrink-0 justify-center">
+          <div className="mt-7 flex shrink-0 justify-start">
             <Caption photo={photo} lang={lang} />
           </div>
           <div
-            className={`absolute bottom-3 text-[0.68rem] tracking-[0.16em] text-neutral-500 ${
-              side === "right" ? "right-4" : "left-4"
+            className={`font-body absolute bottom-6 text-[0.62rem] font-light tracking-[0.32em] text-neutral-400 ${
+              side === "right" ? "right-9 sm:right-14" : "left-9 sm:left-14"
             }`}
           >
-            {index + 1}
+            {String(index + 1).padStart(2, "0")}
           </div>
         </>
       )}
@@ -395,25 +395,25 @@ const AboutGallery = () => {
 
   return (
     <div>
-      <div className="mb-7 flex items-baseline justify-between gap-4">
-        <h2 className="small-title text-2xl text-white sm:text-3xl">
+      <div className="mb-10 flex items-baseline justify-between gap-6 border-t border-white/10 pt-8">
+        <h2 className="font-body text-lg font-light tracking-[0.14em] text-white sm:text-xl">
           {t.about.galleryLabel}
         </h2>
-        <p className="shrink-0 text-xs tracking-wide text-white/45">
+        <p className="font-body shrink-0 text-[0.65rem] font-light uppercase tracking-[0.22em] text-white/35">
           {t.about.galleryHint}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
         {PHOTOS.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
             onClick={() => openPhoto(i)}
-            className="rounded-md border border-white/20 bg-white/5 p-[0.7rem] pb-[0.55rem] text-left transition duration-200 hover:-translate-y-[3px] hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+            className="group text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-white/60"
           >
-            <span className="relative flex aspect-[4/3.4] items-center justify-center overflow-hidden">
+            <span className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-white/[0.03]">
               {(photo.videoSrc || photo.instagramEmbedUrl) && (
-                <span className="absolute bottom-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white">
+                <span className="absolute bottom-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm">
                   <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                 </span>
               )}
@@ -421,11 +421,11 @@ const AboutGallery = () => {
                 src={photo.src}
                 alt=""
                 loading="lazy"
-                className="block max-h-full max-w-full object-contain"
+                className="block h-full w-full object-cover transition duration-500 ease-out group-hover:opacity-85 motion-reduce:transition-none"
               />
             </span>
-            <span className="mt-[0.55rem] block text-[0.72rem] tracking-[0.14em] text-white/50">
-              {i + 1}
+            <span className="font-body mt-3 block text-[0.62rem] font-light tracking-[0.32em] text-white/35">
+              {String(i + 1).padStart(2, "0")}
             </span>
           </button>
         ))}
@@ -433,7 +433,7 @@ const AboutGallery = () => {
 
       {openAt !== null && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/[0.96] p-4 backdrop-blur-md sm:p-8"
           onClick={close}
           role="dialog"
           aria-modal="true"
@@ -442,9 +442,9 @@ const AboutGallery = () => {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 z-20 p-2 text-white/60 transition-colors hover:text-primary"
+            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white/40 hover:text-white"
           >
-            <X className="h-6 w-6" aria-hidden="true" />
+            <X className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
           </button>
 
           <button
@@ -454,9 +454,9 @@ const AboutGallery = () => {
               e.stopPropagation();
               step(-1);
             }}
-            className="absolute left-2 top-1/2 z-20 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+            className="absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white/40 hover:text-white"
           >
-            <ChevronLeft className="h-8 w-8" aria-hidden="true" />
+            <ChevronLeft className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -465,22 +465,22 @@ const AboutGallery = () => {
               e.stopPropagation();
               step(1);
             }}
-            className="absolute right-2 top-1/2 z-20 -translate-y-1/2 p-3 text-white/50 transition-colors hover:text-primary"
+            className="absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white/40 hover:text-white"
           >
-            <ChevronRight className="h-8 w-8" aria-hidden="true" />
+            <ChevronRight className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
           </button>
 
           {/* Spread (wide screens): two paper pages, a spine down the
               middle, and leaves that turn around the spine. */}
           <div
             className="relative hidden md:block"
-            style={{ width: "min(1180px, 94vw)", height: "min(80vh, 760px)", perspective: "2400px" }}
+            style={{ width: "min(1120px, 92vw)", height: "min(82vh, 780px)", perspective: "2400px" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm bg-[#f5f2ea]">
+            <div className="absolute left-0 top-0 h-full w-1/2 overflow-hidden rounded-l-sm bg-[#faf9f6]">
               <PageFace index={0} side="left" lang={lang} />
             </div>
-            <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#f5f2ea]" />
+            <div className="absolute right-0 top-0 h-full w-1/2 rounded-r-sm bg-[#faf9f6]" />
             {Array.from({ length: LEAVES }, (_, k) => {
               const flipped = k < spread;
               const z = flipping === k ? 999 : flipped ? k + 1 : 2 * LEAVES - k;
@@ -519,7 +519,7 @@ const AboutGallery = () => {
               className="pointer-events-none absolute left-1/2 top-0 z-[90] h-full w-[46px] -translate-x-1/2"
               style={{
                 background:
-                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(60,45,20,0.28) 46%, rgba(255,255,255,0.35) 50%, rgba(60,45,20,0.28) 54%, rgba(0,0,0,0) 100%)",
+                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.07) 48%, rgba(255,255,255,0.5) 50%, rgba(0,0,0,0.07) 52%, rgba(0,0,0,0) 100%)",
               }}
             />
           </div>
@@ -533,7 +533,7 @@ const AboutGallery = () => {
             {PHOTOS.map((photo, i) => (
               <div
                 key={photo.src}
-                className="absolute inset-0 overflow-hidden rounded-sm bg-[#f5f2ea] shadow-2xl"
+                className="absolute inset-0 overflow-hidden bg-[#faf9f6] ring-1 ring-white/10"
                 style={{
                   opacity: i === page ? 1 : 0,
                   transform: i === page ? "translateX(0)" : i < page ? "translateX(-26px)" : "translateX(26px)",
@@ -546,7 +546,7 @@ const AboutGallery = () => {
             ))}
           </div>
 
-          <div className="mt-4 text-xs tracking-[0.18em] text-white/55">
+          <div className="font-body mt-6 text-[0.65rem] font-light tracking-[0.34em] text-white/40">
             <span className="hidden md:inline">
               {`${leftIndex + 1} `}
               {rightIndex < PHOTOS.length ? `${rightIndex + 1} ` : ""}/ {PHOTOS.length}
