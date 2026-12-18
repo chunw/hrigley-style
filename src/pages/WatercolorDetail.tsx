@@ -478,6 +478,7 @@ const WatercolorDetail = () => {
                 title={titleEn ?? work.title}
                 imageUrl={watercolorMainImage(work)}
                 options={purchaseOptions}
+                defaultOptionKey={work.defaultPurchaseOptionKey}
                 soldOut={work.soldOut}
               />
             )}

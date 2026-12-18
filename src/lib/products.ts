@@ -1150,7 +1150,11 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    // Hidden at her word, 2026-12-18, the same way as the other
+    // hidden products: the selling setup (price, copy, images) stays
+    // in place underneath; the hidden flag governs.
+    hidden: true,
+    showInStorefront: false,
     category: "Art Boxes",
     created_at: new Date().toISOString(),
     paylink: ""

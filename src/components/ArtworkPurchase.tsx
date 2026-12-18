@@ -35,6 +35,9 @@ interface ArtworkPurchaseProps {
   title: string;
   imageUrl: string | null;
   options: ArtworkCartOption[];
+  // Option preselected when the page opens, by key. Unset keeps the
+  // first option as the default.
+  defaultOptionKey?: string;
   soldOut?: boolean;
 }
 
@@ -45,10 +48,12 @@ interface ArtworkPurchaseProps {
 // decimals ("$4.50"), never a bare "$4.5".
 const formatPrice = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkPurchaseProps) => {
+const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, soldOut }: ArtworkPurchaseProps) => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
+  const defaultIndex = Math.max(0, options.findIndex((o) => o.key === defaultOptionKey));
   const [selectedIndex, setSelectedIndex] = useState(() => {
+    if (!options[defaultIndex]?.soldOut) return defaultIndex;
     const firstOpen = options.findIndex((o) => !o.soldOut);
     return firstOpen === -1 ? 0 : firstOpen;
   });
@@ -61,10 +66,10 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, soldOut }: ArtworkP
 
   const handleAddToCart = () => {
     addItem({
-      // The default (first) option keeps the plain catalog id so it merges
+      // The default option keeps the plain catalog id so it merges
       // with the same item added from a grid card; other options get a
       // suffixed id and stay separate cart lines.
-      id: selectedIndex === 0 ? baseId : `${baseId}-${selected.key}`,
+      id: selectedIndex === defaultIndex ? baseId : `${baseId}-${selected.key}`,
       name: title,
       title,
       price: selected.price,
