@@ -258,9 +258,10 @@ const Caption = ({ photo, lang }: { photo: GalleryPhoto; lang: Lang }) => {
   );
 };
 
-/** The content of one book page: photo centred, caption along the
- *  bottom, folio number in the outer corner. `side` is the page's side
- *  of the spread, which sets the spine shading and the folio corner. */
+/** The content of one book page: photo centred, plate number and
+ *  caption along the bottom. No folio: the plate number beside the
+ *  caption is the only number on the page (museum catalogue style,
+ *  her 2026-12-18 note on the duplicate 7 / 07). */
 const PageFace = ({
   index,
   side,
@@ -310,13 +311,6 @@ const PageFace = ({
               {index + 1}
             </span>
             <Caption photo={photo} lang={lang} />
-          </div>
-          <div
-            className={`font-body absolute bottom-7 text-[0.64rem] font-normal text-neutral-400 ${
-              side === "right" ? "right-10 sm:right-16" : "left-10 sm:left-16"
-            }`}
-          >
-            {String(index + 1).padStart(2, "0")}
           </div>
         </>
       )}
@@ -432,7 +426,7 @@ const AboutGallery = () => {
 
       {openAt !== null && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-neutral-200/[0.98] p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-4 sm:p-8"
           onClick={close}
           role="dialog"
           aria-modal="true"
@@ -441,7 +435,7 @@ const AboutGallery = () => {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-900/15 text-neutral-500 transition hover:border-neutral-900/40 hover:text-neutral-900"
+            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#ffffff40] text-[#ffffff99] transition hover:border-[#ffffff99] hover:text-[#ffffff]"
           >
             <X className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
           </button>
@@ -453,7 +447,7 @@ const AboutGallery = () => {
               e.stopPropagation();
               step(-1);
             }}
-            className="absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-900/15 text-neutral-500 transition hover:border-neutral-900/40 hover:text-neutral-900"
+            className="absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#ffffff40] text-[#ffffff99] transition hover:border-[#ffffff99] hover:text-[#ffffff]"
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
           </button>
@@ -464,7 +458,7 @@ const AboutGallery = () => {
               e.stopPropagation();
               step(1);
             }}
-            className="absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-900/15 text-neutral-500 transition hover:border-neutral-900/40 hover:text-neutral-900"
+            className="absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#ffffff40] text-[#ffffff99] transition hover:border-[#ffffff99] hover:text-[#ffffff]"
           >
             <ChevronRight className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
           </button>
@@ -539,7 +533,7 @@ const AboutGallery = () => {
             ))}
           </div>
 
-          <div className="font-body mt-6 text-[0.64rem] font-normal text-neutral-500">
+          <div className="font-body mt-6 text-[0.64rem] font-normal text-[#ffffff80]">
             <span className="hidden md:inline">
               {`${leftIndex + 1} `}
               {rightIndex < PHOTOS.length ? `${rightIndex + 1} ` : ""}/ {PHOTOS.length}
