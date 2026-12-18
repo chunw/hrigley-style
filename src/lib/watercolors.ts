@@ -230,6 +230,11 @@ export interface Watercolor {
   framedDimensions?: string;
   framedDimensionsZh?: string;
   soldOut?: boolean;
+  // Not for sale (her call, 2026-12-18, Lunch Residuals No. 5): the
+  // listing stays visible in its series catalog with a NOT FOR SALE
+  // badge, the detail page shows no purchase entry, same pattern as
+  // photography notForSale works. Price data stays on the record.
+  notForSale?: boolean;
   // When set, the detail page shows one "Various options available" button
   // linking here instead of a single price, e.g. print vs. framed original.
   multiOptionsPaylink?: string;
@@ -1150,6 +1155,9 @@ to blow up my inhale.`,
     framed: true,
     printInfo: "Framed original",
     printInfoZh: "装框原作",
+    // Her call (2026-12-18): not for sale. Listing stays in the
+    // Residuals catalog, no purchase entry anywhere.
+    notForSale: true,
   },
 
 {

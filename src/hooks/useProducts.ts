@@ -232,10 +232,11 @@ function buildCatalogProducts(showAll: boolean) {
         })(),
         paylink: w.series === "III" ? studioCardPayLink(w.title) : (w.paylink ?? w.multiOptionsPaylink ?? PRINT_9X12_PAYLINK),
         showInStorefront: w.showInStorefront !== false,
+        notForSale: w.notForSale === true,
         soldOut: w.soldOut || allOptionsSoldOut,
         detailPath: `/watercolors/${w.id}`,
-        optionSummary: watercolorOptionSummary(w, false),
-        optionSummary_zh: watercolorOptionSummary(w, true),
+        optionSummary: w.notForSale ? undefined : watercolorOptionSummary(w, false),
+        optionSummary_zh: w.notForSale ? undefined : watercolorOptionSummary(w, true),
         is_active: true,
         created_at: new Date().toISOString(),
       };
@@ -290,10 +291,10 @@ export const buyableNavigableItems = [
     .filter((w) => !w.hidden && !w.catalogOnly)
     .map((w) => ({ type: "spirit" as const, id: w.id, path: `/21spirit/${w.id}` })),
   ...watercolors
-    .filter((w) => w.showInStorefront !== false && w.series !== "III" && !w.soldOut)
+    .filter((w) => w.showInStorefront !== false && w.series !== "III" && !w.soldOut && !w.notForSale)
     .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` })),
   ...watercolors
-    .filter((w) => w.showInStorefront !== false && w.series === "III" && !w.soldOut)
+    .filter((w) => w.showInStorefront !== false && w.series === "III" && !w.soldOut && !w.notForSale)
     .map((w) => ({ type: "watercolor" as const, id: w.id, path: `/watercolors/${w.id}` })),
 ];
 
