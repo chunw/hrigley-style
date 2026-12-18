@@ -1244,7 +1244,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
-  "black-mirrors": ["main.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg", "exhibition-floor-20261218.jpg", "2.jpg", "3.jpg"],
+  "black-mirrors": ["main.jpg", "long-painting-20261218.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg", "exhibition-floor-20261218.jpg", "2.jpg", "3.jpg"],
   // Her pick (2026-12-17): the close-up cut-paper photo is the cover,
   // then the previous Borges spread cover, then the rest.
   "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
