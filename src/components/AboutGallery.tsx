@@ -62,7 +62,7 @@ const PHOTOS: GalleryPhoto[] = [
     // framed original with its certificate of authenticity, put at the
     // front of the gallery as the newest photo. The caption states the
     // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no1-20261212.webp",
+    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
     captionEn:
       "Breakfast Residuals No. 1, framed original with certificate of authenticity",
     captionZh: "早餐残留 其一，装框原作和真品证书",
@@ -73,7 +73,7 @@ const PHOTOS: GalleryPhoto[] = [
     // framed original with its certificate of authenticity, second in
     // the gallery after the No. 1 holding photo. The caption states the
     // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no2-20261212.webp",
+    src: "/about/gallery-holding-breakfast-no2-20261212-wm-20261219.jpg",
     captionEn:
       "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
     captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书",
@@ -86,7 +86,7 @@ const PHOTOS: GalleryPhoto[] = [
     // wall, the straight-on shot from that work's own photo set. The
     // caption is the work's title, linking to its page, same as the
     // framed No. 2 photo further down.
-    src: "/about/gallery-framed-original-20261207.webp",
+    src: "/about/gallery-framed-original-20261207-wm-20261219.jpg",
     captionEn: "Breakfast Residuals No. 1, framed original",
     captionZh: "早餐残留 其一，装框原作",
     captionLink: "/watercolors/1",
@@ -97,7 +97,7 @@ const PHOTOS: GalleryPhoto[] = [
     // this photo replaces the earlier framed print photo of the
     // same scene everywhere it appeared; caption per her
     // correction the same day, framed giclee print.
-    src: "/about/gallery-framed-residuals-20261218.webp",
+    src: "/about/gallery-framed-residuals-20261218-wm-20261219.jpg",
     captionEn: "Breakfast Residuals No. 3, framed giclée print",
     captionZh: "早餐残留 其三，装框微喷",
     captionLink: "/watercolors/3",
@@ -107,7 +107,7 @@ const PHOTOS: GalleryPhoto[] = [
     // the Boxes for Meaningless Work card standing behind them. Her
     // caption; the Chinese is Beignet's rendering, pending her review.
     // A mixed shot, so no product link.
-    src: "/about/gallery-prints-20261206.webp",
+    src: "/about/gallery-prints-20261206-wm-20261219.jpg",
     captionEn: "4x6 fine art prints from the studio",
     captionZh: "来自工作室的 4×6 艺术微喷",
   },
@@ -118,7 +118,7 @@ const PHOTOS: GalleryPhoto[] = [
     // rendering, pending her review. It was the right page of the book's
     // opening spread until 2026-12-07, when the framed original took
     // the first slot and this photo moved to third.
-    src: "/about/gallery-2026-12-04.webp",
+    src: "/about/gallery-2026-12-04-wm-20261219.jpg",
     captionEn: "9x12 fine art prints and framed prints from the studio",
     captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
   },
@@ -127,17 +127,17 @@ const PHOTOS: GalleryPhoto[] = [
     // cleaned here: status bar, date header and black bands cropped off,
     // collage only). Put first as the newest gallery photo. The caption is
     // Beignet's draft, pending her review.
-    src: "/about/gallery-market-july-2026-12-04.webp",
+    src: "/about/gallery-market-july-2026-12-04-wm-20261219.jpg",
     captionEn: "At the market, July 2026.",
     captionZh: "2026 年 7 月，摆摊现场。",
   },
   {
-    src: "/about/gallery-1.jpg",
+    src: "/about/gallery-1-wm-20261219.jpg",
     captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
     captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
-    src: "/about/gallery-2.jpg",
+    src: "/about/gallery-2-wm-20261219.jpg",
     captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
     captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
@@ -145,18 +145,18 @@ const PHOTOS: GalleryPhoto[] = [
     // This photo shows her clay earring, not the hotdog clip (her
     // correction, 2026-12-08): a plain caption, no product link. The
     // Chinese is Beignet's rendering, pending her review.
-    src: "/about/gallery-3.webp",
+    src: "/about/gallery-3-wm-20261219.jpg",
     captionEn: "Wearing an original clay earring design",
     captionZh: "戴着原创黏土耳环",
   },
   {
-    src: "/about/gallery-4.webp",
+    src: "/about/gallery-4-wm-20261219.jpg",
     captionEn: "",
     captionZh: "",
     wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
   },
   {
-    src: "/about/gallery-5.webp",
+    src: "/about/gallery-5-wm-20261219.jpg",
     captionEn: "",
     captionZh: "",
     wearing: { path: "/product/spiked-strawberry-shortcake-choker", nameEn: "Spiked Strawberry Shortcake Choker", nameZh: "尖钉草莓奶油蛋糕挂坠项圈" },
@@ -168,7 +168,7 @@ const PHOTOS: GalleryPhoto[] = [
     // 2026-12-08 she added a lead-in: "Hand sculpted clay pendant of the"
     // before the linked name (her spelling "pandent" landed as "pendant").
     // The Chinese lead-in is Beignet's rendering, pending her review.
-    src: "/about/gallery-6.webp",
+    src: "/about/gallery-6-wm-20261219.jpg",
     captionEn: "Spiked Strawberry Shortcake Choker",
     captionZh: "尖钉草莓奶油蛋糕挂坠项圈",
     captionPrefixEn: "Hand sculpted clay pendant of the",
@@ -181,7 +181,7 @@ const PHOTOS: GalleryPhoto[] = [
     // embeddable permalink, so the video is hosted here and the caption
     // links back to the highlight. Her caption; the Chinese is
     // Beignet's rendering, pending her review.
-    src: "/about/gallery-suo-making-20260912-poster.webp",
+    src: "/about/gallery-suo-making-20260912-poster-wm-20261219.jpg",
     videoSrc: "/about/gallery-suo-making-20260912.mp4",
     captionEn: "Slightly Useful Objects in the making.",
     captionZh: "微用之物，制作中。",
@@ -193,7 +193,7 @@ const PHOTOS: GalleryPhoto[] = [
     // blurred screenshot border cropped off the top and sides, her story
     // text kept whole. Caption polished with her and chosen by her
     // (2026-12-11, version 1); the Chinese is the rendering she picked.
-    src: "/about/gallery-suo-debut-20260912.webp",
+    src: "/about/gallery-suo-debut-20260912-wm-20261219.jpg",
     captionEn: "Slightly Useful Objects debuted on September 12, 2026.",
     captionZh: "微用之物于 2026 年 9 月 12 日首发。",
   },
@@ -202,7 +202,7 @@ const PHOTOS: GalleryPhoto[] = [
     // red-cloth dinner table, added at the end of the gallery. The
     // caption states the option shown, original ceramic object, sold,
     // linking to its page; the Chinese is a draft pending her review.
-    src: "/about/gallery-after-hours-altar-20261214.webp",
+    src: "/about/gallery-after-hours-altar-20261214-wm-20261219.jpg",
     captionEn: "Leaky Boundaries: After Hours Altar, original ceramic object, sold. Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.",
     captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作物件，已售出。手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。",
     captionLink: "/product/mixology-planter-4",
@@ -212,7 +212,7 @@ const PHOTOS: GalleryPhoto[] = [
     // on her call: unfired clay pieces in the studio. No product link,
     // the pieces are works in progress with no listing. Caption given
     // with the photo; the Chinese is a draft pending her review.
-    src: "/about/gallery-clay-before-firing-20261217.webp",
+    src: "/about/gallery-clay-before-firing-20261217-wm-20261219.jpg",
     captionEn: "In the studio, unfired clay pieces before firing.",
     captionZh: "工作室里，烧陶之前的白胚。",
   },
@@ -223,7 +223,7 @@ const PHOTOS: GalleryPhoto[] = [
     // behind it (matched to the listing artwork). Her caption call:
     // the caption is about the framed originals and links to both
     // listings; the Chinese is a draft pending her review.
-    src: "/about/gallery-framed-originals-20261218.webp",
+    src: "/about/gallery-framed-originals-20261218-wm-20261219.jpg",
     captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1.",
     captionZh: "装框原作：静物 其八与午餐残留 其一。",
     captionLinks: {
@@ -244,7 +244,7 @@ const PHOTOS: GalleryPhoto[] = [
     // call: the two Black Mirror oil paintings on easels, painted in
     // Palo Alto. Caption links to the set listing; the Chinese is a
     // draft pending her review.
-    src: "/about/gallery-black-mirrors-easels-20261218.webp",
+    src: "/about/gallery-black-mirrors-easels-20261218-wm-20261219.jpg",
     captionEn: "Black Mirrors oil paintings on easels, painted in Palo Alto.",
     captionZh: "黑镜油画在画架上，画于 Palo Alto。",
     captionLinks: {

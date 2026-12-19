@@ -130,7 +130,7 @@ const catalogFeaturedWorks: FeaturedWork[] = FEATURED_IDS.flatMap(({ catalog, id
       key: `${catalog}-${id}`,
       titleEn,
       titleZh,
-      image: work.cardImage ?? work.coverImage ?? `${source.imageDir}/${pad(id)}/main.jpg`,
+      image: work.cardImage ?? work.coverImage ?? `${source.imageDir}/${pad(id)}/main-wm-20261219.jpg`,
       path: `${source.detailBase}/${id}`,
       catalog,
       ...(subtitleEn ? { subtitleEn } : {}),
@@ -229,13 +229,13 @@ export interface SeriesTileData {
 const WATERCOLOR_TILE_COVER_OVERRIDES: Record<string, string> = {
   // Still Things fronts the red dog (watercolours id 12, the featured
   // Still Things #7), not the series' first visible work.
-  "still-things": "/watercolors/12/main.jpg",
+  "still-things": "/watercolors/12/main-wm-20261219.jpg",
   // Residuals fronts watercolours id 54 (Residuals #26), on her call
   // (2026-12-03), not the series' first visible work.
-  "residuals": "/watercolors/54/main.jpg",
+  "residuals": "/watercolors/54/main-wm-20261219.jpg",
   // Notes from the Road fronts her car watercolour (a compressed copy of
   // her upload, 2026-12-04), not the series' first visible work.
-  "notes-from-the-road": new URL("../assets/homepage/notes-road-car-cover-20261204.webp", import.meta.url).href,
+  "notes-from-the-road": new URL("../assets/homepage/notes-road-car-cover-20261204-wm-20261219.jpg", import.meta.url).href,
 };
 
 /**
@@ -301,8 +301,8 @@ export const seriesTiles: SeriesTileData[] = [
     // bottom edge, which would otherwise sit under the tile title.
     to: "/remains-catalog",
     catalog: "remainsCatalog",
-    image: "/remains/01/main.jpg",
-    hoverImage: "/remains/04/main.jpg",
+    image: "/remains/01/main-wm-20261219.jpg",
+    hoverImage: "/remains/04/main-wm-20261219.jpg",
     focus: "object-top",
   },
   ...watercolorSeriesTiles,
@@ -313,8 +313,8 @@ export const seriesTiles: SeriesTileData[] = [
     catalog: "spirit21Catalog",
     // Hover swap: Alone Together (spirit work id 11), on her call
     // (2026-12-07).
-    image: "/21spirit/02/main.jpg",
-    hoverImage: "/21spirit/11/main.jpg",
+    image: "/21spirit/02/main-wm-20261219.jpg",
+    hoverImage: "/21spirit/11/main-wm-20261219.jpg",
     focus: "object-[center_95%]",
   },
   {
@@ -324,17 +324,17 @@ export const seriesTiles: SeriesTileData[] = [
     // Highland cow, Scottish Highlands #3 (photography work id 15),
     // fronts the tile now, and Rebirth (photography work id 3) is
     // the hover swap.
-    image: "/photography/15/main.jpg",
-    hoverImage: "/photography/03/main.jpg",
+    image: "/photography/15/main-wm-20261219.jpg",
+    hoverImage: "/photography/03/main-wm-20261219.jpg",
     focus: "object-center",
   },
   {
     to: "/slightlyusefulobject",
     catalog: "usefulCatalog",
-    image: new URL("../assets/homepage/suo-tile-cover-20261206.webp", import.meta.url).href,
+    image: new URL("../assets/homepage/suo-tile-cover-20261206-wm-20261219.jpg", import.meta.url).href,
     // Hover swap: the spiked cake necklace in hand, the file she sent
     // on 2026-12-18 as this tile's second image.
-    hoverImage: new URL("../assets/homepage/suo-tile-hover-cake-necklace-20261218.webp", import.meta.url).href,
+    hoverImage: new URL("../assets/homepage/suo-tile-hover-cake-necklace-20261218-wm-20261219.jpg", import.meta.url).href,
     focus: "object-center",
   },
   {
@@ -346,8 +346,8 @@ export const seriesTiles: SeriesTileData[] = [
     // entry's own list, the same list the catalog page shows.
     to: "/featured-by-sfmoma",
     catalog: "sfmomaCatalog",
-    image: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
-    hoverImage: "/photography/06/packet-cover-v3.jpg",
+    image: new URL("../assets/products/self-portrait-card/cover-wm-20261219.jpg", import.meta.url).href,
+    hoverImage: "/photography/06/packet-cover-wm-20261219.jpg",
     focus: "object-center",
     count: featuredBySfmomaItems.size,
   },

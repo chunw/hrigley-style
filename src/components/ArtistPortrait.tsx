@@ -9,7 +9,7 @@
 const ArtistPortrait = ({ className = "" }: { className?: string }) => (
   <div className={`artist-portrait${className ? ` ${className}` : ""}`}>
     <img
-      src="/about/meet-artist-circle-20261204.webp"
+      src="/about/meet-artist-circle-20261204-wm-20261219.jpg"
       alt=""
       aria-hidden="true"
       loading="lazy"

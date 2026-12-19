@@ -900,7 +900,7 @@ to blow up my inhale.`,
     searchKeywordsZh: "早餐残留 其一",
     highlight: true,
     titleZh: "早餐残留 其一",
-    cardImage: "/watercolors/01/cover-wall-20261208.webp",
+    cardImage: "/watercolors/01/cover-wall-wm-20261219.jpg",
     // Her report (2026-12-17): duplicate images in this gallery. The
     // cover photo and numbered 3.jpg are the same wall shot (frame and
     // wall label, same framing); the gallery dedupe only catches the
@@ -1011,9 +1011,9 @@ to blow up my inhale.`,
     // once, first. The old 5.jpg and the hidden older 1.jpg are
     // removed so the old scene shows nowhere. Caption, her
     // correction the same day: framed giclee print.
-    cardImage: "/watercolors/03/6.jpg",
-    extraGalleryImages: ["/watercolors/03/cover-20261212b.webp"],
-    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
+    cardImage: "/watercolors/03/6-wm-20261219.jpg",
+    extraGalleryImages: ["/watercolors/03/cover-20261212b-wm-20261219.jpg"],
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "6.jpg", "cover-20261212.webp"],
     imageCaptions: {
       "6.jpg": { en: "Framed giclée print", zh: "装框微喷" },
     },
@@ -1054,7 +1054,7 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: true,
     showInStorefront: false,
-    cardImage: "/watercolors/02/1.jpg",
+    cardImage: "/watercolors/02/1-wm-20261219.jpg",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1085,11 +1085,11 @@ to blow up my inhale.`,
     // the second gallery image. It is the same content as 4.jpg, so
     // 4.jpg hides instead of showing twice. File stays in place.
     extraGalleryImages: [
-      "/watercolors/07/original-20261214.jpg",
-      "/watercolors/07/detail-bottom-20261217.webp",
-      "/watercolors/07/detail-top-20261217.webp",
-      "/watercolors/07/hand-held-20261217.webp",
-      "/watercolors/07/framed-certificate-20261217.webp",
+      "/watercolors/07/original-20261214-wm-20261219.jpg",
+      "/watercolors/07/detail-bottom-20261217-wm-20261219.jpg",
+      "/watercolors/07/detail-top-20261217-wm-20261219.jpg",
+      "/watercolors/07/hand-held-20261217-wm-20261219.jpg",
+      "/watercolors/07/framed-certificate-20261217-wm-20261219.jpg",
     ],
     hiddenGalleryImages: ["4.jpg"],
     imageCaptions: {
@@ -1204,7 +1204,7 @@ to blow up my inhale.`,
     purchaseOptions: [
       { key: "framed-print", labelEn: "16 × 25 cm framed art print, light wood frame with wide white mat", labelZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边", price: 40 },
     ],
-    cardImage: "/watercolors/54/cover-framed-20261212.webp",
+    cardImage: "/watercolors/54/cover-framed-wm-20261219.jpg",
     price: 40,
     printInfo: "16 × 25 cm framed art print, light wood frame with wide white mat",
     printInfoZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边",
@@ -1242,12 +1242,12 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her order (2026-12-17): the bowl detail with the red seal is the
     // cover, the framed photo on grey fabric second, then the rest.
-    cardImage: "/watercolors/69/detail.webp",
+    cardImage: "/watercolors/69/detail-wm-20261219.jpg",
     extraGalleryImages: [
-      "/watercolors/69/framed-fabric.webp",
-      "/watercolors/69/main.webp",
-      "/watercolors/69/framed-angle.webp",
-      "/watercolors/69/framed-topdown.webp",
+      "/watercolors/69/framed-fabric-wm-20261219.jpg",
+      "/watercolors/69/main-wm-20261219.jpg",
+      "/watercolors/69/framed-angle-wm-20261219.jpg",
+      "/watercolors/69/framed-topdown-wm-20261219.jpg",
     ],
     printInCatalogImage: "detail.webp",
     year: "2026",
@@ -1284,12 +1284,12 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her order (2026-12-17): the framed work with the red dog is the
     // cover, then the previous cover, close crop, hand, leaning.
-    cardImage: "/watercolors/70/red-dog.webp",
+    cardImage: "/watercolors/70/red-dog-wm-20261219.jpg",
     extraGalleryImages: [
-      "/watercolors/70/main.webp",
-      "/watercolors/70/detail.webp",
-      "/watercolors/70/hand.webp",
-      "/watercolors/70/leather.webp",
+      "/watercolors/70/main-wm-20261219.jpg",
+      "/watercolors/70/detail-wm-20261219.jpg",
+      "/watercolors/70/hand-wm-20261219.jpg",
+      "/watercolors/70/leather-wm-20261219.jpg",
     ],
     printInCatalogImage: "red-dog.webp",
     year: "2026",
@@ -1532,7 +1532,7 @@ to blow up my inhale.`,
     hidden: true,
     title: "Two Guitars",
     titleZh: "双吉他",
-    cardImage: "/watercolors/16/cover-framed-20261206.jpg",
+    cardImage: "/watercolors/16/cover-framed-20261206-wm-20261219.jpg",
     hiddenGalleryImages: ["1.jpg"],
     series: "II",
     printInCatalog: false,
@@ -1850,7 +1850,7 @@ The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park on
   ];
 
 export function watercolorMainImage(work: Watercolor): string {
-  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`;
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`;
 }
 
 /** The description to show for one language. The shop renders one
@@ -1910,7 +1910,7 @@ export function watercolorShopTitle(work: Watercolor, zh: boolean): string {
 }
 
 export function watercolorThumbImage(work: Watercolor): string {
-  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb-wm-20261219.jpg`;
 }
 
 export function getWatercolor(id: string): Watercolor | undefined {

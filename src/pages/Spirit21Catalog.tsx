@@ -66,7 +66,7 @@ const WorkCard = ({ work }: { work: SpiritWork }) => {
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!img.src.endsWith("/main.jpg")) {
+            if (!img.src.endsWith("/main-wm-20261219.jpg")) {
               img.src = spiritMainImage(work);
             } else {
               img.style.display = "none";
