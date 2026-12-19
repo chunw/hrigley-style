@@ -821,10 +821,16 @@ to blow up my inhale.`,
   },
 {
     // Relaunched 2026-12-19 at her direction, renamed to the Lunch
-    // Residuals naming (kitchen scraps): visible in the Residuals catalog,
-    // 4x6 postcard only at $4, no original, no other sizes. Main
-    // image from her original photo, black bars cropped, then
-    // invisible-watermarked (2026-12-19).
+    // Residuals naming (kitchen scraps): 4x6 postcard only at $4, no
+    // original, no other sizes. Main image from her original photo,
+    // black bars cropped, then invisible-watermarked (2026-12-19).
+    // Hidden from the shop entirely later the same day (her call,
+    // 2026-12-19): no catalog, grid, search, featured or count, and
+    // the detail page redirects to the catalog like other hidden
+    // records. Data and image files stay. printInCatalog stays true,
+    // so the book keeps its plate (the book build does not exclude
+    // shop-hidden works; only the combined print catalog does).
+    hidden: true,
     id: "5",
     title: "Lunch Residuals No. 9: Kitchen Scraps",
     titleZh: "午餐残留其九：厨余",
@@ -832,7 +838,7 @@ to blow up my inhale.`,
     series: "I",
     includeInArtbox: false,
     printInCatalog: true,
-    showInStorefront: true,
+    showInStorefront: false,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
