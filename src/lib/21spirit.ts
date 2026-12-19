@@ -115,7 +115,7 @@ export const spiritWorks: SpiritWork[] = [
     highlight: true,
     printInCatalog: true,
     doubleSidedPrint: true,
-    image: "/21spirit/01/cover-card-20261209.jpg",
+    image: "/21spirit/01/cover-card-wm-20261219.jpg",
     // The conventional main.jpg is the old front image (the painting
     // photo); the front is now the poster image in 1.jpg, so main.jpg
     // leaves the gallery (her call, 2026-12-09). The file stays: the
@@ -142,6 +142,8 @@ export const spiritWorks: SpiritWork[] = [
   {
     id: "2",
     title: "Climate Collapse & The War Against Powered Interest",
+    image: "/21spirit/02/main-wm-20261219.jpg",
+    hideMainImage: true,
     essayId: "climate",
     extraMedia: [{ kind: "gif", src: "/21spirit/02/anim.gif" }],
     titleZh: "最后的交易",
@@ -158,6 +160,8 @@ export const spiritWorks: SpiritWork[] = [
   {
     id: "3",
     title: "Information Overload & Surveillance Capitalism",
+    image: "/21spirit/03/main-wm-20261219.jpg",
+    hideMainImage: true,
     essayId: "surveillance",
     titleZh: "数字画像",
     showInStorefront: false,
@@ -173,6 +177,8 @@ export const spiritWorks: SpiritWork[] = [
   {
     id: "4",
     title: "The Attention Economy",
+    image: "/21spirit/04/main-wm-20261219.jpg",
+    hideMainImage: true,
     essayId: "attention",
     titleZh: "被俘",
     showInStorefront: false,
@@ -188,6 +194,8 @@ export const spiritWorks: SpiritWork[] = [
     id: "5",
     title: "Consumerism",
     titleZh: "消费主义",
+    image: "/21spirit/05/main-wm-20261219.jpg",
+    hideMainImage: true,
     showInStorefront: false,
     catalogOnly: true,
     essayId: "consumerism",
@@ -209,6 +217,8 @@ export const spiritWorks: SpiritWork[] = [
     id: "6",
     title: "Black Mirror",
     titleZh: "黑镜",
+    image: "/21spirit/06/main-wm-20261219.jpg",
+    hideMainImage: true,
     showInStorefront: false,
     catalogOnly: true,
     essayId: "blackmirror",
@@ -291,9 +301,9 @@ export const spiritWorks: SpiritWork[] = [
     // Cropped 2026-12-04 on her call: the original main.jpg carries a
     // 361px pure white band on its right edge (20.1% of its width). The
     // shop shows this cropped copy; the original file stays as is.
-    image: "/21spirit/09/cover-inscribed-20261208.jpg",
+    image: "/21spirit/09/cover-inscribed-wm-20261219.jpg",
     hideMainImage: true,
-    thumbImage: "/21spirit/09/cover-inscribed-20261208.jpg",
+    thumbImage: "/21spirit/09/cover-inscribed-wm-20261219.jpg",
     printInCatalog: false,
     year: "2017",
     medium: "",
@@ -339,6 +349,8 @@ export const spiritWorks: SpiritWork[] = [
     id: "11",
     title: "Alone Together (Poster)",
     titleZh: "我们之间的距离（海报）",
+    image: "/21spirit/11/main-wm-20261219.jpg",
+    hideMainImage: true,
     highlight: true,
     printInCatalog: false,
     year: "2021",
@@ -360,6 +372,8 @@ export const spiritWorks: SpiritWork[] = [
     id: "12",
     title: "Nothing really matters",
     // Chinese title not yet given (2026-12-07); left empty, never invented.
+    image: "/21spirit/12/main-wm-20261219.jpg",
+    hideMainImage: true,
     titleZh: "",
     highlight: true,
     price: 5,

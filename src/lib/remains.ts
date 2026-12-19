@@ -20,6 +20,10 @@ export interface RemainsWork {
   hidden?: boolean;
   printInCatalog?: boolean;
   printInCatalogImage?: string;
+  /** Shop-facing main image override: the invisible-watermarked copy
+   *  (her call, 2026-12-19). The conventional main.jpg stays untouched
+   *  for the book data, which reads that path. */
+  image?: string;
   includeInArtbox?: boolean;
   year: string;
   medium: string;
@@ -37,6 +41,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "1",
     title: "Remains No. 1",
     titleZh: "遗迹 其一",
+    image: "/remains/01/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2024",
@@ -53,6 +58,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "2",
     title: "Remains No. 2",
     titleZh: "遗迹 其二",
+    image: "/remains/02/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2024",
@@ -69,6 +75,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "3",
     title: "Remains No. 3",
     titleZh: "遗迹 其三",
+    image: "/remains/03/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2024",
@@ -85,6 +92,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "4",
     title: "Remains No. 4",
     titleZh: "遗迹 其四",
+    image: "/remains/04/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2024",
@@ -101,6 +109,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "5",
     title: "Remains No. 5",
     titleZh: "遗迹 其五",
+    image: "/remains/05/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2025",
@@ -117,6 +126,7 @@ export const remainsWorks: RemainsWork[] = [
     id: "6",
     title: "Remains No. 6",
     titleZh: "遗迹 其六",
+    image: "/remains/06/main-wm-20261219.jpg",
     printInCatalog: true,
     showInStorefront: false,
     year: "2024",
@@ -133,4 +143,9 @@ export const remainsWorks: RemainsWork[] = [
 
 export function getRemainsWork(id: string): RemainsWork | undefined {
   return remainsWorks.find((w) => w.id === id);
+}
+
+/** The shop-facing main image for a work: its override when one is set. */
+export function remainsMainImage(work: RemainsWork): string {
+  return work.image ?? `/remains/${work.id.padStart(2, "0")}/main.jpg`;
 }
