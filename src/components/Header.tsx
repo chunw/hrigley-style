@@ -36,10 +36,12 @@ const Header = () => {
   const headerIsLight = isSlightlyUsefulObjectPage ? theme === "light" : (theme === "light" || useGloriaTitle);
   const controlColor = headerIsLight ? "text-foreground" : "text-white";
   // Language toggle labels follow the current mode (her call,
-  // 2026-12-17): Chinese mode EN / 中文 / 双语, English and bilingual
-  // modes EN / Chinese / Bilingual. Shared by desktop and mobile.
+  // 2026-12-17; third label 2026-12-19): Chinese mode
+  // EN / 中文 / 双语 Bilingual, bilingual mode
+  // EN / Chinese / 双语 Bilingual, English mode
+  // EN / Chinese / Bilingual. Shared by desktop and mobile.
   const zhToggleLabel = lang === "zh" ? "中文" : "Chinese";
-  const biToggleLabel = lang === "zh" ? "双语" : "Bilingual";
+  const biToggleLabel = lang === "en" ? "Bilingual" : "双语 Bilingual";
 
   return (
     <header className={`${headerIsLight ? "bg-background" : "bg-black"} ${isHomePage ? "home-header-adaptive" : ""}`}>
