@@ -841,6 +841,8 @@ to blow up my inhale.`,
     descriptionZh: "",
     cardImage: "/watercolors/05/residuals12-main-wm-20261219.jpg",
     hiddenGalleryImages: ["main.jpg"],
+    // Close-crop detail (her heart pick, 2026-12-19), second in gallery.
+    extraGalleryImages: ["/watercolors/05/residuals12-detail-wm-20261219.jpg"],
     postcard: true,
     printInfo: "10 × 15 cm giclée postcard, printed on matte art paper",
     printInfoZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
