@@ -81,6 +81,9 @@ export interface PhotographyWork {
   printInCatalogImage?: string;
   coverImage?: string;
   galleryImages?: string[];
+  /** Per-image gallery captions keyed by file name (same pattern as
+   * watercolors); shown under the main image when selected. */
+  imageCaptions?: Record<string, { en: string; zh: string }>;
   /** Behind-the-scenes photos shown in the detail page's Background section. */
   backgroundImages?: string[];
   /** This work's own background text; replaces the series background on its page. */
@@ -122,6 +125,19 @@ export const photographyWorks: PhotographyWork[] = [
     highlight: true,
     showInStorefront: true,
     printInCatalog: true,
+    // Explicit gallery (2026-12-19): watermarked files only. The old
+    // unframed-print close-up (2.jpg / 2-wm) is out at her call; the two
+    // framed 12x18 shots (3-wm couch, 4-wm red dog) close the gallery.
+    galleryImages: [
+      "/photography/01/main-wm-20261219.jpg",
+      "/photography/01/1-wm-20261219.jpg",
+      "/photography/01/3-wm-20261219.jpg",
+      "/photography/01/4-wm-20261219.jpg",
+    ],
+    imageCaptions: {
+      "3-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
+      "4-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
+    },
     year: "2024",
     medium: "Photography",
     mediumZh: "摄影作品",

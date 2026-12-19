@@ -86,6 +86,15 @@ const PhotographyDetail = () => {
   }
 
   const currentImage = images[selectedIndex] ?? null;
+  // Caption for the selected gallery image, if the work defines one for
+  // that file (same pattern as WatercolorDetail). Current language only.
+  const currentCaption = (() => {
+    if (!currentImage || !work.imageCaptions) return undefined;
+    const cap = work.imageCaptions[currentImage.split("/").pop() ?? ""];
+    if (!cap) return undefined;
+    const text = pickLang(lang, cap.zh, cap.en);
+    return text ? text : undefined;
+  })();
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
@@ -258,6 +267,10 @@ const PhotographyDetail = () => {
               />
             ) : (
               <ImageStateBox state={probed ? "empty" : "loading"} className="aspect-[4/3]" />
+            )}
+
+            {currentCaption && (
+              <p className="text-sm text-muted-foreground">{currentCaption}</p>
             )}
 
             {images.length > 1 && (
