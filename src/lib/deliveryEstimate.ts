@@ -1,34 +1,39 @@
-/**
- * Estimated delivery window shown in the cart.
- *
- * The window is 7 to 10 business days from the order date (her call,
- * 2026-12-03: "7-10 days is good", matching the shop's existing
- * "7-10 business days" wording). Business days skip Saturdays and
- * Sundays; public holidays are not modelled. Both knobs live here so
- * the estimate can be retuned in one place.
- */
-export const DELIVERY_MIN_DAYS = 7;
-export const DELIVERY_MAX_DAYS = 10;
-export const DELIVERY_BUSINESS_DAYS = true;
+import { DELIVERY_TIERS, type DeliveryTier } from "@/lib/deliveryTiers";
 
-function addDays(date: Date, days: number, businessDays: boolean): Date {
+/**
+ * Estimated delivery date ranges shown in the cart, one per delivery
+ * tier. The day counts come from DELIVERY_TIERS in
+ * src/lib/deliveryTiers.ts, the same source the About page and the
+ * cart table read, so the dates can never drift from the stated
+ * tiers. Business days skip Saturdays and Sundays; public holidays
+ * are not modelled. The cart has no destination country yet (that is
+ * chosen at PayPal checkout), so both tiers are shown.
+ */
+function addBusinessDays(date: Date, days: number): Date {
   const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let remaining = days;
   while (remaining > 0) {
     result.setDate(result.getDate() + 1);
-    if (!businessDays || (result.getDay() !== 0 && result.getDay() !== 6)) {
+    if (result.getDay() !== 0 && result.getDay() !== 6) {
       remaining -= 1;
     }
   }
   return result;
 }
 
-/** The estimated delivery date range if the order were placed today. */
-export function estimatedDeliveryRange(from: Date = new Date()): { start: Date; end: Date } {
-  return {
-    start: addDays(from, DELIVERY_MIN_DAYS, DELIVERY_BUSINESS_DAYS),
-    end: addDays(from, DELIVERY_MAX_DAYS, DELIVERY_BUSINESS_DAYS),
-  };
+export interface TierDeliveryRange {
+  tier: DeliveryTier;
+  start: Date;
+  end: Date;
+}
+
+/** The estimated delivery date range per tier if ordered today. */
+export function estimatedDeliveryRanges(from: Date = new Date()): TierDeliveryRange[] {
+  return DELIVERY_TIERS.map((tier) => ({
+    tier,
+    start: addBusinessDays(from, tier.minBusinessDays),
+    end: addBusinessDays(from, tier.maxBusinessDays),
+  }));
 }
 
 export function formatDeliveryRange(range: { start: Date; end: Date }, lang: "en" | "zh" | "bi"): string {

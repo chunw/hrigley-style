@@ -5,7 +5,7 @@ import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
-import { DELIVERY_TIERS } from "@/components/DeliveryEstimateTable";
+import { DELIVERY_TIERS } from "@/lib/deliveryTiers";
 import EmailDialog from "@/components/EmailDialog";
 
 const AboutSection = () => {

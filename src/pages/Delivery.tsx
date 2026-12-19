@@ -2,13 +2,14 @@ import deliveryGif from "@/assets/delivery.gif";
 import deliveryJpg from "@/assets/delivery.jpg";
 import deliveryExampleOrderPng from "@/assets/delivery_example order.png";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { DELIVERY_TIERS } from "@/lib/deliveryTiers";
 
 // Placeholder template: replace name, message, tracking link and product names per order
 const customerName = "[Customer Name]";
 const trackingNumber = "[Tracking Number]";
 const trackingLink = "[Tracking Link]";
 const carrier = "USPS Priority Mail International";
-const estimatedArrival = "7-14 business days";
+const estimatedArrival = DELIVERY_TIERS.find((t) => t.id === "international")!.daysEn;
 const itemName = "[Product Name]";
 const quantity = "[Quantity]";
 
