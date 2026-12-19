@@ -904,6 +904,44 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Her call (2026-12-19): make the Meaningless Work card a postcard
+    // listing. Watercolor by Chun Wang, words by Walter De Maria
+    // (March 1960), as printed on the card itself. Cover is the
+    // invisible-watermark SHOP version (ID 4UEWWDK4, 1600 x 1067).
+    // Chinese title and description are Beignet drafts awaiting her
+    // review. No PayPal paylink yet, same as the Decay postcard.
+    id: "boxes-for-meaningless-work-postcard",
+    imageFolder: "boxes-for-meaningless-work-postcard",
+    title: "Boxes for Meaningless Work Postcard",
+    name: "Boxes for Meaningless Work Postcard",
+    title_zh: "无意义工作之盒明信片",
+    searchKeywords: "Boxes for Meaningless Work Walter De Maria Fluxus postcard card",
+    searchKeywordsZh: "无意义工作之盒 明信片 沃尔特 德玛利亚",
+    description_zh: "《无意义工作之盒》的 4 × 6 艺术微喷明信片，哑光艺术纸印制。水彩：Chun Wang。文字：Walter De Maria，1960 年 3 月。",
+    detailed_description_html_zh: `<p>水彩：Chun Wang。文字：Walter De Maria，《无意义工作之盒》，1960 年 3 月。艺术微喷明信片，哑光艺术纸印制。</p>`,
+    category_zh: "文具",
+    categories_zh: ["文具", "艺术微喷"],
+    edition_info_zh: "",
+    price: 4,
+    currency: "USD",
+    description: "A 4 x 6 giclée postcard of Boxes for Meaningless Work, printed on matte art paper. Watercolor by Chun Wang, words by Walter De Maria, March 1960.",
+    detailed_description_html: `<p>Watercolor by Chun Wang. Words by Walter De Maria, <i style="font-style:normal">Boxes for Meaningless Work</i>, March 1960. Giclée postcard, printed on matte art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Boxes for Meaningless Work, watercolor by Chun Wang with words by Walter De Maria, as a 4 x 6 in postcard",
+    image_url: new URL("../assets/products/boxes-for-meaningless-work-postcard/cover-wm-20261219.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    showInStorefront: true,
+    category: "Stationery",
+    categories: ["Stationery", "Fine Art Prints"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
     title: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
