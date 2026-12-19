@@ -820,14 +820,15 @@ to blow up my inhale.`,
     hiddenGalleryImages: ["1.jpg"],
   },
 {
-    // Relaunched 2026-12-19 at her direction (Instagram caption
-    // "Residuals No.12 (2026)"): visible in the Residuals catalog,
+    // Relaunched 2026-12-19 at her direction, renamed to the Lunch
+    // Residuals naming (kitchen scraps): visible in the Residuals catalog,
     // 4x6 postcard only at $4, no original, no other sizes. Main
     // image from her original photo, black bars cropped, then
     // invisible-watermarked (2026-12-19).
     id: "5",
-    title: "Residuals No. 12",
-    titleZh: "残留 其十二",
+    title: "Lunch Residuals No. 9: Kitchen Scraps",
+    titleZh: "午餐残留其九：厨余",
+    searchKeywords: "Residuals No.12 Residuals No. 12",
     series: "I",
     includeInArtbox: false,
     printInCatalog: true,
