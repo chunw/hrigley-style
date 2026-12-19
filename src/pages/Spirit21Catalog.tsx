@@ -97,7 +97,7 @@ const Spirit21Catalog = () => {
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "In the Spirit of the 21st Century, mixed-media paintings translating research into striking, thought-provoking images. Original art and fine art prints by Chun Wang.",
-    image: "/21spirit/01/main.jpg",
+    image: "/21spirit/01/cover-card-wm-20261219.jpg",
     path: "/21spirit-catalog",
   });
 

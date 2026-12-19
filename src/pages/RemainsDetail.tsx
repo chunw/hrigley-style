@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { remainsWorks } from "@/lib/remains";
+import { remainsWorks, remainsMainImage } from "@/lib/remains";
 import { withInches } from "@/lib/dimensions";
 import { studioCardPayLink, PRINT_9X12_PAYLINK } from "@/lib/watercolors";
 import { buyableNavigableItems, remainsCatalogNavigableItems } from "@/hooks/useProducts";
@@ -36,7 +36,7 @@ const RemainsDetail = () => {
   usePageMeta({
     title: work ? work.title : "Remains",
     description: work?.description || catalogMeta.description,
-    image: work ? `/remains/${paddedId}/main.jpg` : undefined,
+    image: work ? remainsMainImage(work) : undefined,
     path: `/remains/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -45,7 +45,7 @@ const RemainsDetail = () => {
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
-          image: `/remains/${paddedId}/main.jpg`,
+          image: remainsMainImage(work),
           description: work.description || catalogMeta.description,
           price: work.price,
         })
@@ -54,10 +54,10 @@ const RemainsDetail = () => {
 
   const candidates = useMemo(
     () => [
-      `/remains/${paddedId}/main.jpg`,
+      ...(work ? [remainsMainImage(work)] : []),
       ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/remains/${paddedId}/${i + 1}.jpg`),
     ],
-    [paddedId]
+    [work, paddedId]
   );
 
   const { images, probed } = useProbedImages(candidates, paddedId);
@@ -224,7 +224,7 @@ const RemainsDetail = () => {
             <ArtworkPurchase
               baseId={`remains-${work.id}`}
               title={work.title}
-              imageUrl={`/remains/${paddedId}/main.jpg`}
+              imageUrl={remainsMainImage(work)}
               options={[
                 {
                   key: "print-4x6",

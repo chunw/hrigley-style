@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CatalogExhibitions from "@/components/CatalogExhibitions";
-import { remainsWorks, catalogMeta, type RemainsWork } from "@/lib/remains";
+import { remainsWorks, catalogMeta, remainsMainImage, type RemainsWork } from "@/lib/remains";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products, getProductCollections } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
@@ -70,7 +70,7 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
 
         <img
           ref={imgRef}
-          src={`/remains/${padded}/thumb.jpg`}
+          src={remainsMainImage(work)}
           alt={work.title}
           style={{
             position: "absolute",
@@ -87,8 +87,8 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!img.src.endsWith("/main.jpg")) {
-              img.src = `/remains/${padded}/main.jpg`;
+            if (!img.src.endsWith("/thumb.jpg")) {
+              img.src = `/remains/${padded}/thumb.jpg`;
             } else {
               img.style.display = "none";
             }
@@ -127,7 +127,7 @@ const RemainsCatalog = () => {
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "Remains, a humorous, surreal mixed-media series recombining ancient terracotta figures into contemporary life. Original art and fine art prints, perfect as a unique gift.",
-    image: "/remains/01/main.jpg",
+    image: "/remains/01/main-wm-20261219.jpg",
     path: "/remains-catalog",
   });
 
