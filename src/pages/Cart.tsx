@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { estimatedDeliveryRange, formatDeliveryRange } from "@/lib/deliveryEstimate";
 import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { Minus, Plus, Trash2 } from "lucide-react";
@@ -20,7 +19,7 @@ const Cart = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { state, updateQuantity, removeItem, clearCart } = useCart();
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
 
   const formatPrice = (price: number, currency: string) => {
@@ -243,11 +242,7 @@ const Cart = () => {
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.tax}</span>
                       <span className="tracking-wide text-right">{t.cart.taxAtCheckout}</span>
                     </div>
-                    <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
-                      <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.estimatedDelivery}</span>
-                      <span className="tracking-wide text-right">{formatDeliveryRange(estimatedDeliveryRange(), lang)}</span>
-                    </div>
-                    <DeliveryEstimateTable />
+                    <DeliveryEstimateTable showDates />
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>
