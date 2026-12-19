@@ -85,6 +85,7 @@ export const motifs: Motif[] = [
       "watercolor-7",
       "watercolor-13",
       "watercolor-24",
+      "watercolor-5",
       "watercolor-54",
       "watercolor-69",
       "watercolor-70",
