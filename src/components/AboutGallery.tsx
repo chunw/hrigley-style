@@ -245,15 +245,15 @@ const PHOTOS: GalleryPhoto[] = [
     // Palo Alto. Caption links to the set listing; the Chinese is a
     // draft pending her review.
     src: "/about/gallery-black-mirrors-easels-20261218.webp",
-    captionEn: "Black Mirrors oil paintings on easels, painted in Palo Alto.",
-    captionZh: "黑镜油画在画架上，画于 Palo Alto。",
+    captionEn: "Black Mirrors oil paintings, made in Palo Alto, on easels.",
+    captionZh: "黑镜油画，作于帕洛阿尔托，置于画架。",
     captionLinks: {
       prefixEn: "",
       prefixZh: "",
       joinerEn: "",
       joinerZh: "",
-      suffixEn: " oil paintings on easels, painted in Palo Alto.",
-      suffixZh: "油画在画架上，画于 Palo Alto。",
+      suffixEn: " oil paintings, made in Palo Alto, on easels.",
+      suffixZh: "油画，作于帕洛阿尔托，置于画架。",
       links: [{ path: "/product/black-mirrors", nameEn: "Black Mirrors", nameZh: "黑镜" }],
     },
   },
