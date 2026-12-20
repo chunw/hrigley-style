@@ -161,7 +161,6 @@ export const translations = {
       addToCart: "ADD TO CART",
       addedToCartSuffix: " added to cart",
       noImage: "No image",
-      shippingIncluded: "Free Shipping",
       limitedEditionPrefix: "Limited edition of",
       limitedEditionSuffix: "",
       partOfCollectionPrefix: "Part of the",
@@ -174,7 +173,6 @@ export const translations = {
       seriesPrefix: "Series",
       inquire: "inquire",
       buyNow: "Buy Now",
-      shippingIncluded: "Free Shipping",
     },
     watercolorCatalog: {
       subtitle: "Visions in Watercolor",
@@ -464,7 +462,6 @@ export const translations = {
       addToCart: "加入购物车",
       addedToCartSuffix: "已加入购物车",
       noImage: "暂无图片",
-      shippingIncluded: "包邮",
       limitedEditionPrefix: "限量版，共",
       limitedEditionSuffix: "件",
       partOfCollectionPrefix: "属于",
@@ -477,7 +474,6 @@ export const translations = {
       seriesPrefix: "系列",
       inquire: "询价",
       buyNow: "立即购买",
-      shippingIncluded: "包邮",
     },
     watercolorCatalog: {
       subtitle: "水彩视界",
