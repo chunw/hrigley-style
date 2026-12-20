@@ -50,7 +50,7 @@ const AboutSection = () => {
             2026-12-19: stacked, so the gallery takes all the width;
             the Breakfast Residuals No. 1 wall photo that stood above
             it moved into the gallery itself the same evening). */}
-        <div className="mt-14 text-left">
+        <div className="mt-16 text-left sm:mt-24">
           <div className="w-full min-w-0">
             <AboutGallery />
           </div>
@@ -59,7 +59,7 @@ const AboutSection = () => {
         {/* Shipping & delivery (her call, 2026-12-04): the two settled
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
-        <div className="mx-auto mt-14 max-w-3xl text-center">
+        <div className="mx-auto mt-16 max-w-3xl text-center sm:mt-24">
           <h2 className="small-title text-2xl text-white sm:text-3xl">
             {pickLang(lang, "寄送与送达", "Shipping & delivery")}
           </h2>
