@@ -1026,11 +1026,14 @@ to blow up my inhale.`,
     // batch), so grid and gallery lead with the same file. The old 5.jpg and the hidden older 1.jpg are
     // removed so the old scene shows nowhere. Caption, her
     // correction the same day: framed giclee print.
-    cardImage: "/watercolors/03/cover-wm-20261219.jpg",
+    // Her call (2026-12-20): same framed photo cropped vertical 3:4
+    // for the grid, watermarked cover-vertical-wm-20261220.jpg; the
+    // earlier taller crop of the same photo hides behind it.
+    cardImage: "/watercolors/03/cover-vertical-wm-20261220.jpg",
     extraGalleryImages: ["/watercolors/03/cover-20261212b-wm-20261219.jpg"],
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
-      "cover-wm-20261219.jpg": { en: "Framed giclée print", zh: "装框微喷" },
+      "cover-vertical-wm-20261220.jpg": { en: "Framed giclée print", zh: "装框微喷" },
     },
     year: "2025",
     medium: "Watercolor on paper",
