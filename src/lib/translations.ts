@@ -202,9 +202,9 @@ export const translations = {
       categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     sfmomaCatalog: {
-      subtitle: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      subtitle: "Featured by San Francisco Museum of Modern Art",
       works: "works",
-      categoryLabel: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      categoryLabel: "Featured by San Francisco Museum of Modern Art",
     },
     usefulCatalog: {
       subtitle: "Slightly Useful Objects",
@@ -504,9 +504,9 @@ export const translations = {
       categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     sfmomaCatalog: {
-      subtitle: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+      subtitle: "旧金山现代艺术博物馆精选",
       works: "件作品",
-      categoryLabel: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+      categoryLabel: "旧金山现代艺术博物馆精选",
     },
     usefulCatalog: {
       subtitle: "微用之物",
