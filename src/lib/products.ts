@@ -1198,7 +1198,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280,
     // closeup-brown-angle X3IEE2WY 900x1600,
     // paper-day VGBAUH47 360x360 (Paper Day Reel frame, her original,
-    // added 2026-12-20 at her word).
+    // added 2026-12-20 at her word), cover-square 7NIDM5YT 950x950
+    // (square crop of the cover photo, her call 2026-12-20, replaces
+    // the uncropped cover in the gallery, old file kept).
     id: "toaster-necklace",
     madeToOrder: true,
     imageFolder: "toasternecklace",
@@ -1221,7 +1223,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Toaster Necklace, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/toasternecklace/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/toasternecklace/cover-square-wm-20261220.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1439,8 +1441,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
   // Removed from the gallery at her word 2026-12-19: white and pink
   // whole-chain close-ups, the video still and the brown angle shot.
-  // Files kept.
-  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg"],
+  // The uncropped cover left the gallery 2026-12-20 when its square
+  // crop became the cover, same photo, no duplicates. Files kept.
+  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg", "cover-wm-20261219.jpg"],
   // Duplicate white front and side views hidden 2026-12-20 at her word:
   // cover-white and side-white watermarked copies stay in the gallery,
   // the older AI cover and side copies leave it. Files kept.
@@ -1457,7 +1460,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-19): certificate-card photo first, then the
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
-  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
+  "toaster-necklace": ["cover-square-wm-20261220.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
   // Her pick (2026-12-20): the certificate-card real photo, formerly
   // third, is the cover; the white front and side views follow it.
   "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
