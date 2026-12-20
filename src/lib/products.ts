@@ -995,7 +995,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Cake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/spikedcupcakechoker/cover-full-2026-12-03.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1315,9 +1315,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
   "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
-  // The full-view cover first, then the previous cover (renamed cover-prev.png),
-  // then the rest in their usual order. Hidden files are filtered out first.
-  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
+  // Her call (2026-12-19): the black-background hand shot and the duplicate
+  // tag card removed. The white-background hand shot is the cover, then the
+  // pendant close-up, then the tag card (watermarked copy kept).
+  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "4.jpg", "8-wm-20261219.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
