@@ -257,6 +257,17 @@ const PHOTOS: GalleryPhoto[] = [
       links: [{ path: "/product/black-mirrors", nameEn: "Black Mirrors", nameZh: "黑镜" }],
     },
   },
+  {
+    // Her photo (2026-12-19), added at the end of the gallery on her
+    // call: Slightly Useful Objects on display in the studio, toaster
+    // necklace, boxed bacon and egg cursor clip, cake clip and hotdog
+    // clip on a tray with the series sign behind. Invisible watermark
+    // SHOP P5JU4ES1, 1117x1600. No product link; the Chinese caption
+    // is a draft pending her review.
+    src: "/about/gallery-suo-display-20261219-wm.jpg",
+    captionEn: "Slightly Useful Objects, objects on display in the studio.",
+    captionZh: "微用之物，工作室陈列的物件。",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
