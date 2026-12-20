@@ -11,7 +11,6 @@ import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
 import { pickLang } from "@/lib/bilingual";
 import {
   computeShipping,
-  isPaperOnly,
   US_FREE_SHIPPING_THRESHOLD,
   INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
   type ShippingDestination,
@@ -35,7 +34,6 @@ const Cart = () => {
   // estimated charge right away. The final charge is recomputed
   // server-side from the PayPal shipping address at checkout.
   const shipping = computeShipping(destination, state.total, state.items);
-  const paperOnly = isPaperOnly(state.items);
   const freeThreshold =
     destination === "international"
       ? INTERNATIONAL_FREE_SHIPPING_THRESHOLD
@@ -289,15 +287,6 @@ const Cart = () => {
                             lang,
                             `再加 $${(freeThreshold - state.total).toFixed(2)} 包邮。`,
                             `Add $${(freeThreshold - state.total).toFixed(2)} more for free shipping.`
-                          )}
-                        </p>
-                      )}
-                      {paperOnly && shipping > 0 && (
-                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
-                          {pickLang(
-                            lang,
-                            "纯纸品订单走信件价，无追踪。",
-                            "Paper only orders ship at the letter rate with no tracking."
                           )}
                         </p>
                       )}
