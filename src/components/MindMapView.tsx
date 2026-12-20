@@ -45,7 +45,7 @@ type ShopItem = {
 
 const STRINGS = {
   en: {
-    pageTitle: "Mind map",
+    pageTitle: "Shop map",
     pageIntro:
       "The whole shop as one map — the artist at the centre, each series a branch, every work on its own branch. Click a series to focus it, a card to open the work.",
     works: "works",
@@ -65,7 +65,7 @@ const STRINGS = {
     centreLabel: "Centre, Chun Wang. Drag to move.",
   },
   zh: {
-    pageTitle: "思维导图",
+    pageTitle: "商店地图",
     pageIntro:
       "全店作品在一张导图上：艺术家在中心，每个系列是分支，每件作品挂在自己的分支。点系列名聚焦，点卡片进入作品页。",
     works: "件作品",
@@ -429,9 +429,9 @@ const MIND_MAP_STYLE = `
 .mm-card.mm-isolated { opacity: 0.16; pointer-events: none; user-select: none; }
 .mm-node.mm-isolated { opacity: 0.45; }
 .mm-shell:fullscreen { background: #000; padding: 16px; overflow: hidden; }
-.mm-shell:fullscreen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
+.mm-shell:fullscreen .mm-scroll { height: calc(100dvh - 64px) !important; min-height: 0 !important; }
 .mm-shell:-webkit-full-screen { background: #000; padding: 16px; overflow: hidden; }
-.mm-shell:-webkit-full-screen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
+.mm-shell:-webkit-full-screen .mm-scroll { height: calc(100dvh - 64px) !important; min-height: 0 !important; }
 `;
 
 // Positions dragged (freely placed) nodes — stored as offsets from the
@@ -462,7 +462,8 @@ const loadDragOffsets = (): Record<string, { dx: number; dy: number }> => {
 
 type Camera = { scale: number; dx: number; dy: number };
 
-const MindMapView = () => {
+const MindMapView = ({ variant = "embedded" }: { variant?: "embedded" | "page" }) => {
+  const isPage = variant === "page";
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const strings = lang === "bi" ? mergeBilingual(STRINGS.zh, STRINGS.en) : STRINGS[lang];
@@ -642,7 +643,7 @@ const MindMapView = () => {
     if (!el) return;
     const box = el.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const pad = 16;
+    const pad = 8;
     const scale = Math.min((box.width - pad * 2) / rect.w, (box.height - pad * 2) / rect.h);
     setCamera({
       scale,
@@ -794,12 +795,6 @@ const MindMapView = () => {
     setCamera({ scale, dx: box.width / 2 - worldX * scale, dy: box.height / 2 - worldY * scale });
   }, []);
 
-  const setActualSize = useCallback(() => {
-    const el = viewRef.current;
-    if (!el) return;
-    const box = el.getBoundingClientRect();
-    setCamera({ scale: 1, dx: (box.width - layout.canvas.w) / 2, dy: (box.height - layout.canvas.h) / 2 });
-  }, [layout.canvas]);
 
   const toggleBranch = (key: string) => {
     if (activeBranch === key) setActiveBranch(null);
@@ -852,46 +847,43 @@ const MindMapView = () => {
     <div className="relative">
       <style>{MIND_MAP_STYLE}</style>
 
-        {isLoading ? (
+        {view === "grid" ? (
+          <div className="mt-2">
+            <ProductGrid searchQuery={searchQuery} onSearchChange={setSearchQuery} onMatchCountChange={setMatchedCount} matchedCount={matchedCount} hideOrderButton hideShippingLabel compactTop mobileTwoColumns />
+          </div>
+        ) : isLoading ? (
           <p className="handwritten py-20 text-center text-lg">{strings.loading}</p>
         ) : (
-          <section ref={shellRef} className="mm-shell mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex min-h-6 flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={fitWhole}
-                  className={`mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${
-                    !activeBranch ? "bg-foreground text-background" : ""
-                  }`}
-                >
+          <section ref={shellRef} className={`mm-shell ${isPage ? "w-full px-4 pb-8 pt-3 sm:px-6 lg:px-10" : "mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8"}`}>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.14em]">
+                <button type="button" onClick={fitWhole} className={`mm-hud border border-border px-2.5 py-1 transition-colors hover:bg-foreground hover:text-background ${!activeBranch ? "bg-foreground text-background" : ""}`}>
                   {activeBranch ? strings.showWholeMap : strings.fit}
                 </button>
-                <button type="button" onClick={() => zoomAtCentre(1.3)} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
-                  {strings.zoomIn}
-                </button>
-                <button type="button" onClick={() => zoomAtCentre(1 / 1.3)} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
-                  {strings.zoomOut}
-                </button>
-                <button type="button" onClick={setActualSize} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
-                  {strings.actual}
-                </button>
-                <button type="button" onClick={resetLayout} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
-                  {strings.resetLayout}
-                </button>
-                <button type="button" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${!showDetails ? "bg-foreground text-background" : ""}`}>
+                <button type="button" onClick={() => zoomAtCentre(1.3)} aria-label={strings.zoomIn} className="mm-hud border border-border px-2.5 py-1 transition-colors hover:bg-foreground hover:text-background">+</button>
+                <button type="button" onClick={() => zoomAtCentre(1 / 1.3)} aria-label={strings.zoomOut} className="mm-hud border border-border px-2.5 py-1 transition-colors hover:bg-foreground hover:text-background">−</button>
+                <button type="button" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails} className={`border border-border px-2.5 py-1 transition-colors hover:bg-foreground hover:text-background ${!showDetails ? "bg-foreground text-background" : ""}`}>
                   {strings.hideDetails}
                 </button>
-                <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${isFullscreen ? "bg-foreground text-background" : ""}`}>
+                <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen} className={`mm-hud border border-border px-2.5 py-1 transition-colors hover:bg-foreground hover:text-background ${isFullscreen ? "bg-foreground text-background" : ""}`}>
                   {isFullscreen ? strings.exitFullscreen : strings.fullscreen}
                 </button>
+                <button type="button" onClick={resetLayout} className="mm-hud px-1.5 py-1 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+                  {strings.resetLayout}
+                </button>
               </div>
+              {isPage && (
+                <div className="flex gap-1.5">
+                  {toggleButton("map", strings.viewMap)}
+                  {toggleButton("grid", strings.viewGrid)}
+                </div>
+              )}
             </div>
 
             <div
               ref={setScrollRef}
               className="mm-scroll relative overflow-hidden border border-border bg-black text-white"
-              style={{ height: "min(calc(100dvh - 310px), 900px)", minHeight: 500 }}
+              style={{ height: isPage ? "calc(100dvh - 238px)" : "min(calc(100dvh - 310px), 900px)", minHeight: isPage ? 520 : 500 }}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}

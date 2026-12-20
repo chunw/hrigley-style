@@ -19,7 +19,6 @@ const HomeAbout = () => {
       <ArtistPortrait />
 
       <div className="home-hero-artist-copy">
-        <p className="home-eyebrow">{t.home.aboutEyebrow}</p>
         <h2 className="home-section-title">{t.home.aboutTitle}</h2>
         <p className="home-section-intro">
           {t.home.aboutBlurb.split(/(Chun Wang|王淳)/g).map((part, i) =>
