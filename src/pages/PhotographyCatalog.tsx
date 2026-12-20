@@ -172,7 +172,7 @@ const PhotographyCatalog = () => {
     description: lang === "zh"
       ? catalogMeta.descriptionZh
       : "Inner Wilderness, fine art photography prints exploring solitude, time, and landscape. Original wall art and limited-edition prints by Chun Wang.",
-    image: "/photography/01/main.jpg",
+    image: "/photography/01/main-wm-20261219.jpg",
     path: "/photography-catalog",
   });
 
