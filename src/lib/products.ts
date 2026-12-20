@@ -1391,7 +1391,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call (2026-12-18): the Instagram photo of the dark blue form
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
-  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "4.jpg", "8-wm-20261219.jpg"],
+  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "4.jpg", "8-wm-20261219.jpg", "poster-wm-20261219.jpg"],
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
