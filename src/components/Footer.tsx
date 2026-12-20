@@ -21,6 +21,7 @@ const Footer = () => {
     { href: "/about", label: t.footer.navAbout },
     { href: "/cart", label: t.footer.navCart },
     { href: "/room-preview", label: t.footer.navPreviewRoom },
+    { href: "/postcard-desk", label: pickLang(lang, "明信片寄送", "Postcard Desk") },
   ];
 
   const headingClass =

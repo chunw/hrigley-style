@@ -36,6 +36,7 @@ import SearchPage from "./pages/Search";
 import HiddenItems from "./pages/HiddenItems";
 import WallPreview from "./pages/WallPreview";
 import RoomPreview from "./pages/RoomPreview";
+import PostcardDesk from "./pages/PostcardDesk";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +70,7 @@ const App = () => (
             <Route path="/catalogs" element={<Catalogs />} />
             <Route path="/wall-preview" element={<WallPreview />} />
             <Route path="/room-preview" element={<RoomPreview />} />
+            <Route path="/postcard-desk" element={<PostcardDesk />} />
             <Route path="/catalogs/book" element={<CatalogBook />} />
               <Route path="/all-items" element={<AllItems />} />
             <Route path="/index" element={<MotifIndex />} />
