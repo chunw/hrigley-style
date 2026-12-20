@@ -107,12 +107,11 @@ const SHOP_PRODUCT_SERIES: Record<string, string> = {
   "spirit-21-fine-art-print-packet": "spirit",
   "residuals-25-original": "watercolor-I",
   "breakfast-residuals-no-1-print": "watercolor-I",
-  // No Stationery branch in this view (her call, 2026-12-20): the
-  // bookmark set sits with Still Things, where the studio magnetic
-  // bookmark already lives by collection. The Meaningless Work
-  // postcard joined Still Things the same day by collection, so it
-  // needs no entry here.
-  "hand-painted-watercolor-bookmark-set": "watercolor-II",
+  // The Hand-Painted Watercolor Bookmark Set belongs to no
+  // collection (her call, 2026-12-20), so it gets no entry here and
+  // no branch in this view. The Meaningless Work postcard joined
+  // Still Things the same day by collection, so it needs no entry
+  // here either.
 };
 
 // Product collections that are the same series as a catalog branch, by the
