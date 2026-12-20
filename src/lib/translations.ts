@@ -68,7 +68,6 @@ export const translations = {
       seriesEyebrow: "Collections",
       seriesTitle: "Browse by series",
       seriesAction: "View series",
-      aboutEyebrow: "The artist",
       aboutTitle: "Meet the artist",
       aboutBlurb:
         "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across painting, photography, art objects, archives and web-based projects. All works and designs are original.",
@@ -370,7 +369,6 @@ export const translations = {
       seriesEyebrow: "作品系列",
       seriesTitle: "按系列浏览",
       seriesAction: "查看系列",
-      aboutEyebrow: "关于艺术家",
       aboutTitle: "关于艺术家",
       aboutBlurb:
         "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案与网络项目。作品和设计均为原创。",
