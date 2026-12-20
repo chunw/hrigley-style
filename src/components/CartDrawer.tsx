@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import {
@@ -34,6 +34,14 @@ const CartDrawer = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // The drawer has no inner scroll region: it grows with its contents
+  // and the page scrolls. It is anchored at the scroll position where
+  // it opened so it starts in view, then extends below the fold.
+  const [drawerTop, setDrawerTop] = useState(0);
+  useEffect(() => {
+    if (cartOpen) setDrawerTop(window.scrollY);
+  }, [cartOpen]);
+
   // Any navigation (the View Cart button, a link clicked behind the
   // overlay, back/forward) closes the drawer.
   useEffect(() => {
@@ -55,8 +63,19 @@ const CartDrawer = () => {
   };
 
   return (
-    <Sheet open={cartOpen} onOpenChange={(open) => { if (!open) closeCart(); }}>
-      <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
+    <Sheet open={cartOpen} modal={false} onOpenChange={(open) => { if (!open) closeCart(); }}>
+      {cartOpen && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-40 bg-black/80"
+          onClick={closeCart}
+        />
+      )}
+      <SheetContent
+        side="right"
+        className="absolute inset-y-auto right-0 flex h-auto min-h-dvh w-full flex-col sm:max-w-md"
+        style={{ top: drawerTop }}
+      >
         <SheetHeader>
           <SheetTitle className="cart-title flex items-center gap-3 font-bold uppercase tracking-[0.1em]">
             <img src="/apple-touch-icon.png" alt="" aria-hidden="true" className="h-9 w-9" />
@@ -64,7 +83,7 @@ const CartDrawer = () => {
           </SheetTitle>
         </SheetHeader>
 
-        <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1">
+        <div className="mt-4 space-y-4 pb-4">
           {state.items.length === 0 ? (
             <div className="flex h-full items-center justify-center py-8">
               <EmptyCartMessage />
@@ -124,7 +143,7 @@ const CartDrawer = () => {
           )}
         </div>
 
-        <div className="space-y-3 border-t border-border pt-4">
+        <div className="mt-auto space-y-3 border-t border-border pt-4">
           <div className="flex items-baseline justify-between font-helvetica text-sm">
             <span className="uppercase tracking-[0.15em] text-muted-foreground">
               {t.cart.items} ({state.itemCount}):
