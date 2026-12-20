@@ -1529,10 +1529,6 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
     "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
   },
-  "notes-from-the-road-postcard-packet": {
-    // Chinese is a Beignet draft awaiting her review.
-    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
-  },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
     "front.jpg": { en: "Front: Alone Together", zh: "正面：《我们之间的距离》" },
