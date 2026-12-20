@@ -1102,6 +1102,53 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Hidden draft listing (2026-12-19): not public, not for sale yet.
+    // Copy is a Beignet draft awaiting her review, Chinese included.
+    // Gallery leads with her real photos: three frames from her own
+    // Instagram Reels plus her hand-held photo. The piece is a white
+    // pointing-hand cursor on a metal clip. Two AI generated studio
+    // images follow, labelled as AI; the AI side view structure is
+    // inferred and has not been checked against the physical piece.
+    // All images are invisible-watermark SHOP versions. Real photos:
+    // cover JP9YYGZ2 720 x 810, hand H7017CQJ 1280 x 1600, pink table
+    // 4RG6S99T 720 x 760, tray 5UX4DRTR 720 x 900. AI images:
+    // SHFIUSQA and DWSXUGXI, both 1600 x 1600.
+    // Dimensions, materials, stock and made-to-order status are not
+    // confirmed yet, so those fields stay empty. No PayPal paylink,
+    // her call 2026-12-19.
+    id: "cursor-hair-clip",
+    imageFolder: "cursorhairclip",
+    title: "Cursor Hair Clip",
+    name: "Cursor Hair Clip",
+    title_zh: "光标发夹",
+    searchKeywords: "Cursor Hair Clip cursor hair clip pointing hand",
+    searchKeywordsZh: "光标发夹 光标 发夹 小手光标",
+    description_zh: "一只白色小手光标，装在金属发夹上。前四张是实拍图，后两张为 AI 生成图。",
+    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>前四张是实拍图，后两张为 AI 生成图。AI 侧面结构为推测，还没有跟实物核对。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 6,
+    currency: "USD",
+    description: "A white pointing-hand cursor on a metal hair clip. First four photos are real, last two are AI generated.",
+    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>The first four photos are real. The last two are AI generated, and the AI side view structure is inferred, not yet checked against the physical piece.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Cursor Hair Clip, white pointing-hand cursor on a metal hair clip, real photo",
+    image_url: new URL("../assets/products/cursorhairclip/real-cover-wm-20261219.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    hidden: false,
+    showInStorefront: true,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "rock-necklace",
     imageFolder: "rocknecklace",
     title: "Candy Rocks Necklace",
@@ -1343,6 +1390,8 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her real photos first, cover frame leading, AI studio images last.
+  "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
@@ -1400,6 +1449,15 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "cursor-hair-clip": {
+    // Chinese is a Beignet draft awaiting her review.
+    "real-cover-wm-20261219.jpg": { en: "Real photo, on the certificate card.", zh: "实拍，夹在证书卡上。" },
+    "real-hand-wm-20261219.jpg": { en: "Real photo, in hand.", zh: "实拍，手持。" },
+    "real-pink-wm-20261219.jpg": { en: "Real photo, with other pieces.", zh: "实拍，和其他作品一起。" },
+    "real-tray-wm-20261219.jpg": { en: "Real photo, on the tray.", zh: "实拍，托盘上。" },
+    "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
+    "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
+  },
   "notes-from-the-road-postcard-packet": {
     // Chinese is a Beignet draft awaiting her review.
     "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
