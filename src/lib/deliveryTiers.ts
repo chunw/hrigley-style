@@ -11,18 +11,16 @@
  * superseding the earlier four-tier table. International windows do
  * not include customs clearance time.
  *
- * Scheme A update, her approval 2026-12-19: international orders
- * ship at the Pirate Ship Simple Export Rate (Asendia), so the
- * international estimate is 1 to 4 weeks instead of 7 to 14 business
- * days. The United States tier stays 5 to 7 business days. Shipping
- * charges live in src/lib/shippingRates.ts.
+ * Her call, 2026-12-20: the cart shipping list shows the arrival
+ * estimate beside each charge, United States 5 to 7 business days
+ * and international 7 to 14 business days. Shipping charges live in
+ * src/lib/shippingRates.ts.
  */
 export interface DeliveryTier {
   id: "us" | "international";
   en: string;
   zh: string;
-  /** Day counts for the estimated date range: business days for the
-   *  United States tier, calendar days for the international tier. */
+  /** Business day counts for the estimated date range. */
   minDays: number;
   maxDays: number;
   businessDays: boolean;
@@ -46,10 +44,10 @@ export const DELIVERY_TIERS: DeliveryTier[] = [
     en: "Outside the United States",
     zh: "美国以外",
     minDays: 7,
-    maxDays: 28,
-    businessDays: false,
-    daysEn: "1–4 weeks",
-    daysZh: "1–4 周",
+    maxDays: 14,
+    businessDays: true,
+    daysEn: "7–14 business days",
+    daysZh: "7–14 个工作日",
   },
 ];
 

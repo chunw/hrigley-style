@@ -11,11 +11,10 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
+import ShippingArrivalList from "@/components/ShippingArrivalList";
 import { pickLang } from "@/lib/bilingual";
 import {
   computeShipping,
-  US_FREE_SHIPPING_THRESHOLD,
-  INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
   type ShippingDestination,
 } from "@/lib/shippingRates";
 
@@ -163,13 +162,7 @@ const CartDrawer = () => {
               </button>
             ))}
           </div>
-          <p className="font-helvetica text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
-            {pickLang(
-              lang,
-              `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
-              `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
-            )}
-          </p>
+          <ShippingArrivalList total={state.total} items={state.items} destination={destination} />
           <div className="flex items-baseline justify-between border-t border-border pt-3 font-helvetica text-base">
             <span className="font-medium uppercase tracking-[0.12em]">{t.cart.total}</span>
             <span className="font-medium tracking-wide tabular-nums">${(state.total + shipping).toFixed(2)}</span>
