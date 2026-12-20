@@ -1,7 +1,8 @@
 /**
- * Single source of truth for shipping charges (Scheme A, her approval
- * 2026-12-19: 「方案A思路很好」 then 「可以」; the numbers below were
- * proposed by Beignet and are pending her final confirmation).
+ * Single source of truth for shipping charges (Scheme A, her final
+ * decisions 2026-12-19 evening: international free over $75, flat
+ * $9.99 under with no framed or object distinction, pure paper
+ * orders at letter rates, duties prepaid by her for the EU only).
  *
  * The About shipping list, the cart summary, the cart drawer and the
  * PayPal order amounts (api/paypal/create-order.ts and
@@ -11,24 +12,31 @@
  *
  * Rules:
  * - United States: free shipping on orders of $35 or more, otherwise
- *   a flat $4.95.
- * - Outside the United States: flat $14.99 for paper and small flat
- *   items, flat $28 for objects and framed pieces. Duties and import
- *   taxes are paid by the buyer (DDU); the shop does not prepay them.
- *   The $14.99 tier tracks the Pirate Ship Simple Export Rate cost
- *   for parcels up to 0.5 lb (checked 2026-12-19).
+ *   a flat $4.95. Pure paper orders ship at a $1.95 letter rate with
+ *   no tracking.
+ * - Outside the United States: free shipping on orders of $75 or
+ *   more, otherwise a flat $9.99 whatever the order holds, framed
+ *   pieces and objects included. Pure paper orders ship at a $3.95
+ *   letter rate with no tracking. She subsidizes the difference
+ *   against the Pirate Ship Simple Export Rate cost.
+ * - Duties: prepaid by her on EU orders, the only destinations
+ *   Pirate Ship Simple Export Rate can prepay (through Zonos,
+ *   checked 2026-12-19). Everywhere else duties and import taxes
+ *   are the buyer's responsibility.
  */
 
 export const US_FREE_SHIPPING_THRESHOLD = 35;
 export const US_FLAT_SHIPPING = 4.95;
-export const INTERNATIONAL_FLAT_SHIPPING = 14.99;
-export const INTERNATIONAL_PARCEL_SHIPPING = 28;
+export const US_PAPER_SHIPPING = 1.95;
+export const INTERNATIONAL_FREE_SHIPPING_THRESHOLD = 75;
+export const INTERNATIONAL_FLAT_SHIPPING = 9.99;
+export const INTERNATIONAL_PAPER_SHIPPING = 3.95;
 
 /**
- * How an item ships internationally: "flat" is paper and small flat
- * items (prints, cards, postcard sets), "parcel" is objects and
- * framed pieces. One parcel item puts the whole order in the parcel
- * tier.
+ * How an item ships: "flat" is paper (unframed prints, cards,
+ * postcards), "parcel" is objects and framed pieces. An order of
+ * paper only ships at the letter rate; one parcel item puts the
+ * whole order on the flat parcel rate.
  */
 export type ShippingClass = "flat" | "parcel";
 
@@ -40,9 +48,9 @@ export interface ShippingItem {
 
 const roundCents = (n: number) => Math.round(n * 100) / 100;
 
-/** The international tier for a set of items: parcel wins over flat. */
-export function internationalShippingClass(items: ShippingItem[]): ShippingClass {
-  return items.some((item) => item.shippingClass === "parcel") ? "parcel" : "flat";
+/** True when every item is paper, so the order ships as a letter. */
+export function isPaperOnly(items: ShippingItem[]): boolean {
+  return items.length > 0 && items.every((item) => item.shippingClass !== "parcel");
 }
 
 /**
@@ -59,12 +67,13 @@ export function computeShipping(
   itemTotal: number,
   items: ShippingItem[]
 ): number {
+  const paperOnly = isPaperOnly(items);
   if (destination === "us") {
-    return itemTotal >= US_FREE_SHIPPING_THRESHOLD ? 0 : US_FLAT_SHIPPING;
+    if (itemTotal >= US_FREE_SHIPPING_THRESHOLD) return 0;
+    return paperOnly ? US_PAPER_SHIPPING : US_FLAT_SHIPPING;
   }
-  return internationalShippingClass(items) === "parcel"
-    ? INTERNATIONAL_PARCEL_SHIPPING
-    : INTERNATIONAL_FLAT_SHIPPING;
+  if (itemTotal >= INTERNATIONAL_FREE_SHIPPING_THRESHOLD) return 0;
+  return paperOnly ? INTERNATIONAL_PAPER_SHIPPING : INTERNATIONAL_FLAT_SHIPPING;
 }
 
 /** Shipping destination from an ISO country code, e.g. "US" or "CA". */

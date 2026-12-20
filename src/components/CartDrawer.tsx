@@ -12,7 +12,10 @@ import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { pickLang } from "@/lib/bilingual";
-import { US_FREE_SHIPPING_THRESHOLD } from "@/lib/shippingRates";
+import {
+  US_FREE_SHIPPING_THRESHOLD,
+  INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
+} from "@/lib/shippingRates";
 
 /**
  * The cart side drawer, built on the site's existing Sheet (side panel)
@@ -129,8 +132,8 @@ const CartDrawer = () => {
             <span className="tracking-wide text-right">
               {pickLang(
                 lang,
-                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮`,
-                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}`
+                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
+                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
               )}
             </span>
           </div>

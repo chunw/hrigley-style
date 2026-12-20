@@ -16,8 +16,10 @@ import {
  * amount.value = item_total + shipping_total + tax_total, with all
  * parts in the breakdown. Shipping follows Scheme A
  * (src/lib/shippingRates.ts): United States free at $35 or more,
- * flat $4.95 under; international flat $14.99 or $28 by the items'
- * shipping classes, which create-order stored in custom_id. New York
+ * flat $4.95 under; international free at $75 or more, flat $9.99
+ * under; paper only orders at letter rates, $1.95 US and $3.95
+ * international. The items' shipping classes, which create-order
+ * stored in custom_id, decide paper only. New York
  * tax is charged on items plus shipping, since New York taxes
  * delivery charges by the seller. Non-NY and non-US addresses patch
  * the tax back to 0.

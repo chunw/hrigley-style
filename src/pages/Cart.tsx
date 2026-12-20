@@ -11,7 +11,9 @@ import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
 import { pickLang } from "@/lib/bilingual";
 import {
   computeShipping,
+  isPaperOnly,
   US_FREE_SHIPPING_THRESHOLD,
+  INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
   type ShippingDestination,
 } from "@/lib/shippingRates";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
@@ -35,6 +37,11 @@ const Cart = () => {
   const shipping = destination
     ? computeShipping(destination, state.total, state.items)
     : null;
+  const paperOnly = isPaperOnly(state.items);
+  const freeThreshold =
+    destination === "international"
+      ? INTERNATIONAL_FREE_SHIPPING_THRESHOLD
+      : US_FREE_SHIPPING_THRESHOLD;
   const orderTotal = state.total + (shipping ?? 0);
 
   const formatPrice = (price: number, currency: string) => {
@@ -257,8 +264,8 @@ const Cart = () => {
                           {shipping === null
                             ? pickLang(
                                 lang,
-                                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮`,
-                                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}`
+                                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
+                                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
                               )
                             : shipping === 0
                               ? t.cart.shippingFree
@@ -286,12 +293,21 @@ const Cart = () => {
                           </button>
                         ))}
                       </div>
-                      {destination === "us" && shipping !== null && shipping > 0 && (
+                      {destination && shipping !== null && shipping > 0 && (
                         <p className="mt-2 text-xs text-muted-foreground">
                           {pickLang(
                             lang,
-                            `再加 $${(US_FREE_SHIPPING_THRESHOLD - state.total).toFixed(2)} 美国境内包邮。`,
-                            `Add $${(US_FREE_SHIPPING_THRESHOLD - state.total).toFixed(2)} more for free US shipping.`
+                            `再加 $${(freeThreshold - state.total).toFixed(2)} 包邮。`,
+                            `Add $${(freeThreshold - state.total).toFixed(2)} more for free shipping.`
+                          )}
+                        </p>
+                      )}
+                      {destination && paperOnly && shipping !== null && shipping > 0 && (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          {pickLang(
+                            lang,
+                            "纯纸品订单走信件价，无追踪。",
+                            "Paper only orders ship at the letter rate with no tracking."
                           )}
                         </p>
                       )}
@@ -299,8 +315,8 @@ const Cart = () => {
                         <p className="mt-2 text-xs text-muted-foreground">
                           {pickLang(
                             lang,
-                            "关税和进口税由买家承担，不含在运费里。",
-                            "Duties and import taxes are paid by the buyer and are not included in shipping."
+                            "欧盟订单关税由我预付。其他国家和地区的关税和进口税由买家承担。",
+                            "Duties on EU orders are prepaid by me. Duties and import taxes for other countries are the buyer's responsibility."
                           )}
                         </p>
                       )}

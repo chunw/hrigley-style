@@ -49,13 +49,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Destination shipping and sales tax are not known until the buyer
     // picks a shipping address inside PayPal. The order starts on the
     // United States shipping rule (free at $35 or more, flat $4.95
-    // under) with tax_total 0, and /api/paypal/update-order-tax
+    // under, $1.95 for paper only) with tax_total 0, and
+    // /api/paypal/update-order-tax
     // patches the real shipping and tax in from the buttons'
     // onShippingChange callback. The breakdown must always sum to the
     // charged value: item_total + shipping_total + tax_total = value.
     // Each item's shipping class rides in custom_id so the patch
-    // endpoint can price the international tier without trusting the
-    // client a second time.
+    // endpoint can tell a paper only order from a parcel order
+    // without trusting the client a second time.
     const shippingTotal = computeShipping("us", itemTotal, items);
     const taxTotal = 0;
     const total = Math.round((itemTotal + shippingTotal + taxTotal) * 100) / 100;
