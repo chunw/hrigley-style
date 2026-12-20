@@ -35,7 +35,7 @@ const SfmomaCatalog = () => {
   }, [data, motif]);
 
   usePageMeta({
-    title: "Featured by San Francisco Museum of Modern Art (SFMOMA) - Chun Wang Studio Shop",
+    title: "Featured by San Francisco Museum of Modern Art - Chun Wang Studio Shop",
     description:
       "Works by Chun Wang featured by the San Francisco Museum of Modern Art (SFMOMA).",
     path: "/featured-by-sfmoma",
