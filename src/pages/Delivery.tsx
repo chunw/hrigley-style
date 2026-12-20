@@ -1,17 +1,26 @@
-import deliveryGif from "@/assets/delivery.gif";
 import deliveryJpg from "@/assets/delivery.jpg";
 import deliveryExampleOrderPng from "@/assets/delivery_example order.png";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { DELIVERY_TIERS } from "@/lib/deliveryTiers";
+import { DELIVERY_CUSTOMS_NOTE, DELIVERY_TIERS } from "@/lib/deliveryTiers";
 
 // Placeholder template: replace name, message, tracking link and product names per order
 const customerName = "[Customer Name]";
 const trackingNumber = "[Tracking Number]";
 const trackingLink = "[Tracking Link]";
 const carrier = "USPS Priority Mail International";
-const estimatedArrival = DELIVERY_TIERS.find((t) => t.id === "international")!.daysEn;
-const itemName = "[Product Name]";
-const quantity = "[Quantity]";
+const estimatedArrivalHtml = DELIVERY_TIERS.map((t) => `${t.en}: ${t.daysEn}`).join("<br>");
+// Package contents: one row per item, replace image, name and detail per order
+const packageItems = [
+  { image: "https://www.chunwangshop.com/watercolors/07/main-wm-20261219.jpg", name: "[Product Name 1]", detail: "[Option, quantity]" },
+  { image: "https://www.chunwangshop.com/watercolors/03/cover-wm-20261219.jpg", name: "[Product Name 2]", detail: "[Option, quantity]" },
+  { image: "https://www.chunwangshop.com/watercolors/01/cover-wall-wm-20261219.jpg", name: "[Product Name 3] ♡", detail: "[Option, quantity]" },
+];
+const packageItemsHtml = `<table class="package-table" cellpadding="0" cellspacing="0" role="presentation">${packageItems
+  .map(
+    (item) =>
+      `<tr><td class="package-thumb-cell"><img class="package-thumb" src="${item.image}" alt="" width="64" height="64" /></td><td class="package-name-cell"><div class="package-name">${item.name}</div><div class="package-detail">${item.detail}</div></td></tr>`,
+  )
+  .join("")}</table>`;
 
 // Order progress marker: set currentStep per order (1 to 4)
 const currentStep = 3;
@@ -38,7 +47,6 @@ const deliveryHtml = `<!DOCTYPE html>
   <title>Your Package Is On Its Way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
 
   <!--[if mso]>
   <noscript>
@@ -53,217 +61,9 @@ const deliveryHtml = `<!DOCTYPE html>
     table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
     img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
 
-    :root {
-      --handwritten-font: 'Gloria Hallelujah', 'Comic Sans MS', 'Bradley Hand', 'Marker Felt', 'Chalkboard SE', cursive;
-    }
-
     body {
       font-family: 'Space Mono', 'Courier New', monospace;
       font-size: 16px;
-    }
-
-    /* ===== ANIMATION SCENE ===== */
-    .scene-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 600px;
-      height: 320px;
-      overflow: hidden;
-      background: #ffffff;
-      margin: 0 auto;
-    }
-
-    .moon {
-      position: absolute;
-      top: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #d42b1a;
-      animation: moonPulse 3s ease-in-out infinite;
-      box-shadow: 0 0 40px 15px rgba(212,43,26,0.35), 0 0 90px 30px rgba(212,43,26,0.15);
-    }
-    @keyframes moonPulse {
-      0%,100% { box-shadow: 0 0 40px 15px rgba(212,43,26,0.35), 0 0 90px 30px rgba(212,43,26,0.15); }
-      50%      { box-shadow: 0 0 60px 25px rgba(212,43,26,0.55), 0 0 120px 50px rgba(212,43,26,0.25); }
-    }
-
-    .mountains-div {
-      position: absolute;
-      bottom: 126px;
-      left: 0; right: 0;
-      height: 80px;
-    }
-
-    .ground {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 130px;
-      background: #ffffff;
-    }
-    .ground::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: #ffffff;
-    }
-
-    .track {
-      position: absolute;
-      bottom: 128px; left: 0; right: 0;
-      height: 3px;
-      background: #ffffff;
-      animation: trackScroll 0.8s linear infinite;
-    }
-    @keyframes trackScroll {
-      from { background-position: 0 0; }
-      to   { background-position: -28px 0; }
-    }
-
-    /* Oil pump */
-    .pump {
-      position: absolute;
-      bottom: 124px;
-      left: 18px;
-      width: 80px;
-      height: 100px;
-      animation: pumpBob 2s ease-in-out infinite;
-      transform-origin: bottom center;
-    }
-    @keyframes pumpBob {
-      0%,100% { transform: rotate(0deg); }
-      50%      { transform: rotate(-1.5deg); }
-    }
-
-    /* Scattered boxes */
-    .box-flat {
-      position: absolute;
-      bottom: 128px;
-      left: 155px;
-      width: 80px; height: 48px;
-      background: #ffffff;
-      border: 1.5px solid #000000;
-      transform: rotate(-7deg);
-      transform-origin: bottom left;
-    }
-    .box-flat-stripe {
-      height: 8px;
-      background: #d42b1a;
-      margin-top: 18px;
-    }
-    .box-upright {
-      position: absolute;
-      bottom: 128px;
-      right: 30px;
-      width: 54px; height: 66px;
-      background: #ffffff;
-      border: 1.5px solid #000000;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    /* Bear + box walking */
-    .bear-group {
-      position: absolute;
-      bottom: 128px;
-      animation: bearWalk 7s linear infinite;
-    }
-    @keyframes bearWalk {
-      0%   { left: -160px; }
-      100% { left: 660px; }
-    }
-
-    .amazon-box {
-      position: relative;
-      width: 68px; height: 42px;
-      background: #ffffff;
-      border: 1.5px solid #000000;
-      border-radius: 1px;
-    }
-    .amazon-box-stripe {
-      position: absolute;
-      top: 50%; transform: translateY(-50%);
-      left: 0; right: 0;
-      height: 8px;
-      background: #d42b1a;
-    }
-    .amazon-box-arrow {
-      position: absolute;
-      bottom: 5px; left: 50%;
-      transform: translateX(-50%);
-      font-size: 14px; color: #d42b1a;
-      font-family: Arial, sans-serif;
-      font-weight: 900; line-height:1;
-    }
-    .bear-svg {
-      position: absolute;
-      bottom: 38px;
-      left: -4px;
-      width: 76px;
-      animation: bearBob 0.45s ease-in-out infinite alternate;
-    }
-    @keyframes bearBob {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-4px); }
-    }
-
-    /* Scanlines */
-    .scanlines {
-      position: absolute; inset: 0;
-      background: #ffffff;
-      pointer-events: none;
-    }
-
-    /* Status bar inside scene */
-    .scene-status {
-      position: absolute;
-      bottom: 14px; left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      width: 90%;
-    }
-    .scene-status-text {
-      font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
-      font-size: 22px;
-      color: #000000;
-      letter-spacing: 5px;
-      text-shadow: none;
-      display: block;
-      margin-bottom: 6px;
-      animation: textFlicker 5s ease-in-out infinite;
-    }
-    @keyframes textFlicker {
-      0%,88%,100% { opacity: 1; }
-      90% { opacity: 0.8; }
-      94% { opacity: 1; }
-      97% { opacity: 0.85; }
-    }
-    .progress-track {
-      width: 100%; height: 3px;
-      background: #ffffff;
-      border-radius: 2px; overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: #d42b1a;
-      box-shadow: 0 0 10px rgba(212,43,26,0.8);
-      border-radius: 2px;
-      animation: progressFill 7s linear infinite;
-    }
-    @keyframes progressFill {
-      0%   { width: 10%; }
-      100% { width: 100%; }
-    }
-    .progress-eta {
-      font-family: 'Space Mono', 'Courier New', monospace;
-      font-size: 12px;
-      color: #000000;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 5px;
-      display: block;
     }
 
     /* ===== EMAIL CHROME ===== */
@@ -306,11 +106,10 @@ const deliveryHtml = `<!DOCTYPE html>
       margin-bottom: 10px;
     }
     .email-headline {
-      font-family: var(--handwritten-font);
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 24px;
+      font-family: Aileron, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-size: 30px;
       color: #000000;
       line-height: 1.1;
       margin-bottom: 20px;
@@ -433,8 +232,7 @@ const deliveryHtml = `<!DOCTYPE html>
       font-size: 16px;
       padding: 14px 36px;
       margin-bottom: 32px;
-      transition: background 0.2s;
-    }
+          }
     .cta-btn:link,
     .cta-btn:visited,
     .cta-btn:hover,
@@ -481,6 +279,13 @@ const deliveryHtml = `<!DOCTYPE html>
     }
     .attached-note-body strong { color: #000000; font-weight: 400; }
 
+    .package-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .package-table td { padding: 8px 0; border-top: 1px solid #f3d7e6; vertical-align: middle; }
+    .package-table tr:first-child td { border-top: 0; }
+    .package-thumb-cell { width: 76px; }
+    .package-thumb { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+    .package-name { font-family: Aileron, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.45; color: #000000; }
+    .package-detail { font-family: Aileron, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.45; color: #555555; margin-top: 2px; }
     .footer-text {
       font-size: 12px;
       color: #000000;
@@ -535,26 +340,31 @@ const deliveryHtml = `<!DOCTYPE html>
       <!-- EMAIL BODY -->
       <div class="email-body">
         <div style="margin-bottom:36px;">
-          <img src="${deliveryGif}" alt="Delivery animation" style="display:block;width:100%;height:auto;" />
+          <img src="${deliveryJpg}" alt="Your package is on its way" style="display:block;width:100%;height:auto;" />
         </div>
 
       
 
         <div class="email-greeting"><span style="font-family: Helvetica, Arial, sans-serif;">Hi ${customerName},</span></div>
         <div class="email-headline">Your order<br>has <span>shipped</span> 📦</div>
-        <div class="email-body-text">[Your message here]</div>
+        <div class="email-body-text">[Your message here]<br>Packed by hand in New York, with a certificate or label in the parcel. Thank you for giving this work a home.</div>
 
         ${deliveryStepsHtml}
+
+        <div class="tracking-box">
+          <div class="tracking-label">Tracking number</div>
+          <div class="tracking-number">${trackingNumber}</div>
+          <div class="tracking-row">
+            <div class="tracking-field"><div class="tracking-field-label">Carrier</div><div class="tracking-field-value">${carrier}</div></div>
+            <div class="tracking-field"><div class="tracking-field-label">Estimated arrival</div><div class="tracking-field-value">${estimatedArrivalHtml}<br>${DELIVERY_CUSTOMS_NOTE.en}</div></div>
+          </div>
+        </div>
 
         <a href="${trackingLink}" target="_blank" rel="noopener noreferrer" class="cta-btn">Track Your Package</a>
 
         <div class="attached-note">
           <div class="attached-note-label">📦 In this package</div>
-          <div class="attached-note-body">
-            <strong>[Product Name 1]</strong><br>
-            <strong>[Product Name 2]</strong><br>
-            <strong>[Product Name 3]</strong> ♡
-          </div>
+          ${packageItemsHtml}
         </div>
 
         <div class="footer-text">
