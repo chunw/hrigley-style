@@ -268,6 +268,17 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Slightly Useful Objects, objects on display in the studio.",
     captionZh: "微用之物，工作室陈列的物件。",
   },
+  {
+    // Her photo (2026-12-12): the Breakfast Residuals No. 1 framed
+    // original on the wall with its exhibition label. It stood as the
+    // large photo above the gallery until her call on 2026-12-19 to
+    // move it into the studio gallery; the product listing keeps the
+    // same photo. Caption and link carried over from the large photo.
+    src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
+    captionLink: "/watercolors/1",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
