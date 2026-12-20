@@ -1422,7 +1422,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg"],
   "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg", "cover-instagram-20261218.jpg"],
   "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg", "decay-sfmoma-header-20261208.jpg"],
-  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg", "8-wm-20261219.jpg"],
   "tote": ["cover-2026-12-04.webp", "4.jpg"],
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
   // Removed from the gallery at her word 2026-12-19: white and pink
@@ -1491,7 +1491,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call (2026-12-18): the Instagram photo of the dark blue form
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
-  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "4.jpg", "8-wm-20261219.jpg"],
+  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "4.jpg", "poster-wm-20261219.jpg"],
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
