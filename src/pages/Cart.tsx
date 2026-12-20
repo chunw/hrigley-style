@@ -80,17 +80,43 @@ const Cart = () => {
   // then approves the final total. Tax and duties are included in
   // the price (her call, 2026-12-19), never added at checkout.
   // Types mirror the PayPal JS SDK callback shape.
-  const onShippingAddressChange = async (data: {
-    orderID?: string;
-    shippingAddress?: { city: string; state: string; countryCode: string; postalCode: string };
-  }) => {
+  const patchShippingForAddress = async (
+    orderID: string | undefined,
+    shippingAddress: { countryCode?: string; country_code?: string } | undefined
+  ) => {
     const response = await fetch("/api/paypal/update-order-tax", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ orderID: data.orderID, shippingAddress: data.shippingAddress }),
+      body: JSON.stringify({ orderID, shippingAddress }),
     });
     if (!response.ok) {
       throw new Error("Failed to update shipping for the address entered.");
+    }
+  };
+
+  const onShippingAddressChange = async (data: {
+    orderID?: string;
+    shippingAddress?: { city: string; state: string; countryCode: string; postalCode: string };
+  }) => patchShippingForAddress(data.orderID, data.shippingAddress);
+
+  // Guest card checkout does not reliably fire
+  // onShippingAddressChange when the buyer switches country
+  // inside PayPal (her test 2026-12-20: Uruguay still showed the
+  // US total), so the legacy onShippingChange callback is wired
+  // to the same server patch. Whichever callback PayPal sends,
+  // the order amount is recomputed from the address country.
+  const onShippingChange = async (
+    data: {
+      orderID?: string;
+      shipping_address?: { city?: string; state?: string; country_code?: string; postal_code?: string };
+    },
+    actions: { resolve: () => Promise<void>; reject: () => Promise<void> }
+  ) => {
+    try {
+      await patchShippingForAddress(data.orderID, data.shipping_address);
+      return actions.resolve();
+    } catch {
+      return actions.reject();
     }
   };
 
@@ -326,8 +352,10 @@ const Cart = () => {
                       <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: "USD" }}>
                         <PayPalButtons
                           style={{ layout: "vertical", label: "pay" }}
+                          forceReRender={[destination, orderTotal]}
                           createOrder={createOrder}
                           onShippingAddressChange={onShippingAddressChange}
+                          onShippingChange={onShippingChange}
                           onApprove={onApprove}
                           onError={onError}
                         />
