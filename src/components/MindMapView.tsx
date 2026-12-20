@@ -945,8 +945,8 @@ const MindMapView = () => {
                               className={`mm-item mm-card absolute ${isolated ? "mm-isolated" : ""} ${draggingKey === item.id ? "mm-dragging" : ""}`}
                               style={{ left: cardRect.x, top: cardRect.y, width: cardRect.w, height: cardRect.h }}
                             >
-                              <span className="flex h-full w-full flex-col border border-white/20 bg-white text-left text-black">
-                                <span className={`mm-thumb relative flex ${longTitle ? "h-[76px]" : "h-[112px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
+                              <span className="flex h-full w-full flex-col border border-white/20 bg-black p-1.5 text-left text-white">
+                                <span className={`mm-thumb relative flex ${longTitle ? "h-[92px]" : "h-[128px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
                                   <img
                                     src={item.image_url ?? "/placeholder.svg"}
                                     alt={title}
@@ -966,8 +966,8 @@ const MindMapView = () => {
                                     </span>
                                   )}
                                 </span>
-                                <span className="flex flex-1 flex-col px-2 pb-1.5 pt-1">
-                                  <span className="product-title leading-tight text-black" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
+                                <span className="flex flex-1 flex-col px-0.5 pb-0.5 pt-1.5">
+                                  <span className="product-title leading-tight text-white" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
                                     {title || "\u00a0"}
                                     {showDetails && isHighlightedGridItem(item.id) && (
                                       <span className="ml-0.5 leading-none" style={{ color: "rgb(244,114,182)" }}>
@@ -975,7 +975,7 @@ const MindMapView = () => {
                                       </span>
                                     )}
                                   </span>
-                                  {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-black">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
+                                  {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-white/80">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
                                 </span>
                               </span>
                             </Link>
