@@ -221,7 +221,6 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
                 <p className="text-sm font-helvetica tracking-wide text-foreground product-price">
                   {renderHighlightedText(priceLabel ?? `${currency === 'gbp' ? '£' : '$'}${price.toFixed(2)}`)}
                 </p>
-                {!hideShippingLabel && <p className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</p>}
                 {!hideOrderButton && !soldOut && (
                   <Button
                     variant="default"

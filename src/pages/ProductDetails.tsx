@@ -287,9 +287,6 @@ const ProductDetails = () => {
               <span className="text-xl font-helvetica tracking-wide text-foreground">
                 {formatPrice(product.price)}
               </span>
-              {!product.soldOut && !notForSale && (
-                <span className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</span>
-              )}
             </div>
 
             {/* An original states clearly that it comes with a
