@@ -18,18 +18,18 @@ const WatercolorSeriesCatalog = () => {
   const { seriesSlug } = useParams<{ seriesSlug: string }>();
   const series = seriesList.find((s) => s.slug === seriesSlug);
   // Grid order: a pinned work leads, highlighted works next, the rest
-  // after. Residuals has its own ruling (her calls, 2026-12-08 and
-  // 2026-12-19): the first four cards are fixed, in this order: the
-  // Breakfast Residuals No. 1 print listing, then records 1, 3, and 7.
-  // The third row is Lunch Residuals No. 7, No. 8, and No. 5 (records
-  // 69, 70, 26), and the heart, Residuals #25, closes the catalog.
+  // after. Residuals has its own ruling (her calls, 2026-12-08,
+  // 2026-12-19, and 2026-12-20): the Breakfast Residuals No. 1 print
+  // listing and record 1 lead with record 7, then Lunch Residuals
+  // No. 4 (record 24), the heart Residuals #25, and Breakfast
+  // Residuals No. 3 (record 3) sit in one row, in that order.
   // The full sequence is spelled out, like ROAD_ORDER below, so the
   // row ruling holds whatever the data order does.
   const RESIDUALS_ORDER = [
-    "breakfast-residuals-no-1-print", "1", "3", // row 1
-    "7", "54", "24", // row 2
-    "69", "70", "26", // row 3: Lunch No. 7, No. 8, No. 5 (her call, 2026-12-19)
-    "8", "13", "residuals-25-original", // row 4: the heart last (her call, 2026-12-19)
+    "breakfast-residuals-no-1-print", "1", "7", // row 1
+    "24", "residuals-25-original", "3", // row 2: Lunch No. 4, Residuals #25, Breakfast No. 3 (her call, 2026-12-20)
+    "54", "69", "70", // row 3
+    "26", "8", "13", // row 4
   ];
   // Notes from the Road country order is hers (2026-12-13): Colombia,
   // Japan, Costa Rica, Thailand, Norway, Mexico, the United States,
