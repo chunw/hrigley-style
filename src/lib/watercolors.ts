@@ -804,6 +804,9 @@ to blow up my inhale.`,
     id: "24",
      title: "Lunch Residuals No. 4: Half a Birthday Cake",
     titleZh: "午餐残留 其四：半块生日蛋糕",
+    // Cover: her edited version with the upper knife darkened a touch
+    // (2026-12-20), invisible-watermarked; painting scan follows.
+    cardImage: "/watercolors/24/cover-wm-20261220.jpg",
     series: "I",
     printInCatalog: true,
     showInStorefront: true,
