@@ -26,23 +26,21 @@ const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID as string | undef
 const Cart = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { state, updateQuantity, removeItem, clearCart } = useCart();
+  const { state, updateQuantity, removeItem, clearCart, destination, setDestination } = useCart();
   const { t, lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
-  // Region the buyer picks to preview shipping (Scheme A, her
-  // approval 2026-12-19). Null until picked: the summary then shows
-  // the rule instead of a number. The final charge is recomputed
+  // Region used to preview shipping (Scheme A, her approval
+  // 2026-12-19), shared with the cart drawer through CartContext
+  // and defaulting to the United States so totals include an
+  // estimated charge right away. The final charge is recomputed
   // server-side from the PayPal shipping address at checkout.
-  const [destination, setDestination] = useState<ShippingDestination | null>(null);
-  const shipping = destination
-    ? computeShipping(destination, state.total, state.items)
-    : null;
+  const shipping = computeShipping(destination, state.total, state.items);
   const paperOnly = isPaperOnly(state.items);
   const freeThreshold =
     destination === "international"
       ? INTERNATIONAL_FREE_SHIPPING_THRESHOLD
       : US_FREE_SHIPPING_THRESHOLD;
-  const orderTotal = state.total + (shipping ?? 0);
+  const orderTotal = state.total + shipping;
 
   const formatPrice = (price: number, currency: string) => {
     const symbol = currency === 'gbp' ? '£' : currency === 'eur' ? '€' : '$';
@@ -255,15 +253,9 @@ const Cart = () => {
                       <div className="flex justify-between items-baseline gap-4">
                         <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
                         <span className="tracking-wide text-right tabular-nums">
-                          {shipping === null
-                            ? pickLang(
-                                lang,
-                                `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
-                                `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
-                              )
-                            : shipping === 0
-                              ? t.cart.shippingFree
-                              : `$${shipping.toFixed(2)}`}
+                          {shipping === 0
+                            ? t.cart.shippingFree
+                            : `$${shipping.toFixed(2)}`}
                         </span>
                       </div>
                       <div className="mt-2 flex gap-2">
@@ -287,7 +279,7 @@ const Cart = () => {
                           </button>
                         ))}
                       </div>
-                      {destination && shipping !== null && shipping > 0 && (
+                      {shipping > 0 && (
                         <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                           {pickLang(
                             lang,
@@ -296,7 +288,7 @@ const Cart = () => {
                           )}
                         </p>
                       )}
-                      {destination && paperOnly && shipping !== null && shipping > 0 && (
+                      {paperOnly && shipping > 0 && (
                         <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                           {pickLang(
                             lang,

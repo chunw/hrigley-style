@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import type { ShippingDestination } from '@/lib/shippingRates';
 
 interface CartItem {
   id: string;
@@ -41,6 +42,12 @@ interface CartContextType {
   cartOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
+  // Region used to preview shipping in the drawer and on the cart
+  // page. Defaults to the United States so the drawer total already
+  // includes an estimated shipping charge; the final charge is
+  // recomputed server-side from the PayPal shipping address.
+  destination: ShippingDestination;
+  setDestination: (destination: ShippingDestination) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -102,6 +109,23 @@ const calculateTotals = (items: CartItem[]): CartState => {
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(cartReducer, { items: [], total: 0, itemCount: 0 });
   const [cartOpen, setCartOpen] = React.useState(false);
+  const [destination, setDestinationState] = React.useState<ShippingDestination>(() => {
+    try {
+      return localStorage.getItem('shippingDestination') === 'international'
+        ? 'international'
+        : 'us';
+    } catch {
+      return 'us';
+    }
+  });
+  const setDestination = (next: ShippingDestination) => {
+    setDestinationState(next);
+    try {
+      localStorage.setItem('shippingDestination', next);
+    } catch {
+      // Preview region only; storage failure is harmless.
+    }
+  };
 
   // Load cart from localStorage on mount
   useEffect(() => {
@@ -147,7 +171,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const closeCart = () => setCartOpen(false);
 
   return (
-    <CartContext.Provider value={{ state, addItem, removeItem, updateQuantity, clearCart, cartOpen, openCart, closeCart }}>
+    <CartContext.Provider value={{ state, addItem, removeItem, updateQuantity, clearCart, cartOpen, openCart, closeCart, destination, setDestination }}>
       {children}
     </CartContext.Provider>
   );

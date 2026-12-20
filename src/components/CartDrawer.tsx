@@ -13,8 +13,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { pickLang } from "@/lib/bilingual";
 import {
+  computeShipping,
   US_FREE_SHIPPING_THRESHOLD,
   INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
+  type ShippingDestination,
 } from "@/lib/shippingRates";
 
 /**
@@ -25,7 +27,10 @@ import {
  * to check out — this is a review-and-continue panel.
  */
 const CartDrawer = () => {
-  const { state, updateQuantity, removeItem, cartOpen, closeCart } = useCart();
+  const { state, updateQuantity, removeItem, cartOpen, closeCart, destination, setDestination } = useCart();
+  const shipping = state.items.length
+    ? computeShipping(destination, state.total, state.items)
+    : 0;
   const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
@@ -129,17 +134,41 @@ const CartDrawer = () => {
           </div>
           <div className="flex items-baseline justify-between gap-4 font-helvetica text-sm">
             <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-            <span className="tracking-wide text-right">
-              {pickLang(
-                lang,
-                `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
-                `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
-              )}
+            <span className="tracking-wide text-right tabular-nums">
+              {shipping === 0 ? t.cart.shippingFree : `$${shipping.toFixed(2)}`}
             </span>
           </div>
+          <div className="flex gap-2">
+            {(
+              [
+                ["us", "美国境内", "United States"],
+                ["international", "美国以外", "Outside the US"],
+              ] as Array<[ShippingDestination, string, string]>
+            ).map(([value, zh, en]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setDestination(value)}
+                className={`border px-3 py-1.5 text-xs tracking-wide transition-colors ${
+                  destination === value
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-primary"
+                }`}
+              >
+                {pickLang(lang, zh, en)}
+              </button>
+            ))}
+          </div>
+          <p className="font-helvetica text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+            {pickLang(
+              lang,
+              `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
+              `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
+            )}
+          </p>
           <div className="flex items-baseline justify-between border-t border-border pt-3 font-helvetica text-base">
             <span className="font-medium uppercase tracking-[0.12em]">{t.cart.total}</span>
-            <span className="font-medium tracking-wide">${state.total.toFixed(2)}</span>
+            <span className="font-medium tracking-wide tabular-nums">${(state.total + shipping).toFixed(2)}</span>
           </div>
           <Button
             className="w-full rounded-none"
