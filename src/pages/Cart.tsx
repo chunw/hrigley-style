@@ -259,7 +259,7 @@ const Cart = () => {
                         </span>
                       </div>
                       <p className="mt-3 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
-                        {pickLang(lang, "寄往", "Ship to")}
+                        {pickLang(lang, "寄往（估算，结账时按地址确认）", "Ship to (estimate, confirmed by your address at checkout)")}
                       </p>
                       <div className="mt-1.5 flex gap-2" role="group" aria-label={pickLang(lang, "寄往", "Ship to")}>
                         {(
