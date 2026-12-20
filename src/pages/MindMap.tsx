@@ -8,6 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useProducts } from "@/hooks/useProducts";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { featuredBySfmomaItems } from "@/lib/motifIndex";
 import { watercolors, seriesList as watercolorSeriesList } from "@/lib/watercolors";
 import { catalogMeta as photographyMeta } from "@/lib/photography";
 import { catalogMeta as remainsMeta } from "@/lib/remains";
@@ -59,11 +60,11 @@ const STRINGS = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     showWholeMap: "Show the whole map",
-    focused: "Focused on",
-    focusHint: "Only this branch is emphasised; the others have receded. Click the series name again, or use the button above, to return to the whole map.",
     loading: "LOADING REALLY GOOD STUFF...",
-    dragHint: "Drag a node to move it · Drag the background to pan · Scroll to zoom",
     resetLayout: "Reset layout",
+    hideDetails: "Hide details",
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
     centreLabel: "Centre, Chun Wang. Drag to move.",
   },
   zh: {
@@ -79,11 +80,11 @@ const STRINGS = {
     zoomIn: "放大",
     zoomOut: "缩小",
     showWholeMap: "回到整图",
-    focused: "聚焦于",
-    focusHint: "只突出这一分支，其他分支已退后。再点一次系列名或使用上面的按钮回到整图。",
     loading: "好东西加载中……",
-    dragHint: "拖动节点移动位置 · 拖动背景平移 · 滚轮缩放",
     resetLayout: "重置布局",
+    hideDetails: "隐藏细节",
+    fullscreen: "全屏",
+    exitFullscreen: "退出全屏",
     centreLabel: "中心：王淳。拖动可移动。",
   },
 } as const;
@@ -102,6 +103,11 @@ const SHOP_PRODUCT_SERIES: Record<string, string> = {
   "spirit-21-fine-art-print-packet": "spirit",
   "residuals-25-original": "watercolor-I",
   "breakfast-residuals-no-1-print": "watercolor-I",
+  // The Hand-Painted Watercolor Bookmark Set belongs to no
+  // collection (her call, 2026-12-20), so it gets no entry here and
+  // no branch in this view. The Meaningless Work postcard joined
+  // Still Things the same day by collection, so it needs no entry
+  // here either.
 };
 
 // Product collections that are the same series as a catalog branch, by the
@@ -121,7 +127,8 @@ function collectionBranchKey(collection: string): string {
 
 // The branch order follows the grid filter order: Remains, Notes from the
 // Road, Residuals, Still Things, In the Spirit of the 21st Century, Inner
-// Wilderness, Slightly Useful Object, then any category branches.
+// Wilderness, Slightly Useful Object, Featured by SFMOMA, then any
+// category branches. No Stationery branch (her call, 2026-12-20).
 function branchRank(key: string): number {
   const order: Record<string, number> = {
     remains: 0,
@@ -131,8 +138,9 @@ function branchRank(key: string): number {
     spirit: 4,
     "inner-wilderness": 5,
     "collection-Slightly Useful Object": 6,
+    "featured-by-sfmoma": 7,
   };
-  if (key.startsWith("category-")) return 7;
+  if (key.startsWith("category-")) return 8;
   return order[key] ?? 99;
 }
 
@@ -143,6 +151,9 @@ function canonicalBranchDefs(): BranchDef[] {
     { key: "remains", labelEn: remainsMeta.en, labelZh: remainsMeta.zh },
     { key: "spirit", labelEn: spiritMeta.en, labelZh: spiritMeta.zh },
     { key: "inner-wilderness", labelEn: photographyMeta.en, labelZh: photographyMeta.zh },
+    // Label as she named it, 2026-12-20; Chinese follows the shop
+    // sidebar wording without the parenthetical abbreviation.
+    { key: "featured-by-sfmoma", labelEn: "Featured by SFMOMA", labelZh: "旧金山现代艺术博物馆精选" },
   ];
   for (const series of watercolorSeriesList) {
     defs.push({
@@ -155,6 +166,10 @@ function canonicalBranchDefs(): BranchDef[] {
 }
 
 function branchKeyForItem(item: ShopItem): string | null {
+  // The Featured by SFMOMA set (read from lib/motifIndex, the same set
+  // the homepage filter holds) belongs to its own branch here, ahead
+  // of the series branches (her call, 2026-12-20).
+  if (featuredBySfmomaItems.has(item.id)) return "featured-by-sfmoma";
   if (item.id.startsWith("photography-")) return "inner-wilderness";
   if (item.id.startsWith("spirit-")) return "spirit";
   if (item.id.startsWith("remains-")) return "remains";
@@ -167,19 +182,23 @@ function branchKeyForItem(item: ShopItem): string | null {
   if (collections.length > 0) return collectionBranchKey(collections[0]);
   const shopSeries = SHOP_PRODUCT_SERIES[item.id];
   if (shopSeries) return shopSeries;
-  const categories = getProductCategories(item);
+  const categories = getProductCategories(item).filter((c) => c !== "Stationery");
   if (categories.length > 0) return `category-${categories[0]}`;
   return null;
 }
 
-// The same set the default shop grid shows: storefront items that are for
-// sale as a category (sold-out works stay, badged sold out). This mirrors
-// ProductGrid's default filter, in the same order the grid renders its
-// items, so branches never reorder a work relative to the grid.
+// The same set the default shop grid shows, plus not-for-sale Slightly
+// Useful Objects: the SUO page keeps those works in the series, last and
+// badged NOT FOR SALE, and the map follows it (her call, 2026-12-20).
+// Other not-for-sale works stay out, as in the default grid. Order follows
+// the grid, so branches never reorder a work relative to it.
 function visibleGridItems(data: ShopItem[] | undefined): ShopItem[] {
   const byId = new Map<string, ShopItem>();
   for (const item of data ?? []) {
-    if (item.showInStorefront !== false && item.notForSale !== true) {
+    const suoNotForSale =
+      item.notForSale === true &&
+      getProductCollections(item).includes("Slightly Useful Object");
+    if (item.showInStorefront !== false && (item.notForSale !== true || suoNotForSale)) {
       byId.set(item.id, item);
     }
   }
@@ -220,7 +239,13 @@ function buildBranches(data: ShopItem[] | undefined): Branch[] {
   }
   return [...byKey.entries()]
     .sort((a, b) => branchRank(a[0]) - branchRank(b[0]))
-    .map(([key, branchItems]) => ({ ...(defs.get(key) as BranchDef), items: branchItems }));
+    .map(([key, branchItems]) => ({
+      ...(defs.get(key) as BranchDef),
+      // Not-for-sale works sit last in their branch, as on the SUO page.
+      items: [...branchItems].sort(
+        (a, b) => Number(a.notForSale === true) - Number(b.notForSale === true),
+      ),
+    }));
 }
 
 // Price text, exactly as the grid card shows it: a work's own price label
@@ -238,8 +263,8 @@ function displayTitle(item: ShopItem, lang: Lang): string {
   return pickLang(lang, (item.title_zh ?? ""), (item.title || item.name || ""));
 }
 
-export const MAP_CARD_W = 136;
-export const MAP_CARD_H = 148;
+export const MAP_CARD_W = 152;
+export const MAP_CARD_H = 184;
 export const MAP_CARD_GAP = 11;
 export const MAP_NODE_W = 184;
 export const MAP_NODE_H = 76;
@@ -275,12 +300,12 @@ export function buildMapLayout(branches: Branch[]): MindMapLayout {
     const rows = Math.ceil(branch.items.length / cols);
     const clusterW = cols * MAP_CARD_W + (cols - 1) * MAP_CARD_GAP;
     const clusterH = rows * MAP_CARD_H + (rows - 1) * MAP_CARD_GAP;
-    const nodeCentre = { x: centre.x + 520 * ux, y: centre.y + 350 * uy };
+    const nodeCentre = { x: centre.x + 560 * ux, y: centre.y + 380 * uy };
     nodeCentres[branch.key] = nodeCentre;
     const nodeRect = { x: nodeCentre.x - MAP_NODE_W / 2, y: nodeCentre.y - MAP_NODE_H / 2, w: MAP_NODE_W, h: MAP_NODE_H, key: `node-${branch.key}` };
     nodes.push(nodeRect);
     rects.push(nodeRect);
-    const clusterCentre = { x: centre.x + 1000 * ux, y: centre.y + 660 * uy };
+    const clusterCentre = { x: centre.x + 1140 * ux, y: centre.y + 770 * uy };
     branch.items.forEach((item, i) => {
       const row = Math.floor(i / cols);
       const col = i % cols;
@@ -320,11 +345,11 @@ const MIND_MAP_STYLE = `
   .mm-zoom { transform: none !important; width: auto !important; height: auto !important; }
   .mm-canvas { width: 100% !important; height: auto !important; }
   .mm-canvas-svg { display: none; }
-  .mm-hud, .mm-draghint { display: none !important; }
+  .mm-hud { display: none !important; }
   .mm-item { position: static !important; top: auto !important; left: auto !important; width: auto !important; height: auto !important; }
   .mm-centre { width: 220px !important; height: 220px !important; margin: 0 auto 14px; }
   .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .mm-card .mm-thumb { height: 90px !important; }
+  .mm-card .mm-thumb { height: 132px !important; }
   .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto; width: 220px !important; }
   .mm-card.mm-isolated { display: none !important; }
 }
@@ -337,6 +362,10 @@ const MIND_MAP_STYLE = `
 .mm-item.mm-dragging { cursor: grabbing; opacity: 0.9; }
 .mm-card.mm-isolated { opacity: 0.16; pointer-events: none; user-select: none; }
 .mm-node.mm-isolated { opacity: 0.45; }
+.mm-shell:fullscreen { background: #000; padding: 16px; overflow: hidden; }
+.mm-shell:fullscreen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
+.mm-shell:-webkit-full-screen { background: #000; padding: 16px; overflow: hidden; }
+.mm-shell:-webkit-full-screen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
 `;
 
 // Positions dragged (freely placed) nodes — stored as offsets from the
@@ -374,6 +403,9 @@ const MindMap = () => {
   const { data, isLoading } = useProducts(true);
   const [view, setView] = useState<"map" | "grid">("map");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const shellRef = useRef<HTMLElement | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const branches = useMemo(() => buildBranches((data as ShopItem[] | undefined) ?? undefined), [data]);
@@ -708,6 +740,26 @@ const MindMap = () => {
     else setActiveBranch(key);
   };
 
+  // Fullscreen mode for taking a clean screenshot of the whole map:
+  // the toolbar stays inside the fullscreen shell so Hide details and
+  // Exit fullscreen remain reachable, and the map refits to the screen
+  // through the ResizeObserver above.
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await shellRef.current?.requestFullscreen();
+    } catch {
+      // Fullscreen can be refused (for example in an embedded frame);
+      // the map itself keeps working either way.
+    }
+  }, []);
+
   const toggleButton = (mode: "map" | "grid", label: string) => (
     <button
       type="button"
@@ -728,7 +780,6 @@ const MindMap = () => {
     const o = offsetFor(`node-${branchKey}`);
     return { x: p.x + o.dx, y: p.y + o.dy };
   };
-  const activeBranchDef = activeBranch ? branches.find((b) => b.key === activeBranch) : undefined;
   const branchLabel = (b: Branch) => (pickLang(lang, b.labelZh, b.labelEn));
 
   return (
@@ -768,7 +819,7 @@ const MindMap = () => {
         ) : isLoading ? (
           <p className="handwritten py-20 text-center text-lg">{strings.loading}</p>
         ) : (
-          <section className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+          <section ref={shellRef} className="mm-shell mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-h-6 flex-wrap items-center gap-2">
                 <button
@@ -792,13 +843,13 @@ const MindMap = () => {
                 <button type="button" onClick={resetLayout} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
                   {strings.resetLayout}
                 </button>
-                <span className="mm-draghint font-helvetica text-xs text-muted-foreground">{strings.dragHint}</span>
+                <button type="button" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${!showDetails ? "bg-foreground text-background" : ""}`}>
+                  {strings.hideDetails}
+                </button>
+                <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${isFullscreen ? "bg-foreground text-background" : ""}`}>
+                  {isFullscreen ? strings.exitFullscreen : strings.fullscreen}
+                </button>
               </div>
-              {activeBranchDef && (
-                <p className="font-helvetica text-xs text-muted-foreground">
-                  {strings.focused} <span className="text-foreground">{branchLabel(activeBranchDef)}</span> · {strings.focusHint}
-                </p>
-              )}
             </div>
 
             <div
@@ -857,8 +908,8 @@ const MindMap = () => {
                   >
                     <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-dashed border-white/80 bg-[#111111] p-3 text-center">
                       <img src="/about/meet-artist-circle-20261204-wm-20261219.jpg" alt="" aria-hidden="true" draggable={false} onDragStart={(e) => e.preventDefault()} className="h-[92px] w-[92px] rounded-full border border-white/50 object-cover" />
-                      <p className="gloria-title mt-2 text-[22px] leading-none">Chun Wang</p>
-                      <p className="font-helvetica mt-1 text-[11px] tracking-[0.18em] text-white/80">chunwang.art</p>
+                      <p className="gloria-title mt-2 text-[22px] leading-none"><a href="https://www.chunwang.art" target="_blank" rel="noreferrer" className="text-inherit no-underline hover:text-inherit">Chun Wang</a></p>
+                      <p className="font-helvetica mt-1 text-[11px] tracking-[0.18em] text-white/80">chunwangshop.com</p>
                     </div>
                   </div>
 
@@ -892,7 +943,7 @@ const MindMap = () => {
                               activeBranch === branch.key ? "border-primary bg-[#220014]" : "border-white/70 bg-[#0d0d0d]"
                             }`}
                           >
-                            <span className="gloria-title text-[14px] leading-[1.15] text-white">{branchLabel(branch)}</span>
+                            <span className="shop-title gloria-title text-[16px] leading-[1.2] text-white">{branchLabel(branch)}</span>
                             <span className="font-helvetica mt-1 text-[10px] uppercase tracking-[0.14em] text-white/70">
                               {branch.items.length} {strings.works}
                             </span>
@@ -926,20 +977,20 @@ const MindMap = () => {
                               className={`mm-item mm-card absolute ${isolated ? "mm-isolated" : ""} ${draggingKey === item.id ? "mm-dragging" : ""}`}
                               style={{ left: cardRect.x, top: cardRect.y, width: cardRect.w, height: cardRect.h }}
                             >
-                              <span className="flex h-full w-full flex-col border border-white/20 bg-white text-left text-black">
-                                <span className={`mm-thumb relative flex ${longTitle ? "h-[48px]" : "h-[74px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
+                              <span className="flex h-full w-full flex-col border border-white/20 bg-black p-1.5 text-left text-white">
+                                <span className={`mm-thumb relative flex ${longTitle ? "h-[92px]" : "h-[128px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
                                   <img
                                     src={item.image_url ?? "/placeholder.svg"}
                                     alt={title}
                                     loading="lazy"
                                     draggable={false}
                                     onDragStart={(e) => e.preventDefault()}
-                                    className="max-h-full max-w-full object-contain p-1.5"
+                                    className="h-full w-full object-cover"
                                     onError={(e) => {
                                       e.currentTarget.src = "/placeholder.svg";
                                     }}
                                   />
-                                  {item.soldOut && (
+                                  {showDetails && item.soldOut && (
                                     <span className="absolute left-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 p-1 text-center shadow-lg">
                                       <span className={`font-helvetica uppercase leading-tight text-white ${pickLang(lang, "text-[13px] tracking-[0.08em]", "text-[8px] tracking-[0.1em]")}`}>
                                         {t.productDetails.soldOut}
@@ -947,16 +998,16 @@ const MindMap = () => {
                                     </span>
                                   )}
                                 </span>
-                                <span className="flex flex-1 flex-col px-2 pb-1.5 pt-1">
-                                  <span className="product-title leading-[1.15] text-black" style={{ fontSize: longTitle ? "9.5px" : "11px" }}>
+                                <span className="flex flex-1 flex-col px-0.5 pb-0.5 pt-1.5">
+                                  <span className="product-title leading-tight text-white" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
                                     {title || "\u00a0"}
-                                    {isHighlightedGridItem(item.id) && (
+                                    {showDetails && isHighlightedGridItem(item.id) && (
                                       <span className="ml-0.5 leading-none" style={{ color: "rgb(244,114,182)" }}>
                                         ★
                                       </span>
                                     )}
                                   </span>
-                                  <span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-black">{priceText(item)}</span>
+                                  {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-white/80">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
                                 </span>
                               </span>
                             </Link>

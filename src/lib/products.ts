@@ -951,6 +951,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>水彩：Chun Wang。文字：Walter De Maria，《无意义工作之盒》，1960 年 3 月。艺术微喷明信片，哑光艺术纸印制。</p>`,
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷"],
+    // Her call (2026-12-20): this piece belongs to the Still Things
+    // catalog. The collection carries it into the grid filter, the
+    // detail chip and the mind map branch; SERIES_EXTRA_PRODUCTS in
+    // lib/seriesCounts puts the card on the catalog page itself.
+    collections: ["Still Things"],
+    collections_zh: ["静物"],
     edition_info_zh: "",
     price: 4,
     currency: "USD",
@@ -975,9 +981,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
-    title: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    name: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    title_zh: "行旅拾记明信片套装（含亚麻翻盖收纳盒，18张）",
+    title: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    name: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    title_zh: "行旅拾记明信片套装（18张，含收纳盒）",
     searchKeywords: "Notes from the Road Postcard Packet packet",
     searchKeywordsZh: "《行旅拾记》明信片套装（18 张一套） 明信片盒",
     description_zh: "一套十八张《行旅拾记》艺术微喷明信片，装在亚麻翻盖收纳盒里，全部画于旅途中，哑光艺术纸印制，寄给别人，或者留给自己。",
@@ -1192,7 +1198,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280,
     // closeup-brown-angle X3IEE2WY 900x1600,
     // paper-day VGBAUH47 360x360 (Paper Day Reel frame, her original,
-    // added 2026-12-20 at her word).
+    // added 2026-12-20 at her word), cover-square 7NIDM5YT 950x950
+    // (square crop of the cover photo, her call 2026-12-20, replaces
+    // the uncropped cover in the gallery, old file kept).
     id: "toaster-necklace",
     madeToOrder: true,
     imageFolder: "toasternecklace",
@@ -1215,7 +1223,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Toaster Necklace, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/toasternecklace/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/toasternecklace/cover-square-wm-20261220.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1402,7 +1410,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
-  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
+  // Old 16-card collage replaced 2026-12-20 by the aligned 18-card
+  // collage at her word; old files kept, out of the gallery.
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp", "collage-fronts-20261208.webp", "collage-fronts-20261208-wm-20261219.jpg"],
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp", "main-neck.webp", "2.jpg"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
@@ -1431,8 +1441,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
   // Removed from the gallery at her word 2026-12-19: white and pink
   // whole-chain close-ups, the video still and the brown angle shot.
-  // Files kept.
-  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg"],
+  // The uncropped cover left the gallery 2026-12-20 when its square
+  // crop became the cover, same photo, no duplicates. Files kept.
+  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg", "cover-wm-20261219.jpg"],
   // Duplicate white front and side views hidden 2026-12-20 at her word:
   // cover-white and side-white watermarked copies stay in the gallery,
   // the older AI cover and side copies leave it. Files kept.
@@ -1449,7 +1460,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-19): certificate-card photo first, then the
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
-  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
+  "toaster-necklace": ["cover-square-wm-20261220.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
   // Her pick (2026-12-20): the certificate-card real photo, formerly
   // third, is the cover; the white front and side views follow it.
   "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
@@ -1468,9 +1479,12 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG"],
-  // Her photo (2026-12-12): the postcards spread out, one in hand.
-  // Her call later that night: this one goes last in the gallery.
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp", "postcards-spread-20261212.webp"],
+  // Her order (2026-12-20): the acrylic stand first, the aligned
+  // 18-card collage second, the box third. The spread-out photo
+  // (2026-12-12) stays last in the gallery, as she set that night.
+  // Filenames are the watermarked copies actually served, so the
+  // order matches the gallery entries.
+  "notes-from-the-road-postcard-packet": ["acrylic-stand-20261218-wm-20261219.jpg", "collage-18-aligned-wm-20261220.jpg", "cover-box-20261204-wm-20261219.jpg", "open-box-20261218-wm-20261219.jpg", "postcard-back-20261212-wm-20261219.jpg", "cover-prev-2026-12-04-wm-20261219.jpg", "postcards-spread-20261212-wm-20261219.jpg"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
@@ -1528,10 +1542,6 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "real-tray-wm-20261219.jpg": { en: "Real photo, on the tray.", zh: "实拍，托盘上。" },
     "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
     "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
-  },
-  "notes-from-the-road-postcard-packet": {
-    // Chinese is a Beignet draft awaiting her review.
-    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
   },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
