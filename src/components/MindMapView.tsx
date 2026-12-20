@@ -5,7 +5,6 @@ import ProductGrid from "@/components/ProductGrid";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useProducts } from "@/hooks/useProducts";
-import { isHighlightedGridItem } from "@/lib/highlighted";
 import { featuredBySfmomaItems } from "@/lib/motifIndex";
 import { watercolors, seriesList as watercolorSeriesList } from "@/lib/watercolors";
 import { catalogMeta as photographyMeta } from "@/lib/photography";
@@ -969,11 +968,6 @@ const MindMapView = () => {
                                 <span className="flex flex-1 flex-col px-0.5 pb-0.5 pt-1.5">
                                   <span className="product-title leading-tight text-white" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
                                     {title || "\u00a0"}
-                                    {showDetails && isHighlightedGridItem(item.id) && (
-                                      <span className="ml-0.5 leading-none" style={{ color: "rgb(244,114,182)" }}>
-                                        ★
-                                      </span>
-                                    )}
                                   </span>
                                   {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-white/80">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
                                 </span>
