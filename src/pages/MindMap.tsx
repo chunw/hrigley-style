@@ -263,11 +263,79 @@ function displayTitle(item: ShopItem, lang: Lang): string {
 }
 
 export const MAP_CARD_W = 152;
-export const MAP_CARD_H = 184;
+export const MAP_CARD_H = 192;
 export const MAP_CARD_GAP = 11;
 export const MAP_NODE_W = 184;
 export const MAP_NODE_H = 76;
 export const MAP_CENTRE_SIZE = 220;
+// Series-node labels wrap by whole words into balanced lines, never
+// splitting a word or stranding a letter, and the node box is sized
+// from those lines plus fixed padding, so a label of any length
+// grows its node instead of touching or crossing the border.
+// Chinese labels have no spaces, so they wrap by character count.
+const NODE_PAD_X = 18;
+const NODE_PAD_Y = 12;
+const NODE_LINE_TARGET_W = 150;
+
+function labelCharWidth(ch: string): number {
+  if (/[\u3400-\u9fff]/.test(ch)) return 17;
+  if (ch === " ") return 6;
+  if (/[A-Z0-9]/.test(ch)) return 11;
+  if (/[a-z]/.test(ch)) return 9;
+  return 7;
+}
+
+function labelTextWidth(text: string): number {
+  // The label renders uppercase (shop-title), so measure it that way.
+  return [...text.toUpperCase()].reduce((sum, ch) => sum + labelCharWidth(ch), 0);
+}
+
+export function wrapNodeLabel(label: string): string[] {
+  const units = label.includes(" ") ? label.split(/\s+/).filter(Boolean) : [...label];
+  if (units.length <= 1) return [label];
+  const joiner = label.includes(" ") ? " " : "";
+  const total = labelTextWidth(label);
+  const lineCount = Math.max(1, Math.ceil(total / NODE_LINE_TARGET_W));
+  if (lineCount === 1) return [label];
+  // Partition the units into lineCount lines minimising the widest
+  // line, so the lines come out balanced rather than greedy.
+  let best: string[] | null = null;
+  let bestWidest = Infinity;
+  const walk = (start: number, linesLeft: number, acc: string[]) => {
+    if (linesLeft === 1) {
+      const lines = [...acc, units.slice(start).join(joiner)];
+      const widths = lines.map(labelTextWidth);
+      const widest = Math.max(...widths);
+      const mean = widths.reduce((a, b) => a + b, 0) / widths.length;
+      const spread = widths.reduce((a, w) => a + (w - mean) ** 2, 0);
+      const score = widest * 10000 + spread;
+      if (score < bestWidest) {
+        bestWidest = score;
+        best = lines;
+      }
+      return;
+    }
+    for (let end = start + 1; end <= units.length - linesLeft + 1; end += 1) {
+      walk(end, linesLeft - 1, [...acc, units.slice(start, end).join(joiner)]);
+    }
+  };
+  walk(0, lineCount, []);
+  return best ?? [label];
+}
+
+// Node size from both language labels, so switching language never
+// shrinks the box under the longer label. Height covers the wrapped
+// lines, the works-count line, and padding top and bottom.
+export function nodeSizeForBranch(branch: Branch): { w: number; h: number } {
+  const lineSets = [wrapNodeLabel(branch.labelEn), wrapNodeLabel(branch.labelZh)];
+  const widest = Math.max(...lineSets.flat().map(labelTextWidth));
+  const mostLines = Math.max(...lineSets.map((lines) => lines.length));
+  return {
+    w: Math.max(MAP_NODE_W, Math.ceil(widest) + NODE_PAD_X * 2),
+    h: Math.max(MAP_NODE_H, Math.ceil(mostLines * 19.2) + 16 + NODE_PAD_Y * 2),
+  };
+}
+
 
 type Rect = { x: number; y: number; w: number; h: number; key: string };
 
@@ -299,12 +367,13 @@ export function buildMapLayout(branches: Branch[]): MindMapLayout {
     const rows = Math.ceil(branch.items.length / cols);
     const clusterW = cols * MAP_CARD_W + (cols - 1) * MAP_CARD_GAP;
     const clusterH = rows * MAP_CARD_H + (rows - 1) * MAP_CARD_GAP;
-    const nodeCentre = { x: centre.x + 560 * ux, y: centre.y + 380 * uy };
+    const nodeCentre = { x: centre.x + 575 * ux, y: centre.y + 390 * uy };
     nodeCentres[branch.key] = nodeCentre;
-    const nodeRect = { x: nodeCentre.x - MAP_NODE_W / 2, y: nodeCentre.y - MAP_NODE_H / 2, w: MAP_NODE_W, h: MAP_NODE_H, key: `node-${branch.key}` };
+    const nodeSize = nodeSizeForBranch(branch);
+    const nodeRect = { x: nodeCentre.x - nodeSize.w / 2, y: nodeCentre.y - nodeSize.h / 2, w: nodeSize.w, h: nodeSize.h, key: `node-${branch.key}` };
     nodes.push(nodeRect);
     rects.push(nodeRect);
-    const clusterCentre = { x: centre.x + 1140 * ux, y: centre.y + 770 * uy };
+    const clusterCentre = { x: centre.x + 1240 * ux, y: centre.y + 840 * uy };
     branch.items.forEach((item, i) => {
       const row = Math.floor(i / cols);
       const col = i % cols;
@@ -349,7 +418,7 @@ const MIND_MAP_STYLE = `
   .mm-centre { width: 220px !important; height: 220px !important; margin: 0 auto 14px; }
   .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .mm-card .mm-thumb { height: 132px !important; }
-  .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto; width: 220px !important; }
+  .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto; width: min(340px, 92vw) !important; }
   .mm-card.mm-isolated { display: none !important; }
 }
 @media (min-width: 768px) {
@@ -905,7 +974,7 @@ const MindMap = () => {
                     onDragStart={(e) => e.preventDefault()}
                     style={{ left: centreRect.x, top: centreRect.y, width: centreRect.w, height: centreRect.h }}
                   >
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-dashed border-white/80 bg-[#111111] p-3 text-center">
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-dashed border-white/80 bg-[#111111] p-5 text-center">
                       <img src="/about/meet-artist-circle-20261204-wm-20261219.jpg" alt="" aria-hidden="true" draggable={false} onDragStart={(e) => e.preventDefault()} className="h-[92px] w-[92px] rounded-full border border-white/50 object-cover" />
                       <p className="gloria-title mt-2 text-[22px] leading-none"><a href="https://www.chunwang.art" target="_blank" rel="noreferrer" className="text-inherit no-underline hover:text-inherit">Chun Wang</a></p>
                       <p className="font-helvetica mt-1 text-[11px] tracking-[0.18em] text-white/80">chunwangshop.com</p>
@@ -938,11 +1007,11 @@ const MindMap = () => {
                           style={{ left: nodeRect.x, top: nodeRect.y, width: nodeRect.w, height: nodeRect.h }}
                         >
                           <span
-                            className={`flex h-full w-full flex-col items-center justify-center border px-2 py-1 text-center ${
+                            className={`flex h-full w-full flex-col items-center justify-center border px-[18px] py-3 text-center ${
                               activeBranch === branch.key ? "border-primary bg-[#220014]" : "border-white/70 bg-[#0d0d0d]"
                             }`}
                           >
-                            <span className="shop-title gloria-title text-[16px] leading-[1.2] text-white">{branchLabel(branch)}</span>
+                            <span className="shop-title gloria-title text-[16px] leading-[1.2] text-white">{wrapNodeLabel(branchLabel(branch)).map((line) => (<span key={line} className="block whitespace-nowrap">{line}</span>))}</span>
                             <span className="font-helvetica mt-1 text-[10px] uppercase tracking-[0.14em] text-white/70">
                               {branch.items.length} {strings.works}
                             </span>
@@ -976,8 +1045,8 @@ const MindMap = () => {
                               className={`mm-item mm-card absolute ${isolated ? "mm-isolated" : ""} ${draggingKey === item.id ? "mm-dragging" : ""}`}
                               style={{ left: cardRect.x, top: cardRect.y, width: cardRect.w, height: cardRect.h }}
                             >
-                              <span className="flex h-full w-full flex-col border border-white/20 bg-black p-1.5 text-left text-white">
-                                <span className={`mm-thumb relative flex ${longTitle ? "h-[92px]" : "h-[128px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
+                              <span className="flex h-full w-full flex-col border border-white/20 bg-black p-2 text-left text-white">
+                                <span className={`mm-thumb relative flex ${longTitle ? "h-[88px]" : "h-[124px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
                                   <img
                                     src={item.image_url ?? "/placeholder.svg"}
                                     alt={title}
@@ -997,8 +1066,8 @@ const MindMap = () => {
                                     </span>
                                   )}
                                 </span>
-                                <span className="flex flex-1 flex-col px-0.5 pb-0.5 pt-1.5">
-                                  <span className="product-title leading-tight text-white" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
+                                <span className="flex flex-1 flex-col px-1.5 pb-1 pt-2">
+                                  <span className="product-title leading-[1.15] text-white" style={{ fontSize: longTitle ? "10.5px" : "12px" }}>
                                     {title || "\u00a0"}
                                   </span>
                                   {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-white/80">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
