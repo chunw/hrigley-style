@@ -135,9 +135,16 @@ interface ProductGridProps {
    * aligned under the view switcher), so the grid skips its own.
    */
   hideSearch?: boolean;
+  /**
+   * Keep not-for-sale works in this grid, sorted after everything else.
+   * The Slightly Useful Object catalog opts in (her call, 2026-12-19):
+   * the strawberry choker is not for sale but still belongs in the
+   * catalog, last. Other default grids keep hiding not-for-sale works.
+   */
+  includeNotForSale?: boolean;
 }
 
-const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, showSfmomaFilter = false, mobileTwoColumns = false, hideSearch = false }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedCount = 0, hideOrderButton, hideShippingLabel, filterMode = "default", lockedCategory, compactTop = false, showHighlightFilter = false, showSfmomaFilter = false, mobileTwoColumns = false, hideSearch = false, includeNotForSale = false }: ProductGridProps) => {
   const { t, lang } = useLanguage();
   const zh = lang === "zh";
   const [searchParams] = useSearchParams();
@@ -228,8 +235,9 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
     const storefrontMatch = filterMode === "hidden" ? product.showInStorefront === false : (filterMode === "all" || product.showInStorefront !== false);
     // Not-for-sale works never appear in the default shop grid; other grid
     // modes keep them and their cards carry the not-for-sale label instead
-    // of a purchase entry (see ProductCard).
-    const notForSaleMatch = filterMode !== "default" || (product as { notForSale?: boolean }).notForSale !== true;
+    // of a purchase entry (see ProductCard). A grid that opts in with
+    // includeNotForSale keeps them too, sorted last below.
+    const notForSaleMatch = includeNotForSale || filterMode !== "default" || (product as { notForSale?: boolean }).notForSale !== true;
     const lockedCategoryMatch = !lockedCategory || getProductCategories(product).includes(lockedCategory) || getProductCollections(product).includes(lockedCategory);
     return storefrontMatch && notForSaleMatch && lockedCategoryMatch;
   });
@@ -349,8 +357,13 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
       // makes is applied first and never overridden.
       [...(filteredProducts || [])].sort(
         (a, b) =>
+          // Not-for-sale works close the grid when a grid keeps them
+          // (includeNotForSale); everywhere else none survive the filter
+          // above, so this term is zero and the order is unchanged.
+          Number((a as { notForSale?: boolean }).notForSale === true) -
+            Number((b as { notForSale?: boolean }).notForSale === true) ||
           Number(isHighlightedGridItem(b.id)) -
-          Number(isHighlightedGridItem(a.id))
+            Number(isHighlightedGridItem(a.id))
       ),
     [filteredProducts]
   );

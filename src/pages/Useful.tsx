@@ -76,6 +76,7 @@ const Useful = () => {
           hideOrderButton
           hideShippingLabel
           lockedCategory="Slightly Useful Object"
+          includeNotForSale
         />
       </section>
 
