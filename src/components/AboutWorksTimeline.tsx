@@ -35,6 +35,8 @@ const CATALOG_LINKS: Record<string, string> = {
 };
 
 const BROWN = "#cf9250";
+/** Compressed year axis: text takes the main width (her call 2026-12-19). */
+const AXIS_W = "w-[130px] sm:w-[200px] lg:w-[240px] shrink-0";
 const YEAR_COUNT = TIMELINE_YEARS.last - TIMELINE_YEARS.first + 1;
 
 /** Centre of a year's column, as a % of the axis width. */
@@ -49,7 +51,7 @@ const SeriesRow = ({ s, lang }: { s: TimelineSeries; lang: Lang }) => {
   const to = s.ongoing ? 100 : yearCentre(s.end);
   return (
     <div className="flex items-stretch">
-      <div className="w-[290px] shrink-0 py-3 pr-6">
+      <div className="min-w-0 flex-1 py-3 pr-5 sm:pr-8">
         {link ? (
           <a
             href={link}
@@ -68,16 +70,16 @@ const SeriesRow = ({ s, lang }: { s: TimelineSeries; lang: Lang }) => {
           {span}
         </div>
         {s.credits && (
-          <div className="mt-1.5 space-y-0.5 pl-6 text-[11px] leading-snug text-white/50">
+          <div className="mt-1.5 space-y-0.5 pl-6 text-[12px] leading-snug text-white/50">
             {(pickLang(lang, s.credits.zh, s.credits.en)).map((line) => (
               <div key={line}>{line}</div>
             ))}
           </div>
         )}
       </div>
-      <div className="relative flex-1">
+      <div className={`relative ${AXIS_W}`}>
         <div
-          className="absolute top-1/2 -translate-y-1/2 border-t-[3px] border-dotted"
+          className="absolute top-1/2 -translate-y-1/2 border-t-[2px] border-dotted"
           style={{
             left: `${from}%`,
             width: `${Math.max(to - from, 0)}%`,
@@ -85,12 +87,12 @@ const SeriesRow = ({ s, lang }: { s: TimelineSeries; lang: Lang }) => {
           }}
         />
         <span
-          className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ left: `${from}%`, backgroundColor: BROWN }}
         />
         {!s.ongoing && s.end > s.start && (
           <span
-            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{ left: `${to}%`, backgroundColor: BROWN }}
           />
         )}
@@ -108,22 +110,23 @@ const AboutWorksTimeline = () => {
       <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
         {pickLang(lang, "作品时间线", "Works Timeline")}
       </h2>
-      <div className="mt-6 overflow-x-auto">
-        <div className="relative min-w-[760px]">
+      <div className="mt-6">
+        <div className="relative">
           {/* Year axis */}
           <div className="flex">
-            <div className="w-[290px] shrink-0" />
-            <div className="grid flex-1" style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
-              {years.map((y) => (
-                <div key={y} className="text-center text-xs text-white/40">
-                  {y}
+            <div className="min-w-0 flex-1" />
+            <div className={`grid ${AXIS_W}`} style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
+              {years.map((y, i) => (
+                <div key={y} className="text-center text-[10px] text-white/40 sm:text-[11px]">
+                  <span className={i % 2 === 1 ? "hidden min-[1600px]:inline" : undefined}>{y}</span>
                 </div>
               ))}
             </div>
           </div>
           {/* Dashed gridlines under everything */}
-          <div className="pointer-events-none absolute bottom-0 left-[290px] right-0 top-6 flex">
-            <div className="grid h-full flex-1" style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-6 flex">
+            <div className="min-w-0 flex-1" />
+            <div className={`grid h-full ${AXIS_W}`} style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
               {years.map((y) => (
                 <div key={y} className="border-l border-dashed border-white/10" />
               ))}
