@@ -1027,10 +1027,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Strawberry Shortcake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/strawberryshortcake/main-neck.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/strawberryshortcake/cover-collage-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
+    // Not for sale at her word (2026-12-19); the $45 price record stays.
+    notForSale: true,
     category: "Accessories",
     categories: ["Accessories", "Original Art"],
     categories_zh: ["配件", "原作"],
@@ -1259,7 +1261,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp", "main-neck.webp", "2.jpg"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
@@ -1311,10 +1313,12 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // composite, then the front and back photographs (2026-12-06).
   "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
-  // The on-neck close-up (main-neck.webp, the original main.webp) first, the
-  // black-background hand shot (cover-2026-12-03.webp) second, then the rest
-  // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
+  // Her pick (2026-12-19): the four-panel collage is the cover, the on-neck
+  // close-up second in its watermarked copy (cover-wm-20261219.jpg, the
+  // unwatermarked main-neck.webp is hidden), then the rest in their usual
+  // order with 2.jpg likewise swapped for 2-wm-20261219.jpg, her worn
+  // selfie last. Hidden files are filtered out first.
+  "spiked-strawberry-shortcake-choker": ["cover-collage-wm-20261219.jpg", "cover-wm-20261219.jpg", "3.webp", "2-wm-20261219.jpg", "5.jpg", "6.gif", "worn-selfie-wm-20261219.jpg"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
   "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
