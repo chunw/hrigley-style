@@ -46,11 +46,11 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Row 2: studio photo + the studio gallery, two columns max (her
-            layout call, 2026-11-24). The delivery GIF that used to sit
-            above this was removed the same evening. */}
-        <div className="about-columns mt-14">
-          <div className="flex-[0_1_560px] max-w-[560px]">
+        {/* Row 2: studio photo above, the studio gallery below at full
+            width (her layout call, 2026-12-19: stacked, so the gallery
+            takes all the width). */}
+        <div className="mt-14 flex flex-col gap-14 text-left">
+          <div className="mx-auto w-full max-w-[720px]">
             {/* The large photo beside the gallery: Breakfast Residuals
                 No. 1 framed original on the wall with its exhibition
                 label (her call, 2026-12-12; it replaces the
@@ -79,7 +79,7 @@ const AboutSection = () => {
             </div>
           </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="w-full min-w-0">
             <AboutGallery />
           </div>
         </div>
