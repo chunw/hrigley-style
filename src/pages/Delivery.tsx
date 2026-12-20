@@ -13,6 +13,21 @@ const estimatedArrival = DELIVERY_TIERS.find((t) => t.id === "international")!.d
 const itemName = "[Product Name]";
 const quantity = "[Quantity]";
 
+// Order progress marker: set currentStep per order (1 to 4)
+const currentStep = 3;
+const deliverySteps = [
+  { en: "Order confirmed, production started", zh: "订单确认，开始制作" },
+  { en: "Packed", zh: "打包完成" },
+  { en: "Shipped", zh: "已寄出" },
+  { en: "Delivered", zh: "已送达" },
+];
+const deliveryStepsHtml = `<ol class="order-steps">${deliverySteps
+  .map(
+    (step, index) =>
+      `<li class="order-step ${index < currentStep ? "done" : "todo"}"><span class="order-step-dot">${index < currentStep ? "✓" : ""}</span><span class="order-step-label">${step.en}</span><span class="order-step-label-zh">${step.zh}</span></li>`,
+  )
+  .join("")}</ol>`;
+
 const deliveryHtml = `<!DOCTYPE html>
 <!-- saved from url=(0065)file:///Users/chunwangpersonallaptop/Downloads/package-email.html -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -309,6 +324,62 @@ const deliveryHtml = `<!DOCTYPE html>
       letter-spacing: 0.5px;
     }
 
+    /* Order progress marker */
+    .order-steps {
+      display: flex;
+      list-style: none;
+      margin: 4px 0 30px;
+      padding: 0;
+    }
+    .order-step {
+      flex: 1;
+      position: relative;
+      text-align: center;
+    }
+    .order-step::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: -50%;
+      width: 100%;
+      height: 3px;
+      background: #f8cfe3;
+    }
+    .order-step:first-child::before { display: none; }
+    .order-step.done::before { background: #f47bbc; }
+    .order-step-dot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #f47bbc;
+      color: #ffffff;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .order-step.todo .order-step-dot { background: #fbe3ef; }
+    .order-step-label {
+      display: block;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #000000;
+      padding: 0 2px;
+    }
+    .order-step-label-zh {
+      display: block;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #000000;
+      margin-top: 2px;
+    }
+
     /* Tracking info box */
     .tracking-box {
       border: 1px solid #d42b1a;
@@ -472,7 +543,9 @@ const deliveryHtml = `<!DOCTYPE html>
         <div class="email-greeting"><span style="font-family: Helvetica, Arial, sans-serif;">Hi ${customerName},</span></div>
         <div class="email-headline">Your order<br>has <span>shipped</span> 📦</div>
         <div class="email-body-text">[Your message here]</div>
-       
+
+        ${deliveryStepsHtml}
+
         <a href="${trackingLink}" target="_blank" rel="noopener noreferrer" class="cta-btn">Track Your Package</a>
 
         <div class="attached-note">
