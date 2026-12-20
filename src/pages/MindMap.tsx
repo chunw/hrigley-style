@@ -66,6 +66,8 @@ const STRINGS = {
     dragHint: "Drag a node to move it · Drag the background to pan · Scroll to zoom",
     resetLayout: "Reset layout",
     hideDetails: "Hide details",
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
     centreLabel: "Centre, Chun Wang. Drag to move.",
   },
   zh: {
@@ -87,6 +89,8 @@ const STRINGS = {
     dragHint: "拖动节点移动位置 · 拖动背景平移 · 滚轮缩放",
     resetLayout: "重置布局",
     hideDetails: "隐藏细节",
+    fullscreen: "全屏",
+    exitFullscreen: "退出全屏",
     centreLabel: "中心：王淳。拖动可移动。",
   },
 } as const;
@@ -365,6 +369,10 @@ const MIND_MAP_STYLE = `
 .mm-item.mm-dragging { cursor: grabbing; opacity: 0.9; }
 .mm-card.mm-isolated { opacity: 0.16; pointer-events: none; user-select: none; }
 .mm-node.mm-isolated { opacity: 0.45; }
+.mm-shell:fullscreen { background: #000; padding: 16px; overflow: hidden; }
+.mm-shell:fullscreen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
+.mm-shell:-webkit-full-screen { background: #000; padding: 16px; overflow: hidden; }
+.mm-shell:-webkit-full-screen .mm-scroll { height: calc(100dvh - 96px) !important; min-height: 0 !important; }
 `;
 
 // Positions dragged (freely placed) nodes — stored as offsets from the
@@ -403,6 +411,8 @@ const MindMap = () => {
   const [view, setView] = useState<"map" | "grid">("map");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
   const [showDetails, setShowDetails] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const shellRef = useRef<HTMLElement | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const branches = useMemo(() => buildBranches((data as ShopItem[] | undefined) ?? undefined), [data]);
@@ -737,6 +747,26 @@ const MindMap = () => {
     else setActiveBranch(key);
   };
 
+  // Fullscreen mode for taking a clean screenshot of the whole map:
+  // the toolbar stays inside the fullscreen shell so Hide details and
+  // Exit fullscreen remain reachable, and the map refits to the screen
+  // through the ResizeObserver above.
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await shellRef.current?.requestFullscreen();
+    } catch {
+      // Fullscreen can be refused (for example in an embedded frame);
+      // the map itself keeps working either way.
+    }
+  }, []);
+
   const toggleButton = (mode: "map" | "grid", label: string) => (
     <button
       type="button"
@@ -797,7 +827,7 @@ const MindMap = () => {
         ) : isLoading ? (
           <p className="handwritten py-20 text-center text-lg">{strings.loading}</p>
         ) : (
-          <section className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+          <section ref={shellRef} className="mm-shell mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-h-6 flex-wrap items-center gap-2">
                 <button
@@ -823,6 +853,9 @@ const MindMap = () => {
                 </button>
                 <button type="button" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${!showDetails ? "bg-foreground text-background" : ""}`}>
                   {strings.hideDetails}
+                </button>
+                <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${isFullscreen ? "bg-foreground text-background" : ""}`}>
+                  {isFullscreen ? strings.exitFullscreen : strings.fullscreen}
                 </button>
                 <span className="mm-draghint font-helvetica text-xs text-muted-foreground">{strings.dragHint}</span>
               </div>
@@ -924,7 +957,7 @@ const MindMap = () => {
                               activeBranch === branch.key ? "border-primary bg-[#220014]" : "border-white/70 bg-[#0d0d0d]"
                             }`}
                           >
-                            <span className="shop-title text-[15px] leading-[1.15] text-white">{branchLabel(branch)}</span>
+                            <span className="shop-title gloria-title text-[16px] leading-[1.2] text-white">{branchLabel(branch)}</span>
                             <span className="font-helvetica mt-1 text-[10px] uppercase tracking-[0.14em] text-white/70">
                               {branch.items.length} {strings.works}
                             </span>

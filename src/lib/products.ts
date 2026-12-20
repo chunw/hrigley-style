@@ -1402,7 +1402,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
-  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
+  // Old 16-card collage replaced 2026-12-20 by the aligned 18-card
+  // collage at her word; old files kept, out of the gallery.
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp", "collage-fronts-20261208.webp", "collage-fronts-20261208-wm-20261219.jpg"],
   "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp", "main-neck.webp", "2.jpg"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
@@ -1468,9 +1470,12 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG"],
-  // Her photo (2026-12-12): the postcards spread out, one in hand.
-  // Her call later that night: this one goes last in the gallery.
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp", "postcards-spread-20261212.webp"],
+  // Her order (2026-12-20): the acrylic stand first, the aligned
+  // 18-card collage second, the box third. The spread-out photo
+  // (2026-12-12) stays last in the gallery, as she set that night.
+  // Filenames are the watermarked copies actually served, so the
+  // order matches the gallery entries.
+  "notes-from-the-road-postcard-packet": ["acrylic-stand-20261218-wm-20261219.jpg", "collage-18-aligned-wm-20261220.jpg", "cover-box-20261204-wm-20261219.jpg", "open-box-20261218-wm-20261219.jpg", "postcard-back-20261212-wm-20261219.jpg", "cover-prev-2026-12-04-wm-20261219.jpg", "postcards-spread-20261212-wm-20261219.jpg"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
@@ -1528,10 +1533,6 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "real-tray-wm-20261219.jpg": { en: "Real photo, on the tray.", zh: "实拍，托盘上。" },
     "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
     "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
-  },
-  "notes-from-the-road-postcard-packet": {
-    // Chinese is a Beignet draft awaiting her review.
-    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
   },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
