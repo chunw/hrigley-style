@@ -13,7 +13,7 @@ const estimatedArrivalHtml = DELIVERY_TIERS.map((t) => `${t.en}: ${t.daysEn}`).j
 const packageItems = [
   { image: "https://www.chunwangshop.com/watercolors/07/main-wm-20261219.jpg", name: "[Product Name 1]", detail: "[Option, quantity]" },
   { image: "https://www.chunwangshop.com/watercolors/03/cover-wm-20261219.jpg", name: "[Product Name 2]", detail: "[Option, quantity]" },
-  { image: "https://www.chunwangshop.com/watercolors/01/cover-wall-wm-20261219.jpg", name: "[Product Name 3] ♡", detail: "[Option, quantity]" },
+  { image: "https://www.chunwangshop.com/watercolors/01/cover-wall-wm-20261219.jpg", name: "[Product Name 3]", detail: "[Option, quantity]" },
 ];
 const packageItemsHtml = `<table class="package-table" cellpadding="0" cellspacing="0" role="presentation">${packageItems
   .map(
