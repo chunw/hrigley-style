@@ -198,7 +198,6 @@ function vcProductPage(
       </div>
       ${item.metaLine ? `<div class="vc-prod-price">${item.metaLine}</div>` : ""}
       ${item.dimensions ? `<div class="vc-prod-dimensions">${item.dimensions}</div>` : ""}
-      ${item.description ? `<div class="vc-prod-desc">${item.description}</div>` : ""}
       ${vcFooter(`${brand.footerWord} | ${item.category}`, page, total, muted)}
     </div>`;
 }
@@ -419,13 +418,13 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
   const muted = isDark ? "#8f887a" : "#767066";
   const brand = vcBrand(isZh, "vendor");
 
-  const priceLine = (price: number | null | undefined, currency: string | null | undefined, label?: string): string =>
-    label ? `${currency ?? "USD"} ${label}` : price != null ? `${currency ?? "USD"} $${price}` : (isZh ? "询价" : "Price on request");
+  // No prices in the catalog (her call, 2026-12-20): product pages
+  // state dimensions only. Status labels (not for sale, sold out)
+  // stay, as they are not prices.
 
   const rawItems: CatalogItem[] = [
     ...doubleSidedLast(products, (product) => product.doubleSided === true).filter((product) => product.showInStorefront !== false && !(product as { hidden?: boolean }).hidden).map((product) => ({
       title: isZh ? (product.title_zh ?? product.title) : product.title,
-      metaLine: priceLine(product.price, product.currency, product.priceLabel),
       description: isZh ? (product.description_zh ?? product.description) : product.description,
       dimensions: isZh ? (product.dimensions_zh ?? product.dimensions) : product.dimensions,
       category: isZh ? (product.category_zh ?? product.category ?? "Product") : (product.category ?? "Product"),
@@ -433,10 +432,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     })),
     ...photographyWorks.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
-      // A not-for-sale work carries no price here either (her rule,
-      // 2026-12-14: the catalog reads the shop record, never a
-      // hardcoded print price).
-      metaLine: work.notForSale ? (isZh ? "非卖" : "Not for sale") : priceLine(work.printPrice ?? 10, "USD", work.printPrice && work.printPrice12x18 ? `$${work.printPrice} / $${work.printPrice12x18}` : undefined),
+      metaLine: work.notForSale ? (isZh ? "非卖" : "Not for sale") : undefined,
       description: isZh ? (work.descriptionZh || photographyMeta.descriptionZh) : (work.description || photographyMeta.description),
       dimensions: isZh ? (work.dimensionsZh || work.printInfoZh) : (work.dimensions || work.printInfo),
       category: work.notForSale ? (isZh ? "非卖作品" : "Not for Sale") : (isZh ? "艺术微喷" : "Giclée Prints"),
@@ -444,7 +440,6 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     })),
     ...remainsWorks.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
-      metaLine: priceLine(work.price ?? 4, "USD"),
       description: isZh ? (work.descriptionZh || remainsMeta.descriptionZh) : (work.description || remainsMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
       category: isZh ? "艺术微喷" : "Giclée Prints",
@@ -452,7 +447,6 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     })),
     ...doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true).filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
-      metaLine: priceLine(work.price ?? 4, "USD", work.priceLabel),
       description: isZh ? (work.descriptionZh || spiritMeta.descriptionZh) : (work.description || spiritMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
       category: isZh ? "艺术微喷" : "Giclée Prints",
@@ -462,20 +456,12 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     })),
     // Watercolors read the same shop record the detail page sells by
     // (her hard rule, 2026-12-14: no hardcoded catalog copies). Title,
-    // cover image, option line and price all come from the record, so
-    // a rename, reprice or new cover in the shop follows here on its
-    // own. Before this, every watercolor was hardcoded as a $10 print
-    // with a main.jpg that some records do not have.
+    // cover image and option line all come from the record, so a
+    // rename or new cover in the shop follows here on its own.
     ...watercolors.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => {
-      const optionPrices = work.purchaseOptions?.length
-        ? [...new Set(work.purchaseOptions.map((o) => o.price))].sort((a, b) => a - b)
-        : [];
-      const soldOut = work.soldOutOptions?.length
-        ? (isZh ? "（已售）" : " (Sold out)")
-        : "";
-      const metaLine = (optionPrices.length
-        ? priceLine(optionPrices[0], "USD", optionPrices.length > 1 ? optionPrices.map((n) => `$${n}`).join(" / ") : undefined)
-        : priceLine(work.price ?? work.printPrice ?? 10, "USD", work.priceLabel)) + soldOut;
+      const metaLine = work.soldOutOptions?.length
+        ? (isZh ? "已售" : "Sold out")
+        : undefined;
       return {
         title: watercolorShopTitle(work, isZh),
         metaLine,

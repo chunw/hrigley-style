@@ -1018,15 +1018,16 @@ to blow up my inhale.`,
     // scene everywhere it appeared, and she then made it the
     // listing cover itself. The unframed painting photo that used
     // to lead (cover-20261212b.webp) stays in the gallery right
-    // after it; the numbered sequence dedupes 6.jpg so it shows
-    // once, first. The old 5.jpg and the hidden older 1.jpg are
+    // after it. The cardImage points at the watermarked copy of
+    // 6.jpg (cover-wm-20261219.jpg, renamed in the 2026-12-19
+    // batch), so grid and gallery lead with the same file. The old 5.jpg and the hidden older 1.jpg are
     // removed so the old scene shows nowhere. Caption, her
     // correction the same day: framed giclee print.
-    cardImage: "/watercolors/03/6.jpg",
-    extraGalleryImages: ["/watercolors/03/cover-20261212b.webp"],
+    cardImage: "/watercolors/03/cover-wm-20261219.jpg",
+    extraGalleryImages: ["/watercolors/03/cover-20261212b-wm-20261219.jpg"],
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
-      "6.jpg": { en: "Framed giclée print", zh: "装框微喷" },
+      "cover-wm-20261219.jpg": { en: "Framed giclée print", zh: "装框微喷" },
     },
     year: "2025",
     medium: "Watercolor on paper",
