@@ -198,7 +198,6 @@ function vcProductPage(
       </div>
       ${item.metaLine ? `<div class="vc-prod-price">${item.metaLine}</div>` : ""}
       ${item.dimensions ? `<div class="vc-prod-dimensions">${item.dimensions}</div>` : ""}
-      ${item.description ? `<div class="vc-prod-desc">${item.description}</div>` : ""}
       ${vcFooter(`${brand.footerWord} | ${item.category}`, page, total, muted)}
     </div>`;
 }
