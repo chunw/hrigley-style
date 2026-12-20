@@ -305,6 +305,14 @@ const deliveryHtml = `<!DOCTYPE html>
       text-decoration: none;
       margin-right: 16px;
     }
+    .footer-brand {
+      margin-top: 28px;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #000000;
+    }
 
     /* HOW TO USE notice */
     .how-to-use {
@@ -381,6 +389,7 @@ const deliveryHtml = `<!DOCTYPE html>
           <a target="_blank" href="https://www.chunwangshop.com/">Visit Shop</a>
            <a target="_blank" href="https://www.instagram.com/chunwang.art">Follow Us</a>
             </div>
+       <div class="footer-brand">chun wang studio</div>
       </div>
 
     </div>
