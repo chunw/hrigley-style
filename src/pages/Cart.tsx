@@ -8,6 +8,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
+import { pickLang } from "@/lib/bilingual";
+import {
+  computeShipping,
+  US_FREE_SHIPPING_THRESHOLD,
+  type ShippingDestination,
+} from "@/lib/shippingRates";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -19,8 +25,17 @@ const Cart = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { state, updateQuantity, removeItem, clearCart } = useCart();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
+  // Region the buyer picks to preview shipping (Scheme A, her
+  // approval 2026-12-19). Null until picked: the summary then shows
+  // the rule instead of a number. The final charge is recomputed
+  // server-side from the PayPal shipping address at checkout.
+  const [destination, setDestination] = useState<ShippingDestination | null>(null);
+  const shipping = destination
+    ? computeShipping(destination, state.total, state.items)
+    : null;
+  const orderTotal = state.total + (shipping ?? 0);
 
   const formatPrice = (price: number, currency: string) => {
     const symbol = currency === 'gbp' ? '£' : currency === 'eur' ? '€' : '$';
@@ -56,10 +71,11 @@ const Cart = () => {
     return order.id as string;
   };
 
-  // Sales tax is destination-based and the address only exists once the
-  // buyer picks it inside PayPal, so the amount is patched server-side
-  // whenever the shipping address changes; the buyer then approves the
-  // tax-inclusive total. Types mirror the PayPal JS SDK callback shape.
+  // Shipping and sales tax are destination-based and the address only
+  // exists once the buyer picks it inside PayPal, so the amount is
+  // patched server-side whenever the shipping address changes; the
+  // buyer then approves the shipping and tax inclusive total. Types
+  // mirror the PayPal JS SDK callback shape.
   const onShippingChange = async (
     data: {
       orderID?: string;
@@ -234,9 +250,60 @@ const Cart = () => {
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.items} ({state.itemCount}):</span>
                       <span className="tracking-wide">${state.total.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between items-baseline font-helvetica text-sm">
-                      <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-                      <span className="tracking-wide">{t.cart.shippingFree}</span>
+                    <div className="font-helvetica text-sm">
+                      <div className="flex justify-between items-baseline gap-4">
+                        <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
+                        <span className="tracking-wide text-right">
+                          {shipping === null
+                            ? pickLang(
+                                lang,
+                                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮`,
+                                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}`
+                              )
+                            : shipping === 0
+                              ? t.cart.shippingFree
+                              : `$${shipping.toFixed(2)}`}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex gap-2">
+                        {(
+                          [
+                            ["us", "美国境内", "United States"],
+                            ["international", "美国以外", "Outside the US"],
+                          ] as Array<[ShippingDestination, string, string]>
+                        ).map(([value, zh, en]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setDestination(value)}
+                            className={`border px-3 py-1.5 text-xs tracking-wide transition-colors ${
+                              destination === value
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border text-muted-foreground hover:border-primary"
+                            }`}
+                          >
+                            {pickLang(lang, zh, en)}
+                          </button>
+                        ))}
+                      </div>
+                      {destination === "us" && shipping !== null && shipping > 0 && (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          {pickLang(
+                            lang,
+                            `再加 $${(US_FREE_SHIPPING_THRESHOLD - state.total).toFixed(2)} 美国境内包邮。`,
+                            `Add $${(US_FREE_SHIPPING_THRESHOLD - state.total).toFixed(2)} more for free US shipping.`
+                          )}
+                        </p>
+                      )}
+                      {destination === "international" && (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          {pickLang(
+                            lang,
+                            "关税和进口税由买家承担，不含在运费里。",
+                            "Duties and import taxes are paid by the buyer and are not included in shipping."
+                          )}
+                        </p>
+                      )}
                     </div>
                     <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.tax}</span>
@@ -246,7 +313,7 @@ const Cart = () => {
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>
-                        <span className="tracking-wide font-medium">${state.total.toFixed(2)}</span>
+                        <span className="tracking-wide font-medium">${orderTotal.toFixed(2)}</span>
                       </div>
                     </div>
                   </div>

@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
+import { pickLang } from "@/lib/bilingual";
+import { US_FREE_SHIPPING_THRESHOLD } from "@/lib/shippingRates";
 
 /**
  * The cart side drawer, built on the site's existing Sheet (side panel)
@@ -21,7 +23,7 @@ import EmptyCartMessage from "@/components/EmptyCartMessage";
  */
 const CartDrawer = () => {
   const { state, updateQuantity, removeItem, cartOpen, closeCart } = useCart();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -122,9 +124,15 @@ const CartDrawer = () => {
             </span>
             <span className="tracking-wide">${state.total.toFixed(2)}</span>
           </div>
-          <div className="flex items-baseline justify-between font-helvetica text-sm">
+          <div className="flex items-baseline justify-between gap-4 font-helvetica text-sm">
             <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-            <span className="tracking-wide">{t.cart.shippingFree}</span>
+            <span className="tracking-wide text-right">
+              {pickLang(
+                lang,
+                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮`,
+                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}`
+              )}
+            </span>
           </div>
           <div className="flex items-baseline justify-between border-t border-border pt-3 font-helvetica text-base">
             <span className="font-medium uppercase tracking-[0.12em]">{t.cart.total}</span>

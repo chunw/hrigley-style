@@ -1,4 +1,5 @@
 import { pickLang } from "@/lib/bilingual";
+import { shippingClassForCategory } from "@/lib/shippingRates";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -125,6 +126,7 @@ const ProductDetails = () => {
       price: product.price,
       currency: product.currency ?? "USD",
       image_url: product.image_url,
+      shippingClass: shippingClassForCategory(product.category),
     });
     // Feedback is centralised in CartProvider.addItem (desktop: cart
     // drawer; mobile: header count only), so no toast here.

@@ -6,6 +6,7 @@ import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { DELIVERY_TIERS } from "@/lib/deliveryTiers";
+import ShippingTaxList from "@/components/ShippingTaxList";
 import EmailDialog from "@/components/EmailDialog";
 
 const AboutSection = () => {
@@ -110,11 +111,10 @@ const AboutSection = () => {
               ))}
             </tbody>
           </table>
-          <p className="mt-4 text-xs leading-relaxed text-white/45">
-            {lang === "zh"
-              ? "国际送达时间不含海关清关。"
-              : "International estimates do not include customs clearance."}
-          </p>
+          {/* Detailed shipping and tax list (her ask, 2026-12-19).
+              Numbers come from shippingRates.ts and deliveryTiers.ts,
+              shared with the cart. Chinese copy is 拟译待审. */}
+          <ShippingTaxList />
           {/* Who to contact with questions (her ask, 2026-12-06): her
               settled contact wording, but the address itself is not
               printed (her correction). The link opens the same email

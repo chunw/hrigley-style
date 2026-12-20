@@ -123,9 +123,15 @@ export function salesTaxRate(address: ShippingAddressInput): number | null {
   return NY_ZIP3_RATES[zip3]?.rate ?? null;
 }
 
-/** Tax in cents-exact dollars for an item total at the address's rate. */
-export function computeSalesTax(itemTotal: number, address: ShippingAddressInput): number {
+/**
+ * Tax in cents-exact dollars for a taxable total at the address's
+ * rate. The taxable total is the item total plus the shipping
+ * charge: New York taxes delivery charges by the seller as part of
+ * the sale, so a charged shipping fee is in the tax base and a free
+ * shipping order is taxed on the items alone (Scheme A, 2026-12-19).
+ */
+export function computeSalesTax(taxableTotal: number, address: ShippingAddressInput): number {
   const rate = salesTaxRate(address);
   if (rate === null) return 0;
-  return Math.round(itemTotal * rate * 100) / 100;
+  return Math.round(taxableTotal * rate * 100) / 100;
 }

@@ -5,10 +5,17 @@ import { DELIVERY_TIERS, type DeliveryTier } from "@/lib/deliveryTiers";
  * tier. The day counts come from DELIVERY_TIERS in
  * src/lib/deliveryTiers.ts, the same source the About page and the
  * cart table read, so the dates can never drift from the stated
- * tiers. Business days skip Saturdays and Sundays; public holidays
- * are not modelled. The cart has no destination country yet (that is
+ * tiers. The United States tier counts business days, skipping
+ * Saturdays and Sundays; public holidays are not modelled. The
+ * international tier counts calendar weeks. The cart has no destination country yet (that is
  * chosen at PayPal checkout), so both tiers are shown.
  */
+function addCalendarDays(date: Date, days: number): Date {
+  const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
 function addBusinessDays(date: Date, days: number): Date {
   const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let remaining = days;
@@ -29,11 +36,14 @@ export interface TierDeliveryRange {
 
 /** The estimated delivery date range per tier if ordered today. */
 export function estimatedDeliveryRanges(from: Date = new Date()): TierDeliveryRange[] {
-  return DELIVERY_TIERS.map((tier) => ({
-    tier,
-    start: addBusinessDays(from, tier.minBusinessDays),
-    end: addBusinessDays(from, tier.maxBusinessDays),
-  }));
+  return DELIVERY_TIERS.map((tier) => {
+    const add = tier.businessDays ? addBusinessDays : addCalendarDays;
+    return {
+      tier,
+      start: add(from, tier.minDays),
+      end: add(from, tier.maxDays),
+    };
+  });
 }
 
 export function formatDeliveryRange(range: { start: Date; end: Date }, lang: "en" | "zh" | "bi"): string {

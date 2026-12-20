@@ -12,6 +12,11 @@ interface CartItem {
   // 'Framed original'. Null/absent for single-option items. The cart id is
   // unique per option, so the same work in two sizes stays two line items.
   variant?: string | null;
+  // International shipping tier for this line: paper and small flat
+  // items ship "flat", objects and framed pieces ship "parcel"
+  // (src/lib/shippingRates.ts). Absent on carts saved before
+  // 2026-12-19, which read as "flat".
+  shippingClass?: 'flat' | 'parcel';
 }
 
 interface CartState {

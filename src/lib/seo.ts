@@ -1,16 +1,19 @@
 import { SHOP_URL } from "@/lib/constants";
 
 /**
- * The seller and free-shipping block every offer on the shop carries,
+ * The seller and shipping block every offer on the shop carries,
  * shared by the artwork and product JSON-LD builders (her reusable-code
- * rule). Shipping is free, as the product pages state; delivery times
- * are deliberately not stated here, the delivery page owns those.
+ * rule). US shipping is free on orders of $35 or more and a flat
+ * $4.95 under that (src/lib/shippingRates.ts); the structured data
+ * states the flat rate, since the free threshold has no schema field.
+ * Delivery times are deliberately not stated here, the delivery page
+ * owns those.
  */
 export const OFFER_SELLER_SHIPPING = {
   seller: { "@type": "Person", name: "Chun Wang" },
   shippingDetails: {
     "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" },
+    shippingRate: { "@type": "MonetaryAmount", value: 4.95, currency: "USD" },
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
   },
 };
