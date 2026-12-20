@@ -1117,6 +1117,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // confirmed yet, so those fields stay empty. No PayPal paylink,
     // her call 2026-12-19.
     id: "cursor-hair-clip",
+    madeToOrder: true,
     imageFolder: "cursorhairclip",
     title: "Cursor Hair Clip",
     name: "Cursor Hair Clip",
@@ -1191,6 +1192,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280,
     // closeup-brown-angle X3IEE2WY 900x1600.
     id: "toaster-necklace",
+    madeToOrder: true,
     imageFolder: "toasternecklace",
     title: "Toaster Necklace",
     name: "Toaster Necklace",
