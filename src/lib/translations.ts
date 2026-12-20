@@ -71,7 +71,7 @@ export const translations = {
       aboutEyebrow: "The artist",
       aboutTitle: "Meet the artist",
       aboutBlurb:
-        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across painting, photography, art objects, archives and web-based projects. All works and designs are original, made one at a time.",
+        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across painting, photography, art objects, archives and web-based projects. All works and designs are original.",
       aboutCta: "About the shop",
       roomEyebrow: "Preview Room",
       roomTitle: "Preview on a wall",
@@ -349,7 +349,7 @@ export const translations = {
     home: {
       heroEyebrow: "纽约工作室 全球配送",
       heroStatement:
-        "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
+        "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇观看它。",
       heroShopCta: "选购全部作品",
       heroSeriesCta: "浏览作品系列",
       statPieces: "件在售作品",
@@ -373,7 +373,7 @@ export const translations = {
       aboutEyebrow: "关于艺术家",
       aboutTitle: "关于艺术家",
       aboutBlurb:
-        "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案与网络项目。作品和设计均为原创，一次一件。",
+        "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案与网络项目。作品和设计均为原创。",
       aboutCta: "关于商店",
       roomEyebrow: "房间预览",
       roomTitle: "先看看它挂在墙上的样子",

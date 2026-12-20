@@ -464,7 +464,6 @@ const ProductGrid = ({ searchQuery, onSearchChange, onMatchCountChange, matchedC
                       aria-pressed={highlightOnly}
                       className={`${FILTER_BUTTON_BASE} ${highlightOnly ? FILTER_BUTTON_ACTIVE : FILTER_BUTTON_IDLE}`}
                     >
-                      <span className="mr-1 leading-none" style={{ color: highlightOnly ? "rgb(255,255,255)" : "rgb(244,114,182)" }}>★</span>
                       {t.productGrid.highlighted} <span className="font-helvetica">({highlightedCount})</span>
                     </button>
                   </nav>
