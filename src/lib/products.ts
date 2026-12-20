@@ -1131,6 +1131,50 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     paylink: "https://www.paypal.com/ncp/payment/MA66A66KT6VE4"
   },
 
+
+  {
+    // Hidden draft listing built 2026-12-19 at her request for preview.
+    // Chinese copy is a Beignet draft awaiting her review. White, pink
+    // and brown close-ups are AI-edited product photos, captioned as
+    // such below. Cover and video still are her own photos. No PayPal
+    // paylink, her call 2026-12-19. Stock, chain length and pendant
+    // size not stated yet, her call pending.
+    // invisible-watermark SHOP: cover OEVQFWO6 1065x1600,
+    // closeup-white OTDXGTTJ 900x1600, closeup-pink 5LIS3DW7 900x1600,
+    // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280.
+    id: "toaster-necklace",
+    imageFolder: "toasternecklace",
+    title: "Toaster Necklace",
+    name: "Toaster Necklace",
+    title_zh: "烤面包机项链",
+    searchKeywords: "Toaster Necklace toast bread clay pendant necklace",
+    searchKeywordsZh: "烤面包机项链 面包机 吐司 黏土 吊坠 项链",
+    description_zh: "一条小小的烤面包机项链。黏土和金属，全手工。",
+    detailed_description_html_zh: `<p>一条小小的烤面包机项链，黏土和金属，全手工。</p><p>说到底，为什么要把食物做成项链呢？因为那些差点被扔掉的日常小东西，恰恰是最留得住的。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 20,
+    currency: "USD",
+    description: "A tiny toaster. Clay and metal, made by hand in my studio.",
+    detailed_description_html: `<p>A tiny toaster. Clay and metal, made by hand in my studio.</p><p>Why, after all, make food into a necklace? Because the everyday things we almost throw away are the ones that stay with us.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Toaster Necklace, handmade clay pendant jewelry",
+    image_url: new URL("../assets/products/toasternecklace/cover-wm-20261219.jpg", import.meta.url).href,
+    video_url: new URL("../assets/products/toasternecklace/video-20261219.mp4", import.meta.url).href,
+    is_active: false,
+    printInCatalog: false,
+    hidden: true,
+    showInStorefront: false,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
   {
     id: "egg-bacon-breakfast-magnet",
     imageFolder: "eggbaconmagnets",
@@ -1331,6 +1375,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg"],
   "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg", "cover-instagram-20261218.jpg"],
   "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg", "decay-sfmoma-header-20261208.jpg"],
+  // Her order (2026-12-19): certificate-card photo first, then the
+  // white, pink and brown AI-edited close-ups, then the video still.
+  // The video itself renders last via video_url in ProductDetails.
+  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg"],
   "tote": ["cover-2026-12-04.webp", "4.jpg"],
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
@@ -1400,6 +1448,13 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "toaster-necklace": {
+    // Chinese is a Beignet draft awaiting her review.
+    "closeup-white-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-pink-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-brown-square-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "still-2-wm-20261219.jpg": { en: "Still from the video", zh: "视频截图" },
+  },
   "notes-from-the-road-postcard-packet": {
     // Chinese is a Beignet draft awaiting her review.
     "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },

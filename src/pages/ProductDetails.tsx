@@ -41,8 +41,15 @@ const ProductDetails = () => {
   const rawImages = (images && images.length > 0)
     ? images
     : product ? [{ image_url: product.image_url, alt_text: product.name || product.title }] : [];
-  const allImages = rawImages.filter(img => img && img.image_url);
+  const galleryImages = rawImages.filter(img => img && img.image_url);
+  // A product may carry one video (video_url), shown as the last
+  // gallery slide with the last photo as its poster thumbnail.
+  const videoUrl = (product as { video_url?: string } | undefined)?.video_url;
+  const allImages = videoUrl
+    ? [...galleryImages, { image_url: galleryImages[galleryImages.length - 1]?.image_url || product?.image_url || "", video_url: videoUrl }]
+    : galleryImages;
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedVideoUrl = (allImages[selectedIndex] as { video_url?: string } | undefined)?.video_url;
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -206,12 +213,20 @@ const ProductDetails = () => {
 
             <div className="flex-1">
               <div className="bg-[#f7f6f3]">
-                {allImages.length > 0 ? (
+                {selectedVideoUrl ? (
+                  <video
+                    src={selectedVideoUrl}
+                    poster={allImages[selectedIndex]?.image_url}
+                    controls
+                    playsInline
+                    className="w-full h-auto block"
+                  />
+                ) : allImages.length > 0 ? (
                   <ZoomableImage
                     src={allImages[selectedIndex]?.image_url || "/placeholder.svg"}
                     alt={`${product.name} view ${selectedIndex + 1}`}
                     imgClassName="w-full h-auto object-contain block"
-                    images={allImages.map((img) => img.image_url)}
+                    images={galleryImages.map((img) => img.image_url)}
                     startIndex={selectedIndex}
                     onNavigate={setSelectedIndex}
                   />
