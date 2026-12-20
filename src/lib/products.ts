@@ -975,9 +975,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
-    title: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    name: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    title_zh: "行旅拾记明信片套装（含亚麻翻盖收纳盒，18张）",
+    title: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    name: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    title_zh: "行旅拾记明信片套装（18张，含收纳盒）",
     searchKeywords: "Notes from the Road Postcard Packet packet",
     searchKeywordsZh: "《行旅拾记》明信片套装（18 张一套） 明信片盒",
     description_zh: "一套十八张《行旅拾记》艺术微喷明信片，装在亚麻翻盖收纳盒里，全部画于旅途中，哑光艺术纸印制，寄给别人，或者留给自己。",
