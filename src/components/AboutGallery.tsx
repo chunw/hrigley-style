@@ -488,7 +488,7 @@ const AboutGallery = () => {
           {t.about.galleryHint}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
         {PHOTOS.map((photo, i) => (
           <button
             key={photo.src}
