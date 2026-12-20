@@ -109,10 +109,10 @@ const SHOP_PRODUCT_SERIES: Record<string, string> = {
   "breakfast-residuals-no-1-print": "watercolor-I",
   // No Stationery branch in this view (her call, 2026-12-20): the
   // bookmark set sits with Still Things, where the studio magnetic
-  // bookmark already lives by collection, and the Meaningless Work
-  // postcard with the 21st Century spirit branch, its era.
+  // bookmark already lives by collection. The Meaningless Work
+  // postcard joined Still Things the same day by collection, so it
+  // needs no entry here.
   "hand-painted-watercolor-bookmark-set": "watercolor-II",
-  "boxes-for-meaningless-work-postcard": "spirit",
 };
 
 // Product collections that are the same series as a catalog branch, by the

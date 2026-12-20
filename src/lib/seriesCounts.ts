@@ -6,13 +6,14 @@ import { remainsWorks } from "@/lib/remains";
 
 // Shop products that belong to a watercolor series sit on its catalog
 // page too, as ordinary cards in the same grid (the road packet; the
-// Still Things magnetic bookmark, her call 2026-12-06; the Residuals
+// Still Things magnetic bookmark, her call 2026-12-06, and the Boxes
+// for Meaningless Work postcard, her call 2026-12-20; the Residuals
 // #25 original listing and the Breakfast Residuals No. 1 print
 // listing). One shared list, so the catalog grid, the filter sidebar
 // count and the homepage tile count can never drift apart.
 export const SERIES_EXTRA_PRODUCTS: Record<string, string[]> = {
   "notes-from-the-road": ["notes-from-the-road-postcard-packet"],
-  "still-things": ["studio-magnetic-bookmark"],
+  "still-things": ["studio-magnetic-bookmark", "boxes-for-meaningless-work-postcard"],
   // Her call, 2026-12-07: the #25 original's product listing belongs on
   // the Residuals catalog too (the work's own page stays hidden).
   "residuals": ["residuals-25-original", "breakfast-residuals-no-1-print"],

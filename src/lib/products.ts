@@ -951,6 +951,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>水彩：Chun Wang。文字：Walter De Maria，《无意义工作之盒》，1960 年 3 月。艺术微喷明信片，哑光艺术纸印制。</p>`,
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷"],
+    // Her call (2026-12-20): this piece belongs to the Still Things
+    // catalog. The collection carries it into the grid filter, the
+    // detail chip and the mind map branch; SERIES_EXTRA_PRODUCTS in
+    // lib/seriesCounts puts the card on the catalog page itself.
+    collections: ["Still Things"],
+    collections_zh: ["静物"],
     edition_info_zh: "",
     price: 4,
     currency: "USD",
