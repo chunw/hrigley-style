@@ -1211,7 +1211,6 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_size: null,
     alt_text: "Toaster Necklace, handmade clay pendant jewelry",
     image_url: new URL("../assets/products/toasternecklace/cover-wm-20261219.jpg", import.meta.url).href,
-    video_url: new URL("../assets/products/toasternecklace/video-20261219.mp4", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1422,10 +1421,6 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg"],
   "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg", "cover-instagram-20261218.jpg"],
   "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg", "decay-sfmoma-header-20261208.jpg"],
-  // Her order (2026-12-19): certificate-card photo first, then the
-  // white, pink and brown AI-edited close-ups, then the video still.
-  // The video itself renders last via video_url in ProductDetails.
-  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg"],
   "tote": ["cover-2026-12-04.webp", "4.jpg"],
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
@@ -1438,6 +1433,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her order (2026-12-19): certificate-card photo first, then the
+  // white, pink and brown AI-edited close-ups, then the video still.
+  // Video removed from the gallery at her word 2026-12-19; still kept.
+  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
   // Her real photos first, cover frame leading, AI studio images last.
   "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
