@@ -9,7 +9,7 @@ import {
 } from "@/lib/watercolors";
 import {
   photographyWorks,
-  seriesList as photographySeries,
+  catalogMeta as photographyMeta,
 } from "@/lib/photography";
 import { remainsWorks, catalogMeta as remainsMeta } from "@/lib/remains";
 import { products, getProductCollections } from "@/lib/products";
@@ -100,34 +100,33 @@ function buildSeries(): StreamSeries[] {
       });
   }
 
-  const phColors: Record<string, string> = {
-    I: "#9b7ec8",
-    II: "#d1495b",
-    III: "#2a9d8f",
-  };
-  for (const s of photographySeries) {
-    const works: StreamWork[] = photographyWorks
-      .filter((w) => w.series === s.id && !w.hidden && yearOf(w) !== null)
-      .map((w) => ({
-        key: `ph-${w.id}`,
-        title: w.title,
-        titleZh: w.titleZh ?? "",
-        year: yearOf(w)!,
-        price: w.printPrice,
-        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`,
-        path: `/photography/${w.id}`,
-        seriesKey: `ph-${s.id}`,
-      }));
-    if (works.length)
-      out.push({
-        key: `ph-${s.id}`,
-        nameEn: s.englishName,
-        nameZh: s.chineseName,
-        group: "photography",
-        color: phColors[s.id] ?? "#999999",
-        works,
-      });
-  }
+  // Photography flows as one stream under the catalog name Inner
+  // Wilderness (her call 2026-12-20); the three subseries stay as
+  // catalog groupings on the photography catalog and detail pages.
+  // Works assigned to another stream through streamSeries (Pre-iPhone
+  // Era in the 21st Century Spirit stream) flow only there, so no
+  // work is counted twice in the river.
+  const phWorks: StreamWork[] = photographyWorks
+    .filter((w) => !w.hidden && yearOf(w) !== null && !w.streamSeries)
+    .map((w) => ({
+      key: `ph-${w.id}`,
+      title: w.title,
+      titleZh: w.titleZh ?? "",
+      year: yearOf(w)!,
+      price: w.printPrice,
+      image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`,
+      path: `/photography/${w.id}`,
+      seriesKey: "ph",
+    }));
+  if (phWorks.length)
+    out.push({
+      key: "ph",
+      nameEn: photographyMeta.en,
+      nameZh: photographyMeta.zh,
+      group: "photography",
+      color: "#9b7ec8",
+      works: phWorks,
+    });
 
   const remWorks: StreamWork[] = remainsWorks
     .filter((w) => yearOf(w) !== null)
@@ -345,7 +344,10 @@ const STR = {
   objects: { en: "Objects", zh: "物件" },
   selectedYear: { en: "Selected year", zh: "选中的年份" },
   newInYear: { en: "new works", zh: "件新作" },
-  accumulated: { en: "works in the river by this year", zh: "到这一年，河里共有作品" },
+  accumulated: {
+    en: (n: number) => `${n} works in the river by this year`,
+    zh: (n: number) => `到这一年，河里共有 ${n} 件作品`,
+  },
   worksUnit: { en: "works", zh: "件" },
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
 };
@@ -791,7 +793,11 @@ const StreamView = () => {
               {L(STR.newInYear)}
             </p>
             <p className="font-helvetica text-xs text-muted-foreground mt-1">
-              {cumTotal} {L(STR.accumulated)}
+              {pickLang(
+                lang,
+                STR.accumulated.zh(cumTotal),
+                STR.accumulated.en(cumTotal)
+              )}
             </p>
 
             <div className="mt-6 space-y-4">
