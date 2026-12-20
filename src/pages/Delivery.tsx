@@ -25,17 +25,26 @@ const packageItemsHtml = `<table class="package-table" cellpadding="0" cellspaci
 // Order progress marker: set currentStep per order (1 to 4)
 const currentStep = 3;
 const deliverySteps = [
-  { en: "Order confirmed, production started", zh: "订单确认，开始制作" },
+  { en: "Order confirmed,<br>production started", zh: "订单确认，开始制作" },
   { en: "Packed", zh: "打包完成" },
   { en: "Shipped", zh: "已寄出" },
   { en: "Delivered", zh: "已送达" },
 ];
-const deliveryStepsHtml = `<ol class="order-steps">${deliverySteps
-  .map(
-    (step, index) =>
-      `<li class="order-step ${index < currentStep ? "done" : "todo"}"><span class="order-step-dot">${index < currentStep ? "✓" : ""}</span><span class="order-step-label">${step.en}</span><span class="order-step-label-zh">${step.zh}</span></li>`,
-  )
-  .join("")}</ol>`;
+// Table layout, not flex, so email clients render the same as the page
+const deliveryStepsHtml = `<table class="order-steps" cellpadding="0" cellspacing="0" role="presentation"><tr>${deliverySteps
+  .map((step, index) => {
+    const done = index < currentStep;
+    const left = index === 0 ? "transparent" : done ? "#f47bbc" : "#f8cfe3";
+    const right = index === deliverySteps.length - 1 ? "transparent" : index < currentStep - 1 ? "#f47bbc" : "#f8cfe3";
+    const line = `background-image:linear-gradient(${left}, ${left}),linear-gradient(${right}, ${right});background-size:calc(50% - 20px) 3px,calc(50% - 20px) 3px;background-position:0 15px,100% 15px;background-repeat:no-repeat`;
+    const cell = `<td class="order-step ${done ? "done" : "todo"}" style="${line}"><span class="order-step-dot">${done ? "✓" : ""}</span><span class="order-step-label">${step.en}</span><span class="order-step-label-zh">${step.zh}</span></td>`;
+    const connector =
+      index < deliverySteps.length - 1
+        ? `<td class="order-step-connector ${index < currentStep - 1 ? "done" : ""}"><span class="order-step-line"></span></td>`
+        : "";
+    return cell + connector;
+  })
+  .join("")}</tr></table>`;
 
 const deliveryHtml = `<!DOCTYPE html>
 <!-- saved from url=(0065)file:///Users/chunwangpersonallaptop/Downloads/package-email.html -->
@@ -123,47 +132,50 @@ const deliveryHtml = `<!DOCTYPE html>
       letter-spacing: 0.5px;
     }
 
-    /* Order progress marker */
+    /* Order progress marker: table cells, connector line sits between dots only */
     .order-steps {
-      display: flex;
-      list-style: none;
+      width: 100%;
+      border-collapse: collapse;
       margin: 4px 0 30px;
-      padding: 0;
     }
     .order-step {
-      flex: 1;
-      position: relative;
+      width: 22%;
       text-align: center;
+      vertical-align: top;
+      padding: 0;
+      background-size: 100% 3px;
+      background-position: 0 15px;
+      background-repeat: no-repeat;
     }
-    .order-step::before {
-      content: '';
-      position: absolute;
-      top: 16px;
-      left: -50%;
-      width: 100%;
+    .order-step-connector {
+      vertical-align: top;
+      padding: 15px 0 0;
+    }
+    .order-step-line {
+      display: block;
       height: 3px;
+      border-radius: 2px;
       background: #f8cfe3;
     }
-    .order-step:first-child::before { display: none; }
-    .order-step.done::before { background: #f47bbc; }
+    .order-step-connector.done .order-step-line { background: #f47bbc; }
     .order-step-dot {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
+      display: block;
+      width: 32px;
+      height: 32px;
       margin: 0 auto 10px;
       border-radius: 50%;
       background: #f47bbc;
       color: #ffffff;
       font-family: Helvetica, Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 32px;
+      text-align: center;
     }
     .order-step.todo .order-step-dot { background: #fbe3ef; }
     .order-step-label {
       display: block;
+      min-height: 36px;
       font-family: Helvetica, Arial, sans-serif;
       font-size: 13px;
       line-height: 1.35;
@@ -177,6 +189,11 @@ const deliveryHtml = `<!DOCTYPE html>
       line-height: 1.5;
       color: #000000;
       margin-top: 2px;
+    }
+    @media only screen and (max-width: 480px) {
+      .email-body { padding: 24px 18px; }
+      .order-step-label { font-size: 11px; min-height: 46px; padding: 0 1px; }
+      .order-step-label-zh { font-size: 11px; }
     }
 
     /* Tracking info box */
