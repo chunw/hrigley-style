@@ -16,22 +16,22 @@ const CATALOGS = [
     // The old first image pointed at spikedcupcakechoker/main.webp, a file
     // that does not exist in the repo (that layer never rendered). Use the
     // choker cover photo she picked for the homepage SUO tile (PR #507).
-    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203.webp", import.meta.url).href,
+    image: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203-wm-20261219.jpg", import.meta.url).href,
     labelKey: "usefulCatalog" as const,
   },
   {
     to: "/remains-catalog",
-    image: "/remains/01/thumb.jpg",
+    image: "/remains/01/thumb-wm-20261219.jpg",
     labelKey: "remainsCatalog" as const,
   },
   {
     to: "/21spirit-catalog",
-    image: "/21spirit/01/thumb.jpg",
+    image: "/21spirit/01/thumb-wm-20261219.jpg",
     labelKey: "spirit21Catalog" as const,
   },
   {
     to: "/photography-catalog",
-    image: "/photography/01/thumb.jpg",
+    image: "/photography/01/thumb-wm-20261219.jpg",
     labelKey: "photographyCatalog" as const,
   },
   {
@@ -40,7 +40,7 @@ const CATALOGS = [
     // Valley packet cover, the lead featured work. The label is the
     // full name, as everywhere else; the tile title wraps it.
     to: "/featured-by-sfmoma",
-    image: "/photography/06/packet-cover-v3.jpg",
+    image: "/photography/06/packet-cover-wm-20261219.jpg",
     labelKey: "sfmomaCatalog" as const,
   },
 ];

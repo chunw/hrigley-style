@@ -87,8 +87,8 @@ const WorkCard = ({ work }: { work: RemainsWork }) => {
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!img.src.endsWith("/thumb.jpg")) {
-              img.src = `/remains/${padded}/thumb.jpg`;
+            if (!img.src.endsWith("/thumb-wm-20261219.jpg")) {
+              img.src = `/remains/${padded}/thumb-wm-20261219.jpg`;
             } else {
               img.style.display = "none";
             }

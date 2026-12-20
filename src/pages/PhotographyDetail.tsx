@@ -37,7 +37,7 @@ const PhotographyDetail = () => {
   usePageMeta({
     title: work ? work.title : "Photography",
     description: work?.description ? work.description.replace(/<[^>]*>/g, " ").trim() : catalogMeta.description.replace(/<[^>]*>/g, " ").trim(),
-    image: work ? (work.coverImage ?? `/photography/${paddedId}/main.jpg`) : undefined,
+    image: work ? (work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`) : undefined,
     path: `/photography/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -46,7 +46,7 @@ const PhotographyDetail = () => {
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
-          image: work.coverImage ?? `/photography/${paddedId}/main.jpg`,
+          image: work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`,
           description: work.description,
           price: work.price,
         })
@@ -62,8 +62,8 @@ const PhotographyDetail = () => {
             // stays out of the gallery (her call, 2026-12-19).
             ...(work?.hideMainImage && work.coverImage
               ? [work.coverImage]
-              : [`/photography/${paddedId}/main.jpg`]),
-            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
+              : [`/photography/${paddedId}/main-wm-20261219.jpg`]),
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}-wm-20261219.jpg`),
           ],
     [work, paddedId]
   );
@@ -331,7 +331,7 @@ const PhotographyDetail = () => {
               <ArtworkPurchase
                 baseId={`photography-${work.id}`}
                 title={work.title}
-                imageUrl={work.coverImage ?? `/photography/${paddedId}/main.jpg`}
+                imageUrl={work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`}
                 options={purchaseOptions}
               />
             )}

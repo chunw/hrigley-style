@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import roomTeaser from "@/assets/homepage/room-preview-teaser-20261204.webp";
+import roomTeaser from "@/assets/homepage/room-preview-teaser-20261204-wm-20261219.jpg";
 
 /**
  * Room Preview teaser band: one screenshot of the room itself (prints

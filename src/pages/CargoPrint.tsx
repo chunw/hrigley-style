@@ -9,8 +9,8 @@ const MAX_IMAGES = 20;
 
 async function discoverImages(folder: string): Promise<string[]> {
   const candidates = [
-    `/photography/${folder}/main.jpg`,
-    ...Array.from({ length: MAX_IMAGES }, (_, i) => `/photography/${folder}/${i + 1}.jpg`),
+    `/photography/${folder}/main-wm-20261219.jpg`,
+    ...Array.from({ length: MAX_IMAGES }, (_, i) => `/photography/${folder}/${i + 1}-wm-20261219.jpg`),
     ...Array.from({ length: MAX_IMAGES }, (_, i) => `/photography/${folder}/${i + 1}.png`),
   ];
   const results = await Promise.all(

@@ -125,7 +125,7 @@ const WatercolorSeriesCatalog = () => {
   usePageMeta({
     title: series ? (pickLang(lang, series.chineseName, series.englishName)) : (pickLang(lang, catalogMeta.zh, catalogMeta.en)),
     description: "Original watercolor paintings and fine art prints by Chun Wang.",
-    image: works[0] ? watercolorMainImage(works[0]) : "/watercolors/01/main.jpg",
+    image: works[0] ? watercolorMainImage(works[0]) : "/watercolors/01/main-wm-20261219.jpg",
     path: `/watercolor-catalog/${seriesSlug ?? ""}`,
   });
 

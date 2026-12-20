@@ -104,7 +104,7 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
       >
         <img
           ref={imgRef}
-          src={work.coverImage ?? `/photography/${padded}/thumb.jpg`}
+          src={work.coverImage ?? `/photography/${padded}/thumb-wm-20261219.jpg`}
           alt={work.title}
           draggable={false}
           style={{
@@ -123,8 +123,8 @@ const WorkCard = ({ work, uniformHeight }: { work: PhotographyWork; uniformHeigh
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!img.src.endsWith("/main.jpg")) {
-              img.src = `/photography/${padded}/main.jpg`;
+            if (!img.src.endsWith("/main-wm-20261219.jpg")) {
+              img.src = `/photography/${padded}/main-wm-20261219.jpg`;
             } else {
               img.style.display = "none";
             }

@@ -388,7 +388,7 @@ export default function WallPreview() {
       ARTWORK_IDS.map((id) => {
         const work = getWatercolor(id);
         const series = seriesList.find((s) => s.id === work?.series);
-        return { id, work, series, src: work ? watercolorMainImage(work) : `/watercolors/${id.padStart(2, "0")}/main.jpg` };
+        return { id, work, series, src: work ? watercolorMainImage(work) : `/watercolors/${id.padStart(2, "0")}/main-wm-20261219.jpg` };
       }).filter((a) => a.work),
     []
   );
@@ -525,7 +525,7 @@ export default function WallPreview() {
     const rebuild = () => {
       const st = stateRef.current;
       const stWork = getWatercolor(st.artworkId);
-      const src = stWork ? watercolorMainImage(stWork) : `/watercolors/${st.artworkId.padStart(2, "0")}/main.jpg`;
+      const src = stWork ? watercolorMainImage(stWork) : `/watercolors/${st.artworkId.padStart(2, "0")}/main-wm-20261219.jpg`;
       const hit = cache.get(src);
       const swap = (tex: THREE.Texture, aspect: number) => {
         if (disposed) return;

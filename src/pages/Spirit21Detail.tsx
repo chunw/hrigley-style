@@ -61,9 +61,9 @@ const Spirit21Detail = () => {
   const candidates = useMemo(
     () => [
       ...new Set([
-        work ? spiritMainImage(work) : `/21spirit/${paddedId}/main.jpg`,
-        ...(work?.hideMainImage ? [] : [`/21spirit/${paddedId}/main.jpg`]),
-        ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}.jpg`),
+        work ? spiritMainImage(work) : `/21spirit/${paddedId}/main-wm-20261219.jpg`,
+        ...(work?.hideMainImage ? [] : [`/21spirit/${paddedId}/main-wm-20261219.jpg`]),
+        ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/21spirit/${paddedId}/${i + 1}-wm-20261219.jpg`),
       ]),
     ],
     [work, paddedId]

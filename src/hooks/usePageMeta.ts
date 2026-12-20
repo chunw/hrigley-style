@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { SHOP_URL, SITE_NAME } from "@/lib/constants";
 
-const DEFAULT_OG_IMAGE = "/og-image.jpg";
+const DEFAULT_OG_IMAGE = "/og-image-wm-20261219.jpg";
 
 interface PageMetaOptions {
   /** Page-specific title. Rendered as "Chun Wang Studio Shop - {title}". */
