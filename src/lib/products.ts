@@ -510,7 +510,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Studio Magnetic Bookmark",
-    image_url: new URL("../assets/products/studiomagneticbookmark/cover-wm-20261220.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1425,7 +1425,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // out of the store gallery; the card shows its WebP instead.
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
-  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
+  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
@@ -1519,7 +1519,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "bubbles-on-red-meanwhile-humans-print": ["main.jpg", "front.jpg", "back.jpg"],
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["cover-wm-20261220.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // Her pick (2026-12-19): the four-panel collage is the cover, the on-neck
   // close-up second in its watermarked copy (cover-wm-20261219.jpg, the
@@ -1586,7 +1586,7 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "back.jpg": { en: "Back: Meanwhile, Humans", zh: "背面：Meanwhile, Humans" },
   },
   "studio-magnetic-bookmark": {
-    "cover-wm-20261220.jpg": { en: "Front and back", zh: "正面与背面" },
+    "cover-20261214.jpg": { en: "Front and back", zh: "正面与背面" },
     "front-20261206.jpg": { en: "Front", zh: "正面" },
     "back-20261206.jpg": { en: "Back", zh: "背面" },
   },
