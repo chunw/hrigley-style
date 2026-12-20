@@ -67,7 +67,7 @@ const Cart = () => {
     const response = await fetch("/api/paypal/create-order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify({ items, destination }),
     });
 
     if (!response.ok) {
@@ -84,23 +84,17 @@ const Cart = () => {
   // then approves the final total. Tax and duties are included in
   // the price (her call, 2026-12-19), never added at checkout.
   // Types mirror the PayPal JS SDK callback shape.
-  const onShippingChange = async (
-    data: {
-      orderID?: string;
-      shipping_address?: { city: string; state: string; country_code: string; postal_code: string };
-    },
-    actions: { resolve: () => Promise<void>; reject: () => Promise<void> }
-  ) => {
-    try {
-      const response = await fetch("/api/paypal/update-order-tax", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderID: data.orderID, shippingAddress: data.shipping_address }),
-      });
-      if (!response.ok) return actions.reject();
-      return actions.resolve();
-    } catch {
-      return actions.reject();
+  const onShippingAddressChange = async (data: {
+    orderID?: string;
+    shippingAddress?: { city: string; state: string; countryCode: string; postalCode: string };
+  }) => {
+    const response = await fetch("/api/paypal/update-order-tax", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ orderID: data.orderID, shippingAddress: data.shippingAddress }),
+    });
+    if (!response.ok) {
+      throw new Error("Failed to update shipping for the address entered.");
     }
   };
 
@@ -348,7 +342,7 @@ const Cart = () => {
                         <PayPalButtons
                           style={{ layout: "vertical", label: "pay" }}
                           createOrder={createOrder}
-                          onShippingChange={onShippingChange}
+                          onShippingAddressChange={onShippingAddressChange}
                           onApprove={onApprove}
                           onError={onError}
                         />

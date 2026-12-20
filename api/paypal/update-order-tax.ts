@@ -9,9 +9,9 @@ import {
 /**
  * Recomputes an order's destination shipping charge after the
  * buyer selects a shipping address inside PayPal (the buttons'
- * onShippingChange callback posts here). The order's purchase-unit
+ * onShippingAddressChange callback posts here). The order's purchase-unit
  * amount is patched so the buyer sees the full total before
- * approving: amount.value = item_total + shipping_total, with all
+ * approving: amount.value = item_total + shipping, with all
  * parts in the breakdown. Shipping follows Scheme A
  * (src/lib/shippingRates.ts): United States free at $35 or more,
  * flat $4.95 under; international free at $75 or more, flat $9.99
@@ -97,7 +97,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             value: total.toFixed(2),
             breakdown: {
               item_total: { currency_code: currency, value: itemTotal.toFixed(2) },
-              shipping_total: { currency_code: currency, value: shippingTotal.toFixed(2) },
+              shipping: { currency_code: currency, value: shippingTotal.toFixed(2) },
               tax_total: { currency_code: currency, value: taxTotal.toFixed(2) },
             },
           },

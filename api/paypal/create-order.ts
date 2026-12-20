@@ -51,14 +51,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // States shipping rule (free at $35 or more, flat $4.95 under,
     // $1.95 for paper only), and /api/paypal/update-order-tax
     // patches the real shipping in from the buttons'
-    // onShippingChange callback. Tax and duties are included in
+    // onShippingAddressChange callback. Tax and duties are included in
     // the price (her call, 2026-12-19), so tax_total stays 0 and
     // the breakdown sums to the charged value:
-    // item_total + shipping_total = value.
+    // item_total + shipping = value.
     // Each item's shipping class rides in custom_id so the patch
     // endpoint can tell a paper only order from a parcel order
     // without trusting the client a second time.
-    const shippingTotal = computeShipping("us", itemTotal, items);
+    const destination = req.body?.destination === "international" ? "international" : "us";
+    const shippingTotal = computeShipping(destination, itemTotal, items);
     const taxTotal = 0;
     const total = Math.round((itemTotal + shippingTotal + taxTotal) * 100) / 100;
     if (Math.abs(total - (itemTotal + shippingTotal + taxTotal)) > 0.001) {
@@ -85,7 +86,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               value: total.toFixed(2),
               breakdown: {
                 item_total: { currency_code: currency, value: itemTotal.toFixed(2) },
-                shipping_total: { currency_code: currency, value: shippingTotal.toFixed(2) },
+                shipping: { currency_code: currency, value: shippingTotal.toFixed(2) },
                 tax_total: { currency_code: currency, value: taxTotal.toFixed(2) },
               },
             },
