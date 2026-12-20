@@ -1072,6 +1072,48 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Hidden draft listing (2026-12-19): not public, not for sale yet.
+    // Copy is a Beignet draft awaiting her review, Chinese included.
+    // Both product images are AI generated; the side view structure is
+    // AI inferred and has not been checked against the physical piece.
+    // Cover is the invisible-watermark SHOP version (ID SHFIUSQA,
+    // 1600 x 1600), side view likewise (ID DWSXUGXI, 1600 x 1600).
+    // Dimensions, materials, stock and made-to-order status are not
+    // confirmed yet, so those fields stay empty. No PayPal paylink,
+    // her call 2026-12-19.
+    id: "cursor-hair-clip",
+    imageFolder: "cursorhairclip",
+    title: "Cursor Hair Clip",
+    name: "Cursor Hair Clip",
+    title_zh: "光标发夹",
+    searchKeywords: "Cursor Hair Clip cursor hair clip pointing hand",
+    searchKeywordsZh: "光标发夹 光标 发夹",
+    description_zh: "一只手工做的光标，装在金属发夹上。产品图为 AI 生成。",
+    detailed_description_html_zh: `<p>一只手工做的光标，装在金属发夹上。点不开什么，就是戴着。</p><p>产品图为 AI 生成。侧面结构为 AI 推测，还没有跟实物核对。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 6,
+    currency: "USD",
+    description: "A hand-made cursor on a metal hair clip. Product images are AI generated.",
+    detailed_description_html: `<p>A hand-made cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>Product images are AI generated. The side view structure is AI inferred and has not been checked against the physical piece yet.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Cursor Hair Clip, handmade accessory, AI generated product image",
+    image_url: new URL("../assets/products/cursorhairclip/cover-wm-20261219.jpg", import.meta.url).href,
+    is_active: false,
+    printInCatalog: false,
+    hidden: true,
+    showInStorefront: false,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "rock-necklace",
     imageFolder: "rocknecklace",
     title: "Candy Rocks Necklace",
@@ -1286,6 +1328,8 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Front view first, side view second. Both AI generated.
+  "cursor-hair-clip": ["cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
@@ -1343,6 +1387,11 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "cursor-hair-clip": {
+    // Chinese is a Beignet draft awaiting her review.
+    "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
+    "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
+  },
   "notes-from-the-road-postcard-packet": {
     // Chinese is a Beignet draft awaiting her review.
     "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
