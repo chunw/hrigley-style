@@ -1138,7 +1138,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Cursor Hair Clip, white pointing-hand cursor on a metal hair clip, real photo",
-    image_url: new URL("../assets/products/cursorhairclip/cover-white-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/cursorhairclip/real-cover-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1450,8 +1450,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
   "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
-  // Her white front and side views first, then her real photos.
-  "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
+  // Her pick (2026-12-20): the certificate-card real photo, formerly
+  // third, is the cover; the white front and side views follow it.
+  "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
