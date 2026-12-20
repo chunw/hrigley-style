@@ -19,8 +19,8 @@ export interface Motif {
 export const motifs: Motif[] = [
   {
     id: "featured-by-sfmoma",
-    nameEn: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
-    nameZh: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+    nameEn: "Featured by San Francisco Museum of Modern Art",
+    nameZh: "旧金山现代艺术博物馆精选",
     seeAlso: ["landscape", "mirror", "the-era"],
     items: ["photography-6", "photography-13", "self-portrait-card"],
   },
