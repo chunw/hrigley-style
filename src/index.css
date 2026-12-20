@@ -825,7 +825,12 @@ All colors MUST be HSL.
    their vertical stack, centred at the width the stacked layout below
    1024px already used. */
 .about-markets-bottom {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
+}
+@media (min-width: 640px) {
+  .about-markets-bottom {
+    margin-top: 6rem;
+  }
 }
 .about-markets-bottom .about-markets-column {
   flex: none;
