@@ -268,8 +268,8 @@ function displayTitle(item: ShopItem, lang: Lang): string {
   return pickLang(lang, (item.title_zh ?? ""), (item.title || item.name || ""));
 }
 
-export const MAP_CARD_W = 136;
-export const MAP_CARD_H = 148;
+export const MAP_CARD_W = 152;
+export const MAP_CARD_H = 184;
 export const MAP_CARD_GAP = 11;
 export const MAP_NODE_W = 184;
 export const MAP_NODE_H = 76;
@@ -305,12 +305,12 @@ export function buildMapLayout(branches: Branch[]): MindMapLayout {
     const rows = Math.ceil(branch.items.length / cols);
     const clusterW = cols * MAP_CARD_W + (cols - 1) * MAP_CARD_GAP;
     const clusterH = rows * MAP_CARD_H + (rows - 1) * MAP_CARD_GAP;
-    const nodeCentre = { x: centre.x + 520 * ux, y: centre.y + 350 * uy };
+    const nodeCentre = { x: centre.x + 560 * ux, y: centre.y + 380 * uy };
     nodeCentres[branch.key] = nodeCentre;
     const nodeRect = { x: nodeCentre.x - MAP_NODE_W / 2, y: nodeCentre.y - MAP_NODE_H / 2, w: MAP_NODE_W, h: MAP_NODE_H, key: `node-${branch.key}` };
     nodes.push(nodeRect);
     rects.push(nodeRect);
-    const clusterCentre = { x: centre.x + 1000 * ux, y: centre.y + 660 * uy };
+    const clusterCentre = { x: centre.x + 1140 * ux, y: centre.y + 770 * uy };
     branch.items.forEach((item, i) => {
       const row = Math.floor(i / cols);
       const col = i % cols;
@@ -354,7 +354,7 @@ const MIND_MAP_STYLE = `
   .mm-item { position: static !important; top: auto !important; left: auto !important; width: auto !important; height: auto !important; }
   .mm-centre { width: 220px !important; height: 220px !important; margin: 0 auto 14px; }
   .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .mm-card .mm-thumb { height: 90px !important; }
+  .mm-card .mm-thumb { height: 132px !important; }
   .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto; width: 220px !important; }
   .mm-card.mm-isolated { display: none !important; }
 }
@@ -960,14 +960,14 @@ const MindMapView = () => {
                               style={{ left: cardRect.x, top: cardRect.y, width: cardRect.w, height: cardRect.h }}
                             >
                               <span className="flex h-full w-full flex-col border border-white/20 bg-white text-left text-black">
-                                <span className={`mm-thumb relative flex ${longTitle ? "h-[48px]" : "h-[74px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
+                                <span className={`mm-thumb relative flex ${longTitle ? "h-[76px]" : "h-[112px]"} shrink-0 items-center justify-center overflow-hidden bg-white`}>
                                   <img
                                     src={item.image_url ?? "/placeholder.svg"}
                                     alt={title}
                                     loading="lazy"
                                     draggable={false}
                                     onDragStart={(e) => e.preventDefault()}
-                                    className="max-h-full max-w-full object-contain p-1.5"
+                                    className="h-full w-full object-cover"
                                     onError={(e) => {
                                       e.currentTarget.src = "/placeholder.svg";
                                     }}
