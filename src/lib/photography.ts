@@ -80,11 +80,10 @@ export interface PhotographyWork {
   cropPosition?: { x: number; y: number };
   printInCatalogImage?: string;
   coverImage?: string;
-  /** The coverImage is the watermarked copy of main.jpg (her call,
-   * 2026-12-19): the detail gallery leads with it and does not also
-   * show the unwatermarked main.jpg. */
-  hideMainImage?: boolean;
   galleryImages?: string[];
+  /** Per-image gallery captions keyed by file name (same pattern as
+   * watercolors); shown under the main image when selected. */
+  imageCaptions?: Record<string, { en: string; zh: string }>;
   /** Behind-the-scenes photos shown in the detail page's Background section. */
   backgroundImages?: string[];
   /** This work's own background text; replaces the series background on its page. */
@@ -120,14 +119,25 @@ export const photographyWorks: PhotographyWork[] = [
   // Scottish Highlands: Heroism of the Vista
   {
     id: "1",
-    coverImage: "/photography/01/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #1",
     titleZh: "苏格兰高地：视域的英雄主义 其一",
     series: "III",
     highlight: true,
     showInStorefront: true,
     printInCatalog: true,
+    // Explicit gallery (2026-12-19): watermarked files only. The old
+    // unframed-print close-up (2.jpg / 2-wm) is out at her call; the two
+    // framed 12x18 shots (3-wm couch, 4-wm red dog) close the gallery.
+    galleryImages: [
+      "/photography/01/main-wm-20261219.jpg",
+      "/photography/01/1-wm-20261219.jpg",
+      "/photography/01/3-wm-20261219.jpg",
+      "/photography/01/4-wm-20261219.jpg",
+    ],
+    imageCaptions: {
+      "3-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
+      "4-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
+    },
     year: "2024",
     medium: "Photography",
     mediumZh: "摄影作品",
@@ -144,8 +154,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "14",
-    coverImage: "/photography/14/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #2",
     titleZh: "苏格兰高地：视域的英雄主义 其二",
     series: "III",
@@ -163,8 +171,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "15",
-    coverImage: "/photography/15/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #3",
     titleZh: "苏格兰高地：视域的英雄主义 其三",
     series: "III",
@@ -183,8 +189,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "16",
-    coverImage: "/photography/16/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #4",
     titleZh: "苏格兰高地：视域的英雄主义 其四",
     series: "III",
@@ -205,8 +209,6 @@ export const photographyWorks: PhotographyWork[] = [
    // El Otro, El Mismo
   {
     id: "2",
-    coverImage: "/photography/02/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "In the lonely hours",
     titleZh: "孤独时刻",
     series: "I",
@@ -224,8 +226,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "3",
-    coverImage: "/photography/03/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Rebirth",
     titleZh: "重生",
     series: "I",
@@ -244,7 +244,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "4",
-    coverImage: "/photography/04/main-wm-20261219.jpg",
     title: "Hours, Minutes",
     titleZh: "小时，分钟",
     series: "I",
@@ -262,20 +261,19 @@ export const photographyWorks: PhotographyWork[] = [
     // (the work, the exhibition view, the Color Awards certificate);
     // every other detail photo moves to Behind the Scenes.
     galleryImages: [
-      "/photography/04/main-wm-20261219.jpg",
-      "/photography/04/3-wm-20261219.jpg",
-      "/photography/04/6-wm-20261219.jpg",
+      "/photography/04/main.jpg",
+      "/photography/04/3.jpg",
+      "/photography/04/6.jpg",
     ],
     backgroundImages: [
-      "/photography/04/2-wm-20261219.jpg",
-      "/photography/04/7-wm-20261219.jpg",
-      "/photography/04/8-wm-20261219.jpg",
-      "/photography/04/9-wm-20261219.jpg",
+      "/photography/04/2.jpg",
+      "/photography/04/7.jpg",
+      "/photography/04/8.jpg",
+      "/photography/04/9.jpg",
     ],
   },
   {
     id: "5",
-    coverImage: "/photography/05/main-wm-20261219.jpg",
     title: "A Gaze",
     titleZh: "凝视",
     series: "I",
@@ -290,16 +288,15 @@ export const photographyWorks: PhotographyWork[] = [
     // Her call, 2026-12-09: the bathtub photograph (1.jpg) leaves the
     // detail gallery for Behind the Scenes; the rest stay as they are.
     galleryImages: [
-      "/photography/05/main-wm-20261219.jpg",
-      "/photography/05/2-wm-20261219.jpg",
-      "/photography/05/3-wm-20261219.jpg",
-      "/photography/05/4-wm-20261219.jpg",
+      "/photography/05/main.jpg",
+      "/photography/05/2.jpg",
+      "/photography/05/3.jpg",
+      "/photography/05/4.jpg",
     ],
-    backgroundImages: ["/photography/05/1-wm-20261219.jpg"],
+    backgroundImages: ["/photography/05/1.jpg"],
   },
   {
     id: "12",
-    coverImage: "/photography/12/main-wm-20261219.jpg",
     title: "Puppetry",
     titleZh: "傀儡戏",
     series: "I",
@@ -311,10 +308,10 @@ export const photographyWorks: PhotographyWork[] = [
     mediumZh: "摄影作品",
     description: `Published in the <a href="https://artsinsquare.com/photo-book-2" target="_blank">5×7 Photo Book Volume II</a> by Artsin Square.`,
     descriptionZh: `收录于 Artsin Square 出版的<a href="https://artsinsquare.com/photo-book-2" target="_blank">《5×7 Photo Book Volume II》</a>。`,
-    galleryImages: ["/photography/12/main-wm-20261219.jpg"],
+    galleryImages: ["/photography/12/main.jpg"],
     backgroundImages: [
-      "/photography/12/behind-1-20261207-wm-20261219.jpg",
-      "/photography/12/behind-2-20261207-wm-20261219.jpg",
+      "/photography/12/behind-1-20261207.jpg",
+      "/photography/12/behind-2-20261207.jpg",
     ],
     hideSeriesBackground: true,
     background: `We played on the idea of puppetry, a visual metaphor for another common human condition. At some point in our lives, we have all been taken advantage of emotionally, physically, psychologically or financially, by those who think they have the joystick and the ability to control and manipulate others`,
@@ -352,12 +349,12 @@ export const photographyWorks: PhotographyWork[] = [
     packetLabelZh: '带卡纸装裱迷你艺术微喷包（4 × 6 英寸，窗口 3 × 3 英寸）',
     packetPrice: 15,
     printPrice: 15,
-    coverImage: "/photography/06/packet-cover-wm-20261219.jpg",
+    coverImage: "/photography/06/packet-cover-v3.jpg",
     galleryImages: [
-      "/photography/06/packet-cover-wm-20261219.jpg",
-      "/photography/06/4-wm-20261219.jpg",
-      "/photography/06/5-wm-20261219.jpg",
-      "/photography/06/6-wm-20261219.jpg",
+      "/photography/06/packet-cover-v3.jpg",
+      "/photography/06/4.jpg",
+      "/photography/06/5.jpg",
+      "/photography/06/6.jpg",
     ],
     descriptionZh: `加州死亡谷，2017 年 12 月 24 日。收录于 <a style="font-style:normal" href="https://sfmoma.tumblr.com/post/169630613975/reflections-in-the-death-valley-chun-wang/amp" target="_blank">旧金山现代艺术博物馆 (SFMOMA)</a>，<a style="font-style:normal" href="https://www.lensculture.com/projects/1619117-reflections-in-death-valley" target="_blank">LensCulture</a>`,
   },
@@ -377,27 +374,26 @@ export const photographyWorks: PhotographyWork[] = [
     packetLabelEn: 'Mini print packet (4 × 6 in)',
     packetLabelZh: '迷你艺术微喷包（4 × 6 英寸）',
     packetPrice: 15,
-    coverImage: "/photography/07/cover-collage-wm-20261219.jpg",
+    coverImage: "/photography/07/cover-collage-20261204.jpg",
     galleryImages: [
-      "/photography/07/cover-collage-wm-20261219.jpg",
-      "/photography/07/1-wm-20261219.jpg",
-      "/photography/07/2-wm-20261219.jpg",
-      "/photography/07/3-wm-20261219.jpg",
-      "/photography/07/4-wm-20261219.jpg",
-      "/photography/07/5-wm-20261219.jpg",
-      "/photography/07/6-wm-20261219.jpg",
-      "/photography/07/7-wm-20261219.jpg",
-      "/photography/07/8-wm-20261219.jpg",
-      "/photography/07/9-wm-20261219.jpg",
-      "/photography/07/11-wm-20261219.jpg",
+      "/photography/07/cover-collage-20261204.jpg",
+      "/photography/07/main.jpg",
+      "/photography/07/1.jpg",
+      "/photography/07/2.jpg",
+      "/photography/07/3.jpg",
+      "/photography/07/4.jpg",
+      "/photography/07/5.jpg",
+      "/photography/07/6.jpg",
+      "/photography/07/7.jpg",
+      "/photography/07/8.jpg",
+      "/photography/07/9.jpg",
+      "/photography/07/11.jpg",
     ],
     description: "Sahara, 2021.",
     descriptionZh: "撒哈拉，2021年。",
   },
   {
     id: "9",
-    coverImage: "/photography/09/main-wm-20261219.jpg",
-    hideMainImage: true,
     title: "Theater No. 1",
     titleZh: "剧院 其一",
     series: "II",
@@ -431,8 +427,6 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "11",
-    coverImage: "/photography/11/main-wm-20261219.jpg",
-    hideMainImage: true,
      title: "Theater No. 2",
     titleZh: "剧院 其二",
     series: "II",
@@ -473,8 +467,8 @@ export const photographyWorks: PhotographyWork[] = [
     // (print-master-300dpi-20261208.jpg, from the same source,
     // 300 dpi with sRGB ICC) sits in the same folder, outside the
     // gallery list.
-    coverImage: "/photography/13/cover-tumblr-wm-20261219.jpg",
-    galleryImages: ["/photography/13/cover-tumblr-wm-20261219.jpg"],
+    coverImage: "/photography/13/cover-tumblr-20261208.jpg",
+    galleryImages: ["/photography/13/cover-tumblr-20261208.jpg"],
   },
 ];
 

@@ -802,7 +802,6 @@ to blow up my inhale.`,
 
 {
     id: "24",
-    cardImage: "/watercolors/24/main-wm-20261219.jpg",
      title: "Lunch Residuals No. 4: Half a Birthday Cake",
     titleZh: "午餐残留 其四：半块生日蛋糕",
     series: "I",
@@ -818,14 +817,20 @@ to blow up my inhale.`,
     framed: true,
     // Gallery shows the painting only: 1.jpg is the black Residuals series
     // cover card, removed from this page at her direction (2026-12-06).
-    hiddenGalleryImages: ["main.jpg", "1.jpg"],
+    hiddenGalleryImages: ["1.jpg"],
   },
 {
     // Relaunched 2026-12-19 at her direction, renamed to the Lunch
-    // Residuals naming (kitchen scraps): visible in the Residuals catalog,
-    // 4x6 postcard only at $4, no original, no other sizes. Main
-    // image from her original photo, black bars cropped, then
-    // invisible-watermarked (2026-12-19).
+    // Residuals naming (kitchen scraps): 4x6 postcard only at $4, no
+    // original, no other sizes. Main image from her original photo,
+    // black bars cropped, then invisible-watermarked (2026-12-19).
+    // Hidden from the shop entirely later the same day (her call,
+    // 2026-12-19): no catalog, grid, search, featured or count, and
+    // the detail page redirects to the catalog like other hidden
+    // records. Data and image files stay. printInCatalog stays true,
+    // so the book keeps its plate (the book build does not exclude
+    // shop-hidden works; only the combined print catalog does).
+    hidden: true,
     id: "5",
     title: "Lunch Residuals No. 9: Kitchen Scraps",
     titleZh: "午餐残留其九：厨余",
@@ -833,7 +838,7 @@ to blow up my inhale.`,
     series: "I",
     includeInArtbox: false,
     printInCatalog: true,
-    showInStorefront: true,
+    showInStorefront: false,
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -841,10 +846,12 @@ to blow up my inhale.`,
     dimensionsZh: "",
     description: "",
     descriptionZh: "",
-    cardImage: "/watercolors/05/residuals12-main-wm-20261219.jpg",
+    // Hero / catalog card: sharpened close crop, her final pick
+    // (2026-12-19), invisible-watermarked.
+    cardImage: "/watercolors/05/residuals12-detail-wm-20261219.jpg",
     hiddenGalleryImages: ["main.jpg"],
-    // Close-crop detail (her heart pick, 2026-12-19), second in gallery.
-    extraGalleryImages: ["/watercolors/05/residuals12-detail-wm-20261219.jpg"],
+    // Full 4x6 postcard crop, second in gallery.
+    extraGalleryImages: ["/watercolors/05/residuals12-main-wm-20261219.jpg"],
     postcard: true,
     printInfo: "10 × 15 cm giclée postcard, printed on matte art paper",
     printInfoZh: "10 × 15 厘米艺术微喷明信片，哑光艺术纸印制",
@@ -904,7 +911,7 @@ to blow up my inhale.`,
     searchKeywordsZh: "早餐残留 其一",
     highlight: true,
     titleZh: "早餐残留 其一",
-    cardImage: "/watercolors/01/cover-wall-wm-20261219.jpg",
+    cardImage: "/watercolors/01/cover-wall-20261208.webp",
     // Her report (2026-12-17): duplicate images in this gallery. The
     // cover photo and numbered 3.jpg are the same wall shot (frame and
     // wall label, same framing); the gallery dedupe only catches the
@@ -951,7 +958,6 @@ to blow up my inhale.`,
 
   {
     id: "8",
-    cardImage: "/watercolors/08/main-wm-20261219.jpg",
      // Her call (2026-12-12): English subtitle Lanzhou Lamian
      // becomes Lanzhou Pulled Noodles. Chinese title unchanged.
      title: "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
@@ -960,7 +966,7 @@ to blow up my inhale.`,
     // Her call (2026-12-17): remove this close crop from the gallery.
     // main.jpg and 1.jpg are the same crop, so the gallery showed it
     // twice; 1.jpg hides and main.jpg stays as the cover. File stays.
-    hiddenGalleryImages: ["main.jpg", "1.jpg"],
+    hiddenGalleryImages: ["1.jpg"],
    series: "I",
     printInCatalog: true,
     showInStorefront: false,
@@ -1016,9 +1022,9 @@ to blow up my inhale.`,
     // once, first. The old 5.jpg and the hidden older 1.jpg are
     // removed so the old scene shows nowhere. Caption, her
     // correction the same day: framed giclee print.
-    cardImage: "/watercolors/03/cover-wm-20261219.jpg",
-    extraGalleryImages: ["/watercolors/03/cover-20261212b-wm-20261219.jpg"],
-    hiddenGalleryImages: ["6.jpg", "main.jpg", "3.jpg", "cover-20261212.webp"],
+    cardImage: "/watercolors/03/6.jpg",
+    extraGalleryImages: ["/watercolors/03/cover-20261212b.webp"],
+    hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
       "6.jpg": { en: "Framed giclée print", zh: "装框微喷" },
     },
@@ -1059,7 +1065,7 @@ to blow up my inhale.`,
     includeInArtbox: false,
     printInCatalog: true,
     showInStorefront: false,
-    cardImage: "/watercolors/02/1-wm-20261219.jpg",
+    cardImage: "/watercolors/02/1.jpg",
     year: "2026",
     medium: "Watercolor on paper",
     mediumZh: "纸本水彩",
@@ -1081,7 +1087,6 @@ to blow up my inhale.`,
   },
  {
     id: "7",
-    cardImage: "/watercolors/07/main-wm-20261219.jpg",
     title: "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu",
     highlight: true,
     titleZh: "早餐残留 其二：三块腐乳",
@@ -1091,13 +1096,13 @@ to blow up my inhale.`,
     // the second gallery image. It is the same content as 4.jpg, so
     // 4.jpg hides instead of showing twice. File stays in place.
     extraGalleryImages: [
-      "/watercolors/07/original-20261214-wm-20261219.jpg",
-      "/watercolors/07/detail-bottom-20261217-wm-20261219.jpg",
-      "/watercolors/07/detail-top-20261217-wm-20261219.jpg",
-      "/watercolors/07/hand-held-20261217-wm-20261219.jpg",
-      "/watercolors/07/framed-certificate-20261217-wm-20261219.jpg",
+      "/watercolors/07/original-20261214.jpg",
+      "/watercolors/07/detail-bottom-20261217.webp",
+      "/watercolors/07/detail-top-20261217.webp",
+      "/watercolors/07/hand-held-20261217.webp",
+      "/watercolors/07/framed-certificate-20261217.webp",
     ],
-    hiddenGalleryImages: ["main.jpg", "4.jpg"],
+    hiddenGalleryImages: ["4.jpg"],
     imageCaptions: {
       "original-20261214.jpg": { en: "The original watercolor", zh: "水彩原作" },
     },
@@ -1129,8 +1134,6 @@ to blow up my inhale.`,
 
 {
     id: "13",
-    cardImage: "/watercolors/13/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
      // Her call (2026-12-12): this work is Lunch Residuals No. 6.
      title: "Lunch Residuals No. 6: Three Oils",
     titleZh: "午餐残留 其六：三种油",
@@ -1156,8 +1159,6 @@ to blow up my inhale.`,
 
 {
     id: "26",
-    cardImage: "/watercolors/26/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
      title: "Lunch Residuals No. 5: Thousand-Year Egg",
     titleZh: "午餐残留 其五：皮蛋",
     searchKeywords: "egg fossil preserved egg",
@@ -1214,7 +1215,7 @@ to blow up my inhale.`,
     purchaseOptions: [
       { key: "framed-print", labelEn: "16 × 25 cm framed art print, light wood frame with wide white mat", labelZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边", price: 40 },
     ],
-    cardImage: "/watercolors/54/cover-framed-wm-20261219.jpg",
+    cardImage: "/watercolors/54/cover-framed-20261212.webp",
     price: 40,
     printInfo: "16 × 25 cm framed art print, light wood frame with wide white mat",
     printInfoZh: "16 × 25 厘米装框艺术微喷印刷品，浅木框，宽白边",
@@ -1252,12 +1253,12 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her order (2026-12-17): the bowl detail with the red seal is the
     // cover, the framed photo on grey fabric second, then the rest.
-    cardImage: "/watercolors/69/detail-wm-20261219.jpg",
+    cardImage: "/watercolors/69/detail.webp",
     extraGalleryImages: [
-      "/watercolors/69/framed-fabric-wm-20261219.jpg",
-      "/watercolors/69/main-wm-20261219.jpg",
-      "/watercolors/69/framed-angle-wm-20261219.jpg",
-      "/watercolors/69/framed-topdown-wm-20261219.jpg",
+      "/watercolors/69/framed-fabric.webp",
+      "/watercolors/69/main.webp",
+      "/watercolors/69/framed-angle.webp",
+      "/watercolors/69/framed-topdown.webp",
     ],
     printInCatalogImage: "detail.webp",
     year: "2026",
@@ -1294,12 +1295,12 @@ to blow up my inhale.`,
     showInStorefront: true,
     // Her order (2026-12-17): the framed work with the red dog is the
     // cover, then the previous cover, close crop, hand, leaning.
-    cardImage: "/watercolors/70/red-dog-wm-20261219.jpg",
+    cardImage: "/watercolors/70/red-dog.webp",
     extraGalleryImages: [
-      "/watercolors/70/main-wm-20261219.jpg",
-      "/watercolors/70/detail-wm-20261219.jpg",
-      "/watercolors/70/hand-wm-20261219.jpg",
-      "/watercolors/70/leather-wm-20261219.jpg",
+      "/watercolors/70/main.webp",
+      "/watercolors/70/detail.webp",
+      "/watercolors/70/hand.webp",
+      "/watercolors/70/leather.webp",
     ],
     printInCatalogImage: "red-dog.webp",
     year: "2026",
@@ -1325,8 +1326,6 @@ to blow up my inhale.`,
 
   {
     id: "43",
-    cardImage: "/watercolors/43/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
     title: "Still Things #14",
     titleZh: "静物 其十四",
     highlight: true,
@@ -1441,8 +1440,6 @@ to blow up my inhale.`,
 
   {
     id: "14",
-    cardImage: "/watercolors/14/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
     title: "Still Things #8",
     highlight: true,
     titleZh: "静物 其八",
@@ -1485,8 +1482,6 @@ to blow up my inhale.`,
   // the book.
   {
     id: "65",
-    cardImage: "/watercolors/65/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
     title: "Still Things #18",
     titleZh: "静物 其十八",
     series: "II",
@@ -1506,8 +1501,6 @@ to blow up my inhale.`,
   },
 {
     id: "12",
-    cardImage: "/watercolors/12/main-wm-20261219.jpg",
-    hiddenGalleryImages: ["main.jpg"],
     title: "Still Things #7",
     titleZh: "静物 其七",
     series: "II",
@@ -1550,7 +1543,7 @@ to blow up my inhale.`,
     hidden: true,
     title: "Two Guitars",
     titleZh: "双吉他",
-    cardImage: "/watercolors/16/cover-framed-20261206-wm-20261219.jpg",
+    cardImage: "/watercolors/16/cover-framed-20261206.jpg",
     hiddenGalleryImages: ["1.jpg"],
     series: "II",
     printInCatalog: false,
@@ -1868,7 +1861,7 @@ The benefits of exchange and fusion still deserve praise. In Tetsugakudo Park on
   ];
 
 export function watercolorMainImage(work: Watercolor): string {
-  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`;
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`;
 }
 
 /** The description to show for one language. The shop renders one
@@ -1928,7 +1921,7 @@ export function watercolorShopTitle(work: Watercolor, zh: boolean): string {
 }
 
 export function watercolorThumbImage(work: Watercolor): string {
-  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb-wm-20261219.jpg`;
+  return work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/thumb.jpg`;
 }
 
 export function getWatercolor(id: string): Watercolor | undefined {

@@ -112,7 +112,7 @@ export const motifs: Motif[] = [
     nameEn: "The era",
     nameZh: "时代",
     seeAlso: ["mirror", "figures", "red", "featured-by-sfmoma"],
-    items: ["spirit-1", "spirit-7", "spirit-9", "spirit-10", "spirit-11", "spirit-12", "photography-13", "black-mirrors"],
+    items: ["spirit-1", "spirit-7", "spirit-9", "spirit-10", "spirit-11", "spirit-12", "photography-13", "black-mirrors", "boxes-for-meaningless-work-postcard"],
   },
   {
     id: "the-road",

@@ -37,7 +37,7 @@ const PhotographyDetail = () => {
   usePageMeta({
     title: work ? work.title : "Photography",
     description: work?.description ? work.description.replace(/<[^>]*>/g, " ").trim() : catalogMeta.description.replace(/<[^>]*>/g, " ").trim(),
-    image: work ? (work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`) : undefined,
+    image: work ? (work.coverImage ?? `/photography/${paddedId}/main.jpg`) : undefined,
     path: `/photography/${id ?? ""}`,
     type: "product",
     jsonLd: work
@@ -46,7 +46,7 @@ const PhotographyDetail = () => {
           title: work.title,
           medium: work.medium ?? catalogMeta.medium,
           year: work.year,
-          image: work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`,
+          image: work.coverImage ?? `/photography/${paddedId}/main.jpg`,
           description: work.description,
           price: work.price,
         })
@@ -58,12 +58,8 @@ const PhotographyDetail = () => {
       work?.galleryImages?.length
         ? work.galleryImages
         : [
-            // Watermarked cover copy leads; the unwatermarked main.jpg
-            // stays out of the gallery (her call, 2026-12-19).
-            ...(work?.hideMainImage && work.coverImage
-              ? [work.coverImage]
-              : [`/photography/${paddedId}/main-wm-20261219.jpg`]),
-            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}-wm-20261219.jpg`),
+            `/photography/${paddedId}/main.jpg`,
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}.jpg`),
           ],
     [work, paddedId]
   );
@@ -90,6 +86,15 @@ const PhotographyDetail = () => {
   }
 
   const currentImage = images[selectedIndex] ?? null;
+  // Caption for the selected gallery image, if the work defines one for
+  // that file (same pattern as WatercolorDetail). Current language only.
+  const currentCaption = (() => {
+    if (!currentImage || !work.imageCaptions) return undefined;
+    const cap = work.imageCaptions[currentImage.split("/").pop() ?? ""];
+    if (!cap) return undefined;
+    const text = pickLang(lang, cap.zh, cap.en);
+    return text ? text : undefined;
+  })();
 
   const handleInquire = () => {
     navigator.clipboard.writeText(INQUIRY_EMAIL).then(() => {
@@ -264,6 +269,10 @@ const PhotographyDetail = () => {
               <ImageStateBox state={probed ? "empty" : "loading"} className="aspect-[4/3]" />
             )}
 
+            {currentCaption && (
+              <p className="text-sm text-muted-foreground">{currentCaption}</p>
+            )}
+
             {images.length > 1 && (
               <div className="flex gap-2 flex-wrap">
                 {images.map((src, i) => (
@@ -331,7 +340,7 @@ const PhotographyDetail = () => {
               <ArtworkPurchase
                 baseId={`photography-${work.id}`}
                 title={work.title}
-                imageUrl={work.coverImage ?? `/photography/${paddedId}/main-wm-20261219.jpg`}
+                imageUrl={work.coverImage ?? `/photography/${paddedId}/main.jpg`}
                 options={purchaseOptions}
               />
             )}

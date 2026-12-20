@@ -2,25 +2,21 @@ import { pickLang } from "@/lib/bilingual";
 import { remainsWorks } from "./remains";
 import { spiritWorks } from "./21spirit";
 
-// Auto-discovers the watermarked images in each product's imageFolder at
-// build time. Only *-wm-20261219.jpg copies (and animated gifs, which the
-// watermark cannot carry) are bundled, so unwatermarked originals and
-// hidden print masters stay in the repo but never ship with the site
-// (her call, 2026-12-19). New product photos go through the invisible
-// watermark tool first, then land here as a -wm- copy.
+// Auto-discovers all images in each product's imageFolder at build time.
+// To add images to a product, just drop files into src/assets/products/<imageFolder>/.
 const _allProductImages = import.meta.glob(
-  '../assets/products/**/*{-wm-20261219.jpg,.gif}',
+  '../assets/products/**/*.{jpg,jpeg,JPG,JPEG,png,PNG,gif,webp}',
   { eager: true, query: '?url', import: 'default' }
 ) as Record<string, string>
 
 // Print packets bundle a selection of images from a series, surface each
 // item's own image as a detail image so buyers can see what's inside.
 export const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
-  "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`),
+  "remains-fine-art-print-packet": remainsWorks.map((w) => `/remains/${w.id.padStart(2, "0")}/main.jpg`),
   // The Spirit packet holds a fixed set of four prints (works 1 to 4). The
   // list is explicit so works added to the series later do not flow into
   // the packet on their own (her rule, 2026-12-04).
-  "spirit-21-fine-art-print-packet": ["1", "2", "3", "4"].map((id) => `/21spirit/${id.padStart(2, "0")}/main-wm-20261219.jpg`),
+  "spirit-21-fine-art-print-packet": ["1", "2", "3", "4"].map((id) => `/21spirit/${id.padStart(2, "0")}/main.jpg`),
 }
 
 // Reference these when tagging a product as framed, to keep the name consistent.
@@ -66,7 +62,7 @@ function findMainImageUrl(imageFolder?: string): string | undefined {
     if (!path.startsWith(prefix)) continue
     const filename = path.slice(prefix.length)
     const basename = filename.slice(0, filename.lastIndexOf('.'))
-    if (basename.toLowerCase() === 'main-wm-20261219') return url
+    if (basename.toLowerCase() === 'main') return url
   }
   return undefined
 }
@@ -92,7 +88,7 @@ const rawProducts = [
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Paintings 2019–2026 book",
-    image_url: new URL("../assets/products/book/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/book/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -124,7 +120,7 @@ Dimension: 35 x 35 cm</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Tote Bag",
-    image_url: new URL("../assets/products/remainstote/cover-20261208-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstote/cover-20261208.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -159,7 +155,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains T-Shirt",
-    image_url: new URL("../assets/products/remainstshirt/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstshirt/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -190,7 +186,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Sticker Packet",
-    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -221,7 +217,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Every flush is a new beginning Bath mat",
-    image_url: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
@@ -257,7 +253,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Black Mirrors, set of 2 original paintings",
-    image_url: new URL("../assets/products/blackmirrors/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/blackmirrors/main.jpg", import.meta.url).href,
     is_active: true,
     category: "Original Art",
     created_at: new Date().toISOString(),
@@ -283,7 +279,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Residuals #25, original watercolor, framed",
-    image_url: "/watercolors/25/main-wm-20261219.jpg",
+    image_url: "/watercolors/25/main.jpg",
     imageFolder: "residuals-25-original",
     is_active: true,
     printInCatalog: false,
@@ -319,7 +315,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Breakfast Residuals No. 1, fine art print",
-    image_url: "/watercolors/01/main-wm-20261219.jpg",
+    image_url: "/watercolors/01/main.jpg",
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -349,7 +345,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Statement Earrings, handmade",
-    image_url: new URL("../assets/products/earrings/earring 1-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/earrings/earring 1.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -377,7 +373,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Custom Portrait Self-Inking Stamp",
-    image_url: new URL("../assets/products/logostamp/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/logostamp/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -406,7 +402,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Watercolor Artbox, curated 23 × 30 cm print collection",
-    image_url: new URL("../assets/products/artbox-watercolor/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/artbox-watercolor/main.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -434,7 +430,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Versatile A6 Binder with artwork and functional inserts",
-    image_url: new URL("../assets/products/binder/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/binder/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -464,7 +460,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Studio Magnetic Bookmark",
-    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -495,7 +491,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Hand-Painted Watercolor Bookmark Set",
-    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
@@ -526,7 +522,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Leaky Boundaries Planter #1",
-    image_url: new URL("../assets/products/mixologyplanter1/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter1/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -556,7 +552,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter, Morning in the Nest",
-    image_url: new URL("../assets/products/mixologyplanter2/Morning_in_the_Nest_1-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter2/Morning_in_the_Nest_1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -586,7 +582,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter #3",
-    image_url: new URL("../assets/products/mixologyplanter3/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter3/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     // Hidden at her word, 2026-12-09, the same way as /21spirit/7
@@ -617,14 +613,14 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     currency: "USD",
     description: "A tiny worker asleep at his desk, beneath a pink candle, overtime extended into another dimension.",
     detailed_description_html: `<p>My ceramics begin as functional forms, a candle holder, a cup, a bowl, then leak into surreal landscapes.</p><p>A tiny worker sleeps beside his computer under a pink candle.</p><p>I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.</p><p>Love seeing it like this, lit with pink tapers, a little lopsided on the desk.</p>`,
-    context_html_zh: `<p>曾展于纽约第 13 届 <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a> 的陶瓷群展《<a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>》。</p><blockquote style="font-style:italic"><p>你从哪里开始做陶瓷并不重要，你的想法、方向或抱负都不重要。最终，还有历史。数不清的杯子、碗、油灯、神像、首饰……房子。在某个时刻，也许你会想，一切是不是都已经被做过了。</p><p>所以，这个展览讲的是直面这件事。谁能说碗是什么？盘子又有什么关系？如果我们谈的只是容器，那么神像的模型所承载的，比一只杯子更多。</p><p>边界是非常渗漏的。</p></blockquote><p>展览文字。文字：Eric Lawrence。</p><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026-wm-20261219.jpg" alt="Leaky Boundaries 展厅" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> 展厅，Metropolitan Building，2026 年 5 月。</p>`,
-    context_html: `<p>Exhibited in <a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>, the ceramics group exhibition of the 13th <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a>, New York.</p><blockquote style="font-style:italic"><p>It doesn't matter where you begin with ceramics, your ideas, direction, or ambitions. Eventually, there's the history. Countless cups, bowls, oil lamps, deities, jewelry...houses. At some point maybe you wonder if everything has already been done.</p><p>So, this show is about facing up to it. Who's to say what a bowl is? What does a plate have to do? If we're just talking containers then the model of a deity holds more than a cup.</p><p>There are very leaky boundaries.</p></blockquote><p>Exhibition text. Words by Eric Lawrence.</p><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026-wm-20261219.jpg" alt="Leaky Boundaries gallery view" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> gallery view, the Metropolitan Building, May 2026.</p>`,
+    context_html_zh: `<p>曾展于纽约第 13 届 <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a> 的陶瓷群展《<a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>》。</p><blockquote style="font-style:italic"><p>你从哪里开始做陶瓷并不重要，你的想法、方向或抱负都不重要。最终，还有历史。数不清的杯子、碗、油灯、神像、首饰……房子。在某个时刻，也许你会想，一切是不是都已经被做过了。</p><p>所以，这个展览讲的是直面这件事。谁能说碗是什么？盘子又有什么关系？如果我们谈的只是容器，那么神像的模型所承载的，比一只杯子更多。</p><p>边界是非常渗漏的。</p></blockquote><p>展览文字。文字：Eric Lawrence。</p><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026.webp" alt="Leaky Boundaries 展厅" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> 展厅，Metropolitan Building，2026 年 5 月。</p>`,
+    context_html: `<p>Exhibited in <a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a>, the ceramics group exhibition of the 13th <a href="https://www.licartists.org/licao13" target="_blank" rel="noopener noreferrer">LIC Open Art Festival</a>, New York.</p><blockquote style="font-style:italic"><p>It doesn't matter where you begin with ceramics, your ideas, direction, or ambitions. Eventually, there's the history. Countless cups, bowls, oil lamps, deities, jewelry...houses. At some point maybe you wonder if everything has already been done.</p><p>So, this show is about facing up to it. Who's to say what a bowl is? What does a plate have to do? If we're just talking containers then the model of a deity holds more than a cup.</p><p>There are very leaky boundaries.</p></blockquote><p>Exhibition text. Words by Eric Lawrence.</p><p style="margin-top:32px"><img src="/products/leaky-boundaries-gallery-view-2026.webp" alt="Leaky Boundaries gallery view" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px"><a href="https://brickhouseny.com/pages/events" target="_blank" rel="noopener noreferrer">Leaky Boundaries</a> gallery view, the Metropolitan Building, May 2026.</p>`,
     dimensions: "Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure Approx. 13 × 20 × 46 cm.",
     dimensions_zh: "手建炻器，釉料，蜡烛，干草，微型电脑及人偶 约 13 × 20 × 46 厘米。",
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter #4",
-    image_url: new URL("../assets/products/mixologyplanter4/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter4/cover-instagram-20261218.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -657,7 +653,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Photography Artbox, curated 23 × 30 cm print collection",
-    image_url: new URL("../assets/products/artbox-photography/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/artbox-photography/main.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -686,7 +682,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Leaky Boundaries Candle Holder #2",
-    image_url: new URL("../assets/products/mixologyplanter5/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter5/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -708,7 +704,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // the 源起 / Provenance heading (her call, 2026-12-17).
     context_heading_zh: "源起",
     context_heading: "Provenance",
-    context_html_zh: `<p><img src="/products/remains-packet-figurines-wm-20261219.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
+    context_html_zh: `<p><img src="/products/remains-packet-figurines.jpg" alt="陶俑，Anahuacalli 博物馆展品" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">陶俑，Anahuacalli 博物馆展品。</p><p>在 Anahuacalli 博物馆的深邃氛围中，我凝视这些远古的手作，按照迭戈·里维拉的构想，在现代艺术与前哥伦布时期美学之间寻找延续的火花。这些美洲古文明的作品形象格外憨朴奇崛，尽管是以洗练的风格化手法雕成，却简洁有力。</p><p>Rivera 的博物馆是文化遗产保护的典范机构。收藏者满怀热忱，把那些象征性的碎片发掘出来，用当代人能理解的方式宣告它们的存在。历史越走越快，过去本身成了最超现实的题材，让我们在正在消失的事物里发现新的美。</p>`,
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷"],
     edition_info_zh: "",
@@ -716,13 +712,13 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     currency: "USD",
     description: "Remains postcard set. Ancient clay figures living modern life, a set of postcards to send or to keep. Set of 6 giclée postcards, 10 × 15 cm each, printed on matte art paper.",
     detailed_description_html: `<p><i>Remains</i> was <a href="https://www.licc.uk/winners/winner.php?id=2-36390-25&OS=true" target="_blank" rel="noreferrer">Officially Selected</a> for the 2024 London International Creative Competition (LICC) in the Create/Art category. Remains borrows its visual grammar from museum-collected figurines from different civilizations and historical periods, and drops them without explanation into the theater of contemporary daily life. Through these artworks, I seek to ignite a spark of continuity between modern art and the diverse aesthetics of past civilizations.</p><p>This packet gathers six images from the series as postcards, giclée printed on matte art paper, 10 × 15 cm each. Send them, or keep them.</p>`,
-    context_html: `<p><img src="/products/remains-packet-figurines-wm-20261219.jpg" alt="Pottery figurines, exhibits from the Anahuacalli Museum" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">Pottery figurines, exhibits from the Anahuacalli Museum.</p><p>In the profound atmosphere of the Anahuacalli Museum, I gaze at these ancient handmade works, following Diego Rivera's vision as I look for a spark of continuity between modern art and pre-Columbian aesthetics. The figures in these works of the ancient civilizations of the Americas are strikingly artless and strange. Though carved in a refined, stylized manner, they are simple and powerful.</p><p>Rivera's museum is a model institution for the preservation of cultural heritage. With great enthusiasm, collectors unearth those symbolic fragments and proclaim their existence in terms that contemporary people can understand. As history continues to accelerate, the past itself becomes the most surreal subject, allowing us to discover new beauty in things that are vanishing.</p>`,
+    context_html: `<p><img src="/products/remains-packet-figurines.jpg" alt="Pottery figurines, exhibits from the Anahuacalli Museum" style="max-width:100%;height:auto" /></p><p style="font-size:12px;padding-bottom:16px">Pottery figurines, exhibits from the Anahuacalli Museum.</p><p>In the profound atmosphere of the Anahuacalli Museum, I gaze at these ancient handmade works, following Diego Rivera's vision as I look for a spark of continuity between modern art and pre-Columbian aesthetics. The figures in these works of the ancient civilizations of the Americas are strikingly artless and strange. Though carved in a refined, stylized manner, they are simple and powerful.</p><p>Rivera's museum is a model institution for the preservation of cultural heritage. With great enthusiasm, collectors unearth those symbolic fragments and proclaim their existence in terms that contemporary people can understand. As history continues to accelerate, the past itself becomes the most surreal subject, allowing us to discover new beauty in things that are vanishing.</p>`,
     dimensions: `Set of 6 postcards, 10 × 15 cm each`,
     dimensions_zh: "6 张明信片，每张 10 × 15 厘米",
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Fine Art Print Packet",
-    image_url: new URL("../assets/products/remains-print-packet/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remains-print-packet/main.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -754,7 +750,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "In the Spirit of the 21st Century Fine Art Print Packet",
-    image_url: new URL("../assets/products/spirit21-print-packet/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/spirit21-print-packet/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -789,7 +785,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Alone Together and Black Mirror, the two sides of one double-sided print",
-    image_url: new URL("../assets/products/alone-together-black-mirror-print/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/alone-together-black-mirror-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -824,7 +820,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "From COVID-19 To The End of Neoliberalism, the two sides of one double-sided print",
-    image_url: new URL("../assets/products/from-covid-19-to-the-end-of-neoliberalism-double-sided-print/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/from-covid-19-to-the-end-of-neoliberalism-double-sided-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     category: "Fine Art Prints",
@@ -858,7 +854,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Bubbles on Red and a Meanwhile, Humans image, the two sides of one double-sided print",
-    image_url: new URL("../assets/products/bubbles-on-red-meanwhile-humans-print/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/bubbles-on-red-meanwhile-humans-print/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -896,11 +892,50 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Decay (Self Portrait), 2017, watercolor on paper, as a 4 x 6 in postcard",
-    image_url: new URL("../assets/products/self-portrait-card/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/self-portrait-card/decay-sfmoma-header-20261208.jpg", import.meta.url).href,
     highlight: true,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
+    category: "Stationery",
+    categories: ["Stationery", "Fine Art Prints"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
+    // Her call (2026-12-19): make the Meaningless Work card a postcard
+    // listing. Watercolor by Chun Wang, words by Walter De Maria
+    // (March 1960), as printed on the card itself. Cover is the
+    // invisible-watermark SHOP version (ID 4UEWWDK4, 1600 x 1067).
+    // Chinese title and description are Beignet drafts awaiting her
+    // review. No PayPal paylink yet, same as the Decay postcard.
+    id: "boxes-for-meaningless-work-postcard",
+    imageFolder: "boxes-for-meaningless-work-postcard",
+    title: "Boxes for Meaningless Work Postcard",
+    name: "Boxes for Meaningless Work Postcard",
+    title_zh: "无意义工作之盒明信片",
+    searchKeywords: "Boxes for Meaningless Work Walter De Maria Fluxus postcard card",
+    searchKeywordsZh: "无意义工作之盒 明信片 沃尔特 德玛利亚",
+    description_zh: "《无意义工作之盒》的 4 × 6 艺术微喷明信片，哑光艺术纸印制。水彩：Chun Wang。文字：Walter De Maria，1960 年 3 月。",
+    detailed_description_html_zh: `<p>水彩：Chun Wang。文字：Walter De Maria，《无意义工作之盒》，1960 年 3 月。艺术微喷明信片，哑光艺术纸印制。</p>`,
+    category_zh: "文具",
+    categories_zh: ["文具", "艺术微喷"],
+    edition_info_zh: "",
+    price: 4,
+    currency: "USD",
+    description: "A 4 x 6 giclée postcard of Boxes for Meaningless Work, printed on matte art paper. Watercolor by Chun Wang, words by Walter De Maria, March 1960.",
+    detailed_description_html: `<p>Watercolor by Chun Wang. Words by Walter De Maria, <i style="font-style:normal">Boxes for Meaningless Work</i>, March 1960. Giclée postcard, printed on matte art paper.</p>`,
+    dimensions: "10 × 15 cm",
+    dimensions_zh: "10 × 15 厘米",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Boxes for Meaningless Work, watercolor by Chun Wang with words by Walter De Maria, as a 4 x 6 in postcard",
+    image_url: new URL("../assets/products/boxes-for-meaningless-work-postcard/cover-wm-20261219.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    hidden: true,
+    showInStorefront: false,
     category: "Stationery",
     categories: ["Stationery", "Fine Art Prints"],
     created_at: new Date().toISOString(),
@@ -929,7 +964,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Postcard Set with Linen Flip-Top Storage Box",
-    image_url: new URL("../assets/products/notes-postcard-packet/cover-box-20261204-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/notes-postcard-packet/cover-box-20261204.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -960,7 +995,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Cake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/spikedcupcakechoker/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/spikedcupcakechoker/cover-full-2026-12-03.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -992,7 +1027,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Strawberry Shortcake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/strawberryshortcake/cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/strawberryshortcake/main-neck.webp", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1024,8 +1059,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "NYC Hotdog Clip, handmade clay accessory",
-    image_url: new URL("../assets/products/nychotdog/cover-wm-20261219.jpg", import.meta.url).href,
-    coverLocked: true,
+    image_url: "",
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1055,7 +1089,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Candy Rocks Necklace, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/rocknecklace/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/rocknecklace/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -1086,8 +1120,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Egg & Bacon Breakfast Magnet",
-    image_url: new URL("../assets/products/eggbaconmagnets/cover-wm-20261219.jpg", import.meta.url).href,
-    coverLocked: true,
+    image_url: new URL("../assets/products/eggbaconmagnets/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1119,7 +1152,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Sliced Cake Magnet, Set of 3",
-    image_url: new URL("../assets/products/cakemagnetset/main-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/cakemagnetset/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -1153,7 +1186,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
-    image_url: new URL("../assets/products/notes-mini-artbox/1-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     // Hidden at her word, 2026-12-18, the same way as the other
@@ -1186,7 +1219,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Residuals framed fine art print, 20 × 25 cm",
-    image_url: "/watercolors/24/main-wm-20261219.jpg",
+    image_url: "/watercolors/24/main.jpg",
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -1201,10 +1234,6 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 // image_url is set above, keeps product data correct even if a main.* file
 // is added, renamed, or swapped later without editing this file.
 export const products = rawProducts.map((product) => {
-  // coverLocked: the explicit image_url is the watermarked cover copy
-  // (her call, 2026-12-19) and wins over the folder's main.* file,
-  // which stays in place unwatermarked and hidden from the gallery.
-  if ((product as { coverLocked?: boolean }).coverLocked) return product
   const mainUrl = findMainImageUrl((product as { imageFolder?: string }).imageFolder)
   return mainUrl ? { ...product, image_url: mainUrl } : product
 })
@@ -1215,16 +1244,13 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
-  // Watermarked cover copies replaced these covers on 2026-12-19; the
-  // unwatermarked originals stay in their folders, off the gallery.
-  "nyc-hotdog-clip": ["main.JPG"],
   // The 300 dpi print master stays in the folder for the print shop and
   // out of the store gallery; the card shows its WebP instead.
-  "self-portrait-card": ["decay-sfmoma-header-20261208.jpg", "self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
-  "egg-bacon-breakfast-magnet": ["main.jpg", "01.jpg", "03.jpg", "3.webp"],
+  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
@@ -1233,10 +1259,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-in-hand-20261203-wm-20261219.jpg"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
   // The magenta linen-box photograph (3.JPG): removed from the gallery
   // at her word, 2026-12-09; the file stays in the folder. The fanned
   // cards (cover-prev-20261209.webp) and the card in the open box
@@ -1245,9 +1271,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
   // photo as the cover-cali-20261207.webp cover, and After Hours
   // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
-  // cover-instagram-20261218.jpg: replaced by its watermarked copy
-  // as cover 2026-12-19, original hidden from the gallery.
-  "mixology-planter-4": ["cover-instagram-20261218.jpg", "IMG_3486.jpg", "After Hours Altar_1.jpg"],
+  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
   // Duplicate hidden 2026-12-17: 3.webp is the same photo as the
   // cover-20261217b.webp cover she picked. File kept.
   "hand-painted-watercolor-bookmark-set": ["3.webp"],
@@ -1260,10 +1284,6 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
-  // Gallery order preserved from the unwatermarked filenames when the
-  // watermarked copies landed (2026-12-19); main.jpg and main.PNG both
-  // watermark to a main-wm name, so the PNG copy is main-png-wm.
-  "remains-sticker-packet": ["main-wm-20261219.jpg", "main-png-wm-20261219.jpg", "* Sticker packet 01-wm-20261219.jpg", "7-wm-20261219.jpg", "main 2-wm-20261219.jpg", "main 3-wm-20261219.jpg", "main 4-wm-20261219.jpg", "main 5-wm-20261219.jpg", "main 6-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
@@ -1294,16 +1314,16 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["cover-wm-20261219.jpg", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
+  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
-  "spiked-cupcake-choker": ["cover-wm-20261219.jpg", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
+  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
-  "egg-bacon-breakfast-magnet": ["cover-wm-20261219.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   // Her pick (2026-12-07): the customer's photo (blue candlestick, pink
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
@@ -1313,7 +1333,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call (2026-12-18): the Instagram photo of the dark blue form
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
-  "mixology-planter-4": ["cover-wm-20261219.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
+  "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
@@ -1371,7 +1391,7 @@ export const productImages = products.flatMap((product) => {
     ? Object.entries(_allProductImages).filter(
         ([path]) =>
           path.startsWith(`../assets/products/${folder}/`) &&
-          !hiddenFilenames.includes((path.split('/').pop() || '').replace('-wm-20261219.jpg', '.jpg')) && !hiddenFilenames.includes(path.split('/').pop() || '')
+          !hiddenFilenames.includes(path.split('/').pop() || '')
       )
     : []
   // image_url built with new URL() carries a Vite content hash
@@ -1388,9 +1408,8 @@ export const productImages = products.flatMap((product) => {
       const aFile = a.split('/').pop() || ''
       const bFile = b.split('/').pop() || ''
       if (orderFilenames.length > 0) {
-        const norm = (f: string) => f.replace('-wm-20261219.jpg', '.jpg')
-        const aOrder = orderFilenames.findIndex((f) => norm(f) === norm(aFile) || f === aFile)
-        const bOrder = orderFilenames.findIndex((f) => norm(f) === norm(bFile) || f === bFile)
+        const aOrder = orderFilenames.indexOf(aFile)
+        const bOrder = orderFilenames.indexOf(bFile)
         if (aOrder !== -1 || bOrder !== -1) {
           if (aOrder === -1) return 1
           if (bOrder === -1) return -1
