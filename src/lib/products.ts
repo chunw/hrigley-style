@@ -1426,8 +1426,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   "tote": ["cover-2026-12-04.webp", "4.jpg"],
   "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
   // Removed from the gallery at her word 2026-12-19: white and pink
-  // whole-chain close-ups and the video still. Files kept.
-  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
+  // whole-chain close-ups, the video still and the brown angle shot.
+  // Files kept.
+  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1440,7 +1441,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-19): certificate-card photo first, then the
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
-  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg"],
+  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg"],
   // Her real photos first, cover frame leading, AI studio images last.
   "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
