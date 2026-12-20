@@ -188,7 +188,11 @@ One size.</p>
     image_url: new URL("../assets/products/remainstshirt/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    // Hidden at her word, 2026-12-20, the same way as the other
+    // hidden products: the selling setup (price, copy, images) stays
+    // in place underneath; the hidden flag governs.
+    hidden: true,
+    showInStorefront: false,
     category: "Accessories",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
