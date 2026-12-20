@@ -301,6 +301,28 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Slightly Useful Objects, hotdog clip, cursor clip, cake clip and toaster necklace on the certificate card.",
     captionZh: "微用之物，热狗发夹、光标发夹、蛋糕发夹和面包机项链在证书卡上。",
   },
+  {
+    // Her call (2026-12-20): the last photo in the Cursor Hair Clip
+    // listing gallery, added at the end of the studio gallery. Same
+    // invisible-watermark SHOP file as the listing (5UX4DRTR,
+    // 720x900), not re-watermarked. The Chinese caption is a draft
+    // pending her review.
+    src: "/about/gallery-cursor-hair-clip-tray-20261220-wm.jpg",
+    captionEn: "Cursor Hair Clip and Toaster Necklace, objects on the certificate card on a tray.",
+    captionZh: "光标发夹和面包机项链，物件，证书卡放在托盘上。",
+    captionLinks: {
+      prefixEn: "",
+      prefixZh: "",
+      joinerEn: " and ",
+      joinerZh: "和",
+      suffixEn: ", objects on the certificate card on a tray.",
+      suffixZh: "，物件，证书卡放在托盘上。",
+      links: [
+        { path: "/product/cursor-hair-clip", nameEn: "Cursor Hair Clip", nameZh: "光标发夹" },
+        { path: "/product/toaster-necklace", nameEn: "Toaster Necklace", nameZh: "面包机项链" },
+      ],
+    },
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);

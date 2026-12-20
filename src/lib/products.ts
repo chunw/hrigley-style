@@ -1124,21 +1124,21 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title_zh: "光标发夹",
     searchKeywords: "Cursor Hair Clip cursor hair clip pointing hand",
     searchKeywordsZh: "光标发夹 光标 发夹 小手光标",
-    description_zh: "一只白色小手光标，装在金属发夹上。前六张是实拍图，后两张为 AI 生成图。",
-    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>前六张是实拍图，后两张为 AI 生成图。AI 侧面结构为推测，还没有跟实物核对。</p>`,
+    description_zh: "一只白色小手光标，装在金属发夹上。六张都是实拍图。",
+    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>六张都是实拍图。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 12,
     currency: "USD",
-    description: "A white pointing-hand cursor on a metal hair clip. First six photos are real, last two are AI generated.",
-    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>The first six photos are real. The last two are AI generated, and the AI side view structure is inferred, not yet checked against the physical piece.</p>`,
+    description: "A white pointing-hand cursor on a metal hair clip. All six photos are real.",
+    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>All six photos are real.</p>`,
     dimensions: "",
     dimensions_zh: "",
     edition_info: null,
     edition_size: null,
     alt_text: "Cursor Hair Clip, white pointing-hand cursor on a metal hair clip, real photo",
-    image_url: new URL("../assets/products/cursorhairclip/cover-white-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/cursorhairclip/real-cover-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1433,6 +1433,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // whole-chain close-ups, the video still and the brown angle shot.
   // Files kept.
   "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg"],
+  // Duplicate white front and side views hidden 2026-12-20 at her word:
+  // cover-white and side-white watermarked copies stay in the gallery,
+  // the older AI cover and side copies leave it. Files kept.
+  "cursor-hair-clip": ["cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1446,8 +1450,9 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
   "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
-  // Her real photos first, cover frame leading, AI studio images last.
-  "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
+  // Her pick (2026-12-20): the certificate-card real photo, formerly
+  // third, is the cover; the white front and side views follow it.
+  "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
