@@ -35,6 +35,7 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const { data: product, isLoading: productLoading, error: productError } = useProductDetails(id!);
   const { data: images, isLoading: imagesLoading } = useProductImages(id!);
+  const notForSale = (product as { notForSale?: boolean } | undefined)?.notForSale === true;
   const { addItem } = useCart();
 
   const rawImages = (images && images.length > 0)
@@ -271,7 +272,7 @@ const ProductDetails = () => {
               <span className="text-xl font-helvetica tracking-wide text-foreground">
                 {formatPrice(product.price)}
               </span>
-              {!product.soldOut && (
+              {!product.soldOut && !notForSale && (
                 <span className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</span>
               )}
             </div>
@@ -327,7 +328,7 @@ const ProductDetails = () => {
               </div>
             )}
 
-            {!product.soldOut && (
+            {!product.soldOut && !notForSale && (
               <div className="pt-4">
                 <Button
                   variant="default"
@@ -345,6 +346,14 @@ const ProductDetails = () => {
               <div className="pt-4">
                 <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
                   {pickLang(lang, "售罄", "Sold Out")}
+                </div>
+              </div>
+            )}
+
+            {notForSale && (
+              <div className="pt-4">
+                <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.productDetails.notForSale}
                 </div>
               </div>
             )}

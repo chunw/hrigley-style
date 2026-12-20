@@ -279,7 +279,7 @@ export const shopOrderNavigableItems = [
 // watercolors and products.
 export const buyableNavigableItems = [
   ...products
-    .filter((p) => p.showInStorefront !== false && !p.soldOut)
+    .filter((p) => p.showInStorefront !== false && !p.soldOut && !(p as { notForSale?: boolean }).notForSale)
     .map((p) => ({ type: "product" as const, id: p.id, path: `/product/${p.id}` })),
   ...photographyWorks
     .filter((p) => p.showInStorefront && !p.notForSale)
