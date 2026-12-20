@@ -279,6 +279,17 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "早餐残留 其一，装框原作",
     captionLink: "/watercolors/1",
   },
+  {
+    // Her photo (2026-12-19), added at the very bottom of the gallery
+    // on her call: Chun in a white shirt holding a framed Residuals
+    // original with its certificate, books hung diagonally on the wall
+    // behind her. Invisible watermark SHOP MJZCKTLO, 744x1326 (original
+    // size, not upscaled). The Chinese caption is a draft pending her
+    // review.
+    src: "/about/gallery-residuals-framed-certificate-20261219-wm.jpg",
+    captionEn: "Residuals, framed original with certificate of authenticity",
+    captionZh: "残留系列，装框原作和真品证书",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
