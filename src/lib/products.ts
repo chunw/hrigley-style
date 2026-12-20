@@ -72,6 +72,22 @@ export function getProductCollectionsZh(product: { id: unknown; collections_zh?:
   return product.collections_zh ?? [];
 }
 
+// Explicit cover picks that beat the main.* rule below, keyed by product
+// id, holding the cover filename inside the product's imageFolder. The
+// sticker packet cover is her pick (2026-12-20): the packet photo on the
+// checkered cloth, already in the gallery as its watermarked copy
+// (SHOP W2NNRC47), so no second copy was added. The previous cover
+// (main-wm-20261219.jpg) stays in the gallery behind it.
+const PRODUCT_COVER_FILENAMES: Record<string, string> = {
+  "remains-sticker-packet": "* Sticker packet 01-wm-20261219.jpg",
+};
+
+function findCoverImageUrl(productId: string, imageFolder?: string): string | undefined {
+  const filename = PRODUCT_COVER_FILENAMES[productId];
+  if (!filename || !imageFolder) return undefined;
+  return _allProductImages[`../assets/products/${imageFolder}/${filename}`];
+}
+
 // Finds a file named "main" (any extension) inside a product's imageFolder,
 // so a folder's main.* file always wins as the cover, regardless of what
 // image_url happens to be set to below.
@@ -220,7 +236,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Sticker Packet",
-    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -494,7 +510,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Studio Magnetic Bookmark",
-    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/studiomagneticbookmark/cover-wm-20261220.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1374,6 +1390,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 // is added, renamed, or swapped later without editing this file.
 export const products = rawProducts.map((product) => {
   const folder = (product as { imageFolder?: string }).imageFolder
+  const coverUrl = findCoverImageUrl(product.id, folder)
+  if (coverUrl) return { ...product, image_url: coverUrl }
   const mainUrl = findMainImageUrl(folder)
   if (mainUrl) return { ...product, image_url: mainUrl }
   // Cover points at an unwatermarked original whose watermarked copy sits
@@ -1407,7 +1425,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // out of the store gallery; the card shows its WebP instead.
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
-  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
@@ -1461,6 +1479,11 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her pick (2026-12-20): the packet photo on the checkered cloth is
+  // the cover, the previous cover (main-wm-20261219.jpg) second, then
+  // the rest in their usual order. All eight are watermarked copies,
+  // each a different image, no duplicates.
+  "remains-sticker-packet": ["* Sticker packet 01-wm-20261219.jpg", "main-wm-20261219.jpg", "7-wm-20261219.jpg", "main 2-wm-20261219.jpg", "main 3-wm-20261219.jpg", "main 4-wm-20261219.jpg", "main 5-wm-20261219.jpg", "main 6-wm-20261219.jpg"],
   // Her order (2026-12-19): certificate-card photo first, then the
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
@@ -1496,7 +1519,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "bubbles-on-red-meanwhile-humans-print": ["main.jpg", "front.jpg", "back.jpg"],
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-wm-20261220.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // Her pick (2026-12-19): the four-panel collage is the cover, the on-neck
   // close-up second in its watermarked copy (cover-wm-20261219.jpg, the
@@ -1563,7 +1586,7 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "back.jpg": { en: "Back: Meanwhile, Humans", zh: "背面：Meanwhile, Humans" },
   },
   "studio-magnetic-bookmark": {
-    "cover-20261214.jpg": { en: "Front and back", zh: "正面与背面" },
+    "cover-wm-20261220.jpg": { en: "Front and back", zh: "正面与背面" },
     "front-20261206.jpg": { en: "Front", zh: "正面" },
     "back-20261206.jpg": { en: "Back", zh: "背面" },
   },
