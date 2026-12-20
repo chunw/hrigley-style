@@ -80,6 +80,10 @@ export interface PhotographyWork {
   cropPosition?: { x: number; y: number };
   printInCatalogImage?: string;
   coverImage?: string;
+  /** The coverImage is the watermarked copy of main.jpg (her call,
+   * 2026-12-19): the detail gallery leads with it and does not also
+   * show the unwatermarked main.jpg. */
+  hideMainImage?: boolean;
   galleryImages?: string[];
   /** Behind-the-scenes photos shown in the detail page's Background section. */
   backgroundImages?: string[];
@@ -116,6 +120,8 @@ export const photographyWorks: PhotographyWork[] = [
   // Scottish Highlands: Heroism of the Vista
   {
     id: "1",
+    coverImage: "/photography/01/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #1",
     titleZh: "苏格兰高地：视域的英雄主义 其一",
     series: "III",
@@ -138,6 +144,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "14",
+    coverImage: "/photography/14/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #2",
     titleZh: "苏格兰高地：视域的英雄主义 其二",
     series: "III",
@@ -155,6 +163,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "15",
+    coverImage: "/photography/15/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #3",
     titleZh: "苏格兰高地：视域的英雄主义 其三",
     series: "III",
@@ -173,6 +183,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "16",
+    coverImage: "/photography/16/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Scottish Highlands: Heroism of the Vista #4",
     titleZh: "苏格兰高地：视域的英雄主义 其四",
     series: "III",
@@ -193,6 +205,8 @@ export const photographyWorks: PhotographyWork[] = [
    // El Otro, El Mismo
   {
     id: "2",
+    coverImage: "/photography/02/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "In the lonely hours",
     titleZh: "孤独时刻",
     series: "I",
@@ -210,6 +224,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "3",
+    coverImage: "/photography/03/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Rebirth",
     titleZh: "重生",
     series: "I",
@@ -228,6 +244,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "4",
+    coverImage: "/photography/04/main-wm-20261219.jpg",
     title: "Hours, Minutes",
     titleZh: "小时，分钟",
     series: "I",
@@ -258,6 +275,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "5",
+    coverImage: "/photography/05/main-wm-20261219.jpg",
     title: "A Gaze",
     titleZh: "凝视",
     series: "I",
@@ -281,6 +299,7 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "12",
+    coverImage: "/photography/12/main-wm-20261219.jpg",
     title: "Puppetry",
     titleZh: "傀儡戏",
     series: "I",
@@ -377,6 +396,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "9",
+    coverImage: "/photography/09/main-wm-20261219.jpg",
+    hideMainImage: true,
     title: "Theater No. 1",
     titleZh: "剧院 其一",
     series: "II",
@@ -410,6 +431,8 @@ export const photographyWorks: PhotographyWork[] = [
   },
   {
     id: "11",
+    coverImage: "/photography/11/main-wm-20261219.jpg",
+    hideMainImage: true,
      title: "Theater No. 2",
     titleZh: "剧院 其二",
     series: "II",

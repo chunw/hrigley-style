@@ -58,7 +58,11 @@ const PhotographyDetail = () => {
       work?.galleryImages?.length
         ? work.galleryImages
         : [
-            `/photography/${paddedId}/main-wm-20261219.jpg`,
+            // Watermarked cover copy leads; the unwatermarked main.jpg
+            // stays out of the gallery (her call, 2026-12-19).
+            ...(work?.hideMainImage && work.coverImage
+              ? [work.coverImage]
+              : [`/photography/${paddedId}/main-wm-20261219.jpg`]),
             ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/photography/${paddedId}/${i + 1}-wm-20261219.jpg`),
           ],
     [work, paddedId]

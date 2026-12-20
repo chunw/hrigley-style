@@ -1024,7 +1024,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "NYC Hotdog Clip, handmade clay accessory",
-    image_url: "",
+    image_url: new URL("../assets/products/nychotdog/cover-wm-20261219.jpg", import.meta.url).href,
+    coverLocked: true,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1086,6 +1087,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_size: null,
     alt_text: "Egg & Bacon Breakfast Magnet",
     image_url: new URL("../assets/products/eggbaconmagnets/cover-wm-20261219.jpg", import.meta.url).href,
+    coverLocked: true,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1199,6 +1201,10 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 // image_url is set above, keeps product data correct even if a main.* file
 // is added, renamed, or swapped later without editing this file.
 export const products = rawProducts.map((product) => {
+  // coverLocked: the explicit image_url is the watermarked cover copy
+  // (her call, 2026-12-19) and wins over the folder's main.* file,
+  // which stays in place unwatermarked and hidden from the gallery.
+  if ((product as { coverLocked?: boolean }).coverLocked) return product
   const mainUrl = findMainImageUrl((product as { imageFolder?: string }).imageFolder)
   return mainUrl ? { ...product, image_url: mainUrl } : product
 })
@@ -1209,13 +1215,16 @@ export const products = rawProducts.map((product) => {
 // every other surface fed by productImages). Keyed by product id, holding
 // the hidden files' names inside that product's imageFolder.
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
+  // Watermarked cover copies replaced these covers on 2026-12-19; the
+  // unwatermarked originals stay in their folders, off the gallery.
+  "nyc-hotdog-clip": ["main.JPG"],
   // The 300 dpi print master stays in the folder for the print shop and
   // out of the store gallery; the card shows its WebP instead.
-  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
+  "self-portrait-card": ["decay-sfmoma-header-20261208.jpg", "self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
   "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
-  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
+  "egg-bacon-breakfast-magnet": ["main.jpg", "01.jpg", "03.jpg", "3.webp"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
@@ -1224,10 +1233,10 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
   "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
+  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-in-hand-20261203-wm-20261219.jpg"],
+  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-in-hand-20261203-wm-20261219.jpg"],
   // The magenta linen-box photograph (3.JPG): removed from the gallery
   // at her word, 2026-12-09; the file stays in the folder. The fanned
   // cards (cover-prev-20261209.webp) and the card in the open box
@@ -1236,7 +1245,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
   // photo as the cover-cali-20261207.webp cover, and After Hours
   // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
-  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
+  // cover-instagram-20261218.jpg: replaced by its watermarked copy
+  // as cover 2026-12-19, original hidden from the gallery.
+  "mixology-planter-4": ["cover-instagram-20261218.jpg", "IMG_3486.jpg", "After Hours Altar_1.jpg"],
   // Duplicate hidden 2026-12-17: 3.webp is the same photo as the
   // cover-20261217b.webp cover she picked. File kept.
   "hand-painted-watercolor-bookmark-set": ["3.webp"],
@@ -1283,16 +1294,16 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // The on-neck close-up (main-neck.webp, the original main.webp) first, the
   // black-background hand shot (cover-2026-12-03.webp) second, then the rest
   // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
+  "spiked-strawberry-shortcake-choker": ["cover-wm-20261219.jpg", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
-  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
+  "spiked-cupcake-choker": ["cover-wm-20261219.jpg", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
-  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+  "egg-bacon-breakfast-magnet": ["cover-wm-20261219.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   // Her pick (2026-12-07): the customer's photo (blue candlestick, pink
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
@@ -1302,7 +1313,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call (2026-12-18): the Instagram photo of the dark blue form
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
-  "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
+  "mixology-planter-4": ["cover-wm-20261219.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
