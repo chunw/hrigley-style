@@ -157,7 +157,6 @@ export const translations = {
       orderNow: "ORDER NOW",
       soldOut: "SOLD OUT",
       notForSale: "NOT FOR SALE",
-      madeToOrder: "Made to order",
       addToCart: "ADD TO CART",
       addedToCartSuffix: " added to cart",
       noImage: "No image",
@@ -446,8 +445,7 @@ export const translations = {
       details: "详情",
       orderNow: "立即购买",
       soldOut: "售罄",
-      notForSale: "非卖品", // 订制为拟译，待她审
-      madeToOrder: "订制",
+      notForSale: "非卖品",
       addToCart: "加入购物车",
       addedToCartSuffix: "已加入购物车",
       noImage: "暂无图片",

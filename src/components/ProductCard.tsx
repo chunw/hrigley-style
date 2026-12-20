@@ -43,7 +43,6 @@ interface ProductCardProps {
   postcardSize?: string;
   soldOut?: boolean;
   notForSale?: boolean;
-  madeToOrder?: boolean;
   is_active?: boolean;
   /** Quiet option line under the title (original or print, framed
       or not), derived in useProducts from the listing's own option

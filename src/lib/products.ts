@@ -1139,11 +1139,10 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // cover JP9YYGZ2 720 x 810, hand H7017CQJ 1280 x 1600, pink table
     // 4RG6S99T 720 x 760, tray 5UX4DRTR 720 x 900. AI images:
     // SHFIUSQA and DWSXUGXI, both 1600 x 1600.
-    // Dimensions, materials, stock and made-to-order status are not
+    // Dimensions, materials and stock are not
     // confirmed yet, so those fields stay empty. No PayPal paylink,
     // her call 2026-12-19.
     id: "cursor-hair-clip",
-    madeToOrder: true,
     imageFolder: "cursorhairclip",
     title: "Cursor Hair Clip",
     name: "Cursor Hair Clip",
@@ -1222,7 +1221,6 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // (square crop of the cover photo, her call 2026-12-20, replaces
     // the uncropped cover in the gallery, old file kept).
     id: "toaster-necklace",
-    madeToOrder: true,
     imageFolder: "toasternecklace",
     title: "Toaster Necklace",
     name: "Toaster Necklace",
