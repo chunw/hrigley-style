@@ -42,6 +42,7 @@ interface ProductCardProps {
   postcardSize?: string;
   soldOut?: boolean;
   notForSale?: boolean;
+  madeToOrder?: boolean;
   is_active?: boolean;
   /** Quiet option line under the title (original or print, framed
       or not), derived in useProducts from the listing's own option
@@ -50,7 +51,7 @@ interface ProductCardProps {
   optionSummary_zh?: string;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, madeToOrder, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -194,6 +195,11 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           {!soldOut && notForSale && (
             <div className="absolute top-3 left-3 z-10 border border-foreground/40 bg-background px-2.5 py-1.5 shadow-lg">
               <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground text-center leading-tight">{t.productDetails.notForSale}</span>
+            </div>
+          )}
+          {!soldOut && !notForSale && madeToOrder && (
+            <div className="absolute top-3 left-3 z-10 border border-foreground/40 bg-background px-2.5 py-1.5 shadow-lg">
+              <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground text-center leading-tight">{t.productDetails.madeToOrder}</span>
             </div>
           )}
         </div>
