@@ -102,14 +102,15 @@ const Footer = () => {
           <p>
             © 2026 王淳。作品和设计均为
             <span className="text-[#f47bbc]">原创</span>
-            ，未经许可不得复制或商用，违者必究。
+            ，受版权保护，未经许可不得以任何形式复制或商用，违者必究。
           </p>
         )}
         {(lang === "en" || lang === "bi") && (
           <p className={lang === "bi" ? "mt-2" : undefined}>
             © 2026 Chun Wang. All works and designs are{" "}
-            <span className="text-[#f47bbc]">original</span>. Unauthorized
-            reproduction or commercial use is prohibited.
+            <span className="text-[#f47bbc]">original</span> and protected by
+            copyright. Unauthorized reproduction or commercial use in any form
+            is prohibited.
           </p>
         )}
       </div>
