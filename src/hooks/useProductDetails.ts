@@ -7,7 +7,9 @@ export const useProductDetails = (productId: string) => {
     queryFn: async () => {
       // Simulate network delay
       await new Promise(resolve => setTimeout(resolve, 300));
-      return products.find(p => p.id === productId) || products[0];
+      // No fallback product: an unknown or removed id must surface as
+      // not found, never render as the first product in the list.
+      return products.find(p => p.id === productId) ?? null;
     },
     enabled: !!productId,
   });
