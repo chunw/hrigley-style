@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useProducts } from "@/hooks/useProducts";
 import { isHighlightedGridItem } from "@/lib/highlighted";
+import { featuredBySfmomaItems } from "@/lib/motifIndex";
 import { watercolors, seriesList as watercolorSeriesList } from "@/lib/watercolors";
 import { catalogMeta as photographyMeta } from "@/lib/photography";
 import { catalogMeta as remainsMeta } from "@/lib/remains";
@@ -62,6 +63,7 @@ const STRINGS = {
     loading: "LOADING REALLY GOOD STUFF...",
     dragHint: "Drag a node to move it · Drag the background to pan · Scroll to zoom",
     resetLayout: "Reset layout",
+    hideDetails: "Hide details",
     centreLabel: "Centre, Chun Wang. Drag to move.",
   },
   zh: {
@@ -82,6 +84,7 @@ const STRINGS = {
     loading: "好东西加载中……",
     dragHint: "拖动节点移动位置 · 拖动背景平移 · 滚轮缩放",
     resetLayout: "重置布局",
+    hideDetails: "隐藏细节",
     centreLabel: "中心：王淳。拖动可移动。",
   },
 } as const;
@@ -100,6 +103,12 @@ const SHOP_PRODUCT_SERIES: Record<string, string> = {
   "spirit-21-fine-art-print-packet": "spirit",
   "residuals-25-original": "watercolor-I",
   "breakfast-residuals-no-1-print": "watercolor-I",
+  // No Stationery branch in this view (her call, 2026-12-20): the
+  // bookmark set sits with Still Things, where the studio magnetic
+  // bookmark already lives by collection, and the Meaningless Work
+  // postcard with the 21st Century spirit branch, its era.
+  "hand-painted-watercolor-bookmark-set": "watercolor-II",
+  "boxes-for-meaningless-work-postcard": "spirit",
 };
 
 // Product collections that are the same series as a catalog branch, by the
@@ -119,7 +128,8 @@ function collectionBranchKey(collection: string): string {
 
 // The branch order follows the grid filter order: Remains, Notes from the
 // Road, Residuals, Still Things, In the Spirit of the 21st Century, Inner
-// Wilderness, Slightly Useful Object, then any category branches.
+// Wilderness, Slightly Useful Object, Featured by SFMOMA, then any
+// category branches. No Stationery branch (her call, 2026-12-20).
 function branchRank(key: string): number {
   const order: Record<string, number> = {
     remains: 0,
@@ -129,8 +139,9 @@ function branchRank(key: string): number {
     spirit: 4,
     "inner-wilderness": 5,
     "collection-Slightly Useful Object": 6,
+    "featured-by-sfmoma": 7,
   };
-  if (key.startsWith("category-")) return 7;
+  if (key.startsWith("category-")) return 8;
   return order[key] ?? 99;
 }
 
@@ -141,6 +152,9 @@ function canonicalBranchDefs(): BranchDef[] {
     { key: "remains", labelEn: remainsMeta.en, labelZh: remainsMeta.zh },
     { key: "spirit", labelEn: spiritMeta.en, labelZh: spiritMeta.zh },
     { key: "inner-wilderness", labelEn: photographyMeta.en, labelZh: photographyMeta.zh },
+    // Label as she named it, 2026-12-20; Chinese follows the shop
+    // sidebar wording without the parenthetical abbreviation.
+    { key: "featured-by-sfmoma", labelEn: "Featured by SFMOMA", labelZh: "旧金山现代艺术博物馆精选" },
   ];
   for (const series of watercolorSeriesList) {
     defs.push({
@@ -153,6 +167,10 @@ function canonicalBranchDefs(): BranchDef[] {
 }
 
 function branchKeyForItem(item: ShopItem): string | null {
+  // The Featured by SFMOMA set (read from lib/motifIndex, the same set
+  // the homepage filter holds) belongs to its own branch here, ahead
+  // of the series branches (her call, 2026-12-20).
+  if (featuredBySfmomaItems.has(item.id)) return "featured-by-sfmoma";
   if (item.id.startsWith("photography-")) return "inner-wilderness";
   if (item.id.startsWith("spirit-")) return "spirit";
   if (item.id.startsWith("remains-")) return "remains";
@@ -165,19 +183,23 @@ function branchKeyForItem(item: ShopItem): string | null {
   if (collections.length > 0) return collectionBranchKey(collections[0]);
   const shopSeries = SHOP_PRODUCT_SERIES[item.id];
   if (shopSeries) return shopSeries;
-  const categories = getProductCategories(item);
+  const categories = getProductCategories(item).filter((c) => c !== "Stationery");
   if (categories.length > 0) return `category-${categories[0]}`;
   return null;
 }
 
-// The same set the default shop grid shows: storefront items that are for
-// sale as a category (sold-out works stay, badged sold out). This mirrors
-// ProductGrid's default filter, in the same order the grid renders its
-// items, so branches never reorder a work relative to the grid.
+// The same set the default shop grid shows, plus not-for-sale Slightly
+// Useful Objects: the SUO page keeps those works in the series, last and
+// badged NOT FOR SALE, and the map follows it (her call, 2026-12-20).
+// Other not-for-sale works stay out, as in the default grid. Order follows
+// the grid, so branches never reorder a work relative to it.
 function visibleGridItems(data: ShopItem[] | undefined): ShopItem[] {
   const byId = new Map<string, ShopItem>();
   for (const item of data ?? []) {
-    if (item.showInStorefront !== false && item.notForSale !== true) {
+    const suoNotForSale =
+      item.notForSale === true &&
+      getProductCollections(item).includes("Slightly Useful Object");
+    if (item.showInStorefront !== false && (item.notForSale !== true || suoNotForSale)) {
       byId.set(item.id, item);
     }
   }
@@ -218,7 +240,13 @@ function buildBranches(data: ShopItem[] | undefined): Branch[] {
   }
   return [...byKey.entries()]
     .sort((a, b) => branchRank(a[0]) - branchRank(b[0]))
-    .map(([key, branchItems]) => ({ ...(defs.get(key) as BranchDef), items: branchItems }));
+    .map(([key, branchItems]) => ({
+      ...(defs.get(key) as BranchDef),
+      // Not-for-sale works sit last in their branch, as on the SUO page.
+      items: [...branchItems].sort(
+        (a, b) => Number(a.notForSale === true) - Number(b.notForSale === true),
+      ),
+    }));
 }
 
 // Price text, exactly as the grid card shows it: a work's own price label
@@ -372,6 +400,7 @@ const MindMapView = () => {
   const { data, isLoading } = useProducts(true);
   const [view, setView] = useState<"map" | "grid">("map");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const branches = useMemo(() => buildBranches((data as ShopItem[] | undefined) ?? undefined), [data]);
@@ -760,6 +789,9 @@ const MindMapView = () => {
                 <button type="button" onClick={resetLayout} className="mm-hud border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background">
                   {strings.resetLayout}
                 </button>
+                <button type="button" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${!showDetails ? "bg-foreground text-background" : ""}`}>
+                  {strings.hideDetails}
+                </button>
                 <span className="mm-draghint font-helvetica text-xs text-muted-foreground">{strings.dragHint}</span>
               </div>
               {activeBranchDef && (
@@ -860,7 +892,7 @@ const MindMapView = () => {
                               activeBranch === branch.key ? "border-primary bg-[#220014]" : "border-white/70 bg-[#0d0d0d]"
                             }`}
                           >
-                            <span className="gloria-title text-[14px] leading-[1.15] text-white">{branchLabel(branch)}</span>
+                            <span className="shop-title text-[15px] leading-[1.15] text-white">{branchLabel(branch)}</span>
                             <span className="font-helvetica mt-1 text-[10px] uppercase tracking-[0.14em] text-white/70">
                               {branch.items.length} {strings.works}
                             </span>
@@ -907,7 +939,7 @@ const MindMapView = () => {
                                       e.currentTarget.src = "/placeholder.svg";
                                     }}
                                   />
-                                  {item.soldOut && (
+                                  {showDetails && item.soldOut && (
                                     <span className="absolute left-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 p-1 text-center shadow-lg">
                                       <span className={`font-helvetica uppercase leading-tight text-white ${pickLang(lang, "text-[13px] tracking-[0.08em]", "text-[8px] tracking-[0.1em]")}`}>
                                         {t.productDetails.soldOut}
@@ -916,15 +948,15 @@ const MindMapView = () => {
                                   )}
                                 </span>
                                 <span className="flex flex-1 flex-col px-2 pb-1.5 pt-1">
-                                  <span className="product-title leading-[1.15] text-black" style={{ fontSize: longTitle ? "9.5px" : "11px" }}>
+                                  <span className="product-title leading-tight text-black" style={{ fontSize: longTitle ? "10.5px" : "12.5px" }}>
                                     {title || "\u00a0"}
-                                    {isHighlightedGridItem(item.id) && (
+                                    {showDetails && isHighlightedGridItem(item.id) && (
                                       <span className="ml-0.5 leading-none" style={{ color: "rgb(244,114,182)" }}>
                                         ★
                                       </span>
                                     )}
                                   </span>
-                                  <span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-black">{priceText(item)}</span>
+                                  {showDetails && (<span className="font-helvetica mt-auto pt-1 text-right text-[11px] tracking-wide text-black">{item.notForSale ? t.productDetails.notForSale : priceText(item)}</span>)}
                                 </span>
                               </span>
                             </Link>
