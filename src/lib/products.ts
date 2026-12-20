@@ -1128,7 +1128,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 6,
+    price: 12,
     currency: "USD",
     description: "A white pointing-hand cursor on a metal hair clip. First four photos are real, last two are AI generated.",
     detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>The first four photos are real. The last two are AI generated, and the AI side view structure is inferred, not yet checked against the physical piece.</p>`,
