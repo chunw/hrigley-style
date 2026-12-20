@@ -38,7 +38,6 @@ const ProductDetails = () => {
   const { data: product, isLoading: productLoading, error: productError } = useProductDetails(id!);
   const { data: images, isLoading: imagesLoading } = useProductImages(id!);
   const notForSale = (product as { notForSale?: boolean } | undefined)?.notForSale === true;
-  const madeToOrder = (product as { madeToOrder?: boolean } | undefined)?.madeToOrder === true;
   const { addItem } = useCart();
 
   const rawImages = (images && images.length > 0)
@@ -284,11 +283,6 @@ const ProductDetails = () => {
               <span className="text-xl font-helvetica tracking-wide text-foreground">
                 {formatPrice(product.price)}
               </span>
-              {madeToOrder && !product.soldOut && !notForSale && (
-                <span className="border border-foreground/40 px-2.5 py-1 font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground">
-                  {t.productDetails.madeToOrder}
-                </span>
-              )}
             </div>
 
             {/* An original states clearly that it comes with a
