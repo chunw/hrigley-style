@@ -114,7 +114,7 @@ function buildSeries(): StreamSeries[] {
         titleZh: w.titleZh ?? "",
         year: yearOf(w)!,
         price: w.printPrice,
-        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main.jpg`,
+        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`,
         path: `/photography/${w.id}`,
         seriesKey: `ph-${s.id}`,
       }));
@@ -136,7 +136,7 @@ function buildSeries(): StreamSeries[] {
       title: w.title,
       titleZh: w.titleZh ?? "",
       year: yearOf(w)!,
-      image: `/remains/${w.id.padStart(2, "0")}/main.jpg`,
+      image: `/remains/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`,
       path: `/remains/${w.id}`,
       seriesKey: "rem",
     }));
@@ -175,7 +175,7 @@ function buildSeries(): StreamSeries[] {
         titleZh: w.titleZh ?? "",
         year: yearOf(w)!,
         price: w.packetPrice ?? w.printPrice ?? w.price,
-        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main.jpg`,
+        image: w.coverImage ?? `/photography/${w.id.padStart(2, "0")}/main-wm-20261219.jpg`,
         path: `/photography/${w.id}`,
         seriesKey: "sp",
       })),

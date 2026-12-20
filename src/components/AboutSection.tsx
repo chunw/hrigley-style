@@ -60,7 +60,7 @@ const AboutSection = () => {
                 under it (her call, 2026-12-13). */}
             <div>
               <img
-                src="/about/gallery-breakfast-residuals-wall-20261212.webp"
+                src="/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg"
                 alt={
                   lang === "zh"
                     ? "早餐残留 其一，装框原作"

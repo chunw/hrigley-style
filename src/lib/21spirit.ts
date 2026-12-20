@@ -245,7 +245,7 @@ export const spiritWorks: SpiritWork[] = [
     // governs.
     hidden: true,
     doubleSidedPrint: true,
-    image: "/21spirit/07/cover-collage-20261207.jpg",
+    image: "/21spirit/07/cover-collage-20261207-wm-20261219.jpg",
     // No thumbImage pin: the catalog card takes the collage cover,
     // same as the detail page and both print catalogs (her ruling,
     // 2026-12-07 — the earlier pin to the front thumb made the card
@@ -326,7 +326,7 @@ export const spiritWorks: SpiritWork[] = [
     // the hidden flag governs.
     hidden: true,
     doubleSidedPrint: true,
-    image: "/21spirit/10/cover-collage-20261207.jpg",
+    image: "/21spirit/10/cover-collage-20261207-wm-20261219.jpg",
     year: "2026",
     medium: "Mixed media on paper",
     mediumZh: "纸上综合媒材",
@@ -385,7 +385,7 @@ export const spiritWorks: SpiritWork[] = [
 
 /** The shop-facing main image for a work: its override when one is set. */
 export function spiritMainImage(work: SpiritWork): string {
-  return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`;
+  return work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`;
 }
 
 /** The cover a spirit work shows on cards, everywhere: its pinned card
@@ -393,7 +393,7 @@ export function spiritMainImage(work: SpiritWork): string {
  *  thumb. The series catalog and the shop grid both read this, so the
  *  cover is what is shown in both (her ruling, 2026-12-07). */
 export function spiritCoverImage(work: SpiritWork): string {
-  return work.thumbImage ?? work.image ?? `/21spirit/${work.id.padStart(2, "0")}/thumb.jpg`;
+  return work.thumbImage ?? work.image ?? `/21spirit/${work.id.padStart(2, "0")}/thumb-wm-20261219.jpg`;
 }
 
 /** Catalog order for the series: highlighted works first, and the

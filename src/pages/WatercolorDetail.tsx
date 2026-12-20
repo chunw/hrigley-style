@@ -110,20 +110,20 @@ const WatercolorDetail = () => {
         : [
             work.cardImage,
             ...(work.extraGalleryImages ?? []),
-            `/watercolors/${paddedId}/main.jpg`,
-            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+            `/watercolors/${paddedId}/main-wm-20261219.jpg`,
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}-wm-20261219.jpg`),
           ]
       : [
-          `/watercolors/${paddedId}/main.jpg`,
+          `/watercolors/${paddedId}/main-wm-20261219.jpg`,
           ...(work?.extraGalleryImages ?? []),
-          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}-wm-20261219.jpg`),
         ];
 
     // The same file can be nominated twice (a cardImage that is also one
     // of the numbered gallery scans); show it once, at its first place.
     const deduped = list.filter((src, idx) => list.indexOf(src) === idx);
     return work?.hiddenGalleryImages?.length
-      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes((src.split("/").pop() ?? "").replace("-wm-20261219.jpg", ".jpg").replace("-wm-20261219.webp", ".webp")))
       : deduped;
   }, [work, paddedId, redirectTo]);
 

@@ -856,7 +856,7 @@ const MindMap = () => {
                     style={{ left: centreRect.x, top: centreRect.y, width: centreRect.w, height: centreRect.h }}
                   >
                     <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-dashed border-white/80 bg-[#111111] p-3 text-center">
-                      <img src="/about/meet-artist-circle-20261204.webp" alt="" aria-hidden="true" draggable={false} onDragStart={(e) => e.preventDefault()} className="h-[92px] w-[92px] rounded-full border border-white/50 object-cover" />
+                      <img src="/about/meet-artist-circle-20261204-wm-20261219.jpg" alt="" aria-hidden="true" draggable={false} onDragStart={(e) => e.preventDefault()} className="h-[92px] w-[92px] rounded-full border border-white/50 object-cover" />
                       <p className="gloria-title mt-2 text-[22px] leading-none">Chun Wang</p>
                       <p className="font-helvetica mt-1 text-[11px] tracking-[0.18em] text-white/80">chunwang.art</p>
                     </div>
