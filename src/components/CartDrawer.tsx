@@ -138,7 +138,10 @@ const CartDrawer = () => {
               {shipping === 0 ? t.cart.shippingFree : `$${shipping.toFixed(2)}`}
             </span>
           </div>
-          <div className="flex gap-2">
+          <p className="font-helvetica text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+            {pickLang(lang, "寄往", "Ship to")}
+          </p>
+          <div className="-mt-1.5 flex gap-2" role="group" aria-label={pickLang(lang, "寄往", "Ship to")}>
             {(
               [
                 ["us", "美国境内", "United States"],
@@ -149,6 +152,7 @@ const CartDrawer = () => {
                 key={value}
                 type="button"
                 onClick={() => setDestination(value)}
+                aria-pressed={destination === value}
                 className={`border px-3 py-1.5 text-xs tracking-wide transition-colors ${
                   destination === value
                     ? "border-primary bg-primary text-primary-foreground"
