@@ -1,14 +1,25 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { getAccessToken, PAYPAL_API_BASE } from "../_lib/paypal.js";
-import { computeSalesTax } from "../_lib/salesTax.js";
+import {
+  computeShipping,
+  shippingDestination,
+  type ShippingClass,
+} from "../../src/lib/shippingRates.js";
 
 /**
- * Recomputes an order's destination sales tax after the buyer selects a
- * shipping address inside PayPal (the buttons' onShippingChange
- * callback posts here). The order's purchase-unit amount is patched so
- * the buyer sees the tax-inclusive total before approving:
- * amount.value = item_total + tax_total, with both parts in the
- * breakdown. Non-NY and non-US addresses patch the tax back to 0.
+ * Recomputes an order's destination shipping charge after the
+ * buyer selects a shipping address inside PayPal (the buttons'
+ * onShippingAddressChange callback posts here). The order's purchase-unit
+ * amount is patched so the buyer sees the full total before
+ * approving: amount.value = item_total + shipping, with all
+ * parts in the breakdown. Shipping follows Scheme A
+ * (src/lib/shippingRates.ts): United States free at $35 or more,
+ * flat $4.95 under; international free at $75 or more, flat $9.99
+ * under; paper only orders at letter rates, $1.95 US and $3.95
+ * international. The items' shipping classes, which create-order
+ * stored in custom_id, decide paper only. Tax and duties are
+ * included in the price (her call, 2026-12-19), so tax_total is
+ * always patched to 0 and nothing is added at checkout.
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -42,6 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           breakdown?: { item_total?: { value: string } };
         };
         items?: Array<{ quantity: string; unit_amount: { value: string } }>;
+        custom_id?: string;
       }>;
     };
 
@@ -58,12 +70,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           0
         );
 
-    const taxTotal = computeSalesTax(itemTotal, {
-      countryCode: address.country_code ?? address.countryCode,
-      state: address.state ?? address.admin_area_1,
-      postalCode: address.postal_code ?? address.postalCode,
-    });
-    const total = Math.round((itemTotal + taxTotal) * 100) / 100;
+    const countryCode = address.country_code ?? address.countryCode;
+    const shippingClasses: Array<{ shippingClass: ShippingClass }> = (
+      unit.custom_id?.startsWith("ship:") ? unit.custom_id.slice(5).split(",") : []
+    ).map((value) => ({ shippingClass: value === "parcel" ? "parcel" : "flat" }));
+    const shippingTotal = computeShipping(
+      shippingDestination(countryCode),
+      itemTotal,
+      shippingClasses
+    );
+    const taxTotal = 0;
+    const total = Math.round((itemTotal + shippingTotal + taxTotal) * 100) / 100;
 
     const patchResponse = await fetch(`${PAYPAL_API_BASE}/v2/checkout/orders/${orderID}`, {
       method: "PATCH",
@@ -80,6 +97,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             value: total.toFixed(2),
             breakdown: {
               item_total: { currency_code: currency, value: itemTotal.toFixed(2) },
+              shipping: { currency_code: currency, value: shippingTotal.toFixed(2) },
               tax_total: { currency_code: currency, value: taxTotal.toFixed(2) },
             },
           },
@@ -90,10 +108,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!patchResponse.ok) {
       const errorBody = await patchResponse.text();
       console.error("PayPal patch order failed:", errorBody);
-      return res.status(502).json({ error: "Failed to update PayPal order tax" });
+      return res.status(502).json({ error: "Failed to update PayPal order" });
     }
 
-    return res.status(200).json({ taxTotal, total });
+    return res.status(200).json({ shippingTotal, taxTotal, total });
   } catch (error) {
     console.error("update-order-tax error:", error);
     return res.status(500).json({ error: "Internal server error" });

@@ -1,4 +1,5 @@
 import { pickLang } from "@/lib/bilingual";
+import { shippingClassForCategory, shippingClassForVariant } from "@/lib/shippingRates";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -160,6 +161,11 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
       currency,
       image_url,
       variant: cartVariantLabel,
+      shippingClass:
+        shippingClassForCategory(category) === "parcel" ||
+        shippingClassForVariant(cartVariantLabel ?? "", cartVariantLabel ?? "") === "parcel"
+          ? "parcel"
+          : "flat",
     });
     // Feedback is centralised in CartProvider.addItem (desktop: cart
     // drawer; mobile: header count only), so no toast here.

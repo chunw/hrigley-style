@@ -1,6 +1,7 @@
 import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
+import { shippingClassForVariant } from "@/lib/shippingRates";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface ArtworkCartOption {
@@ -76,6 +77,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
       currency: "USD",
       image_url: imageUrl,
       variant: optionLabel(selected),
+      shippingClass: shippingClassForVariant(selected.labelEn, selected.labelZh),
     });
     // Feedback is centralised in CartProvider.addItem (desktop: cart
     // drawer; mobile: header count only), so no toast here.

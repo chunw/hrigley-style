@@ -1,5 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { getAccessToken, PAYPAL_API_BASE } from "../_lib/paypal.js";
+import {
+  computeShipping,
+  type ShippingClass,
+} from "../../src/lib/shippingRates.js";
 
 interface CartItemInput {
   id: string;
@@ -8,6 +12,7 @@ interface CartItemInput {
   price: number;
   currency?: string;
   quantity: number;
+  shippingClass?: ShippingClass;
 }
 
 const MAX_QUANTITY_PER_ITEM = 50;
@@ -41,16 +46,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const itemTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-    // Destination sales tax is not known until the buyer picks a shipping
-    // address inside PayPal; the order starts with tax_total 0 and
-    // /api/paypal/update-order-tax patches the real amount in from the
-    // buttons' onShippingChange callback. The breakdown must always sum
-    // to the charged value: item_total + tax_total = value.
+    // Destination shipping is not known until the buyer picks a
+    // shipping address inside PayPal. The order starts on the United
+    // States shipping rule (free at $35 or more, flat $4.95 under,
+    // $1.95 for paper only), and /api/paypal/update-order-tax
+    // patches the real shipping in from the buttons'
+    // onShippingAddressChange callback. Tax and duties are included in
+    // the price (her call, 2026-12-19), so tax_total stays 0 and
+    // the breakdown sums to the charged value:
+    // item_total + shipping = value.
+    // Each item's shipping class rides in custom_id so the patch
+    // endpoint can tell a paper only order from a parcel order
+    // without trusting the client a second time.
+    const destination = req.body?.destination === "international" ? "international" : "us";
+    const shippingTotal = computeShipping(destination, itemTotal, items);
     const taxTotal = 0;
-    const total = Math.round((itemTotal + taxTotal) * 100) / 100;
-    if (Math.abs(total - (itemTotal + taxTotal)) > 0.001) {
+    const total = Math.round((itemTotal + shippingTotal + taxTotal) * 100) / 100;
+    if (Math.abs(total - (itemTotal + shippingTotal + taxTotal)) > 0.001) {
       return res.status(500).json({ error: "Order totals do not reconcile" });
     }
+    const shippingClasses = items
+      .map((item) => (item.shippingClass === "parcel" ? "parcel" : "flat"))
+      .join(",");
 
     const accessToken = await getAccessToken();
 
@@ -69,9 +86,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               value: total.toFixed(2),
               breakdown: {
                 item_total: { currency_code: currency, value: itemTotal.toFixed(2) },
+                shipping: { currency_code: currency, value: shippingTotal.toFixed(2) },
                 tax_total: { currency_code: currency, value: taxTotal.toFixed(2) },
               },
             },
+            custom_id: `ship:${shippingClasses}`.slice(0, 127),
             items: items.map((item) => ({
               name: (item.title || item.name || item.id).slice(0, 127),
               unit_amount: { currency_code: currency, value: item.price.toFixed(2) },

@@ -6,7 +6,14 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import DeliveryEstimateTable from "@/components/DeliveryEstimateTable";
+import ShippingArrivalList from "@/components/ShippingArrivalList";
+import { pickLang } from "@/lib/bilingual";
+import {
+  computeShipping,
+  US_FREE_SHIPPING_THRESHOLD,
+  INTERNATIONAL_FREE_SHIPPING_THRESHOLD,
+  type ShippingDestination,
+} from "@/lib/shippingRates";
 import EmptyCartMessage from "@/components/EmptyCartMessage";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -17,9 +24,20 @@ const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID as string | undef
 const Cart = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { state, updateQuantity, removeItem, clearCart } = useCart();
-  const { t } = useLanguage();
+  const { state, updateQuantity, removeItem, clearCart, destination, setDestination } = useCart();
+  const { t, lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
+  // Region used to preview shipping (Scheme A, her approval
+  // 2026-12-19), shared with the cart drawer through CartContext
+  // and defaulting to the United States so totals include an
+  // estimated charge right away. The final charge is recomputed
+  // server-side from the PayPal shipping address at checkout.
+  const shipping = computeShipping(destination, state.total, state.items);
+  const freeThreshold =
+    destination === "international"
+      ? INTERNATIONAL_FREE_SHIPPING_THRESHOLD
+      : US_FREE_SHIPPING_THRESHOLD;
+  const orderTotal = state.total + shipping;
 
   const formatPrice = (price: number, currency: string) => {
     const symbol = currency === 'gbp' ? '£' : currency === 'eur' ? '€' : '$';
@@ -44,7 +62,7 @@ const Cart = () => {
     const response = await fetch("/api/paypal/create-order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify({ items, destination }),
     });
 
     if (!response.ok) {
@@ -55,24 +73,46 @@ const Cart = () => {
     return order.id as string;
   };
 
-  // Sales tax is destination-based and the address only exists once the
-  // buyer picks it inside PayPal, so the amount is patched server-side
-  // whenever the shipping address changes; the buyer then approves the
-  // tax-inclusive total. Types mirror the PayPal JS SDK callback shape.
+  // Shipping is destination-based and the address only exists once
+  // the buyer picks it inside PayPal, so the amount is patched
+  // server-side whenever the shipping address changes; the buyer
+  // then approves the final total. Tax and duties are included in
+  // the price (her call, 2026-12-19), never added at checkout.
+  // Types mirror the PayPal JS SDK callback shape.
+  const patchShippingForAddress = async (
+    orderID: string | undefined,
+    shippingAddress: { countryCode?: string; country_code?: string } | undefined
+  ) => {
+    const response = await fetch("/api/paypal/update-order-tax", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ orderID, shippingAddress }),
+    });
+    if (!response.ok) {
+      throw new Error("Failed to update shipping for the address entered.");
+    }
+  };
+
+  const onShippingAddressChange = async (data: {
+    orderID?: string;
+    shippingAddress?: { city: string; state: string; countryCode: string; postalCode: string };
+  }) => patchShippingForAddress(data.orderID, data.shippingAddress);
+
+  // Guest card checkout does not reliably fire
+  // onShippingAddressChange when the buyer switches country
+  // inside PayPal (her test 2026-12-20: Uruguay still showed the
+  // US total), so the legacy onShippingChange callback is wired
+  // to the same server patch. Whichever callback PayPal sends,
+  // the order amount is recomputed from the address country.
   const onShippingChange = async (
     data: {
       orderID?: string;
-      shipping_address?: { city: string; state: string; country_code: string; postal_code: string };
+      shipping_address?: { city?: string; state?: string; country_code?: string; postal_code?: string };
     },
     actions: { resolve: () => Promise<void>; reject: () => Promise<void> }
   ) => {
     try {
-      const response = await fetch("/api/paypal/update-order-tax", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderID: data.orderID, shippingAddress: data.shipping_address }),
-      });
-      if (!response.ok) return actions.reject();
+      await patchShippingForAddress(data.orderID, data.shipping_address);
       return actions.resolve();
     } catch {
       return actions.reject();
@@ -232,19 +272,68 @@ const Cart = () => {
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.items} ({state.itemCount}):</span>
                       <span className="tracking-wide tabular-nums">${state.total.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between items-baseline font-helvetica text-sm">
-                      <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-                      <span className="tracking-wide tabular-nums">{t.cart.shippingFree}</span>
+                    <div className="font-helvetica text-sm">
+                      <div className="flex justify-between items-baseline gap-4">
+                        <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
+                        <span className="tracking-wide text-right tabular-nums">
+                          {shipping === 0
+                            ? t.cart.shippingFree
+                            : `$${shipping.toFixed(2)}`}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+                        {pickLang(lang, "寄往（估算，结账时按地址确认）", "Ship to (estimate, confirmed by your address at checkout)")}
+                      </p>
+                      <div className="mt-1.5 flex gap-2" role="group" aria-label={pickLang(lang, "寄往", "Ship to")}>
+                        {(
+                          [
+                            ["us", "美国境内", "United States"],
+                            ["international", "美国以外", "Outside the US"],
+                          ] as Array<[ShippingDestination, string, string]>
+                        ).map(([value, zh, en]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setDestination(value)}
+                            aria-pressed={destination === value}
+                            className={`border px-3 py-1.5 text-xs tracking-wide transition-colors ${
+                              destination === value
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border text-muted-foreground hover:border-primary"
+                            }`}
+                          >
+                            {pickLang(lang, zh, en)}
+                          </button>
+                        ))}
+                      </div>
+                      {shipping > 0 && (
+                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+                          {pickLang(
+                            lang,
+                            `再加 $${(freeThreshold - state.total).toFixed(2)} 包邮。`,
+                            `Add $${(freeThreshold - state.total).toFixed(2)} more for free shipping.`
+                          )}
+                        </p>
+                      )}
+                      {destination === "international" && (
+                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+                          {pickLang(
+                            lang,
+                            "关税已含。",
+                            "Duties included."
+                          )}
+                        </p>
+                      )}
+                      <ShippingArrivalList total={state.total} items={state.items} destination={destination} />
                     </div>
                     <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.tax}</span>
                       <span className="tracking-wide text-right tabular-nums">{t.cart.taxAtCheckout}</span>
                     </div>
-                    <DeliveryEstimateTable showDates />
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>
-                        <span className="tracking-wide font-medium tabular-nums">${state.total.toFixed(2)}</span>
+                        <span className="tracking-wide font-medium tabular-nums">${orderTotal.toFixed(2)}</span>
                       </div>
                     </div>
                   </div>
@@ -262,7 +351,9 @@ const Cart = () => {
                       <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: "USD" }}>
                         <PayPalButtons
                           style={{ layout: "vertical", label: "pay" }}
+                          forceReRender={[destination, orderTotal]}
                           createOrder={createOrder}
+                          onShippingAddressChange={onShippingAddressChange}
                           onShippingChange={onShippingChange}
                           onApprove={onApprove}
                           onError={onError}
