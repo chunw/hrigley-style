@@ -5,7 +5,6 @@ import MarketsSection from "@/components/MarketsSection";
 import AboutGallery from "@/components/AboutGallery";
 import ArtistPortrait from "@/components/ArtistPortrait";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
-import { DELIVERY_TIERS } from "@/lib/deliveryTiers";
 import ShippingTaxList from "@/components/ShippingTaxList";
 import EmailDialog from "@/components/EmailDialog";
 
@@ -88,38 +87,26 @@ const AboutSection = () => {
         {/* Shipping & delivery (her call, 2026-12-04): the two settled
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
-        <div className="mx-auto mt-14 max-w-3xl text-center">
-          <h2 className="small-title text-2xl text-white sm:text-3xl">
+        <div className="mx-auto mt-24 max-w-2xl border-t border-white/15 pt-12 text-left">
+          <h2
+            className="text-3xl font-normal text-white sm:text-4xl"
+            style={{
+              fontFamily:
+                "'Instrument Serif', 'Zhuque Fangsong (technical preview)', Georgia, serif",
+            }}
+          >
             {pickLang(lang, "寄送与送达", "Shipping & delivery")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/75">
-            {lang === "zh"
-              ? "订单自纽约市经 USPS 寄出。预计送达："
-              : "Orders ship from New York City via USPS. Estimated arrival:"}
-          </p>
-          <table className="mt-6 w-full border-collapse font-helvetica">
-            <tbody>
-              {DELIVERY_TIERS.map((row) => (
-                <tr key={row.en}>
-                  <td className="border border-white/25 px-5 py-4 text-left text-sm text-white/75">
-                    {pickLang(lang, row.zh, row.en)}
-                  </td>
-                  <td className="border border-white/25 px-5 py-4 text-left text-base font-semibold text-white">
-                    {pickLang(lang, row.daysZh, row.daysEn)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {/* Detailed shipping and tax list (her ask, 2026-12-19).
-              Numbers come from shippingRates.ts and deliveryTiers.ts,
-              shared with the cart. Chinese copy is 拟译待审. */}
+          {/* Compact shipping and tax table (her calls, 2026-12-19:
+              shorter copy, quieter presentation). Numbers come from
+              shippingRates.ts and deliveryTiers.ts, shared with the
+              cart. Chinese copy is 拟译待审. */}
           <ShippingTaxList />
           {/* Who to contact with questions (her ask, 2026-12-06): her
               settled contact wording, but the address itself is not
               printed (her correction). The link opens the same email
               dialog popup as the footer (her call, 2026-12-07). */}
-          <p className="mt-4 text-sm leading-relaxed text-white/75">
+          <p className="mt-10 text-xs leading-relaxed text-white/50">
             {pickLang(lang, (
               <>
                 有问题，或者打个招呼？
