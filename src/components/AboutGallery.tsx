@@ -268,6 +268,28 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Slightly Useful Objects, objects on display in the studio.",
     captionZh: "微用之物，工作室陈列的物件。",
   },
+  {
+    // Her photo (2026-12-12): the Breakfast Residuals No. 1 framed
+    // original on the wall with its exhibition label. It stood as the
+    // large photo above the gallery until her call on 2026-12-19 to
+    // move it into the studio gallery; the product listing keeps the
+    // same photo. Caption and link carried over from the large photo.
+    src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
+    captionLink: "/watercolors/1",
+  },
+  {
+    // Her photo (2026-12-19), added at the very bottom of the gallery
+    // on her call: Chun in a white shirt holding a framed Residuals
+    // original with its certificate, books hung diagonally on the wall
+    // behind her. Invisible watermark SHOP MJZCKTLO, 744x1326 (original
+    // size, not upscaled). The Chinese caption is a draft pending her
+    // review.
+    src: "/about/gallery-residuals-framed-certificate-20261219-wm.jpg",
+    captionEn: "Residuals, framed original with certificate of authenticity",
+    captionZh: "残留系列，装框原作和真品证书",
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
@@ -488,7 +510,7 @@ const AboutGallery = () => {
           {t.about.galleryHint}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
         {PHOTOS.map((photo, i) => (
           <button
             key={photo.src}
