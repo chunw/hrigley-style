@@ -1188,7 +1188,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // size not stated yet, her call pending.
     // invisible-watermark SHOP: cover OEVQFWO6 1065x1600,
     // closeup-white OTDXGTTJ 900x1600, closeup-pink 5LIS3DW7 900x1600,
-    // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280.
+    // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280,
+    // closeup-brown-angle X3IEE2WY 900x1600.
     id: "toaster-necklace",
     imageFolder: "toasternecklace",
     title: "Toaster Necklace",
@@ -1436,7 +1437,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-19): certificate-card photo first, then the
   // white, pink and brown AI-edited close-ups, then the video still.
   // Video removed from the gallery at her word 2026-12-19; still kept.
-  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
+  "toaster-necklace": ["cover-wm-20261219.jpg", "closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "closeup-brown-square-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg", "still-2-wm-20261219.jpg"],
   // Her real photos first, cover frame leading, AI studio images last.
   "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
@@ -1501,6 +1502,7 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "closeup-white-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
     "closeup-pink-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
     "closeup-brown-square-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-brown-angle-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
     "still-2-wm-20261219.jpg": { en: "Still from the video", zh: "视频截图" },
   },
   "cursor-hair-clip": {
