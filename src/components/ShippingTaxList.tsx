@@ -39,8 +39,8 @@ export default function ShippingTaxList() {
     {
       labelZh: "美国",
       labelEn: "US",
-      zh: `满 ${money(US_FREE_SHIPPING_THRESHOLD)} 包邮，不满 ${money(US_FLAT_SHIPPING)}`,
-      en: `Free over ${money(US_FREE_SHIPPING_THRESHOLD)}, otherwise ${money(US_FLAT_SHIPPING)}`,
+      zh: `满减满 ${money(US_FREE_SHIPPING_THRESHOLD)} 包邮，不满 ${money(US_FLAT_SHIPPING)}`,
+      en: `Promo free over ${money(US_FREE_SHIPPING_THRESHOLD)}, otherwise ${money(US_FLAT_SHIPPING)}`,
     },
     {
       labelZh: "美国纯纸品",
@@ -51,8 +51,8 @@ export default function ShippingTaxList() {
     {
       labelZh: "国际",
       labelEn: "International",
-      zh: `满 ${money(INTERNATIONAL_FREE_SHIPPING_THRESHOLD)} 包邮，不满 ${money(INTERNATIONAL_FLAT_SHIPPING)}`,
-      en: `Free over ${money(INTERNATIONAL_FREE_SHIPPING_THRESHOLD)}, otherwise ${money(INTERNATIONAL_FLAT_SHIPPING)}`,
+      zh: `满减满 ${money(INTERNATIONAL_FREE_SHIPPING_THRESHOLD)} 包邮，不满 ${money(INTERNATIONAL_FLAT_SHIPPING)}`,
+      en: `Promo free over ${money(INTERNATIONAL_FREE_SHIPPING_THRESHOLD)}, otherwise ${money(INTERNATIONAL_FLAT_SHIPPING)}`,
     },
     {
       labelZh: "国际纯纸品",
@@ -69,14 +69,14 @@ export default function ShippingTaxList() {
     {
       labelZh: "关税",
       labelEn: "Duties",
-      zh: "欧盟我预付，其他地区买家付",
-      en: "EU prepaid by me, elsewhere buyer pays",
+      zh: "已含",
+      en: "Included",
     },
     {
       labelZh: "税",
       labelEn: "Tax",
-      zh: "纽约州按收货地，其他州不收",
-      en: "NY by destination, other states none",
+      zh: "已含",
+      en: "Included",
     },
   ];
 

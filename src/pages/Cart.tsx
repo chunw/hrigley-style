@@ -78,11 +78,12 @@ const Cart = () => {
     return order.id as string;
   };
 
-  // Shipping and sales tax are destination-based and the address only
-  // exists once the buyer picks it inside PayPal, so the amount is
-  // patched server-side whenever the shipping address changes; the
-  // buyer then approves the shipping and tax inclusive total. Types
-  // mirror the PayPal JS SDK callback shape.
+  // Shipping is destination-based and the address only exists once
+  // the buyer picks it inside PayPal, so the amount is patched
+  // server-side whenever the shipping address changes; the buyer
+  // then approves the final total. Tax and duties are included in
+  // the price (her call, 2026-12-19), never added at checkout.
+  // Types mirror the PayPal JS SDK callback shape.
   const onShippingChange = async (
     data: {
       orderID?: string;
@@ -160,9 +161,9 @@ const Cart = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
+      <main className="container mx-auto px-4 py-14 md:py-20">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-end justify-between mb-12 border-b border-border pb-6">
             <h1 className="cart-title font-bold uppercase tracking-[0.1em] leading-[0.9] text-3xl md:text-4xl">{t.cart.title}</h1>
             <button
               type="button"
@@ -173,15 +174,15 @@ const Cart = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Cart Items */}
-            <div className="lg:col-span-2 space-y-4">
+            <div className="lg:col-span-2">
               {state.items.map((item) => (
-                <Card key={item.id} className="border border-border">
-                  <CardContent className="p-4">
+                <div key={item.id} className="border-b border-border first:border-t">
+                  <div className="py-6">
                     <div className="flex items-center space-x-4">
                       {/* Product Image */}
-                      <div className="w-20 h-20 bg-background rounded overflow-hidden flex-shrink-0">
+                      <div className="w-24 h-24 bg-background overflow-hidden flex-shrink-0">
                         <img
                           src={item.image_url || "/placeholder.svg"}
                           alt={item.title || item.name}
@@ -197,7 +198,7 @@ const Cart = () => {
                         {item.variant && (
                           <p className="font-helvetica text-[11px] uppercase tracking-[0.15em] text-muted-foreground">{item.variant}</p>
                         )}
-                        <p className="font-helvetica text-lg tracking-wide text-primary">
+                        <p className="font-helvetica text-base tracking-wide tabular-nums mt-1">
                           {formatPrice(item.price, item.currency)}
                         </p>
                       </div>
@@ -212,7 +213,7 @@ const Cart = () => {
                         >
                           <Minus className="h-4 w-4" />
                         </Button>
-                        <span className="font-helvetica text-base w-8 text-center">{item.quantity}</span>
+                        <span className="font-helvetica text-base w-8 text-center tabular-nums">{item.quantity}</span>
                         <Button
                           variant="outline"
                           size="icon"
@@ -228,44 +229,43 @@ const Cart = () => {
                         variant="ghost"
                         size="icon"
                         onClick={() => removeItem(item.id)}
-                        className="h-8 w-8 text-destructive hover:text-destructive"
+                        className="h-8 w-8 text-muted-foreground hover:text-foreground"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
 
                     {/* Subtotal for this item */}
-                    <div className="mt-2 text-right">
+                    <div className="mt-3 text-right">
                       <span className="font-helvetica text-sm text-muted-foreground">
-                        <span className="uppercase tracking-[0.15em]">{t.cart.subtotal}</span>{" "}
-                        <span className="tracking-wide text-foreground">{formatPrice(item.price * item.quantity, item.currency)}</span>
+                        <span className="uppercase tracking-[0.18em] text-[0.65rem]">{t.cart.subtotal}</span>{" "}
+                        <span className="tracking-wide tabular-nums text-foreground">{formatPrice(item.price * item.quantity, item.currency)}</span>
                       </span>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
 
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <Card className="border-2 border-border sticky top-4">
-                <CardContent className="p-6">
-                  <h2 className="product-title text-xl mb-4">{t.cart.orderSummary}</h2>
+              <div className="sticky top-8 border-t border-border pt-6">
+                  <h2 className="product-title text-2xl mb-6">{t.cart.orderSummary}</h2>
 
-                  <div className="space-y-3 mb-6">
+                  <div className="mb-8 [&>*]:border-b [&>*]:border-border [&>*]:py-3.5">
                     <div className="flex justify-between items-baseline font-helvetica text-sm">
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.items} ({state.itemCount}):</span>
-                      <span className="tracking-wide">${state.total.toFixed(2)}</span>
+                      <span className="tracking-wide tabular-nums">${state.total.toFixed(2)}</span>
                     </div>
                     <div className="font-helvetica text-sm">
                       <div className="flex justify-between items-baseline gap-4">
                         <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.shipping}</span>
-                        <span className="tracking-wide text-right">
+                        <span className="tracking-wide text-right tabular-nums">
                           {shipping === null
                             ? pickLang(
                                 lang,
-                                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
-                                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
+                                `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
+                                `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
                               )
                             : shipping === 0
                               ? t.cart.shippingFree
@@ -294,7 +294,7 @@ const Cart = () => {
                         ))}
                       </div>
                       {destination && shipping !== null && shipping > 0 && (
-                        <p className="mt-2 text-xs text-muted-foreground">
+                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                           {pickLang(
                             lang,
                             `再加 $${(freeThreshold - state.total).toFixed(2)} 包邮。`,
@@ -303,7 +303,7 @@ const Cart = () => {
                         </p>
                       )}
                       {destination && paperOnly && shipping !== null && shipping > 0 && (
-                        <p className="mt-2 text-xs text-muted-foreground">
+                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                           {pickLang(
                             lang,
                             "纯纸品订单走信件价，无追踪。",
@@ -312,24 +312,24 @@ const Cart = () => {
                         </p>
                       )}
                       {destination === "international" && (
-                        <p className="mt-2 text-xs text-muted-foreground">
+                        <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                           {pickLang(
                             lang,
-                            "欧盟订单关税由我预付。其他国家和地区的关税和进口税由买家承担。",
-                            "Duties on EU orders are prepaid by me. Duties and import taxes for other countries are the buyer's responsibility."
+                            "关税已含。",
+                            "Duties included."
                           )}
                         </p>
                       )}
                     </div>
                     <div className="flex justify-between items-baseline gap-4 font-helvetica text-sm">
                       <span className="uppercase tracking-[0.15em] text-muted-foreground">{t.cart.tax}</span>
-                      <span className="tracking-wide text-right">{t.cart.taxAtCheckout}</span>
+                      <span className="tracking-wide text-right tabular-nums">{t.cart.taxAtCheckout}</span>
                     </div>
                     <DeliveryEstimateTable showDates />
                     <div className="border-t border-border pt-3">
                       <div className="flex justify-between items-baseline font-helvetica text-lg">
                         <span className="uppercase tracking-[0.12em] font-medium">{t.cart.total}</span>
-                        <span className="tracking-wide font-medium">${orderTotal.toFixed(2)}</span>
+                        <span className="tracking-wide font-medium tabular-nums">${orderTotal.toFixed(2)}</span>
                       </div>
                     </div>
                   </div>
@@ -363,8 +363,7 @@ const Cart = () => {
                       {t.cart.clearCart}
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
             </div>
           </div>
         </div>

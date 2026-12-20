@@ -2,7 +2,7 @@
  * Single source of truth for shipping charges (Scheme A, her final
  * decisions 2026-12-19 evening: international free over $75, flat
  * $9.99 under with no framed or object distinction, pure paper
- * orders at letter rates, duties prepaid by her for the EU only).
+ * orders at letter rates, tax and duties included in the price).
  *
  * The About shipping list, the cart summary, the cart drawer and the
  * PayPal order amounts (api/paypal/create-order.ts and
@@ -19,10 +19,10 @@
  *   pieces and objects included. Pure paper orders ship at a $3.95
  *   letter rate with no tracking. She subsidizes the difference
  *   against the Pirate Ship Simple Export Rate cost.
- * - Duties: prepaid by her on EU orders, the only destinations
- *   Pirate Ship Simple Export Rate can prepay (through Zonos,
- *   checked 2026-12-19). Everywhere else duties and import taxes
- *   are the buyer's responsibility.
+ * - Tax and duties are included in the price (her call,
+ *   2026-12-19): checkout adds neither. She absorbs NY sales tax
+ *   and duties, prepaying duties where Pirate Ship supports it
+ *   (EU through Zonos) and covering buyer charges elsewhere.
  */
 
 export const US_FREE_SHIPPING_THRESHOLD = 35;

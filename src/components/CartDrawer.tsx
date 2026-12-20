@@ -132,8 +132,8 @@ const CartDrawer = () => {
             <span className="tracking-wide text-right">
               {pickLang(
                 lang,
-                `美国境内满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
-                `Free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
+                `邮费满减：美国满 $${US_FREE_SHIPPING_THRESHOLD} 包邮，国际满 $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD} 包邮`,
+                `Promo: free US shipping over $${US_FREE_SHIPPING_THRESHOLD}, free international over $${INTERNATIONAL_FREE_SHIPPING_THRESHOLD}`
               )}
             </span>
           </div>

@@ -1,6 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { getAccessToken, PAYPAL_API_BASE } from "../_lib/paypal.js";
-import { computeSalesTax } from "../_lib/salesTax.js";
 import {
   computeShipping,
   shippingDestination,
@@ -8,21 +7,19 @@ import {
 } from "../../src/lib/shippingRates.js";
 
 /**
- * Recomputes an order's destination shipping charge and sales tax
- * after the buyer selects a shipping address inside PayPal (the
- * buttons' onShippingChange callback posts here). The order's
- * purchase-unit amount is patched so the buyer sees the full total
- * before approving:
- * amount.value = item_total + shipping_total + tax_total, with all
+ * Recomputes an order's destination shipping charge after the
+ * buyer selects a shipping address inside PayPal (the buttons'
+ * onShippingChange callback posts here). The order's purchase-unit
+ * amount is patched so the buyer sees the full total before
+ * approving: amount.value = item_total + shipping_total, with all
  * parts in the breakdown. Shipping follows Scheme A
  * (src/lib/shippingRates.ts): United States free at $35 or more,
  * flat $4.95 under; international free at $75 or more, flat $9.99
  * under; paper only orders at letter rates, $1.95 US and $3.95
  * international. The items' shipping classes, which create-order
- * stored in custom_id, decide paper only. New York
- * tax is charged on items plus shipping, since New York taxes
- * delivery charges by the seller. Non-NY and non-US addresses patch
- * the tax back to 0.
+ * stored in custom_id, decide paper only. Tax and duties are
+ * included in the price (her call, 2026-12-19), so tax_total is
+ * always patched to 0 and nothing is added at checkout.
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -82,11 +79,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       itemTotal,
       shippingClasses
     );
-    const taxTotal = computeSalesTax(itemTotal + shippingTotal, {
-      countryCode,
-      state: address.state ?? address.admin_area_1,
-      postalCode: address.postal_code ?? address.postalCode,
-    });
+    const taxTotal = 0;
     const total = Math.round((itemTotal + shippingTotal + taxTotal) * 100) / 100;
 
     const patchResponse = await fetch(`${PAYPAL_API_BASE}/v2/checkout/orders/${orderID}`, {
@@ -115,7 +108,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!patchResponse.ok) {
       const errorBody = await patchResponse.text();
       console.error("PayPal patch order failed:", errorBody);
-      return res.status(502).json({ error: "Failed to update PayPal order tax" });
+      return res.status(502).json({ error: "Failed to update PayPal order" });
     }
 
     return res.status(200).json({ shippingTotal, taxTotal, total });
