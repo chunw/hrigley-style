@@ -34,8 +34,8 @@ interface ProductCardProps {
   hideOrderButton?: boolean;
   hideShippingLabel?: boolean;
   highlightQuery?: string;
-  /** Highlighted entries carry the pink star by the title, the same
-   * marker the detail pages use (series catalogs pass this in). */
+  /** Highlight state is retained for ordering and filtering. No pink
+   * star marker is shown on cards or detail pages. */
   highlighted?: boolean;
   artboxPrintCount?: number;
   /** A postcard work's measured size (cm pair) when it is not the
@@ -43,6 +43,7 @@ interface ProductCardProps {
   postcardSize?: string;
   soldOut?: boolean;
   notForSale?: boolean;
+  madeToOrder?: boolean;
   is_active?: boolean;
   /** Quiet option line under the title (original or print, framed
       or not), derived in useProducts from the listing's own option
@@ -51,7 +52,7 @@ interface ProductCardProps {
   optionSummary_zh?: string;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, highlighted, artboxPrintCount, postcardSize, soldOut, notForSale, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, artboxPrintCount, postcardSize, soldOut, notForSale, madeToOrder, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -202,12 +203,17 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
               <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground text-center leading-tight">{t.productDetails.notForSale}</span>
             </div>
           )}
+          {!soldOut && !notForSale && madeToOrder && (
+            <div className="absolute top-3 left-3 z-10 border border-foreground/40 bg-background px-2.5 py-1.5 shadow-lg">
+              <span className="font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground text-center leading-tight">{t.productDetails.madeToOrder}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col flex-1">
           <div className="space-y-2">
             <p className="text-[11px] font-helvetica uppercase tracking-[0.15em] text-muted-foreground">{displayCategory ? renderHighlightedText(displayCategory) : null}</p>
-            <h3 className="text-base leading-tight product-title text-foreground">{renderHighlightedText(displayTitle)}{highlighted && <span className="ml-1 leading-none" style={{ color: "rgb(244,114,182)" }}>★</span>}</h3>
+            <h3 className="text-base leading-tight product-title text-foreground">{renderHighlightedText(displayTitle)}</h3>
             {(pickLang(lang, optionSummary_zh, optionSummary)) && (
               <p className="text-[11px] font-helvetica uppercase tracking-[0.12em] text-muted-foreground">{pickLang(lang, optionSummary_zh, optionSummary)}</p>
             )}
@@ -227,7 +233,6 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
                 <p className="text-sm font-helvetica tracking-wide text-foreground product-price">
                   {renderHighlightedText(priceLabel ?? `${currency === 'gbp' ? '£' : '$'}${price.toFixed(2)}`)}
                 </p>
-                {!hideShippingLabel && <p className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</p>}
                 {!hideOrderButton && !soldOut && (
                   <Button
                     variant="default"

@@ -8,12 +8,12 @@ import { SITE_URL } from "@/lib/constants";
  * visual, no captions, part of the same single link as the banner itself.
  */
 const PEEK_IMAGES = [
-  "/remains/04/main.jpg",
-  "/photography/03/main.jpg",
-  "/21spirit/05/main.jpg",
-  "/watercolors/12/main.jpg",
-  "/photography/06/main.jpg",
-  "/watercolors/01/main.jpg",
+  "/remains/04/main-wm-20261219.jpg",
+  "/photography/03/main-wm-20261219.jpg",
+  "/21spirit/05/main-wm-20261219.jpg",
+  "/watercolors/12/main-wm-20261219.jpg",
+  "/photography/06/main-wm-20261219.jpg",
+  "/watercolors/01/main-wm-20261219.jpg",
 ];
 
 /**

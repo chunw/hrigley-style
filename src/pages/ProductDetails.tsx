@@ -19,6 +19,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { SHOP_URL } from "@/lib/constants";
 import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
 import { useCart } from "@/contexts/CartContext";
+import NotFound from "@/pages/NotFound";
 
 // Products that belong to a catalog series page link back to it.
 const SERIES_PAGE_LINKS: Record<string, { path: string; labelEn: string; labelZh: string }> = {
@@ -36,13 +37,22 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const { data: product, isLoading: productLoading, error: productError } = useProductDetails(id!);
   const { data: images, isLoading: imagesLoading } = useProductImages(id!);
+  const notForSale = (product as { notForSale?: boolean } | undefined)?.notForSale === true;
+  const madeToOrder = (product as { madeToOrder?: boolean } | undefined)?.madeToOrder === true;
   const { addItem } = useCart();
 
   const rawImages = (images && images.length > 0)
     ? images
     : product ? [{ image_url: product.image_url, alt_text: product.name || product.title }] : [];
-  const allImages = rawImages.filter(img => img && img.image_url);
+  const galleryImages = rawImages.filter(img => img && img.image_url);
+  // A product may carry one video (video_url), shown as the last
+  // gallery slide with the last photo as its poster thumbnail.
+  const videoUrl = (product as { video_url?: string } | undefined)?.video_url;
+  const allImages = videoUrl
+    ? [...galleryImages, { image_url: galleryImages[galleryImages.length - 1]?.image_url || product?.image_url || "", video_url: videoUrl }]
+    : galleryImages;
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedVideoUrl = (allImages[selectedIndex] as { video_url?: string } | undefined)?.video_url;
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -89,11 +99,7 @@ const ProductDetails = () => {
   }
 
   if (productError || !product) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-      </div>
-    );
+    return <NotFound />;
   }
 
   // A product flagged hidden (the product counterpart of the catalog
@@ -135,8 +141,6 @@ const ProductDetails = () => {
   // Language fields never fall back across languages: in Chinese mode a field
   // without a Chinese version is not shown at all (no English mixed in).
   const displayTitle = pickLang(lang, product.title_zh, (product.title || product.name));
-  // Same highlight marker as the catalog works: a small pink star by the title.
-  const highlighted = !!(product as { highlight?: boolean }).highlight;
   const englishCategories = getProductCategories(product);
   const displayCategories = pickLang(lang, getProductCategoriesZh(product), englishCategories);
   const englishCollections = getProductCollections(product);
@@ -207,12 +211,20 @@ const ProductDetails = () => {
 
             <div className="flex-1">
               <div className="bg-[#f7f6f3]">
-                {allImages.length > 0 ? (
+                {selectedVideoUrl ? (
+                  <video
+                    src={selectedVideoUrl}
+                    poster={allImages[selectedIndex]?.image_url}
+                    controls
+                    playsInline
+                    className="w-full h-auto block"
+                  />
+                ) : allImages.length > 0 ? (
                   <ZoomableImage
                     src={allImages[selectedIndex]?.image_url || "/placeholder.svg"}
                     alt={`${product.name} view ${selectedIndex + 1}`}
                     imgClassName="w-full h-auto object-contain block"
-                    images={allImages.map((img) => img.image_url)}
+                    images={galleryImages.map((img) => img.image_url)}
                     startIndex={selectedIndex}
                     onNavigate={setSelectedIndex}
                   />
@@ -238,7 +250,6 @@ const ProductDetails = () => {
             <div>
               <h1 className="product-title text-3xl md:text-4xl leading-tight mb-2 mt-4 text-foreground flex items-center">
                 <span>{displayTitle}</span>
-                {highlighted && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
               {(displayCategories.length > 0 || displayCollections.length > 0) && (
                 <div className="flex flex-wrap gap-2 mt-3">
@@ -273,8 +284,10 @@ const ProductDetails = () => {
               <span className="text-xl font-helvetica tracking-wide text-foreground">
                 {formatPrice(product.price)}
               </span>
-              {!product.soldOut && (
-                <span className="text-xs text-muted-foreground font-helvetica">{t.productDetails.shippingIncluded}</span>
+              {madeToOrder && !product.soldOut && !notForSale && (
+                <span className="border border-foreground/40 px-2.5 py-1 font-helvetica text-[10px] uppercase tracking-[0.15em] text-foreground">
+                  {t.productDetails.madeToOrder}
+                </span>
               )}
             </div>
 
@@ -329,7 +342,7 @@ const ProductDetails = () => {
               </div>
             )}
 
-            {!product.soldOut && (
+            {!product.soldOut && !notForSale && (
               <div className="pt-4">
                 <Button
                   variant="default"
@@ -347,6 +360,14 @@ const ProductDetails = () => {
               <div className="pt-4">
                 <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
                   {pickLang(lang, "售罄", "Sold Out")}
+                </div>
+              </div>
+            )}
+
+            {notForSale && (
+              <div className="pt-4">
+                <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.productDetails.notForSale}
                 </div>
               </div>
             )}

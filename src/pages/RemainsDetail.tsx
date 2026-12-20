@@ -55,7 +55,7 @@ const RemainsDetail = () => {
   const candidates = useMemo(
     () => [
       ...(work ? [remainsMainImage(work)] : []),
-      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/remains/${paddedId}/${i + 1}.jpg`),
+      ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/remains/${paddedId}/${i + 1}-wm-20261219.jpg`),
     ],
     [work, paddedId]
   );

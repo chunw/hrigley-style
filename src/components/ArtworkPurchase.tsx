@@ -113,7 +113,6 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="sans-label text-2xl font-bold">${formatPrice(selected.price)}</p>
-        <p className="text-xs text-muted-foreground">{t.watercolor.shippingIncluded}</p>
       </div>
 
       <button

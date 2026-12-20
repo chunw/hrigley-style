@@ -68,11 +68,10 @@ export const translations = {
       seriesEyebrow: "Collections",
       seriesTitle: "Browse by series",
       seriesAction: "View series",
-      aboutEyebrow: "The artist",
       aboutTitle: "Meet the artist",
       aboutBlurb:
-        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across painting, photography, art objects, archives and web-based projects. All works and designs are original, made one at a time.",
-      aboutCta: "About the shop",
+        "Chun Wang is a multidisciplinary artist, technologist and curator based in New York City, working across painting, photography, art objects, archives and web-based projects. All works and designs are original.",
+      aboutCta: "About",
       roomEyebrow: "Preview Room",
       roomTitle: "Preview on a wall",
       roomBlurb:
@@ -158,22 +157,10 @@ export const translations = {
       orderNow: "ORDER NOW",
       soldOut: "SOLD OUT",
       notForSale: "NOT FOR SALE",
+      madeToOrder: "Made to order",
       addToCart: "ADD TO CART",
       addedToCartSuffix: " added to cart",
       noImage: "No image",
-      shippingIncluded: "Promo: free US shipping over $35, free international over $75",
-      limitedEditionPrefix: "Limited edition of",
-      limitedEditionSuffix: "",
-      partOfCollectionPrefix: "Part of the",
-      partOfCollectionSuffix: "collection",
-    },
-    watercolor: {
-      notFound: "Work not found.",
-      back: "back",
-      backToCatalog: "Back to catalog",
-      seriesPrefix: "Series",
-      inquire: "inquire",
-      buyNow: "Buy Now",
       shippingIncluded: "Promo: free US shipping over $35, free international over $75",
     },
     watercolorCatalog: {
@@ -203,9 +190,9 @@ export const translations = {
       categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     sfmomaCatalog: {
-      subtitle: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      subtitle: "Featured by San Francisco Museum of Modern Art",
       works: "works",
-      categoryLabel: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
+      categoryLabel: "Featured by San Francisco Museum of Modern Art",
     },
     usefulCatalog: {
       subtitle: "Slightly Useful Objects",
@@ -350,7 +337,7 @@ export const translations = {
     home: {
       heroEyebrow: "纽约工作室 全球配送",
       heroStatement:
-        "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇看着它。",
+        "一切都始于那些微小、古怪的日常观察，我总是忍不住留意它们、想得太多，直到把它们做成手工小物件。你可以拿来用、送人，或者只是带着一种存在主义式的好奇观看它。",
       heroShopCta: "选购全部作品",
       heroSeriesCta: "浏览作品系列",
       statPieces: "件在售作品",
@@ -371,11 +358,10 @@ export const translations = {
       seriesEyebrow: "作品系列",
       seriesTitle: "按系列浏览",
       seriesAction: "查看系列",
-      aboutEyebrow: "关于艺术家",
       aboutTitle: "关于艺术家",
       aboutBlurb:
-        "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案与网络项目。作品和设计均为原创，一次一件。",
-      aboutCta: "关于商店",
+        "王淳是现居纽约的多学科艺术家、工程师与策展人，创作涵盖绘画、摄影、艺术物件、档案与网络项目。作品和设计均为原创。",
+      aboutCta: "关于",
       roomEyebrow: "房间预览",
       roomTitle: "先看看它挂在墙上的样子",
       roomBlurb:
@@ -460,23 +446,11 @@ export const translations = {
       details: "详情",
       orderNow: "立即购买",
       soldOut: "售罄",
-      notForSale: "非卖品",
+      notForSale: "非卖品", // 订制为拟译，待她审
+      madeToOrder: "订制",
       addToCart: "加入购物车",
       addedToCartSuffix: "已加入购物车",
       noImage: "暂无图片",
-      shippingIncluded: "邮费满减：美国满 $35 包邮，国际满 $75 包邮",
-      limitedEditionPrefix: "限量版，共",
-      limitedEditionSuffix: "件",
-      partOfCollectionPrefix: "属于",
-      partOfCollectionSuffix: "系列",
-    },
-    watercolor: {
-      notFound: "作品未找到。",
-      back: "返回目录",
-      backToCatalog: "返回目录",
-      seriesPrefix: "系列",
-      inquire: "询价",
-      buyNow: "立即购买",
       shippingIncluded: "邮费满减：美国满 $35 包邮，国际满 $75 包邮",
     },
     watercolorCatalog: {
@@ -506,9 +480,9 @@ export const translations = {
       categoryLabel: "In the Spirit of the 21st Century 21世纪精神",
     },
     sfmomaCatalog: {
-      subtitle: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+      subtitle: "旧金山现代艺术博物馆精选",
       works: "件作品",
-      categoryLabel: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+      categoryLabel: "旧金山现代艺术博物馆精选",
     },
     usefulCatalog: {
       subtitle: "微用之物",

@@ -97,7 +97,25 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="f-faint px-5 pb-20 pt-12 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[14px]">
+      <div className="px-5 pt-10 text-center text-[16px] leading-[1.6] lg:text-[17px]">
+        {(lang === "zh" || lang === "bi") && (
+          <p>
+            © 2026 王淳。作品和设计均为
+            <span className="text-[#f47bbc]">原创</span>
+            ，受版权保护，未经许可不得以任何形式复制或商用，违者必究。
+          </p>
+        )}
+        {(lang === "en" || lang === "bi") && (
+          <p className={lang === "bi" ? "mt-2" : undefined}>
+            © 2026 Chun Wang. All works and designs are{" "}
+            <span className="text-[#f47bbc]">original</span> and protected by
+            copyright. Unauthorized reproduction or commercial use in any form
+            is prohibited.
+          </p>
+        )}
+      </div>
+
+      <div className="f-faint px-5 pb-20 pt-8 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[14px]">
         © Chun Wang Studio 2026 {t.footer.copyright}
       </div>
 

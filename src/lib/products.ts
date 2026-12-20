@@ -9,6 +9,26 @@ const _allProductImages = import.meta.glob(
   { eager: true, query: '?url', import: 'default' }
 ) as Record<string, string>
 
+// Watermark batch 2026-12-19 added a "-wm-20261219" copy of most gallery
+// photos into the same folders. The gallery auto-discovers every file in
+// a folder, so original and watermarked copy showed side by side as
+// duplicate-looking images. Rule: when a watermarked copy exists, the
+// unwatermarked original leaves the gallery. The original file stays in
+// the repo untouched; only the storefront reference goes.
+const WATERMARK_SUFFIX = "-wm-20261219";
+const fileStem = (filename: string) => filename.replace(/\.[a-z0-9]+$/i, "");
+const isWatermarkedFile = (filename: string) => fileStem(filename).endsWith(WATERMARK_SUFFIX);
+function watermarkedCounterpart(folder: string, filename: string): string | undefined {
+  if (isWatermarkedFile(filename)) return undefined;
+  const wanted = `${fileStem(filename)}${WATERMARK_SUFFIX}`;
+  const prefix = `../assets/products/${folder}/`;
+  for (const [path, url] of Object.entries(_allProductImages)) {
+    if (!path.startsWith(prefix)) continue;
+    if (fileStem(path.slice(prefix.length)) === wanted) return url;
+  }
+  return undefined;
+}
+
 // Print packets bundle a selection of images from a series, surface each
 // item's own image as a detail image so buyers can see what's inside.
 export const PRINT_PACKET_SERIES_IMAGES: Record<string, string[]> = {
@@ -52,19 +72,45 @@ export function getProductCollectionsZh(product: { id: unknown; collections_zh?:
   return product.collections_zh ?? [];
 }
 
+// Explicit cover picks that beat the main.* rule below, keyed by product
+// id, holding the cover filename inside the product's imageFolder. The
+// sticker packet cover is her pick (2026-12-20): the packet photo on the
+// checkered cloth, already in the gallery as its watermarked copy
+// (SHOP W2NNRC47), so no second copy was added. The previous cover
+// (main-wm-20261219.jpg) stays in the gallery behind it.
+const PRODUCT_COVER_FILENAMES: Record<string, string> = {
+  "remains-sticker-packet": "* Sticker packet 01-wm-20261219.jpg",
+};
+
+function findCoverImageUrl(productId: string, imageFolder?: string): string | undefined {
+  const filename = PRODUCT_COVER_FILENAMES[productId];
+  if (!filename || !imageFolder) return undefined;
+  return _allProductImages[`../assets/products/${imageFolder}/${filename}`];
+}
+
 // Finds a file named "main" (any extension) inside a product's imageFolder,
 // so a folder's main.* file always wins as the cover, regardless of what
 // image_url happens to be set to below.
 function findMainImageUrl(imageFolder?: string): string | undefined {
   if (!imageFolder) return undefined
   const prefix = `../assets/products/${imageFolder}/`
+  let mainUrl: string | undefined
   for (const [path, url] of Object.entries(_allProductImages)) {
     if (!path.startsWith(prefix)) continue
     const filename = path.slice(prefix.length)
     const basename = filename.slice(0, filename.lastIndexOf('.'))
-    if (basename.toLowerCase() === 'main') return url
+    if (basename.toLowerCase() === `main${WATERMARK_SUFFIX}`) return url
+    if (basename.toLowerCase() === 'main') mainUrl = url
   }
-  return undefined
+  // No main-wm copy, but a renamed cover-wm copy of main exists: serve
+  // the watermarked cover instead of the unwatermarked main original.
+  if (mainUrl) {
+    const coverWm = Object.entries(_allProductImages).find(
+      ([path]) => path.startsWith(prefix) && fileStem(path.slice(prefix.length)) === `cover${WATERMARK_SUFFIX}`
+    )
+    if (coverWm) return coverWm[1]
+  }
+  return mainUrl
 }
 
 const rawProducts = [
@@ -158,7 +204,11 @@ One size.</p>
     image_url: new URL("../assets/products/remainstshirt/main.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
-    showInStorefront: true,
+    // Hidden at her word, 2026-12-20, the same way as the other
+    // hidden products: the selling setup (price, copy, images) stays
+    // in place underneath; the hidden flag governs.
+    hidden: true,
+    showInStorefront: false,
     category: "Accessories",
     collections: ["Remains"],
     collections_zh: ["遗迹"],
@@ -186,7 +236,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Sticker Packet",
-    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainsstickerpacket/* Sticker packet 01-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -460,7 +510,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Chun Wang Studio Magnetic Bookmark",
-    image_url: new URL("../assets/products/studiomagneticbookmark/cover-20261214.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/studiomagneticbookmark/cover-wm-20261220.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -921,6 +971,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     detailed_description_html_zh: `<p>水彩：Chun Wang。文字：Walter De Maria，《无意义工作之盒》，1960 年 3 月。艺术微喷明信片，哑光艺术纸印制。</p>`,
     category_zh: "文具",
     categories_zh: ["文具", "艺术微喷"],
+    // Her call (2026-12-20): this piece belongs to the Still Things
+    // catalog. The collection carries it into the grid filter, the
+    // detail chip and the mind map branch; SERIES_EXTRA_PRODUCTS in
+    // lib/seriesCounts puts the card on the catalog page itself.
+    collections: ["Still Things"],
+    collections_zh: ["静物"],
     edition_info_zh: "",
     price: 4,
     currency: "USD",
@@ -934,6 +990,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     image_url: new URL("../assets/products/boxes-for-meaningless-work-postcard/cover-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
+    hidden: false,
     showInStorefront: true,
     category: "Stationery",
     categories: ["Stationery", "Fine Art Prints"],
@@ -944,9 +1001,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   {
     id: "notes-from-the-road-postcard-packet",
     imageFolder: "notes-postcard-packet",
-    title: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    name: "Notes from the Road: Postcard Set with Linen Flip-Top Storage Box (Set of 18)",
-    title_zh: "行旅拾记明信片套装（含亚麻翻盖收纳盒，18张）",
+    title: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    name: "Notes from the Road: Postcard Set (Set of 18 with storage box)",
+    title_zh: "行旅拾记明信片套装（18张，含收纳盒）",
     searchKeywords: "Notes from the Road Postcard Packet packet",
     searchKeywordsZh: "《行旅拾记》明信片套装（18 张一套） 明信片盒",
     description_zh: "一套十八张《行旅拾记》艺术微喷明信片，装在亚麻翻盖收纳盒里，全部画于旅途中，哑光艺术纸印制，寄给别人，或者留给自己。",
@@ -994,7 +1051,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Cake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/spikedcupcakechoker/cover-full-2026-12-03.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/spikedcupcakechoker/cover-in-hand-20261203-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1026,10 +1083,12 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Spiked Strawberry Shortcake Choker, handmade clay pendant jewelry",
-    image_url: new URL("../assets/products/strawberryshortcake/main-neck.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/strawberryshortcake/cover-collage-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
+    // Not for sale at her word (2026-12-19); the $45 price record stays.
+    notForSale: true,
     category: "Accessories",
     categories: ["Accessories", "Original Art"],
     categories_zh: ["配件", "原作"],
@@ -1069,6 +1128,54 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Hidden draft listing (2026-12-19): not public, not for sale yet.
+    // Copy is a Beignet draft awaiting her review, Chinese included.
+    // Gallery leads with her real photos: three frames from her own
+    // Instagram Reels plus her hand-held photo. The piece is a white
+    // pointing-hand cursor on a metal clip. Two AI generated studio
+    // images follow, labelled as AI; the AI side view structure is
+    // inferred and has not been checked against the physical piece.
+    // All images are invisible-watermark SHOP versions. Real photos:
+    // cover JP9YYGZ2 720 x 810, hand H7017CQJ 1280 x 1600, pink table
+    // 4RG6S99T 720 x 760, tray 5UX4DRTR 720 x 900. AI images:
+    // SHFIUSQA and DWSXUGXI, both 1600 x 1600.
+    // Dimensions, materials, stock and made-to-order status are not
+    // confirmed yet, so those fields stay empty. No PayPal paylink,
+    // her call 2026-12-19.
+    id: "cursor-hair-clip",
+    madeToOrder: true,
+    imageFolder: "cursorhairclip",
+    title: "Cursor Hair Clip",
+    name: "Cursor Hair Clip",
+    title_zh: "光标发夹",
+    searchKeywords: "Cursor Hair Clip cursor hair clip pointing hand",
+    searchKeywordsZh: "光标发夹 光标 发夹 小手光标",
+    description_zh: "一只白色小手光标，装在金属发夹上。六张都是实拍图。",
+    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>六张都是实拍图。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 12,
+    currency: "USD",
+    description: "A white pointing-hand cursor on a metal hair clip. All six photos are real.",
+    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>All six photos are real.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Cursor Hair Clip, white pointing-hand cursor on a metal hair clip, real photo",
+    image_url: new URL("../assets/products/cursorhairclip/real-cover-wm-20261219.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    hidden: false,
+    showInStorefront: true,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "rock-necklace",
     imageFolder: "rocknecklace",
     title: "Candy Rocks Necklace",
@@ -1096,6 +1203,55 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     collections: ["Slightly Useful Object"],
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/MA66A66KT6VE4"
+  },
+
+
+  {
+    // Hidden draft listing built 2026-12-19 at her request for preview.
+    // Chinese copy is a Beignet draft awaiting her review. White, pink
+    // and brown close-ups are AI-edited product photos, captioned as
+    // such below. Cover and video still are her own photos. No PayPal
+    // paylink, her call 2026-12-19. Stock, chain length and pendant
+    // size not stated yet, her call pending.
+    // invisible-watermark SHOP: cover OEVQFWO6 1065x1600,
+    // closeup-white OTDXGTTJ 900x1600, closeup-pink 5LIS3DW7 900x1600,
+    // closeup-brown-square P16WSB5A 1152x1152, still-2 JEISPG1H 720x1280,
+    // closeup-brown-angle X3IEE2WY 900x1600,
+    // paper-day VGBAUH47 360x360 (Paper Day Reel frame, her original,
+    // added 2026-12-20 at her word), cover-square 7NIDM5YT 950x950
+    // (square crop of the cover photo, her call 2026-12-20, replaces
+    // the uncropped cover in the gallery, old file kept).
+    id: "toaster-necklace",
+    madeToOrder: true,
+    imageFolder: "toasternecklace",
+    title: "Toaster Necklace",
+    name: "Toaster Necklace",
+    title_zh: "烤面包机项链",
+    searchKeywords: "Toaster Necklace toast bread clay pendant necklace",
+    searchKeywordsZh: "烤面包机项链 面包机 吐司 黏土 吊坠 项链",
+    description_zh: "一条小小的烤面包机项链。黏土和金属，全手工。",
+    detailed_description_html_zh: `<p>一条小小的烤面包机项链，黏土和金属，全手工。</p><p>说到底，为什么要把食物做成项链呢？因为那些差点被扔掉的日常小东西，恰恰是最留得住的。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 20,
+    currency: "USD",
+    description: "A tiny toaster. Clay and metal, made by hand in my studio.",
+    detailed_description_html: `<p>A tiny toaster. Clay and metal, made by hand in my studio.</p><p>Why, after all, make food into a necklace? Because the everyday things we almost throw away are the ones that stay with us.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Toaster Necklace, handmade clay pendant jewelry",
+    image_url: new URL("../assets/products/toasternecklace/cover-square-wm-20261220.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    hidden: false,
+    showInStorefront: true,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
   },
 
   {
@@ -1233,8 +1389,30 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
 // image_url is set above, keeps product data correct even if a main.* file
 // is added, renamed, or swapped later without editing this file.
 export const products = rawProducts.map((product) => {
-  const mainUrl = findMainImageUrl((product as { imageFolder?: string }).imageFolder)
-  return mainUrl ? { ...product, image_url: mainUrl } : product
+  const folder = (product as { imageFolder?: string }).imageFolder
+  const coverUrl = findCoverImageUrl(product.id, folder)
+  if (coverUrl) return { ...product, image_url: coverUrl }
+  const mainUrl = findMainImageUrl(folder)
+  if (mainUrl) return { ...product, image_url: mainUrl }
+  // Cover points at an unwatermarked original whose watermarked copy sits
+  // in the same folder: serve the watermarked copy as the cover so the
+  // original is not pulled back into the gallery as a duplicate.
+  if (folder && product.image_url) {
+    const coverFilename = decodeURIComponent(product.image_url.split('/').pop() || '')
+    const wmUrl = watermarkedCounterpart(folder, coverFilename)
+    if (wmUrl) return { ...product, image_url: wmUrl }
+    // Renamed watermarked covers: cover-wm-20261219.jpg was made from one
+    // of these originals, serve it instead of pulling the original back.
+    const renamedCoverSources = ["main.JPG", "main.jpg", "cover-instagram-20261218.jpg", "decay-sfmoma-header-20261208.jpg", "cover-full-2026-12-03.webp", "main-neck.webp"]
+    if (renamedCoverSources.some((name) => coverFilename === name || fileStem(coverFilename).startsWith(`${fileStem(name)}-`))) {
+      const prefix = `../assets/products/${folder}/`
+      const coverWm = Object.entries(_allProductImages).find(
+        ([path]) => path.startsWith(prefix) && fileStem(path.slice(prefix.length)) === `cover${WATERMARK_SUFFIX}`
+      )
+      if (coverWm) return { ...product, image_url: coverWm[1] }
+    }
+  }
+  return product
 })
 
 // Photos that stay in the repo but are hidden from the store: the files
@@ -1245,23 +1423,24 @@ export const products = rawProducts.map((product) => {
 const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // The 300 dpi print master stays in the folder for the print shop and
   // out of the store gallery; the card shows its WebP instead.
-  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg"],
   // The lit front/back photographs: she looked and preferred the un-lit
   // clean crops (2026-12-06), so the lit pair stays off the page, files kept.
-  "studio-magnetic-bookmark": ["front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
-  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp"],
+  // Cover replaced 2026-12-20 by her watermarked front-and-back photo
+  // (cover-wm-20261220.jpg); the unwatermarked same-content cover
+  // leaves the gallery, file kept.
+  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
-  "tote": ["cover-2026-12-04.webp"],
   // cover-prev-20261204.jpg (the wide shot of the packet in its linen
   // box) removed from the gallery at her word, 2026-12-07; the tighter
   // cover-box crop stays as the cover. File kept, display only.
-  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp"],
-  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp"],
+  // Old 16-card collage replaced 2026-12-20 by the aligned 18-card
+  // collage at her word; old files kept, out of the gallery.
+  "notes-from-the-road-postcard-packet": ["notes-postcard-packet-poster-20261203.webp", "cover-prev-20261204.jpg", "postcards-4x4.webp", "collage-fronts-20261208.webp", "collage-fronts-20261208-wm-20261219.jpg"],
+  "spiked-strawberry-shortcake-choker": ["00.webp", "001.webp", "01.webp", "1.jpg", "4.webp", "9.jpg", "cover-2026-12-03.webp", "main-neck.webp", "2.jpg"],
   // The on-neck close-up of the cake choker: hidden from the store on her
   // call (2026-12-03), the file stays in the folder.
-  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp"],
   // The magenta linen-box photograph (3.JPG): removed from the gallery
   // at her word, 2026-12-09; the file stays in the folder. The fanned
   // cards (cover-prev-20261209.webp) and the card in the open box
@@ -1270,10 +1449,30 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // Duplicate gallery images hidden 2026-12-14: IMG_3486.jpg is the same
   // photo as the cover-cali-20261207.webp cover, and After Hours
   // Altar_1.jpg is the same photo as cover-prev-20261207.webp. Files kept.
-  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg"],
   // Duplicate hidden 2026-12-17: 3.webp is the same photo as the
   // cover-20261217b.webp cover she picked. File kept.
   "hand-painted-watercolor-bookmark-set": ["3.webp"],
+  // Duplicate-looking gallery images hidden 2026-12-19, files kept:
+  // cover-wm-20261219.jpg is the watermarked copy of each original below
+  // (renamed, so the generic watermark rule cannot pair them), tote 4.jpg
+  // is the same photo as the cover-20261208.jpg cover, and the sticker
+  // packet main-png-wm is a second watermarked copy of main.PNG.
+  "nyc-hotdog-clip": ["main.JPG"],
+  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg"],
+  "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg", "cover-instagram-20261218.jpg"],
+  "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg", "decay-sfmoma-header-20261208.jpg"],
+  "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg", "8-wm-20261219.jpg"],
+  "tote": ["cover-2026-12-04.webp", "4.jpg"],
+  "remains-sticker-packet": ["main-png-wm-20261219.jpg"],
+  // Removed from the gallery at her word 2026-12-19: white and pink
+  // whole-chain close-ups, the video still and the brown angle shot.
+  // The uncropped cover left the gallery 2026-12-20 when its square
+  // crop became the cover, same photo, no duplicates. Files kept.
+  "toaster-necklace": ["closeup-white-wm-20261219.jpg", "closeup-pink-wm-20261219.jpg", "still-2-wm-20261219.jpg", "closeup-brown-angle-wm-20261219.jpg", "cover-wm-20261219.jpg"],
+  // Duplicate white front and side views hidden 2026-12-20 at her word:
+  // cover-white and side-white watermarked copies stay in the gallery,
+  // the older AI cover and side copies leave it. Files kept.
+  "cursor-hair-clip": ["cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
 }
 
 // Explicit gallery order for products whose thumbnail row should not follow
@@ -1283,6 +1482,18 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // one here only reserves its slot in case it is ever unhidden; files not
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
+  // Her pick (2026-12-20): the packet photo on the checkered cloth is
+  // the cover, the previous cover (main-wm-20261219.jpg) second, then
+  // the rest in their usual order. All eight are watermarked copies,
+  // each a different image, no duplicates.
+  "remains-sticker-packet": ["* Sticker packet 01-wm-20261219.jpg", "main-wm-20261219.jpg", "7-wm-20261219.jpg", "main 2-wm-20261219.jpg", "main 3-wm-20261219.jpg", "main 4-wm-20261219.jpg", "main 5-wm-20261219.jpg", "main 6-wm-20261219.jpg"],
+  // Her order (2026-12-19): certificate-card photo first, then the
+  // white, pink and brown AI-edited close-ups, then the video still.
+  // Video removed from the gallery at her word 2026-12-19; still kept.
+  "toaster-necklace": ["cover-square-wm-20261220.jpg", "closeup-brown-square-wm-20261219.jpg", "paper-day-wm-20261220.jpg"],
+  // Her pick (2026-12-20): the certificate-card real photo, formerly
+  // third, is the cover; the white front and side views follow it.
+  "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
@@ -1298,9 +1509,12 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
   "notes-from-the-road-mini-artbox": ["1.JPG"],
-  // Her photo (2026-12-12): the postcards spread out, one in hand.
-  // Her call later that night: this one goes last in the gallery.
-  "notes-from-the-road-postcard-packet": ["cover-box-20261204.jpg", "collage-fronts-20261208.webp", "postcard-back-20261212.webp", "cover-prev-2026-12-04.webp", "postcards-spread-20261212.webp"],
+  // Her order (2026-12-20): the acrylic stand first, the aligned
+  // 18-card collage second, the box third. The spread-out photo
+  // (2026-12-12) stays last in the gallery, as she set that night.
+  // Filenames are the watermarked copies actually served, so the
+  // order matches the gallery entries.
+  "notes-from-the-road-postcard-packet": ["acrylic-stand-20261218-wm-20261219.jpg", "collage-18-aligned-wm-20261220.jpg", "cover-box-20261204-wm-20261219.jpg", "open-box-20261218-wm-20261219.jpg", "postcard-back-20261212-wm-20261219.jpg", "cover-prev-2026-12-04-wm-20261219.jpg", "postcards-spread-20261212-wm-20261219.jpg"],
   // The double-sided prints (2026-12-06): the collage cover first, then
   // the front, then the back.
   "alone-together-black-mirror-print": ["main.jpg", "front.jpg", "back.jpg"],
@@ -1308,21 +1522,20 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   "bubbles-on-red-meanwhile-humans-print": ["main.jpg", "front.jpg", "back.jpg"],
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
-  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-wm-20261220.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
-  // The on-neck close-up (main-neck.webp, the original main.webp) first, the
-  // black-background hand shot (cover-2026-12-03.webp) second, then the rest
-  // in their usual order. Hidden files are filtered out before this applies.
-  "spiked-strawberry-shortcake-choker": ["main-neck.webp", "cover-2026-12-03.webp", "1.jpg", "3.webp", "2.jpg", "5.jpg", "6.gif"],
+  // Her pick (2026-12-19): the four-panel collage is the cover, the on-neck
+  // close-up second in its watermarked copy (cover-wm-20261219.jpg, the
+  // unwatermarked main-neck.webp is hidden), then the rest in their usual
+  // order with 2.jpg likewise swapped for 2-wm-20261219.jpg, her worn
+  // selfie last. Hidden files are filtered out first.
+  "spiked-strawberry-shortcake-choker": ["cover-collage-wm-20261219.jpg", "cover-wm-20261219.jpg", "3.webp", "2-wm-20261219.jpg", "5.jpg", "6.gif", "worn-selfie-wm-20261219.jpg"],
   // The full-view cover first, then the previous cover (renamed cover-prev.png),
   // then the rest in their usual order. Hidden files are filtered out first.
-  "spiked-cupcake-choker": ["cover-full-2026-12-03.webp", "cover-prev.png", "main copy.webp", "4.jpg", "8.jpg"],
   // The subway photo she picked on 2026-12-04 first, then the previous
   // cover (renamed cover-prev-2026-12-04.jpg), then the rest.
-  "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
   // Her order (2026-12-05): the bagel-menu photo is the cover (main.jpg),
   // the hands photo second, the fridge photo third.
-  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   // Her pick (2026-12-07): the customer's photo (blue candlestick, pink
   // candles, "a bit of Cali vibes at #homeoffice") is the cover, then the
   // previous cover (the old main.webp, renamed cover-prev-20261207.webp),
@@ -1332,15 +1545,33 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her call (2026-12-18): the Instagram photo of the dark blue form
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
+  "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "wearing-wm-20261220.jpg", "4.jpg", "poster-wm-20261219.jpg"],
+  "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
+  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
   "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
-  "notes-from-the-road-postcard-packet": {
+  "toaster-necklace": {
     // Chinese is a Beignet draft awaiting her review.
-    "postcards-spread-20261212.webp": { en: "The postcards, spread out", zh: "明信片套装摊开" },
+    "closeup-white-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-pink-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-brown-square-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "closeup-brown-angle-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
+    "still-2-wm-20261219.jpg": { en: "Still from the video", zh: "视频截图" },
+  },
+  "cursor-hair-clip": {
+    // Chinese is a Beignet draft awaiting her review.
+    "cover-white-wm-20261219.jpg": { en: "Front view.", zh: "正面。" },
+    "side-white-wm-20261219.jpg": { en: "Side view.", zh: "侧面。" },
+    "real-cover-wm-20261219.jpg": { en: "Real photo, on the certificate card.", zh: "实拍，夹在证书卡上。" },
+    "real-hand-wm-20261219.jpg": { en: "Real photo, in hand.", zh: "实拍，手持。" },
+    "real-pink-wm-20261219.jpg": { en: "Real photo, with other pieces.", zh: "实拍，和其他作品一起。" },
+    "real-tray-wm-20261219.jpg": { en: "Real photo, on the tray.", zh: "实拍，托盘上。" },
+    "cover-wm-20261219.jpg": { en: "Front view. AI generated image.", zh: "正面。AI 生成图片。" },
+    "side-wm-20261219.jpg": { en: "Side view. AI generated image, structure not yet checked against the physical piece.", zh: "侧面。AI 生成图片，结构还没有跟实物核对。" },
   },
   "alone-together-black-mirror-print": {
     "main.jpg": { en: "Front and back", zh: "正面与背面" },
@@ -1358,7 +1589,7 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
     "back.jpg": { en: "Back: Meanwhile, Humans", zh: "背面：Meanwhile, Humans" },
   },
   "studio-magnetic-bookmark": {
-    "cover-20261214.jpg": { en: "Front and back", zh: "正面与背面" },
+    "cover-wm-20261220.jpg": { en: "Front and back", zh: "正面与背面" },
     "front-20261206.jpg": { en: "Front", zh: "正面" },
     "back-20261206.jpg": { en: "Back", zh: "背面" },
   },
@@ -1387,11 +1618,15 @@ export const productImages = products.flatMap((product) => {
   const hiddenFilenames = HIDDEN_PRODUCT_IMAGES[product.id] ?? []
   const orderFilenames = PRODUCT_IMAGE_ORDER[product.id] ?? []
   const folderEntries = folder
-    ? Object.entries(_allProductImages).filter(
-        ([path]) =>
-          path.startsWith(`../assets/products/${folder}/`) &&
-          !hiddenFilenames.includes(path.split('/').pop() || '')
-      )
+    ? Object.entries(_allProductImages).filter(([path]) => {
+        if (!path.startsWith(`../assets/products/${folder}/`)) return false
+        const filename = path.split('/').pop() || ''
+        if (hiddenFilenames.includes(filename)) return false
+        // Original with a watermarked copy in the same folder: the copy
+        // stays, the original leaves the gallery (file kept in repo).
+        if (watermarkedCounterpart(folder, filename)) return false
+        return true
+      })
     : []
   // image_url built with new URL() carries a Vite content hash
   // (1-AbCd1234.JPG) while folder entries keep the source name (1.JPG),

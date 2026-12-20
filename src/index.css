@@ -825,7 +825,12 @@ All colors MUST be HSL.
    their vertical stack, centred at the width the stacked layout below
    1024px already used. */
 .about-markets-bottom {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
+}
+@media (min-width: 640px) {
+  .about-markets-bottom {
+    margin-top: 6rem;
+  }
 }
 .about-markets-bottom .about-markets-column {
   flex: none;
@@ -1222,6 +1227,8 @@ All colors MUST be HSL.
 }
 
 .home-section-intro {
+  /* Bilingual long copy joins zh and en with a blank line; keep it. */
+  white-space: pre-line;
   font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   max-width: 52ch;
   margin: 1rem 0 0;
@@ -1862,6 +1869,8 @@ All colors MUST be HSL.
 }
 
 .home-hero-statement {
+  /* Bilingual long copy joins zh and en with a blank line; keep it. */
+  white-space: pre-line;
   font-family: 'Aileron', 'Zhuque Fangsong (technical preview)', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   max-width: 46ch;
   margin: 1.75rem 0 0;

@@ -127,15 +127,14 @@ export const photographyWorks: PhotographyWork[] = [
     printInCatalog: true,
     // Explicit gallery (2026-12-19): watermarked files only. The old
     // unframed-print close-up (2.jpg / 2-wm) is out at her call; the two
-    // framed 12x18 shots (3-wm couch, 4-wm red dog) close the gallery.
+    // framed 12x18 shot (4-wm red dog) closes the gallery. The couch
+    // framed shot (3-wm) was removed at her call 2026-12-19.
     galleryImages: [
       "/photography/01/main-wm-20261219.jpg",
       "/photography/01/1-wm-20261219.jpg",
-      "/photography/01/3-wm-20261219.jpg",
       "/photography/01/4-wm-20261219.jpg",
     ],
     imageCaptions: {
-      "3-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
       "4-wm-20261219.jpg": { en: "12x18 print", zh: "12x18 英寸印品" },
     },
     year: "2024",

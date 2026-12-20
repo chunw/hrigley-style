@@ -77,8 +77,8 @@ function buildCatalogProducts(showAll: boolean) {
         printSizes: p.postcard ? ["10 × 15"] : ["23 × 30", ...(p.printPrice12x18 ? ["30 × 46"] : [])],
         priceLabel: p.printPrice && p.printPrice12x18 ? `$${p.printPrice} / $${p.printPrice12x18}` : undefined,
         currency: "USD",
-        image_url: p.coverImage ?? `/photography/${paddedId}/thumb.jpg`,
-        secondImageUrl: p.galleryImages?.[1] ?? `/photography/${paddedId}/1.jpg`,
+        image_url: p.coverImage ?? `/photography/${paddedId}/thumb-wm-20261219.jpg`,
+        secondImageUrl: p.galleryImages?.[1] ?? `/photography/${paddedId}/1-wm-20261219.jpg`,
         category: p.postcard ? "Stationery" : "Fine Art Prints",
         category_zh: p.postcard ? "文具" : "版画 限量版号",
         // Postcards are also giclée prints (her rule, 2026-12-14):
@@ -111,8 +111,8 @@ function buildCatalogProducts(showAll: boolean) {
       price: w.price ?? 4,
       printSizes: ["10 × 15"],
       currency: "USD",
-      image_url: `/remains/${paddedId}/thumb.jpg`,
-      secondImageUrl: `/remains/${paddedId}/1.jpg`,
+      image_url: `/remains/${paddedId}/thumb-wm-20261219.jpg`,
+      secondImageUrl: `/remains/${paddedId}/1-wm-20261219.jpg`,
       category: "Fine Art Prints",
       category_zh: "版画 限量版号",
       paylink: w.paylink ?? studioCardPayLink(w.title),
@@ -142,7 +142,7 @@ function buildCatalogProducts(showAll: boolean) {
       priceLabel: w.priceLabel,
       currency: "USD",
       image_url: spiritCoverImage(w),
-      secondImageUrl: `/21spirit/${paddedId}/1.jpg`,
+      secondImageUrl: `/21spirit/${paddedId}/1-wm-20261219.jpg`,
       category: w.postcard ? "Stationery" : "Fine Art Prints",
       category_zh: w.postcard ? "文具" : "版画 限量版号",
       categories: w.postcard ? ["Stationery", "Fine Art Prints"] : undefined,
@@ -209,7 +209,7 @@ function buildCatalogProducts(showAll: boolean) {
         priceLabel: cardPriceLabel,
         currency: "USD",
         image_url: watercolorThumbImage(w),
-        secondImageUrl: `/watercolors/${paddedId}/1.jpg`,
+        secondImageUrl: `/watercolors/${paddedId}/1-wm-20261219.jpg`,
         category: baseCategory,
         category_zh: baseCategoryZh,
         categories: (() => {
@@ -279,7 +279,7 @@ export const shopOrderNavigableItems = [
 // watercolors and products.
 export const buyableNavigableItems = [
   ...products
-    .filter((p) => p.showInStorefront !== false && !p.soldOut)
+    .filter((p) => p.showInStorefront !== false && !p.soldOut && !(p as { notForSale?: boolean }).notForSale)
     .map((p) => ({ type: "product" as const, id: p.id, path: `/product/${p.id}` })),
   ...photographyWorks
     .filter((p) => p.showInStorefront && !p.notForSale)

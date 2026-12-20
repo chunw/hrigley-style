@@ -78,7 +78,7 @@ function photographyContents(p: PhotographyWork): PacketPiece[] | undefined {
   }
   if (p.id === "7") {
     return ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11"].map((n) => ({
-      textureUrl: `/photography/07/${n}.jpg`,
+      textureUrl: `/photography/07/${n}-wm-20261219.jpg`,
       title: p.title,
       titleZh: p.titleZh,
     }));
@@ -93,7 +93,7 @@ function productContents(productId: string, fallbackTitle: string, fallbackTitle
   const seriesImages = PRINT_PACKET_SERIES_IMAGES[productId];
   if (seriesImages) {
     return seriesImages.map((url) => {
-      const num = url.match(/\/(\d+)\/main\.jpg$/)?.[1];
+      const num = url.match(/\/(\d+)\/main(?:-wm-20261219)?\.jpg$/)?.[1];
       const work = productId.startsWith("remains")
         ? remainsWorks.find((w) => pad(w.id) === num)
         : spiritWorks.find((w) => pad(w.id) === num);
@@ -161,8 +161,8 @@ function buildRecords(): PrintRecord[] {
         statedSizeCm: sizesCm[0],
         sizesCm,
         contents: photographyContents(p),
-        imageUrl: p.coverImage ?? `/photography/${pad(p.id)}/thumb.jpg`,
-        textureUrl: p.coverImage ?? `/photography/${pad(p.id)}/main.jpg`,
+        imageUrl: p.coverImage ?? `/photography/${pad(p.id)}/thumb-wm-20261219.jpg`,
+        textureUrl: p.coverImage ?? `/photography/${pad(p.id)}/main-wm-20261219.jpg`,
         detailPath: `/photography/${p.id}`,
       };
     });
@@ -185,8 +185,8 @@ function buildRecords(): PrintRecord[] {
         priceLabel: w.priceLabel,
         statedSizeCm: sizesCm[0],
         sizesCm,
-        imageUrl: `/21spirit/${pad(w.id)}/thumb.jpg`,
-        textureUrl: `/21spirit/${pad(w.id)}/main.jpg`,
+        imageUrl: `/21spirit/${pad(w.id)}/thumb-wm-20261219.jpg`,
+        textureUrl: `/21spirit/${pad(w.id)}/main-wm-20261219.jpg`,
         detailPath: `/21spirit/${w.id}`,
       };
     });
@@ -202,8 +202,8 @@ function buildRecords(): PrintRecord[] {
         price: w.price ?? 4,
         statedSizeCm: sizesCm[0],
         sizesCm,
-        imageUrl: `/remains/${pad(w.id)}/thumb.jpg`,
-        textureUrl: `/remains/${pad(w.id)}/main.jpg`,
+        imageUrl: `/remains/${pad(w.id)}/thumb-wm-20261219.jpg`,
+        textureUrl: `/remains/${pad(w.id)}/main-wm-20261219.jpg`,
         detailPath: `/remains/${w.id}`,
       };
     });

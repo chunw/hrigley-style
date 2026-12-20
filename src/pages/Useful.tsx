@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
-import usefulBg from "@/assets/hands_clay_objects_clean_skin.jpg";
+import usefulBg from "@/assets/hands_clay_objects_clean_skin-wm-20261219.jpg";
 
 const Useful = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -76,6 +76,7 @@ const Useful = () => {
           hideOrderButton
           hideShippingLabel
           lockedCategory="Slightly Useful Object"
+          includeNotForSale
         />
       </section>
 

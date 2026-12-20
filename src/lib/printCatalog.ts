@@ -440,7 +440,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
       description: isZh ? (work.descriptionZh || photographyMeta.descriptionZh) : (work.description || photographyMeta.description),
       dimensions: isZh ? (work.dimensionsZh || work.printInfoZh) : (work.dimensions || work.printInfo),
       category: work.notForSale ? (isZh ? "非卖作品" : "Not for Sale") : (isZh ? "艺术微喷" : "Giclée Prints"),
-      image_url: normalizePrintAsset(origin, work.coverImage ?? `/photography/${work.id.padStart(2, "0")}/main.jpg`),
+      image_url: normalizePrintAsset(origin, work.coverImage ?? `/photography/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`),
     })),
     ...remainsWorks.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
@@ -448,7 +448,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
       description: isZh ? (work.descriptionZh || remainsMeta.descriptionZh) : (work.description || remainsMeta.description),
       dimensions: isZh ? work.dimensionsZh : work.dimensions,
       category: isZh ? "艺术微喷" : "Giclée Prints",
-      image_url: normalizePrintAsset(origin, `/remains/${work.id.padStart(2, "0")}/main.jpg`),
+      image_url: normalizePrintAsset(origin, `/remains/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`),
     })),
     ...doubleSidedLast(spiritWorks, (work) => work.doubleSidedPrint === true).filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => ({
       title: isZh ? (work.titleZh ?? work.title) : work.title,
@@ -458,7 +458,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
       category: isZh ? "艺术微喷" : "Giclée Prints",
       // A work's shop-facing cover override wins (the double-sided prints'
       // front/back collages, her call 2026-12-07); others keep main.jpg.
-      image_url: normalizePrintAsset(origin, work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main.jpg`),
+      image_url: normalizePrintAsset(origin, work.image ?? `/21spirit/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`),
     })),
     // Watercolors read the same shop record the detail page sells by
     // (her hard rule, 2026-12-14: no hardcoded catalog copies). Title,
@@ -486,7 +486,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
           : work.series === "IV"
             ? (isZh ? "文具" : "Stationery")
             : (watercolorOptionSummary(work, isZh) ?? (isZh ? "艺术微喷" : "Giclée Prints")),
-        image_url: normalizePrintAsset(origin, work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main.jpg`),
+        image_url: normalizePrintAsset(origin, work.cardImage ?? `/watercolors/${work.id.padStart(2, "0")}/main-wm-20261219.jpg`),
       };
     }),
   ];
@@ -583,13 +583,20 @@ export interface CatalogSection {
 export function getCombinedCatalogSections(
   origin: string,
   lang: "en" | "zh",
-  options?: { excludeShopHidden?: boolean },
+  options?: { excludeShopHidden?: boolean; watermarked?: boolean },
 ): CatalogSection[] {
   // Her hard rule (2026-12-14): a work hidden in the shop must not
   // appear in any catalog. The Complete Catalog print passes
   // excludeShopHidden; the book keeps the default so its plates are
   // untouched.
   const excludeShopHidden = options?.excludeShopHidden === true;
+  // The printed Complete Catalog is a shop surface: it reads the
+  // invisible-watermarked copies. The book shares this builder and
+  // keeps the default, so its plates still read the original files.
+  const wm = (path: string) =>
+    options?.watermarked && !path.includes("-wm-20261219")
+      ? path.replace(/\.(jpg|jpeg|png|webp)$/i, "-wm-20261219.jpg")
+      : path;
   const isZh = lang === "zh";
 
   const artMetaLine = (year: string, medium?: string | null): string => `${year}${medium ? ` ${medium}` : ""}`;
@@ -640,8 +647,8 @@ export function getCombinedCatalogSections(
         // Spirit works with a shop-facing cover override (the double-sided
         // prints' collages) use it here too; all other works keep the
         // printInCatalogImage convention.
-        image_url: normalizePrintAsset(origin, dir === "21spirit" && work.image ? work.image : `/${dir}/${padded}/${work.printInCatalogImage ? (work.printInCatalogImage.includes(".") ? work.printInCatalogImage : `${work.printInCatalogImage}.jpg`) : "main.jpg"}`),
-        fallback_image_url: normalizePrintAsset(origin, `/${dir}/${padded}/main.jpg`),
+        image_url: normalizePrintAsset(origin, wm(dir === "21spirit" && work.image ? work.image : `/${dir}/${padded}/${work.printInCatalogImage ? (work.printInCatalogImage.includes(".") ? work.printInCatalogImage : `${work.printInCatalogImage}.jpg`) : "main.jpg"}`)),
+        fallback_image_url: normalizePrintAsset(origin, wm(`/${dir}/${padded}/main.jpg`)),
       };
     });
 
@@ -674,7 +681,7 @@ export function buildCombinedPrintHTML(origin: string, lang: "en" | "zh" | "bi",
   const muted = isDark ? "#8f887a" : "#767066";
   const brand = vcBrand(isZh, "combined");
 
-  const sections = getCombinedCatalogSections(origin, isZh ? "zh" : "en", { excludeShopHidden: true });
+  const sections = getCombinedCatalogSections(origin, isZh ? "zh" : "en", { excludeShopHidden: true, watermarked: true });
   const sectionItems = (key: CatalogSectionKey) => sections.find((s) => s.key === key)?.items ?? [];
 
   const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0);

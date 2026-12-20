@@ -110,20 +110,31 @@ const WatercolorDetail = () => {
         : [
             work.cardImage,
             ...(work.extraGalleryImages ?? []),
-            `/watercolors/${paddedId}/main.jpg`,
-            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+            `/watercolors/${paddedId}/main-wm-20261219.jpg`,
+            ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}-wm-20261219.jpg`),
           ]
       : [
-          `/watercolors/${paddedId}/main.jpg`,
+          `/watercolors/${paddedId}/main-wm-20261219.jpg`,
           ...(work?.extraGalleryImages ?? []),
-          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}.jpg`),
+          ...Array.from({ length: MAX_DETAIL_IMAGES }, (_, i) => `/watercolors/${paddedId}/${i + 1}-wm-20261219.jpg`),
         ];
 
     // The same file can be nominated twice (a cardImage that is also one
     // of the numbered gallery scans); show it once, at its first place.
-    const deduped = list.filter((src, idx) => list.indexOf(src) === idx);
+    // An unwatermarked original and its "-wm-20261219" copy are the same
+    // picture too: keep the watermarked copy, drop the original.
+    const normalized = (src: string) =>
+      (src.split("/").pop() ?? "").replace("-wm-20261219.jpg", ".jpg").replace("-wm-20261219.webp", ".webp");
+    const watermarkedStems = new Set(
+      list.filter((src) => src.includes("-wm-20261219")).map(normalized)
+    );
+    const deduped = list.filter(
+      (src, idx) =>
+        list.indexOf(src) === idx &&
+        (src.includes("-wm-20261219") || !watermarkedStems.has(normalized(src)))
+    );
     return work?.hiddenGalleryImages?.length
-      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes(src.split("/").pop() ?? ""))
+      ? deduped.filter((src) => !work.hiddenGalleryImages!.includes((src.split("/").pop() ?? "").replace("-wm-20261219.jpg", ".jpg").replace("-wm-20261219.webp", ".webp")))
       : deduped;
   }, [work, paddedId, redirectTo]);
 
@@ -402,7 +413,6 @@ const WatercolorDetail = () => {
               </p>
               <h1 className="shop-title product-title text-4xl leading-none flex items-center">
                 <span>{pickLang(lang, titleZh, titleEn)}</span>
-                {work.highlight && <span className="ml-2 leading-none" style={{ color: "rgb(244,114,182)", fontSize: "0.55em" }}>★</span>}
               </h1>
             </div>
             <div className="flex flex-wrap gap-2 mt-3">

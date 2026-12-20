@@ -19,8 +19,8 @@ export interface Motif {
 export const motifs: Motif[] = [
   {
     id: "featured-by-sfmoma",
-    nameEn: "Featured by San Francisco Museum of Modern Art (SFMOMA)",
-    nameZh: "旧金山现代艺术博物馆 (SFMOMA) 精选",
+    nameEn: "Featured by San Francisco Museum of Modern Art",
+    nameZh: "旧金山现代艺术博物馆精选",
     seeAlso: ["landscape", "mirror", "the-era"],
     items: ["photography-6", "photography-13", "self-portrait-card"],
   },
@@ -29,14 +29,14 @@ export const motifs: Motif[] = [
     nameEn: "Miniature food",
     nameZh: "微缩食物",
     seeAlso: ["wearable"],
-    items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker"],
+    items: ["nyc-hotdog-clip", "egg-bacon-breakfast-magnet", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "toaster-necklace"],
   },
   {
     id: "wearable",
     nameEn: "Wearable",
     nameZh: "可穿戴",
     seeAlso: ["miniature-food"],
-    items: ["remain-tshirt", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip"],
+    items: ["remain-tshirt", "spiked-strawberry-shortcake-choker", "spiked-cupcake-choker", "nyc-hotdog-clip", "cursor-hair-clip", "toaster-necklace"],
   },
   {
     id: "figures",

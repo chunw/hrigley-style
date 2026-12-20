@@ -268,6 +268,61 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Slightly Useful Objects, objects on display in the studio.",
     captionZh: "微用之物，工作室陈列的物件。",
   },
+  {
+    // Her photo (2026-12-12): the Breakfast Residuals No. 1 framed
+    // original on the wall with its exhibition label. It stood as the
+    // large photo above the gallery until her call on 2026-12-19 to
+    // move it into the studio gallery; the product listing keeps the
+    // same photo. Caption and link carried over from the large photo.
+    src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
+    captionEn: "Breakfast Residuals No. 1, framed original",
+    captionZh: "早餐残留 其一，装框原作",
+    captionLink: "/watercolors/1",
+  },
+  {
+    // Her photo (2026-12-19), added at the very bottom of the gallery
+    // on her call: Chun in a white shirt holding a framed Residuals
+    // original with its certificate, books hung diagonally on the wall
+    // behind her. Invisible watermark SHOP MJZCKTLO, 744x1326 (original
+    // size, not upscaled). The Chinese caption is a draft pending her
+    // review.
+    src: "/about/gallery-residuals-framed-certificate-20261219-wm.jpg",
+    captionEn: "Residuals, framed original with certificate of authenticity",
+    captionZh: "残留系列，装框原作和真品证书",
+  },
+  {
+    // Her photo (2026-12-19), added at the end of the studio gallery on
+    // her call: hotdog clip, white hand cursor clip, cake clip and the
+    // toaster necklace on the Slightly Useful Object certificate card,
+    // pink ground. Invisible watermark SHOP UOVFL6X6, 720x760 (original
+    // size, not upscaled). The Chinese caption is a draft pending her
+    // review.
+    src: "/about/gallery-suo-certificate-pink-20261219-wm.jpg",
+    captionEn: "Slightly Useful Objects, hotdog clip, cursor clip, cake clip and toaster necklace on the certificate card.",
+    captionZh: "微用之物，热狗发夹、光标发夹、蛋糕发夹和面包机项链在证书卡上。",
+  },
+  {
+    // Her call (2026-12-20): the last photo in the Cursor Hair Clip
+    // listing gallery, added at the end of the studio gallery. Same
+    // invisible-watermark SHOP file as the listing (5UX4DRTR,
+    // 720x900), not re-watermarked. The Chinese caption is a draft
+    // pending her review.
+    src: "/about/gallery-cursor-hair-clip-tray-20261220-wm.jpg",
+    captionEn: "Cursor Hair Clip and Toaster Necklace, objects on the certificate card on a tray.",
+    captionZh: "光标发夹和面包机项链，物件，证书卡放在托盘上。",
+    captionLinks: {
+      prefixEn: "",
+      prefixZh: "",
+      joinerEn: " and ",
+      joinerZh: "和",
+      suffixEn: ", objects on the certificate card on a tray.",
+      suffixZh: "，物件，证书卡放在托盘上。",
+      links: [
+        { path: "/product/cursor-hair-clip", nameEn: "Cursor Hair Clip", nameZh: "光标发夹" },
+        { path: "/product/toaster-necklace", nameEn: "Toaster Necklace", nameZh: "面包机项链" },
+      ],
+    },
+  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
@@ -488,7 +543,7 @@ const AboutGallery = () => {
           {t.about.galleryHint}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
         {PHOTOS.map((photo, i) => (
           <button
             key={photo.src}

@@ -12,7 +12,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useProducts } from "@/hooks/useProducts";
 import { motifs, type Motif } from "@/lib/motifIndex";
 
-// The shop's five views of itself (Stream / Timeline / Grid / Motifs / Map),
+// The shop's five views of itself (Grid / Map / Timeline / Stream / Motifs),
 // shared by the /index page and the homepage shop section (her call,
 // 2026-12-08: the homepage grid becomes these four views, reusing this
 // one component rather than a second copy). The header row carries the
@@ -181,11 +181,11 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
         {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
         <div className={`flex flex-wrap items-center gap-2.5 ${title ? "mt-6" : ""}`}>
           <span className="mr-1 text-sm font-semibold uppercase tracking-[0.14em]">{pickLang(lang, "切换视图", "Switch view")}</span>
-          {toggleButton("stream", pickLang(lang, "河流", "Stream"))}
-          {toggleButton("timeline", pickLang(lang, "时间线", "Timeline"))}
           {toggleButton("grid", pickLang(lang, "网格", "Grid"))}
-          {toggleButton("index", pickLang(lang, "母题", "Motifs"))}
           {toggleButton("map", pickLang(lang, "地图", "Map"))}
+          {toggleButton("timeline", pickLang(lang, "时间线", "Timeline"))}
+          {toggleButton("stream", pickLang(lang, "河流", "Stream"))}
+          {toggleButton("index", pickLang(lang, "母题", "Motifs"))}
           {catalogButtons && (
             <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
               <CatalogPrintButtons />

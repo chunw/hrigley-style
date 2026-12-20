@@ -101,7 +101,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
           }}
           onError={(e) => {
             const img = e.target as HTMLImageElement;
-            if (!image && !img.src.endsWith("/main.jpg")) {
+            if (!image && !img.src.endsWith("/main-wm-20261219.jpg")) {
               img.src = watercolorMainImage(work);
             } else {
               img.style.display = "none";
@@ -164,7 +164,7 @@ const WatercolorCatalog = () => {
   usePageMeta({
     title: pickLang(lang, catalogMeta.zh, `${catalogMeta.en} - Original Watercolor Fine Art Prints`),
     description: "Original watercolor paintings and fine art prints by Chun Wang, whimsical, one-of-a-kind wall art from the Residuals, Still Things, and Notes from the Road series.",
-    image: "/watercolors/01/main.jpg",
+    image: "/watercolors/01/main-wm-20261219.jpg",
     path: "/watercolor-catalog",
   });
 

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { INSTAGRAM_URL } from "@/lib/constants";
+import { INSTAGRAM_URL, SITE_URL } from "@/lib/constants";
 import ArtistPortrait from "@/components/ArtistPortrait";
 
 /**
@@ -19,9 +19,24 @@ const HomeAbout = () => {
       <ArtistPortrait />
 
       <div className="home-hero-artist-copy">
-        <p className="home-eyebrow">{t.home.aboutEyebrow}</p>
         <h2 className="home-section-title">{t.home.aboutTitle}</h2>
-        <p className="home-section-intro">{t.home.aboutBlurb}</p>
+        <p className="home-section-intro">
+          {t.home.aboutBlurb.split(/(Chun Wang|王淳)/g).map((part, i) =>
+            part === "Chun Wang" || part === "王淳" ? (
+              <a
+                key={i}
+                href={SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#f47bbc" }}
+              >
+                {part}
+              </a>
+            ) : (
+              part
+            )
+          )}
+        </p>
 
         <div className="home-hero-actions">
           <Link to="/about" className="home-btn home-btn-ghost">
