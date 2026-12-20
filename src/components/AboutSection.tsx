@@ -46,39 +46,11 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Row 2: studio photo above, the studio gallery below at full
-            width (her layout call, 2026-12-19: stacked, so the gallery
-            takes all the width). */}
-        <div className="mt-14 flex flex-col gap-14 text-left">
-          <div className="mx-auto w-full max-w-[720px]">
-            {/* The large photo beside the gallery: Breakfast Residuals
-                No. 1 framed original on the wall with its exhibition
-                label (her call, 2026-12-12; it replaces the
-                magenta-cloth framed print photo that used to stand
-                here, and the gallery folio of this same photo was
-                deleted on her call the same day). Caption and link
-                under it (her call, 2026-12-13). */}
-            <div>
-              <img
-                src="/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg"
-                alt={
-                  lang === "zh"
-                    ? "早餐残留 其一，装框原作"
-                    : "Breakfast Residuals No. 1, framed original"
-                }
-                className="block w-full h-auto"
-              />
-              <a
-                href="/watercolors/1"
-                className="font-body mt-4 block text-[0.64rem] font-normal leading-[1.55] text-white/55 no-underline transition-colors duration-300 hover:text-white"
-              >
-                {lang === "zh"
-                  ? "早餐残留 其一，装框原作"
-                  : "Breakfast Residuals No. 1, framed original"}
-              </a>
-            </div>
-          </div>
-
+        {/* Row 2: the studio gallery at full width (her layout call,
+            2026-12-19: stacked, so the gallery takes all the width;
+            the Breakfast Residuals No. 1 wall photo that stood above
+            it moved into the gallery itself the same evening). */}
+        <div className="mt-14 text-left">
           <div className="w-full min-w-0">
             <AboutGallery />
           </div>
