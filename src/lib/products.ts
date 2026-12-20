@@ -1123,21 +1123,21 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     title_zh: "光标发夹",
     searchKeywords: "Cursor Hair Clip cursor hair clip pointing hand",
     searchKeywordsZh: "光标发夹 光标 发夹 小手光标",
-    description_zh: "一只白色小手光标，装在金属发夹上。前四张是实拍图，后两张为 AI 生成图。",
-    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>前四张是实拍图，后两张为 AI 生成图。AI 侧面结构为推测，还没有跟实物核对。</p>`,
+    description_zh: "一只白色小手光标，装在金属发夹上。前六张是实拍图，后两张为 AI 生成图。",
+    detailed_description_html_zh: `<p>一只白色小手光标，装在金属发夹上。点不开什么，就是戴着。</p><p>前六张是实拍图，后两张为 AI 生成图。AI 侧面结构为推测，还没有跟实物核对。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 12,
     currency: "USD",
-    description: "A white pointing-hand cursor on a metal hair clip. First four photos are real, last two are AI generated.",
-    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>The first four photos are real. The last two are AI generated, and the AI side view structure is inferred, not yet checked against the physical piece.</p>`,
+    description: "A white pointing-hand cursor on a metal hair clip. First six photos are real, last two are AI generated.",
+    detailed_description_html: `<p>A white pointing-hand cursor on a metal hair clip. It clicks on nothing. You wear it anyway.</p><p>The first six photos are real. The last two are AI generated, and the AI side view structure is inferred, not yet checked against the physical piece.</p>`,
     dimensions: "",
     dimensions_zh: "",
     edition_info: null,
     edition_size: null,
     alt_text: "Cursor Hair Clip, white pointing-hand cursor on a metal hair clip, real photo",
-    image_url: new URL("../assets/products/cursorhairclip/real-cover-wm-20261219.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/cursorhairclip/cover-white-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     hidden: false,
@@ -1439,7 +1439,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
 // listed keep their default relative order after the listed ones.
 const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her real photos first, cover frame leading, AI studio images last.
-  "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
+  "cursor-hair-clip": ["cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-cover-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg", "cover-wm-20261219.jpg", "side-wm-20261219.jpg"],
   // Her order (2026-12-18): the cleaned straight-on photo of the long
   // painting is the cover, the cleaned small painting second, then the
   // professional set shot and the exhibition floor shot.
@@ -1506,6 +1506,8 @@ export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string;
   },
   "cursor-hair-clip": {
     // Chinese is a Beignet draft awaiting her review.
+    "cover-white-wm-20261219.jpg": { en: "Front view.", zh: "正面。" },
+    "side-white-wm-20261219.jpg": { en: "Side view.", zh: "侧面。" },
     "real-cover-wm-20261219.jpg": { en: "Real photo, on the certificate card.", zh: "实拍，夹在证书卡上。" },
     "real-hand-wm-20261219.jpg": { en: "Real photo, in hand.", zh: "实拍，手持。" },
     "real-pink-wm-20261219.jpg": { en: "Real photo, with other pieces.", zh: "实拍，和其他作品一起。" },
