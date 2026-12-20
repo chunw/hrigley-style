@@ -58,10 +58,7 @@ const STRINGS = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     showWholeMap: "Show the whole map",
-    focused: "Focused on",
-    focusHint: "Only this branch is emphasised; the others have receded. Click the series name again, or use the button above, to return to the whole map.",
     loading: "LOADING REALLY GOOD STUFF...",
-    dragHint: "Drag a node to move it · Drag the background to pan · Scroll to zoom",
     resetLayout: "Reset layout",
     hideDetails: "Hide details",
     fullscreen: "Fullscreen",
@@ -81,10 +78,7 @@ const STRINGS = {
     zoomIn: "放大",
     zoomOut: "缩小",
     showWholeMap: "回到整图",
-    focused: "聚焦于",
-    focusHint: "只突出这一分支，其他分支已退后。再点一次系列名或使用上面的按钮回到整图。",
     loading: "好东西加载中……",
-    dragHint: "拖动节点移动位置 · 拖动背景平移 · 滚轮缩放",
     resetLayout: "重置布局",
     hideDetails: "隐藏细节",
     fullscreen: "全屏",
@@ -350,7 +344,7 @@ const MIND_MAP_STYLE = `
   .mm-zoom { transform: none !important; width: auto !important; height: auto !important; }
   .mm-canvas { width: 100% !important; height: auto !important; }
   .mm-canvas-svg { display: none; }
-  .mm-hud, .mm-draghint { display: none !important; }
+  .mm-hud { display: none !important; }
   .mm-item { position: static !important; top: auto !important; left: auto !important; width: auto !important; height: auto !important; }
   .mm-centre { width: 220px !important; height: 220px !important; margin: 0 auto 14px; }
   .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -785,7 +779,6 @@ const MindMapView = () => {
     const o = offsetFor(`node-${branchKey}`);
     return { x: p.x + o.dx, y: p.y + o.dy };
   };
-  const activeBranchDef = activeBranch ? branches.find((b) => b.key === activeBranch) : undefined;
   const branchLabel = (b: Branch) => (pickLang(lang, b.labelZh, b.labelEn));
 
   return (
@@ -825,13 +818,7 @@ const MindMapView = () => {
                 <button type="button" onClick={toggleFullscreen} aria-pressed={isFullscreen} className={`border border-border px-3 py-1.5 text-xs uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background ${isFullscreen ? "bg-foreground text-background" : ""}`}>
                   {isFullscreen ? strings.exitFullscreen : strings.fullscreen}
                 </button>
-                <span className="mm-draghint font-helvetica text-xs text-muted-foreground">{strings.dragHint}</span>
               </div>
-              {activeBranchDef && (
-                <p className="font-helvetica text-xs text-muted-foreground">
-                  {strings.focused} <span className="text-foreground">{branchLabel(activeBranchDef)}</span> · {strings.focusHint}
-                </p>
-              )}
             </div>
 
             <div
