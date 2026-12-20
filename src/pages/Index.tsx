@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import Header from "@/components/Header";
 import IndexViews from "@/components/IndexViews";
+import MiniMindMap from "@/components/MiniMindMap";
 import Footer from "@/components/Footer";
 import HomeHero from "@/components/home/HomeHero";
 import HomeSeries from "@/components/home/HomeSeries";
@@ -123,6 +124,7 @@ const Index = () => {
                 <h2 id="shop-everything-title" className="home-section-title scroll-mt-24">{t.home.shopTitle}</h2>
                 <p className="home-section-intro">{t.home.shopIntro}</p>
               </div>
+              <MiniMindMap />
             </div>
           </div>
 

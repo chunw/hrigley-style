@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "**": false,
-      "main": true
+      "main": true,
+      "preview/mini-mindmap-20261220": true
     }
   },
   "redirects": [
