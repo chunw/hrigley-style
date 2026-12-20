@@ -121,7 +121,18 @@ const WatercolorDetail = () => {
 
     // The same file can be nominated twice (a cardImage that is also one
     // of the numbered gallery scans); show it once, at its first place.
-    const deduped = list.filter((src, idx) => list.indexOf(src) === idx);
+    // An unwatermarked original and its "-wm-20261219" copy are the same
+    // picture too: keep the watermarked copy, drop the original.
+    const normalized = (src: string) =>
+      (src.split("/").pop() ?? "").replace("-wm-20261219.jpg", ".jpg").replace("-wm-20261219.webp", ".webp");
+    const watermarkedStems = new Set(
+      list.filter((src) => src.includes("-wm-20261219")).map(normalized)
+    );
+    const deduped = list.filter(
+      (src, idx) =>
+        list.indexOf(src) === idx &&
+        (src.includes("-wm-20261219") || !watermarkedStems.has(normalized(src)))
+    );
     return work?.hiddenGalleryImages?.length
       ? deduped.filter((src) => !work.hiddenGalleryImages!.includes((src.split("/").pop() ?? "").replace("-wm-20261219.jpg", ".jpg").replace("-wm-20261219.webp", ".webp")))
       : deduped;
