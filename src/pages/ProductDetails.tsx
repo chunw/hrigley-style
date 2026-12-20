@@ -18,6 +18,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { SHOP_URL } from "@/lib/constants";
 import { OFFER_SELLER_SHIPPING } from "@/lib/seo";
 import { useCart } from "@/contexts/CartContext";
+import NotFound from "@/pages/NotFound";
 
 // Products that belong to a catalog series page link back to it.
 const SERIES_PAGE_LINKS: Record<string, { path: string; labelEn: string; labelZh: string }> = {
@@ -88,11 +89,7 @@ const ProductDetails = () => {
   }
 
   if (productError || !product) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-      </div>
-    );
+    return <NotFound />;
   }
 
   // A product flagged hidden (the product counterpart of the catalog
