@@ -1,6 +1,6 @@
 import { pickLang } from "@/lib/bilingual";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import ProductGrid from "@/components/ProductGrid";
@@ -34,11 +34,35 @@ interface ShopItem {
   detailPath?: string;
 }
 
-const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: "index" | "grid" | "stream" | "timeline" | "map"; catalogButtons?: boolean }) => {
+type ViewMode = "index" | "grid" | "stream" | "timeline" | "map";
+
+// The view lives in the URL (?view=motifs / grid / map / timeline /
+// stream) so each view is a shareable deep link on both /index and the
+// homepage, which share this component. "motifs" is the canonical
+// spelling for the internal "index" mode; view=index is accepted as an
+// alias. A missing or unknown view falls back to the page default.
+const parseViewParam = (value: string | null): ViewMode | null => {
+  if (value === "motifs" || value === "index") return "index";
+  if (value === "grid" || value === "map" || value === "timeline" || value === "stream") return value;
+  return null;
+};
+
+const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: ViewMode; catalogButtons?: boolean }) => {
   const { lang, t } = useLanguage();
   const zh = lang === "zh";
   const { data } = useProducts(true);
-  const [view, setView] = useState<"index" | "grid" | "stream" | "timeline" | "map">(defaultView);
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const view: ViewMode = parseViewParam(searchParams.get("view")) ?? defaultView;
+  // Switching views writes ?view= into the URL (push, so back/forward
+  // restore the view) while preserving lang and any other params, and
+  // the hash, which setSearchParams would drop.
+  const setView = (mode: ViewMode) => {
+    const params = new URLSearchParams(location.search);
+    params.set("view", mode === "index" ? "motifs" : mode);
+    navigate({ pathname: location.pathname, search: params.toString(), hash: location.hash });
+  };
   const [searchQuery, setSearchQuery] = useState("");
   const [matchedCount, setMatchedCount] = useState(0);
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -163,7 +187,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
     );
   };
 
-  const toggleButton = (mode: "index" | "grid" | "stream" | "timeline" | "map", label: string) => (
+  const toggleButton = (mode: ViewMode, label: string) => (
     <button
       type="button"
       onClick={() => setView(mode)}

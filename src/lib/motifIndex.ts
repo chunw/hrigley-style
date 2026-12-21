@@ -43,7 +43,7 @@ export const motifs: Motif[] = [
     nameEn: "Red",
     nameZh: "红色",
     seeAlso: ["figures", "the-era", "music"],
-    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "watercolor-7", "spiked-strawberry-shortcake-choker", "watercolor-24", "residuals-25-original", "egg-bacon-breakfast-magnet", "spiked-cupcake-choker", "watercolor-52", "watercolor-56", "watercolor-69", "watercolor-70", "watercolor-54", "spirit-2", "spirit-3", "spirit-4", "spirit-5", "spirit-6", "spirit-9", "spirit-11", "spirit-21-fine-art-print-packet", "photography-4", "photography-12", "photography-13", "watercolor-43", "watercolor-50", "watercolor-51", "watercolor-53", "watercolor-55", "watercolor-57", "watercolor-60", "notes-from-the-road-postcard-packet", "remains-6", "artbox-photography", "hand-painted-watercolor-bookmark-set"],
+    items: ["spirit-10", "photography-3", "watercolor-12", "spirit-7", "spirit-1", "photography-11", "photography-2", "watercolor-65", "watercolor-7", "spiked-strawberry-shortcake-choker", "watercolor-24", "residuals-25-original", "egg-bacon-breakfast-magnet", "spiked-cupcake-choker", "watercolor-52", "watercolor-56", "watercolor-69", "watercolor-70", "watercolor-54", "spirit-2", "spirit-3", "spirit-4", "spirit-6", "spirit-9", "spirit-11", "spirit-21-fine-art-print-packet", "photography-12", "photography-13", "watercolor-43", "watercolor-50", "watercolor-51", "watercolor-53", "watercolor-57", "watercolor-60", "remains-6"],
   },
   {
     id: "miniature-food",
