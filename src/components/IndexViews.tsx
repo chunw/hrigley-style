@@ -12,7 +12,11 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useProducts } from "@/hooks/useProducts";
 import { motifs, motifOnlyItemIds, type Motif } from "@/lib/motifIndex";
 
-// The shop's five views of itself (Grid / Map / Timeline / Stream / Motifs),
+// The shop's four views of itself (Grid / Map / Timeline / Motifs). The
+// Timeline view is two columns (her call, 2026-12-21): the left column
+// carries the stream graph with the works timeline below it, the right
+// column shows the stream details and products. The old Stream tab was
+// renamed Timeline and the old Timeline tab removed the same day.
 // shared by the /index page and the homepage shop section (her call,
 // 2026-12-08: the homepage grid becomes these four views, reusing this
 // one component rather than a second copy). The header row carries the
@@ -34,22 +38,23 @@ interface ShopItem {
   detailPath?: string;
 }
 
-type ViewMode = "index" | "grid" | "stream" | "timeline" | "map";
+type ViewMode = "index" | "grid" | "timeline" | "map";
 
-// The view lives in the URL (?view=motifs / grid / map / timeline /
-// stream) so each view is a shareable deep link on both /index and the
-// homepage, which share this component. "motifs" is the canonical
-// spelling for the internal "index" mode; view=index is accepted as an
-// alias. A missing or unknown view falls back to the page default.
+// The view lives in the URL (?view=motifs / grid / map / timeline) so
+// each view is a shareable deep link on both /index and the homepage,
+// which share this component. "motifs" is the canonical spelling for
+// the internal "index" mode; view=index and the old view=stream are
+// accepted as aliases. A missing or unknown view falls back to the
+// page default.
 const parseViewParam = (value: string | null): ViewMode | null => {
   if (value === "motifs" || value === "index") return "index";
-  if (value === "grid" || value === "map" || value === "timeline" || value === "stream") return value;
+  if (value === "stream") return "timeline";
+  if (value === "grid" || value === "map" || value === "timeline") return value;
   return null;
 };
 
-const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: ViewMode; catalogButtons?: boolean }) => {
+const IndexViews = ({ title, headerClassName, defaultView = "timeline", catalogButtons = false }: { title?: string; headerClassName?: string; defaultView?: ViewMode; catalogButtons?: boolean }) => {
   const { lang, t } = useLanguage();
-  const zh = lang === "zh";
   const { data } = useProducts(true);
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -208,7 +213,6 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
           {toggleButton("grid", pickLang(lang, "网格", "Grid"))}
           {toggleButton("map", pickLang(lang, "地图", "Map"))}
           {toggleButton("timeline", pickLang(lang, "时间线", "Timeline"))}
-          {toggleButton("stream", pickLang(lang, "河流", "Stream"))}
           {toggleButton("index", pickLang(lang, "母题", "Motifs"))}
           {catalogButtons && (
             <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
@@ -216,29 +220,8 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
             </div>
           )}
         </div>
-        <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-          <p className="max-w-xl text-sm text-muted-foreground">
-            {view === "stream"
-              ? zh
-                ? "全店系列，按年份流动。把光标移到图上，查看所选年份的作品。"
-                : "The shop's series, flowing by year. Move cursor on the graph to view works by the selected year."
-              : view === "timeline"
-                ? zh
-                  ? "精选项目，及其展览与获奖记录。"
-                  : "Selected projects, with their exhibition and award history"
-                : view === "grid"
-                  ? zh
-                    ? "全店作品，一张网格看全。"
-                    : "Every work in the shop, in one grid."
-                  : view === "map"
-                      ? zh
-                        ? "全店作品，一张图。我在中心。拖动看，滚轮缩放。"
-                        : "The whole shop as one map, the artist at the centre. Drag to explore, scroll to zoom."
-                      : zh
-                      ? "全店作品，按母题重新排。"
-                      : "Every work in the shop, filed by motif."}
-          </p>
-          {view === "grid" && (
+        {view === "grid" && (
+          <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
             <div className="ml-auto w-full max-w-sm">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -256,18 +239,18 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
                 </p>
               )}
             </div>
-          )}
-        </div>
-      </section>
-      {view === "stream" ? (
-        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
-          <StreamView />
-        </section>
-      ) : view === "timeline" ? (
-        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
-          <div className="bg-neutral-950 px-4 py-2 sm:px-8">
-            <AboutWorksTimeline />
           </div>
+        )}
+      </section>
+      {view === "timeline" ? (
+        <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+          <StreamView
+            belowGraph={
+              <div className="mt-4 bg-neutral-950 px-4 py-2 sm:px-8">
+                <AboutWorksTimeline />
+              </div>
+            }
+          />
         </section>
       ) : view === "map" ? (
         <MindMapView />

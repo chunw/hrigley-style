@@ -106,7 +106,7 @@ const AboutWorksTimeline = () => {
   const zh = lang === "zh";
   const years = Array.from({ length: YEAR_COUNT }, (_, i) => TIMELINE_YEARS.first + i);
   return (
-    <section className="border-y border-white/25 py-6 text-left">
+    <section className="border-b border-white/25 py-6 text-left">
       <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
         {pickLang(lang, "作品时间线", "Works Timeline")}
       </h2>

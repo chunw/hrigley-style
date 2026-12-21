@@ -1,5 +1,5 @@
 import { pickLang } from "@/lib/bilingual";
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
@@ -352,7 +352,11 @@ const STR = {
   empty: { en: "No new works this year.", zh: "这一年没有新作。" },
 };
 
-const StreamView = () => {
+// The Timeline view layout (her call, 2026-12-21): the left column
+// carries the river graph with the works timeline below it, passed in
+// as `belowGraph`; the right column shows the river's details, the
+// selected year's products.
+const StreamView = ({ belowGraph }: { belowGraph?: ReactNode }) => {
   const { lang } = useLanguage();
   const zh = lang === "zh";
   const L = (s: { en: string; zh: string }) => (pickLang(lang, s.zh, s.en));
@@ -781,6 +785,7 @@ const StreamView = () => {
               ))}
             </div>
 
+            {belowGraph}
           </div>
 
           <aside className="w-full lg:w-80 shrink-0">

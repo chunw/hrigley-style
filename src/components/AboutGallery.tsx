@@ -58,11 +58,48 @@ interface GalleryPhoto {
 
 const PHOTOS: GalleryPhoto[] = [
   {
+    // Her photo (2026-12-06): 4x6 prints from the studio in their sleeves,
+    // the Boxes for Meaningless Work card standing behind them. Her
+    // caption; the Chinese is Beignet's rendering, pending her review.
+    // A mixed shot, so no product link.
+    src: "/about/gallery-prints-20261206.webp",
+    captionEn: "4x6 fine art prints from the studio",
+    captionZh: "来自工作室的 4×6 艺术微喷",
+  },
+  {
+    // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
+    // first image), put first in the gallery on her call (2026-12-04).
+    // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
+    // rendering, pending her review. It was the right page of the book's
+    // opening spread until 2026-12-07, when the framed original took
+    // the first slot and this photo moved to third.
+    src: "/about/gallery-2026-12-04.webp",
+    captionEn: "9x12 fine art prints and framed prints from the studio",
+    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
+  },
+  {
+    // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
+    // cleaned here: status bar, date header and black bands cropped off,
+    // collage only). Put first as the newest gallery photo. The caption is
+    // Beignet's draft, pending her review.
+    src: "/about/gallery-market-july-2026-12-04.webp",
+    captionEn: "At the market, July 2026.",
+    captionZh: "2026 年 7 月，摆摊现场。",
+  },
+  {
+    src: "/about/gallery-1.jpg",
+    captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
+    captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
+  },
+  {
     // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
     // framed original with its certificate of authenticity, put at the
-    // front of the gallery as the newest photo. The caption states the
+    // front of the gallery as the newest photo, first row. Invisible
+    // watermark SHOP P2YCQHD8. The duplicate copy of this same photo
+    // that stood at plate 22 was removed on her call 2026-12-21.
+    // The caption states the
     // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no1-20261212.webp",
+    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
     captionEn:
       "Breakfast Residuals No. 1, framed original with certificate of authenticity",
     captionZh: "早餐残留 其一，装框原作和真品证书",
@@ -101,40 +138,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Breakfast Residuals No. 3, framed giclée print",
     captionZh: "早餐残留 其三，装框微喷",
     captionLink: "/watercolors/3",
-  },
-  {
-    // Her photo (2026-12-06): 4x6 prints from the studio in their sleeves,
-    // the Boxes for Meaningless Work card standing behind them. Her
-    // caption; the Chinese is Beignet's rendering, pending her review.
-    // A mixed shot, so no product link.
-    src: "/about/gallery-prints-20261206.webp",
-    captionEn: "4x6 fine art prints from the studio",
-    captionZh: "来自工作室的 4×6 艺术微喷",
-  },
-  {
-    // Her Instagram photo of the print packets laid out (post DajZx1gjrav,
-    // first image), put first in the gallery on her call (2026-12-04).
-    // Her caption (2026-12-07), verbatim; the Chinese is Beignet's
-    // rendering, pending her review. It was the right page of the book's
-    // opening spread until 2026-12-07, when the framed original took
-    // the first slot and this photo moved to third.
-    src: "/about/gallery-2026-12-04.webp",
-    captionEn: "9x12 fine art prints and framed prints from the studio",
-    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
-  },
-  {
-    // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
-    // cleaned here: status bar, date header and black bands cropped off,
-    // collage only). Put first as the newest gallery photo. The caption is
-    // Beignet's draft, pending her review.
-    src: "/about/gallery-market-july-2026-12-04.webp",
-    captionEn: "At the market, July 2026.",
-    captionZh: "2026 年 7 月，摆摊现场。",
-  },
-  {
-    src: "/about/gallery-1.jpg",
-    captionEn: "Fresh out of the oven: hand sculpted polymer clay pieces for Slightly Useful Objects.",
-    captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
     src: "/about/gallery-2.jpg",
@@ -278,17 +281,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionEn: "Breakfast Residuals No. 1, framed original",
     captionZh: "早餐残留 其一，装框原作",
     captionLink: "/watercolors/1",
-  },
-  {
-    // Her photo (2026-12-19), added at the very bottom of the gallery
-    // on her call: Chun in a white shirt holding a framed Residuals
-    // original with its certificate, books hung diagonally on the wall
-    // behind her. Invisible watermark SHOP MJZCKTLO, 744x1326 (original
-    // size, not upscaled). The Chinese caption is a draft pending her
-    // review.
-    src: "/about/gallery-residuals-framed-certificate-20261219-wm.jpg",
-    captionEn: "Residuals, framed original with certificate of authenticity",
-    captionZh: "残留系列，装框原作和真品证书",
   },
   {
     // Her photo (2026-12-19), added at the end of the studio gallery on
