@@ -34,7 +34,7 @@ export const motifs: Motif[] = [
   {
     id: "texture",
     nameEn: "Texture",
-    nameZh: "质感",
+    nameZh: "肌理",
     seeAlso: ["abstract", "residue"],
     items: ["residuals-25-original", "watercolor-24", "watercolor-7", "watercolor-1"],
   },
