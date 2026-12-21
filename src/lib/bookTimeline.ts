@@ -8,10 +8,10 @@
 // has one (e.g. the road chapter is "Notes from the Road" / 行旅拾记 in
 // the book; the Death Valley chapter's Chinese title is 死亡谷倒影).
 // Year rulings she gave for the timeline: In the Spirit of the 21st
-// Century runs to 2024; Theater 2019–2026 and still running; Cave
+// Century runs to 2024; Theater 2019–2023, ended (her correction 2026-12-21, by the works: 2019, 2021, 2023); Cave
 // Dance 2022–2024. Every series whose span reaches 2026 carries the
 // ongoing mark (her ruling, 2026-12-02): Residuals, Still Things,
-// Notes from the Road, Theater, Negotiated Intelligence and Slightly
+// Notes from the Road, Negotiated Intelligence and Slightly
 // Useful Objects.
 
 export interface TimelineSeries {
@@ -67,7 +67,7 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   { chapterKey: "deathvalley", part: 2, en: "Reflections in the Death Valley", zh: "死亡谷倒影", start: 2017, end: 2017, credits: { en: ["Featured on San Francisco Museum of Modern Art (SFMOMA), San Francisco, USA", "Featured on San Francisco Museum of Modern Art (SFMOMA) LensCulture, San Francisco, USA"], zh: ["曾获 San Francisco Museum of Modern Art (SFMOMA) 专题推荐 收录于 LensCulture"] } },
   { chapterKey: "sahara", part: 2, en: "Sahara from 6 to 10: An Archive", zh: "撒哈拉晚六时至早十时", start: 2021, end: 2021 },
   { chapterKey: "highlands", part: 2, en: "Scottish Highlands: Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义", start: 2024, end: 2025, credits: { en: ["London International Creative Competition (LICC) 2024 Shortlist, Photo/Video"], zh: ["入围伦敦国际创意大赛（LICC）候选名单。"] } },
-  { chapterKey: "theater", part: 2, en: "Theater", zh: "剧院", start: 2019, end: 2026, ongoing: true },
+  { chapterKey: "theater", part: 2, en: "Theater", zh: "剧院", start: 2019, end: 2023 },
   // Part 3 — The Unfinished Archive
   { chapterKey: "series:unfinished", part: 3, en: "Unfinished Archive", zh: "未完成的档案", start: 2023, end: 2023, credits: { en: ["Creating Beyond Words, :iidrr Gallery, New York, USA"], zh: ["《超越文字的创造》，:iidrr Gallery，纽约，美国"] } },
   { chapterKey: "series:google", part: 3, en: "Google Searches", zh: "谷歌搜索", start: 2019, end: 2022, credits: { en: ["İz Dünyası: The Waste Land, Akbank Sanat and Open Dialogue İstanbul, Istanbul, Turkey", "Infected Instructions, online"], zh: ["《İz Dünyası：荒原》，Akbank Sanat 与 Open Dialogue İstanbul，伊斯坦布尔，土耳其", "Infected Instructions，线上"] } },
