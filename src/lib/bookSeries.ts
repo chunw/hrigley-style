@@ -143,7 +143,7 @@ export const BOOK_SERIES: BookSeries[] = [
   {
     id: "road",
     titleEn: "Notes from the Road",
-    titleZh: "出发",
+    titleZh: "行旅拾记",
     years: "",
     // Her direction (2026-11-18, her final full-text version): the
     // final Chinese paragraph is fixed at eight lines — the <br />
