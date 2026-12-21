@@ -50,7 +50,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
   const itemsById = useMemo(() => {
     const map = new Map<string, ShopItem>();
     for (const p of (data ?? []) as ShopItem[]) {
-      if ((p.showInStorefront !== false || motifOnlyItemIds.has(p.id)) && p.notForSale !== true) map.set(p.id, p);
+      if ((p.showInStorefront !== false || motifOnlyItemIds.has(p.id)) && (p.notForSale !== true || motifOnlyItemIds.has(p.id))) map.set(p.id, p);
     }
     return map;
   }, [data]);
@@ -74,7 +74,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
   }, [motifById]);
 
   const factsLine = (items: ShopItem[]) => {
-    const forSale = items.filter((p) => !p.soldOut);
+    const forSale = items.filter((p) => !p.soldOut && p.notForSale !== true);
     const parts = [pickLang(lang, `共 ${items.length} 件`, `${items.length} works`)];
     parts.push(pickLang(lang, `${forSale.length} 件可买`, `${forSale.length} for sale`));
     if (forSale.length > 0) {
@@ -142,7 +142,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
                   </div>
                   {title && <p className="mt-2 text-sm leading-snug">{title}</p>}
                   <p className="mt-0.5 text-sm text-muted-foreground">
-                    {p.soldOut ? t.productDetails.soldOut : p.priceLabel ?? `$${p.price}`}
+                    {p.notForSale ? t.productDetails.notForSale : p.soldOut ? t.productDetails.soldOut : p.priceLabel ?? `$${p.price}`}
                   </p>
                 </Link>
               );
