@@ -28,8 +28,15 @@ export const motifs: Motif[] = [
     id: "abstract",
     nameEn: "Abstract",
     nameZh: "抽象",
-    seeAlso: ["residue", "landscape"],
+    seeAlso: ["texture", "residue", "landscape"],
     items: ["watercolor-7", "watercolor-24", "watercolor-52"],
+  },
+  {
+    id: "texture",
+    nameEn: "Texture",
+    nameZh: "质感",
+    seeAlso: ["abstract", "residue"],
+    items: ["residuals-25-original", "watercolor-24", "watercolor-7", "watercolor-1"],
   },
   {
     id: "miniature-food",
