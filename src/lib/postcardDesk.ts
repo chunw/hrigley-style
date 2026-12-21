@@ -127,15 +127,21 @@ const fromProducts: PostcardChoice[] = products
         (w) => w.doubleSidedPrint && (p.title ?? p.name).startsWith(`${w.title} /`),
       ),
   )
-  .map((p) => ({
-    id: `product-${p.id}`,
-    titleEn: p.title ?? p.name,
-    titleZh: p.title_zh ?? null,
-    image: p.image_url,
-    seriesEn: getProductCollections(p)[0] ?? "Postcards",
-    seriesZh: getProductCollectionsZh(p)[0] ?? "明信片",
-    detailPath: `/product/${p.id}`,
-  }));
+  .map((p) => {
+    const collectionEn = getProductCollections(p)[0];
+    const isSpirit = collectionEn === "21 Spirit";
+    return {
+      id: `product-${p.id}`,
+      titleEn: p.title ?? p.name,
+      titleZh: p.title_zh ?? null,
+      image: p.image_url,
+      // Products file this series as "21 Spirit"; the works file it
+      // under the series' full name. One series, one filter entry.
+      seriesEn: isSpirit ? spiritMeta.en : collectionEn ?? "Postcards",
+      seriesZh: isSpirit ? spiritMeta.zh : getProductCollectionsZh(p)[0] ?? "明信片",
+      detailPath: `/product/${p.id}`,
+    };
+  });
 
 // Series order on the desk. Series not named here follow in the order
 // their first card appears, so a future series shows up without a code
