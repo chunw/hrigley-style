@@ -244,7 +244,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "timeline", catalogB
       {view === "timeline" ? (
         <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
           <StreamView />
-          <div className="mt-16 bg-neutral-950 px-4 py-2 sm:px-8">
+          <div className="mt-4 bg-neutral-950 px-4 py-2 sm:px-8">
             <AboutWorksTimeline />
           </div>
         </section>
