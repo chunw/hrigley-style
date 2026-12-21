@@ -10,7 +10,7 @@ import MindMapView from "@/components/MindMapView";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProducts } from "@/hooks/useProducts";
-import { motifs, type Motif } from "@/lib/motifIndex";
+import { motifs, motifOnlyItemIds, type Motif } from "@/lib/motifIndex";
 
 // The shop's five views of itself (Grid / Map / Timeline / Stream / Motifs),
 // shared by the /index page and the homepage shop section (her call,
@@ -50,7 +50,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "stream", catalogBut
   const itemsById = useMemo(() => {
     const map = new Map<string, ShopItem>();
     for (const p of (data ?? []) as ShopItem[]) {
-      if (p.showInStorefront !== false && p.notForSale !== true) map.set(p.id, p);
+      if ((p.showInStorefront !== false || motifOnlyItemIds.has(p.id)) && p.notForSale !== true) map.set(p.id, p);
     }
     return map;
   }, [data]);
