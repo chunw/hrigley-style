@@ -5,16 +5,22 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { pickLang } from "@/lib/bilingual";
-import { postcardChoices, postcardSeries, type PostcardChoice } from "@/lib/postcardDesk";
+import {
+  postcardChoices,
+  postcardSeries,
+  POSTCARD_DESK_ENDPOINT,
+  POSTCARD_DESK_TOKEN,
+  type PostcardChoice,
+} from "@/lib/postcardDesk";
 
 // Lightweight postcard desk (her call, 2026-12-20): no accounts, no
 // status page, no payment. The visitor picks any postcard in the shop,
-// leaves a mailing address, and the request goes to her email through
-// FormSubmit. The selectable set derives from the shop data layer in
-// lib/postcardDesk.ts, so new postcards appear here on their own.
+// leaves a mailing address, and the request goes to a Google Apps
+// Script web app that records it and emails her. The endpoint and
+// token live in lib/postcardDesk.ts. The selectable set derives from
+// the shop data layer there, so new postcards appear here on their own.
 // Chinese copy is a draft translation pending her review.
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/chunwang.me@gmail.com";
 const ARTIST_EMAIL = "chunwang.me@gmail.com";
 const PINK = "#f47bbc";
 
@@ -61,35 +67,40 @@ const PostcardDesk = () => {
     if (!selected || submitState === "sending") return;
     const data = new FormData(e.currentTarget);
     const field = (name: string) => String(data.get(name) ?? "").trim();
-    if (field("_honeypot")) return;
     setSubmitState("sending");
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      // Placeholder endpoint: the script is not deployed yet, so show
+      // the error state with the mailto fallback instead of fetching.
+      if (!POSTCARD_DESK_ENDPOINT.startsWith("https://")) {
+        throw new Error("postcard desk endpoint is not configured yet");
+      }
+      const postcard = selected.titleZh
+        ? `${selected.titleEn} (${selected.titleZh})`
+        : selected.titleEn;
+      // text/plain keeps this a simple request, so the browser sends
+      // no CORS preflight, which Apps Script web apps cannot answer.
+      // The body is still JSON and the script parses it as JSON.
+      const res = await fetch(POSTCARD_DESK_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          _subject: `Postcard request: ${selected.titleEn}`,
-          _captcha: "false",
-          _honeypot: "",
-          _template: "table",
-          _replyto: field("email"),
-          card: selected.titleEn,
-          card_series: selected.seriesEn,
-          card_page: `https://www.chunwangshop.com${selected.detailPath}`,
-          recipient_name: field("recipient_name"),
-          street_address: field("street_address"),
+          token: POSTCARD_DESK_TOKEN,
+          honeypot: field("_honeypot"),
+          postcard,
+          recipientName: field("recipient_name"),
+          streetAddress: field("street_address"),
           apartment: field("apartment"),
           city: field("city"),
-          state_region: field("state_region"),
-          postal_code: field("postal_code"),
+          stateOrRegion: field("state_region"),
+          postalCode: field("postal_code"),
           country: field("country"),
+          visitorEmail: field("email"),
           note: field("note"),
-          email: field("email"),
         }),
       });
       const body = await res.json().catch(() => null);
-      if (!res.ok || body?.success === false || body?.success === "false") {
-        throw new Error("formsubmit rejected the request");
+      if (!res.ok || body?.ok !== true) {
+        throw new Error("postcard desk endpoint rejected the request");
       }
       setSubmitState("sent");
     } catch {
