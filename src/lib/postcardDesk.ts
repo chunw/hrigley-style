@@ -10,6 +10,14 @@ import { photographyWorks, catalogMeta as photographyMeta } from "@/lib/photogra
 import { remainsWorks, catalogMeta as remainsMeta } from "@/lib/remains";
 import { spiritWorks, spiritCoverImage, catalogMeta as spiritMeta } from "@/lib/21spirit";
 
+// Submission config. The artist deploys the Google Apps Script web app
+// herself and supplies its URL here, replacing the placeholder below.
+// Until then the form shows its error state with a mailto fallback.
+// The token is shared with that script. It sits in the page, so it is
+// spam friction, not a secret.
+export const POSTCARD_DESK_ENDPOINT = "REPLACE_WITH_APPS_SCRIPT_WEB_APP_URL";
+export const POSTCARD_DESK_TOKEN = "9189810669b4b7e8585e0e5cebabec4b";
+
 // The postcard desk's selectable set, derived from the shop's own data
 // layer, never a hand-kept list. A work is selectable when a visitor can
 // currently get it as a 4x6 (10 x 15 cm) postcard, mirroring the option
