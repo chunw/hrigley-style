@@ -527,7 +527,7 @@ const AboutGallery = () => {
 
   return (
     <div>
-      <div className="mb-12 flex items-baseline justify-between gap-6 border-t border-white/15 pt-6">
+      <div className="mb-12 flex items-baseline justify-between gap-6 pt-6">
         <h2 className="font-body text-base font-normal tracking-normal text-white">
           {t.about.galleryLabel}
         </h2>
