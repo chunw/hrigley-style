@@ -978,7 +978,7 @@ export const RESIDUALS_TOFU_DIPTYCH: CatalogItem = {
 };
 
 /**
- * Extra plate for the Notes from the Road （出发） chapter (her
+ * Extra plate for the Notes from the Road （行旅拾记） chapter (her
  * direction, 2026-11-10): a sepia watercolor landscape — a road
  * running diagonally past a small truck lettered "Exotic Fruit &
  * Coconuts", trees and hills under a big washed sky. She places it in

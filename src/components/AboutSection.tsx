@@ -59,9 +59,9 @@ const AboutSection = () => {
         {/* Shipping & delivery (her call, 2026-12-04): the two settled
             USPS tiers, at the end of the page just above Markets. The
             tier data is shared with the cart's delivery table. */}
-        <div className="mx-auto mt-24 max-w-2xl border-t border-white/15 pt-12 text-left">
+        <div className="mx-auto mt-24 max-w-2xl border-t border-border pt-12 text-left">
           <h2
-            className="text-3xl font-normal text-white sm:text-4xl"
+            className="text-3xl font-normal text-foreground sm:text-4xl"
             style={{
               fontFamily:
                 "'Instrument Serif', 'Zhuque Fangsong (technical preview)', Georgia, serif",
@@ -78,7 +78,7 @@ const AboutSection = () => {
               settled contact wording, but the address itself is not
               printed (her correction). The link opens the same email
               dialog popup as the footer (her call, 2026-12-07). */}
-          <p className="mt-10 text-xs leading-relaxed text-white/50">
+          <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
             {pickLang(lang, (
               <>
                 有问题，或者打个招呼？

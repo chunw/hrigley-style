@@ -92,20 +92,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "刚烤好的手工捏塑软陶物件，微用之物系列。",
   },
   {
-    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
-    // framed original with its certificate of authenticity, put at the
-    // front of the gallery as the newest photo, first row. Invisible
-    // watermark SHOP P2YCQHD8. The duplicate copy of this same photo
-    // that stood at plate 22 was removed on her call 2026-12-21.
-    // The caption states the
-    // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
-    captionEn:
-      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其一，装框原作和真品证书",
-    captionLink: "/watercolors/1",
-  },
-  {
     // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 2
     // framed original with its certificate of authenticity, second in
     // the gallery after the No. 1 holding photo. The caption states the
@@ -314,6 +300,20 @@ const PHOTOS: GalleryPhoto[] = [
         { path: "/product/toaster-necklace", nameEn: "Toaster Necklace", nameZh: "面包机项链" },
       ],
     },
+  },
+  {
+    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
+    // framed original with its certificate of authenticity, moved to the
+    // end of the gallery on her call 2026-12-21. Invisible
+    // watermark SHOP P2YCQHD8. The duplicate copy of this same photo
+    // that stood at plate 22 was removed on her call 2026-12-21.
+    // The caption states the
+    // option shown, framed original with certificate, linking to its page.
+    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
+    captionEn:
+      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
+    captionZh: "早餐残留 其一，装框原作和真品证书",
+    captionLink: "/watercolors/1",
   },
 ];
 
@@ -527,7 +527,7 @@ const AboutGallery = () => {
 
   return (
     <div>
-      <div className="mb-12 flex items-baseline justify-between gap-6 border-t border-white/15 pt-6">
+      <div className="mb-12 flex items-baseline justify-between gap-6 pt-6">
         <h2 className="font-body text-base font-normal tracking-normal text-white">
           {t.about.galleryLabel}
         </h2>

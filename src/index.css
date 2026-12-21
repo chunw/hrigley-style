@@ -768,26 +768,41 @@ All colors MUST be HSL.
 :root:not(.theme-dark) .about-hero .text-white {
   color: hsl(var(--foreground));
 }
+:root:not(.theme-dark) .about-hero .text-white\/90 {
+  color: hsl(var(--foreground) / 0.92);
+}
+:root:not(.theme-dark) .about-hero .text-white\/85 {
+  color: hsl(var(--foreground) / 0.9);
+}
+:root:not(.theme-dark) .about-hero .text-white\/80 {
+  color: hsl(var(--foreground) / 0.88);
+}
 :root:not(.theme-dark) .about-hero .text-white\/75 {
-  color: hsl(var(--foreground) / 0.75);
+  color: hsl(var(--foreground) / 0.85);
+}
+:root:not(.theme-dark) .about-hero .text-white\/70 {
+  color: hsl(var(--foreground) / 0.8);
+}
+:root:not(.theme-dark) .about-hero .text-white\/65 {
+  color: hsl(var(--foreground) / 0.78);
 }
 :root:not(.theme-dark) .about-hero .text-white\/60 {
-  color: hsl(var(--foreground) / 0.6);
+  color: hsl(var(--foreground) / 0.75);
 }
 :root:not(.theme-dark) .about-hero .text-white\/55 {
-  color: hsl(var(--foreground) / 0.55);
+  color: hsl(var(--foreground) / 0.72);
 }
 :root:not(.theme-dark) .about-hero .text-white\/50 {
-  color: hsl(var(--foreground) / 0.5);
+  color: hsl(var(--foreground) / 0.7);
 }
 :root:not(.theme-dark) .about-hero .text-white\/45 {
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.68);
 }
 :root:not(.theme-dark) .about-hero .text-white\/40 {
-  color: hsl(var(--foreground) / 0.4);
+  color: hsl(var(--foreground) / 0.62);
 }
 :root:not(.theme-dark) .about-hero .text-white\/35 {
-  color: hsl(var(--foreground) / 0.35);
+  color: hsl(var(--foreground) / 0.58);
 }
 :root:not(.theme-dark) .about-hero .border-white\/25 {
   border-color: hsl(var(--foreground) / 0.25);
@@ -799,7 +814,7 @@ All colors MUST be HSL.
   border-color: hsl(var(--foreground) / 0.15);
 }
 :root:not(.theme-dark) .about-hero .border-white\/10 {
-  border-color: hsl(var(--foreground) / 0.1);
+  border-color: hsl(var(--foreground) / 0.18);
 }
 :root:not(.theme-dark) .about-hero .bg-white\/5 {
   background-color: hsl(var(--foreground) / 0.05);

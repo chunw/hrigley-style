@@ -38,7 +38,20 @@ interface ShopItem {
   detailPath?: string;
 }
 
-type ViewMode = "index" | "grid" | "timeline" | "map";
+export type ViewMode = "index" | "grid" | "timeline" | "map";
+
+// One name per view, the single source for the toggle labels and the
+// /index page heading and browser title, so the heading always names
+// the view actually shown.
+const VIEW_NAMES: Record<ViewMode, { zh: string; en: string }> = {
+  grid: { zh: "网格", en: "Grid" },
+  map: { zh: "地图", en: "Map" },
+  timeline: { zh: "时间线", en: "Timeline" },
+  index: { zh: "母题", en: "Motifs" },
+};
+
+export const indexViewName = (lang: Parameters<typeof pickLang>[0], view: ViewMode): string =>
+  pickLang(lang, VIEW_NAMES[view].zh, VIEW_NAMES[view].en);
 
 // The view lives in the URL (?view=motifs / grid / map / timeline) so
 // each view is a shareable deep link on both /index and the homepage,
@@ -46,7 +59,7 @@ type ViewMode = "index" | "grid" | "timeline" | "map";
 // the internal "index" mode; view=index and the old view=stream are
 // accepted as aliases. A missing or unknown view falls back to the
 // page default.
-const parseViewParam = (value: string | null): ViewMode | null => {
+export const parseViewParam = (value: string | null): ViewMode | null => {
   if (value === "motifs" || value === "index") return "index";
   if (value === "stream") return "timeline";
   if (value === "grid" || value === "map" || value === "timeline") return value;
@@ -210,10 +223,10 @@ const IndexViews = ({ title, headerClassName, defaultView = "timeline", catalogB
         {title && <h1 className="shop-title text-3xl leading-none md:text-4xl">{title}</h1>}
         <div className={`flex flex-wrap items-center gap-2.5 ${title ? "mt-6" : ""}`}>
           <span className="mr-1 text-sm font-semibold uppercase tracking-[0.14em]">{pickLang(lang, "切换视图", "Switch view")}</span>
-          {toggleButton("grid", pickLang(lang, "网格", "Grid"))}
-          {toggleButton("map", pickLang(lang, "地图", "Map"))}
-          {toggleButton("timeline", pickLang(lang, "时间线", "Timeline"))}
-          {toggleButton("index", pickLang(lang, "母题", "Motifs"))}
+          {toggleButton("grid", indexViewName(lang, "grid"))}
+          {toggleButton("map", indexViewName(lang, "map"))}
+          {toggleButton("timeline", indexViewName(lang, "timeline"))}
+          {toggleButton("index", indexViewName(lang, "index"))}
           {catalogButtons && (
             <div className="ml-2 flex items-center gap-2 border-l border-border pl-2">
               <CatalogPrintButtons />

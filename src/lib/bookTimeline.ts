@@ -5,13 +5,13 @@
 // five parts. "The Loss of Childhood" is NOT included: she ordered
 // it removed from the timeline (2026-12-02), leaving 18 series.
 // Series names follow the book's own chapter titles where the book
-// has one (e.g. the road chapter is "Notes from the Road" / 出发 in
+// has one (e.g. the road chapter is "Notes from the Road" / 行旅拾记 in
 // the book; the Death Valley chapter's Chinese title is 死亡谷倒影).
 // Year rulings she gave for the timeline: In the Spirit of the 21st
-// Century runs to 2024; Theater 2019–2026 and still running; Cave
+// Century runs to 2024; Theater 2019–2023, ended (her correction 2026-12-21, by the works: 2019, 2021, 2023); Cave
 // Dance 2022–2024. Every series whose span reaches 2026 carries the
 // ongoing mark (her ruling, 2026-12-02): Residuals, Still Things,
-// Notes from the Road, Theater, Negotiated Intelligence and Slightly
+// Notes from the Road, Negotiated Intelligence and Slightly
 // Useful Objects.
 
 export interface TimelineSeries {
@@ -60,14 +60,14 @@ export const TIMELINE_SERIES: TimelineSeries[] = [
   { chapterKey: "remains", part: 1, en: "Remains", zh: "遗迹", start: 2024, end: 2025, credits: { en: ["London International Creative Competition (LICC) 2024 Official Selection, Create/Art", "Fun In Progress, HMVC Gallery, New York, USA"], zh: ["2024年伦敦国际创意大赛（LICC）官方入选 艺术创作类", "《进行中的乐趣》，HMVC Gallery，纽约，美国"] } },
   { chapterKey: "residuals", part: 1, en: "Residuals", zh: "残留", start: 2025, end: 2026, ongoing: true, credits: { en: ["Forms Before Dissolving, Apsara Studio Gallery, London, UK", "Global Horizons 2026, online"], zh: ["Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国", "《全球视野 2026》，线上"] } },
   { chapterKey: "stillthings", part: 1, en: "Still Things", zh: "静物", start: 2025, end: 2026, ongoing: true },
-  { chapterKey: "road", part: 1, en: "Notes from the Road", zh: "出发", start: 2023, end: 2026, ongoing: true },
+  { chapterKey: "road", part: 1, en: "Notes from the Road", zh: "行旅拾记", start: 2023, end: 2026, ongoing: true },
   { chapterKey: "spirit", part: 1, en: "In the Spirit of the 21st Century", zh: "21世纪精神", start: 2021, end: 2024, credits: { en: ["London International Creative Competition (LICC) 2021 Finalist, Create/Art", "Online Flat File, Deanna Evans Projects, online", "Drawings In A Time Of Social Distancing, Plaxall Gallery, Long Island City, USA", "LIC-A@Atlantic 2020, Atlantic Gallery, New York, USA", "Imprints: Past & Present, Vacant Museum, online", "Light of Day, Lodger Gallery, Kansas City, USA", "We Are Sorry To Inform You That, LAPSUS, Timișoara, Romania"], zh: ["2021 伦敦国际创意大赛（LICC）决赛入围，艺术创作类", "Online Flat File，Deanna Evans Projects，线上", "《社交距离时代的绘画》，Plaxall Gallery，长岛市，美国", "LIC-A@Atlantic 2020，Atlantic Gallery，纽约，美国", "《印迹：过去与现在》，Vacant Museum，线上", "《日光》，Lodger Gallery，堪萨斯城，美国", "《我们很抱歉地通知您》，LAPSUS，蒂米什瓦拉，罗马尼亚"] } },
   // Part 2 — Inner Wilderness
   { chapterKey: "innerwilderness", part: 2, en: "Inner Wilderness", zh: "内在荒原", start: 2017, end: 2025, credits: { en: ["Passepartout Photo Prize 2021: Catalogue Prize winner", "Publication: 2021 Passepartout Photo Prize Catalogue, 2022", "Publication: 5×7 Photo Book Volume I, Artsin Square, 2025", "Publication: 5×7 Photo Book Volume II, Artsin Square, 2026", "London International Creative Competition (LICC) 2021 Official Selection, Photo/Video", "IPA 2022 Official Selection", "International Color Awards: Winner & Honorable Mention, 2022; Nominee, 2022 and 2023; Honorable Mention, 2025", "Moscow International Foto Awards 2022: Honorable Mention", "Siena International Photo Awards 2022: Finalist", "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary"], zh: ["2021 Passepartout 摄影奖图录奖得主", "出版：《2021 Passepartout 摄影奖图录》，2022", "出版：《5×7 Photo Book Volume I》，Artsin Square，2025", "出版：《5×7 Photo Book Volume II》，Artsin Square，2026", "2021 伦敦国际创意大赛（LICC）官方入选，摄影/视频类", "2022 国际摄影奖（IPA）官方入选", "国际色彩奖：2022 获奖与荣誉奖；2022、2023 提名；2025 荣誉奖", "2022 莫斯科国际摄影奖荣誉奖", "2022 锡耶纳国际摄影奖决赛入围", "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利"] } },
   { chapterKey: "deathvalley", part: 2, en: "Reflections in the Death Valley", zh: "死亡谷倒影", start: 2017, end: 2017, credits: { en: ["Featured on San Francisco Museum of Modern Art (SFMOMA), San Francisco, USA", "Featured on San Francisco Museum of Modern Art (SFMOMA) LensCulture, San Francisco, USA"], zh: ["曾获 San Francisco Museum of Modern Art (SFMOMA) 专题推荐 收录于 LensCulture"] } },
   { chapterKey: "sahara", part: 2, en: "Sahara from 6 to 10: An Archive", zh: "撒哈拉晚六时至早十时", start: 2021, end: 2021 },
   { chapterKey: "highlands", part: 2, en: "Scottish Highlands: Heroism of the Vista", zh: "苏格兰高地：视域的英雄主义", start: 2024, end: 2025, credits: { en: ["London International Creative Competition (LICC) 2024 Shortlist, Photo/Video"], zh: ["入围伦敦国际创意大赛（LICC）候选名单。"] } },
-  { chapterKey: "theater", part: 2, en: "Theater", zh: "剧院", start: 2019, end: 2026, ongoing: true },
+  { chapterKey: "theater", part: 2, en: "Theater", zh: "剧院", start: 2019, end: 2023 },
   // Part 3 — The Unfinished Archive
   { chapterKey: "series:unfinished", part: 3, en: "Unfinished Archive", zh: "未完成的档案", start: 2023, end: 2023, credits: { en: ["Creating Beyond Words, :iidrr Gallery, New York, USA"], zh: ["《超越文字的创造》，:iidrr Gallery，纽约，美国"] } },
   { chapterKey: "series:google", part: 3, en: "Google Searches", zh: "谷歌搜索", start: 2019, end: 2022, credits: { en: ["İz Dünyası: The Waste Land, Akbank Sanat and Open Dialogue İstanbul, Istanbul, Turkey", "Infected Instructions, online"], zh: ["《İz Dünyası：荒原》，Akbank Sanat 与 Open Dialogue İstanbul，伊斯坦布尔，土耳其", "Infected Instructions，线上"] } },

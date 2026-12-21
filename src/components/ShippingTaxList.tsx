@@ -85,12 +85,12 @@ export default function ShippingTaxList() {
       {rows.map((row) => (
         <div
           key={row.labelEn}
-          className="flex items-baseline justify-between gap-8 border-b border-white/10 py-3.5 first:border-t"
+          className="flex items-baseline justify-between gap-8 border-b border-border py-3.5 first:border-t"
         >
-          <dt className="shrink-0 text-[0.65rem] uppercase tracking-[0.22em] text-white/45">
+          <dt className="shrink-0 text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">
             {pickLang(lang, row.labelZh, row.labelEn)}
           </dt>
-          <dd className="text-right text-sm tabular-nums text-white/85">
+          <dd className="text-right text-sm tabular-nums text-foreground">
             {pickLang(lang, row.zh, row.en)}
           </dd>
         </div>
