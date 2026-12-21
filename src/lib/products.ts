@@ -1492,10 +1492,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her pick (2026-12-20): the certificate-card real photo, formerly
   // third, is the cover; the white front and side views follow it.
   "cursor-hair-clip": ["real-cover-wm-20261219.jpg", "cover-white-wm-20261219.jpg", "side-white-wm-20261219.jpg", "real-hand-wm-20261219.jpg", "real-pink-wm-20261219.jpg", "real-tray-wm-20261219.jpg"],
-  // Her order (2026-12-18): the cleaned straight-on photo of the long
-  // painting is the cover, the cleaned small painting second, then the
-  // professional set shot and the exhibition floor shot.
-  "black-mirrors": ["main.jpg", "long-painting-20261218.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg", "exhibition-floor-20261218.jpg", "2.jpg", "3.jpg"],
+  // Her order (2026-12-21): the last three move toward the front, the
+  // third from last (exhibition floor) third and the former last
+  // image (3.jpg) fourth, after the cover and 2.jpg.
+  "black-mirrors": ["main.jpg", "2.jpg", "exhibition-floor-20261218.jpg", "3.jpg", "long-painting-20261218.jpg", "small-painting-20261218.jpg", "set-shot-20261218.jpg"],
   // Her pick (2026-12-17): the close-up cut-paper photo is the cover.
   // Her order (2026-12-18): the two in-book photos (7.webp, 6.webp)
   // second and third; the copies she resent that day were the same

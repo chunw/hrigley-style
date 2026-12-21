@@ -5,6 +5,7 @@ import { photographyWorks } from "@/lib/photography";
 import { remainsWorks } from "@/lib/remains";
 import { spiritWorks, spiritCatalogOrder, spiritCoverImage } from "@/lib/21spirit";
 import { formatOptionSummary, productOptionSummary, watercolorOptionSummary } from "@/lib/optionSummary";
+import { motifOnlyItemIds } from "@/lib/motifIndex";
 
 const DEFAULT_PRINT_INFO = '23 × 30 cm fine art matte paper print';
 const DEFAULT_PRINT_INFO_ZH = '23 × 30 厘米精细艺术哑光纸印刷品';
@@ -126,7 +127,7 @@ function buildCatalogProducts(showAll: boolean) {
     };
   }),
   ...spiritWorks
-    .filter((w) => !w.hidden && !w.catalogOnly && (showAll || w.showInStorefront !== false))
+    .filter((w) => !w.hidden && (!w.catalogOnly || motifOnlyItemIds.has(`spirit-${w.id}`)) && (showAll || w.showInStorefront !== false))
     .map((w) => {
     const paddedId = w.id.padStart(2, "0");
     return {
