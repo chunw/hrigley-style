@@ -13,9 +13,10 @@ import { useProducts } from "@/hooks/useProducts";
 import { motifs, motifOnlyItemIds, type Motif } from "@/lib/motifIndex";
 
 // The shop's four views of itself (Grid / Map / Timeline / Motifs). The
-// Timeline view carries the stream graph with the works timeline below it
-// (her call, 2026-12-21: the old Stream tab renamed Timeline, the old
-// Timeline tab removed).
+// Timeline view is two columns (her call, 2026-12-21): the left column
+// carries the stream graph with the works timeline below it, the right
+// column shows the stream details and products. The old Stream tab was
+// renamed Timeline and the old Timeline tab removed the same day.
 // shared by the /index page and the homepage shop section (her call,
 // 2026-12-08: the homepage grid becomes these four views, reusing this
 // one component rather than a second copy). The header row carries the
@@ -243,10 +244,13 @@ const IndexViews = ({ title, headerClassName, defaultView = "timeline", catalogB
       </section>
       {view === "timeline" ? (
         <section className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
-          <StreamView />
-          <div className="mt-4 bg-neutral-950 px-4 py-2 sm:px-8">
-            <AboutWorksTimeline />
-          </div>
+          <StreamView
+            belowGraph={
+              <div className="mt-4 bg-neutral-950 px-4 py-2 sm:px-8">
+                <AboutWorksTimeline />
+              </div>
+            }
+          />
         </section>
       ) : view === "map" ? (
         <MindMapView />
