@@ -25,6 +25,13 @@ export const motifs: Motif[] = [
     items: ["photography-6", "photography-13", "self-portrait-card"],
   },
   {
+    id: "abstract",
+    nameEn: "Abstract",
+    nameZh: "抽象",
+    seeAlso: ["residue", "landscape"],
+    items: ["watercolor-7", "watercolor-24", "watercolor-52"],
+  },
+  {
     id: "miniature-food",
     nameEn: "Miniature food",
     nameZh: "微缩食物",
@@ -163,3 +170,9 @@ export const featuredBySfmomaItems: ReadonlySet<string> = new Set(
 );
 export const isFeaturedBySfmomaItem = (gridId: string) =>
   featuredBySfmomaItems.has(gridId);
+
+/** Works filed under a motif by her direction even though they are not
+ * in the storefront grid (the Medellin rooftops card, watercolor-52,
+ * filed under Abstract 2026-12-21). The Motifs view shows these;
+ * the grid and every other surface keep their own visibility rules. */
+export const motifOnlyItemIds: ReadonlySet<string> = new Set(["watercolor-52"]);
