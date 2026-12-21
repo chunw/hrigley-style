@@ -15,7 +15,7 @@ import { spiritWorks, spiritCoverImage, catalogMeta as spiritMeta } from "@/lib/
 // Until then the form shows its error state with a mailto fallback.
 // The token is shared with that script. It sits in the page, so it is
 // spam friction, not a secret.
-export const POSTCARD_DESK_ENDPOINT = "REPLACE_WITH_APPS_SCRIPT_WEB_APP_URL";
+export const POSTCARD_DESK_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBMlqOAfKU0WjNZ8Hhu2CUXuusxuSTr9jSfaZEDJZSp3vgf7GlJp1Utf-iew6jpD0o/exec";
 export const POSTCARD_DESK_TOKEN = "9189810669b4b7e8585e0e5cebabec4b";
 
 // The postcard desk's selectable set, derived from the shop's own data
