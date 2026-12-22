@@ -21,9 +21,9 @@ const AboutSection = () => {
           </>
         )}
 
-        {/* Row 1: the artist bio on its own. Markets & pop-ups used to
-            share this row; they close the page now (her call,
-            2026-12-04, see the bottom of this section). */}
+        {/* Row 1: the artist bio on its own. Markets & pop-ups sit
+            below this row, above Shipping & delivery (her call,
+            2026-12-22). */}
         <div className="about-columns">
           <aside className="about-bio-column">
             {/* Her photo opens the bio column, the same small round
@@ -44,6 +44,12 @@ const AboutSection = () => {
           <div className="min-w-0 flex-1">
             <AboutWorksTimeline />
           </div>
+        </div>
+
+        {/* Markets & pop-ups (her call, 2026-12-22): above Shipping &
+            delivery, below the bio and Works Timeline row. */}
+        <div className="about-markets-bottom">
+          <MarketsSection />
         </div>
 
         {/* Shipping & delivery (her call, 2026-12-22): moved above the
@@ -106,12 +112,6 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Markets & pop-ups close the page (her call, 2026-12-04): the
-            popup list is the last block on the About page, below the
-            studio photo and the gallery. */}
-        <div className="about-markets-bottom">
-          <MarketsSection />
-        </div>
       </div>
       {showEmail && <EmailDialog onClose={() => setShowEmail(false)} />}
     </section>
