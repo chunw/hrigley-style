@@ -340,14 +340,14 @@ const PostcardDesk = () => {
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-8">
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-8">
           {visible.map((c) => (
             <button key={c.id} type="button" onClick={() => choose(c)} className="group text-left">
               <img
                 src={c.image}
                 alt={title(c)}
                 loading="lazy"
-                className="aspect-[3/2] w-full bg-neutral-900 object-cover transition-opacity group-hover:opacity-85"
+                className="h-auto w-full transition-opacity group-hover:opacity-85"
               />
               <span className="mt-4 block text-[11px] font-bold uppercase tracking-[0.2em] text-white/55">
                 {seriesName(c.seriesEn, c.seriesZh)}
