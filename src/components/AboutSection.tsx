@@ -46,19 +46,9 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Row 2: the studio gallery at full width (her layout call,
-            2026-12-19: stacked, so the gallery takes all the width;
-            the Breakfast Residuals No. 1 wall photo that stood above
-            it moved into the gallery itself the same evening). */}
-        <div className="mt-16 text-left sm:mt-24">
-          <div className="w-full min-w-0">
-            <AboutGallery />
-          </div>
-        </div>
-
-        {/* Shipping & delivery (her call, 2026-12-04): the two settled
-            USPS tiers, at the end of the page just above Markets. The
-            tier data is shared with the cart's delivery table. */}
+        {/* Shipping & delivery (her call, 2026-12-22): moved above the
+            studio gallery. The tier data is shared with the cart's
+            delivery table. */}
         <div className="mx-auto mt-24 max-w-2xl border-t border-border pt-12 text-left">
           <h2
             className="text-3xl font-normal text-foreground sm:text-4xl"
@@ -105,6 +95,15 @@ const AboutSection = () => {
               </>
             ))}
           </p>
+        </div>
+
+        {/* The studio gallery at full width, below Shipping & delivery
+            (her layout call, 2026-12-22; stacked full width since
+            2026-12-19). */}
+        <div className="mt-16 text-left sm:mt-24">
+          <div className="w-full min-w-0">
+            <AboutGallery />
+          </div>
         </div>
 
         {/* Markets & pop-ups close the page (her call, 2026-12-04): the
