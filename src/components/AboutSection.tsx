@@ -81,11 +81,11 @@ const AboutSection = () => {
           <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
             {pickLang(lang, (
               <>
-                有问题，或者打个招呼？
+                关于订单有问题？请
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
-                  发邮件给我
+                  发邮件
                 </button>
-                ，或者在 Instagram 上找我{" "}
+                ，或在 Instagram 私信{" "}
                 <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
                   @chunwang.art
                 </a>
@@ -93,11 +93,11 @@ const AboutSection = () => {
               </>
             ), (
               <>
-                Questions, or say hi? Please{" "}
+                Questions about your order? Please{" "}
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
-                  email me
+                  email
                 </button>
-                , or find me on Instagram{" "}
+                {" "}or direct message on Instagram{" "}
                 <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
                   @chunwang.art
                 </a>{" "}
