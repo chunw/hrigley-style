@@ -26,6 +26,38 @@ const PINK = "#f47bbc";
 
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
+// Grid images show whole, never cropped, at roughly equal area: a
+// landscape 3:2 card fills the column width, and every other ratio
+// gets the width that gives it the same area (two thirds of the
+// column width squared). Portrait cards come out narrower and
+// taller instead of dwarfing the landscape ones. The fixed stage
+// height keeps captions aligned across a row.
+const PostcardGridImage = ({ src, alt }: { src: string; alt: string }) => {
+  const [widthPct, setWidthPct] = useState<number | null>(null);
+  const measure = (img: HTMLImageElement | null) => {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    setWidthPct(Math.min(100, Math.sqrt((2 / 3) * ratio) * 100));
+  };
+  return (
+    <span className="flex aspect-[12/13] items-center justify-center">
+      <img
+        ref={(img) => {
+          if (img?.complete) measure(img);
+        }}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={(e) => measure(e.currentTarget)}
+        style={{ width: widthPct === null ? undefined : `${widthPct}%` }}
+        className={`h-auto max-h-full transition-opacity group-hover:opacity-85 ${
+          widthPct === null ? "w-2/3 opacity-0" : ""
+        }`}
+      />
+    </span>
+  );
+};
+
 const PostcardDesk = () => {
   const { lang } = useLanguage();
   const { forceDark } = useTheme();
@@ -343,12 +375,7 @@ const PostcardDesk = () => {
         <div className="mt-10 grid grid-cols-2 items-start gap-x-5 gap-y-12 md:grid-cols-3 md:gap-x-8">
           {visible.map((c) => (
             <button key={c.id} type="button" onClick={() => choose(c)} className="group text-left">
-              <img
-                src={c.image}
-                alt={title(c)}
-                loading="lazy"
-                className="h-auto w-full transition-opacity group-hover:opacity-85"
-              />
+              <PostcardGridImage src={c.image} alt={title(c)} />
               <span className="mt-4 block text-[11px] font-bold uppercase tracking-[0.2em] text-white/55">
                 {seriesName(c.seriesEn, c.seriesZh)}
               </span>
