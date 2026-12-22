@@ -1264,7 +1264,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     category_zh: "家居",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
-    price: 7,
+    price: 8,
     currency: "USD",
     description: "Hand-sculpted: one sunny-side-up egg, one strip of bacon. Here to hold down your receipts, takeout menus, and that to-do list you'll never finish.",
     detailed_description_html: `<p>A perfectly committed relationship.</p><p>One sunny-side-up egg and one strip of bacon, permanently holding hands on your fridge. Slightly useful for holding up that receipt you will never expense, a takeout menu from 2022, or a to-do list titled "be more productive."</p><p>Hand-sculpted and painted in the studio, each pair is a little different, like real breakfast. Strong magnet, soft personality.</p><p>Slightly useful. Mostly emotional support.</p><p>Details:<br>Hand-sculpted, hand-painted<br>Strong fridge-grade magnet<br>Approx. 4 cm - 5 cm, fits in a real pan, if the pan was for ants<br>Not edible. Very holdable.</p>`,
@@ -1456,7 +1456,9 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // is the same photo as the cover-20261208.jpg cover, and the sticker
   // packet main-png-wm is a second watermarked copy of main.PNG.
   "nyc-hotdog-clip": ["main.JPG"],
-  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg"],
+  // Egg & Bacon 2026-12-21: plate and fork photo out, fridge close crop
+  // replaced by the wider grid fridge photo, certificate card last.
+  "egg-bacon-breakfast-magnet": ["01.jpg", "03.jpg", "3.webp", "main.jpg", "1.webp", "1-wm-20261219.jpg", "fridge-20261205.jpg", "fridge-20261205-wm-20261219.jpg"],
   "mixology-planter-4": ["IMG_3486.jpg", "After Hours Altar_1.jpg", "cover-instagram-20261218.jpg"],
   "self-portrait-card": ["self-portrait-print-300dpi.jpg", "self-portrait-2019.webp", "self-portrait-print-300dpi-20261208.jpg", "decay-sfmoma-header-20261208.jpg"],
   "spiked-cupcake-choker": ["0.webp", "6.jpg", "cover-prev.png", "main copy.webp", "cover-in-hand-20261203.webp", "cover-full-2026-12-03.webp", "cover-wm-20261219.jpg", "8.jpg", "8-wm-20261219.jpg", "wearing-wm-20261220.jpg"],
@@ -1545,7 +1547,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // moves to second, the rest keep their order.
   "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "wearing-clear-wm-20261221.jpg", "4.jpg", "poster-wm-20261219.jpg"],
   "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
-  "egg-bacon-breakfast-magnet": ["main.jpg", "hands-20261205.jpg", "fridge-20261205.jpg"],
+  "egg-bacon-breakfast-magnet": ["cover-wm-20261219.jpg", "hands-20261205-wm-20261219.jpg", "fridge-grid-wm-20261221.jpg", "6.jpg"],
   "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
 
