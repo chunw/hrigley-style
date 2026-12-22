@@ -19,6 +19,7 @@ export const CV_SECTIONS: { heading: string; entries: { year: string; head: stri
     { year: "2020 - 2022", head: "IMMEMORY: On COVID-19 | Executive Curator & Developer Webby Award Official Nominee (2021) by IADAS in the Cultural Blog/Website category." },
   ] },
   { heading: "Awards & Recognition", entries: [
+    { year: "2026", head: "RWS Open 2027 Longlist, Royal Watercolour Society, London, UK", body: "Longlisted works: Breakfast Residuals; Notes from the Road - Mexico (watercolor)" },
     { year: "2026", head: "The 21st Annual w3 Awards, Silver Winner in Category: General Websites - Arts & Culture, presented by the Academy of Interactive and Visual Arts (AIVA)", body: "Awarded work: Negotiated Intelligence (website)" },
     { year: "2026", head: "WeDirectory, Project of the Day", body: "Awarded work: Chun Wang Studio (website)" },
     { year: "2026", head: "2026 Global Auspicious Zodiac Design Competition Winner, organized by Central Academy of Fine Arts (China) & Beijing Municipal Bureau of Culture and Tourism", body: "Awarded work: It’s a Soft Happy Day (illustration), Leap Forward (poster design)" },
