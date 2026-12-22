@@ -21,9 +21,9 @@ const AboutSection = () => {
           </>
         )}
 
-        {/* Row 1: the artist bio on its own. Markets & pop-ups used to
-            share this row; they close the page now (her call,
-            2026-12-04, see the bottom of this section). */}
+        {/* Row 1: the artist bio on its own. Markets & pop-ups sit
+            below this row, above Shipping & delivery (her call,
+            2026-12-22). */}
         <div className="about-columns">
           <aside className="about-bio-column">
             {/* Her photo opens the bio column, the same small round
@@ -46,20 +46,16 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Row 2: the studio gallery at full width (her layout call,
-            2026-12-19: stacked, so the gallery takes all the width;
-            the Breakfast Residuals No. 1 wall photo that stood above
-            it moved into the gallery itself the same evening). */}
-        <div className="mt-16 text-left sm:mt-24">
-          <div className="w-full min-w-0">
-            <AboutGallery />
-          </div>
+        {/* Markets & pop-ups (her call, 2026-12-22): above Shipping &
+            delivery, below the bio and Works Timeline row. */}
+        <div className="about-markets-bottom">
+          <MarketsSection />
         </div>
 
-        {/* Shipping & delivery (her call, 2026-12-04): the two settled
-            USPS tiers, at the end of the page just above Markets. The
-            tier data is shared with the cart's delivery table. */}
-        <div className="mx-auto mt-24 max-w-2xl border-t border-border pt-12 text-left">
+        {/* Shipping & delivery (her call, 2026-12-22): moved above the
+            studio gallery. The tier data is shared with the cart's
+            delivery table. */}
+        <div className="mx-auto mt-24 max-w-2xl pt-12 text-left">
           <h2
             className="text-3xl font-normal text-foreground sm:text-4xl"
             style={{
@@ -81,11 +77,11 @@ const AboutSection = () => {
           <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
             {pickLang(lang, (
               <>
-                有问题，或者打个招呼？
+                关于订单有问题？请
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
-                  发邮件给我
+                  发邮件
                 </button>
-                ，或者在 Instagram 上找我{" "}
+                ，或在 Instagram 私信{" "}
                 <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
                   @chunwang.art
                 </a>
@@ -93,11 +89,11 @@ const AboutSection = () => {
               </>
             ), (
               <>
-                Questions, or say hi? Please{" "}
+                Questions about your order? Please{" "}
                 <button type="button" onClick={() => setShowEmail(true)} className="underline underline-offset-4">
-                  email me
+                  email
                 </button>
-                , or find me on Instagram{" "}
+                {" "}or direct message on Instagram{" "}
                 <a href="https://www.instagram.com/chunwang.art/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
                   @chunwang.art
                 </a>{" "}
@@ -107,12 +103,15 @@ const AboutSection = () => {
           </p>
         </div>
 
-        {/* Markets & pop-ups close the page (her call, 2026-12-04): the
-            popup list is the last block on the About page, below the
-            studio photo and the gallery. */}
-        <div className="about-markets-bottom">
-          <MarketsSection />
+        {/* The studio gallery at full width, below Shipping & delivery
+            (her layout call, 2026-12-22; stacked full width since
+            2026-12-19). */}
+        <div className="mt-16 text-left sm:mt-24">
+          <div className="w-full min-w-0">
+            <AboutGallery />
+          </div>
         </div>
+
       </div>
       {showEmail && <EmailDialog onClose={() => setShowEmail(false)} />}
     </section>

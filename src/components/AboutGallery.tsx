@@ -83,8 +83,9 @@ const PHOTOS: GalleryPhoto[] = [
     // collage only). Put first as the newest gallery photo. The caption is
     // Beignet's draft, pending her review.
     src: "/about/gallery-market-july-2026-12-04.webp",
-    captionEn: "At the market, July 2026.",
-    captionZh: "2026 年 7 月，摆摊现场。",
+    captionEn:
+      "At the PopUp Gallery market, Hotel Alameda High Line, Chelsea, New York, July 2026.",
+    captionZh: "2026 年 7 月，纽约切尔西 Hotel Alameda High Line，PopUp Gallery 市集现场。",
   },
   {
     src: "/about/gallery-1.jpg",
@@ -262,10 +263,12 @@ const PHOTOS: GalleryPhoto[] = [
     // original on the wall with its exhibition label. It stood as the
     // large photo above the gallery until her call on 2026-12-19 to
     // move it into the studio gallery; the product listing keeps the
-    // same photo. Caption and link carried over from the large photo.
+    // same photo. Caption names the exhibition, year only (her call
+    // 2026-12-22); the Chinese is a draft pending her review.
     src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
+    captionEn:
+      "Breakfast Residuals No. 1, framed original, installed at Forms Before Dissolving, Apsara Studio Gallery, London, 2026.",
+    captionZh: "《早餐残留其一》，装框原作，展于 Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026 年。",
     captionLink: "/watercolors/1",
   },
   {
@@ -300,20 +303,6 @@ const PHOTOS: GalleryPhoto[] = [
         { path: "/product/toaster-necklace", nameEn: "Toaster Necklace", nameZh: "面包机项链" },
       ],
     },
-  },
-  {
-    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
-    // framed original with its certificate of authenticity, moved to the
-    // end of the gallery on her call 2026-12-21. Invisible
-    // watermark SHOP P2YCQHD8. The duplicate copy of this same photo
-    // that stood at plate 22 was removed on her call 2026-12-21.
-    // The caption states the
-    // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
-    captionEn:
-      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其一，装框原作和真品证书",
-    captionLink: "/watercolors/1",
   },
 ];
 

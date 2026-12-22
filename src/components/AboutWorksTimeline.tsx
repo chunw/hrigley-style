@@ -108,9 +108,15 @@ const AboutWorksTimeline = () => {
   const years = Array.from({ length: YEAR_COUNT }, (_, i) => TIMELINE_YEARS.first + i);
   return (
     <section className="border-b border-white/25 py-6 text-left">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
-        {pickLang(lang, "作品时间线", "Works Timeline")}
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.32em] text-white/50">
+          {pickLang(lang, "作品时间线", "Works Timeline")}
+        </h2>
+        <p className="ml-auto text-right text-[13px] text-white/60">
+          <span aria-hidden="true">🛍️</span>{" "}
+          {pickLang(lang, "可在商店购买", "Available in the shop")}
+        </p>
+      </div>
       <div className="mt-6">
         <div className="relative">
           {/* Year axis */}
