@@ -61,6 +61,9 @@ export const seriesList: WatercolorSeries[] = [
 历史实际就是这样存在的，
 人们在它底下买东西、吃饭、开车、离开，
 多半头都不抬。`,
+    exhibitions: [
+      { en: "RWS Open 2027 Longlist, Royal Watercolour Society, London, UK, 2026", zh: "RWS Open 2027 长名单，Royal Watercolour Society，伦敦，英国，2026" },
+    ],
   },
   {
     id: "I",
@@ -74,6 +77,7 @@ export const seriesList: WatercolorSeries[] = [
     introAttributionZh: `节选自 Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026 年 5 月 29 日。`,
     introAttributionUrl: "https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/",
     exhibitions: [
+      { en: "RWS Open 2027 Longlist, Royal Watercolour Society, London, UK, 2026", zh: "RWS Open 2027 长名单，Royal Watercolour Society，伦敦，英国，2026" },
       { en: "Forms Before Dissolving, Apsara Studio Gallery, London, UK, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国，2026" },
       { en: "Global Horizons 2026, online, 2026", zh: "《全球视野 2026》，线上，2026" },
     ],
@@ -371,6 +375,8 @@ The Zapatista movement, the EZLN, is made up mainly of Maya farmers (Tzotzil, Tz
     country: "Mexico",
     countryZh: "墨西哥",
     cardImage: "/watercolors/47/card-front-wm-20261219.jpg",
+    contextHtml: `<p>Longlisted for <a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>, Royal Watercolour Society, London, UK.</p>`,
+    contextHtmlZh: `<p>入选英国伦敦 Royal Watercolour Society《<a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>》长名单。</p>`,
     series: "IV",
     printInCatalog: true,
     showInStorefront: false,
@@ -928,15 +934,15 @@ to blow up my inhale.`,
     mediumZh: "纸本水彩",
     dimensions: "23 × 31 cm",
     dimensionsZh: "23 × 31 厘米",
-    description: `Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London UK, 2026.`,
-    descriptionZh: `曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026）。`,
+    description: `Longlisted for <a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>, Royal Watercolour Society, London, UK. Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London UK, 2026.`,
+    descriptionZh: `入选英国伦敦 Royal Watercolour Society《<a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>》长名单。曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026）。`,
     // Provenance block in the After Hours Altar format (her call,
     // 2026-12-16): exhibition sentence, Maria Hill excerpt in
     // italic, attribution only at the end. Excerpt and attribution
     // wording verbatim from RESIDUALS_HILL_REVIEW (bookSeries.ts),
     // as printed in the book; dates from exhibitions.ts.
-    contextHtml: `<p>Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London, UK, May 2026.</p><blockquote style="font-style:italic"><p>Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.</p></blockquote><p>Excerpted from: <a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026</a>.</p>`,
-    contextHtmlZh: `<p>曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026 年 5 月）。</p><blockquote style="font-style:italic"><p>《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。</p></blockquote><p>节选自：<a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日</a>。</p>`,
+    contextHtml: `<p>Longlisted for <a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>, Royal Watercolour Society, London, UK.</p><p>Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London, UK, May 2026.</p><blockquote style="font-style:italic"><p>Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.</p></blockquote><p>Excerpted from: <a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026</a>.</p>`,
+    contextHtmlZh: `<p>入选英国伦敦 Royal Watercolour Society《<a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>》长名单。</p><p>曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026 年 5 月）。</p><blockquote style="font-style:italic"><p>《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。</p></blockquote><p>节选自：<a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日</a>。</p>`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
     // Her call (2026-12-07): the print splits off into its own listing
     // (product breakfast-residuals-no-1-print, same 23 x 30 cm print at

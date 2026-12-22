@@ -16,8 +16,12 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
     { en: "Fun In Progress, Times Square, New York, USA & HMVC Gallery New York virtual showroom, New York, USA, February 1 – 28, 2026", zh: "《进行中的乐趣》，时代广场，纽约，美国，及 HMVC Gallery 纽约虚拟展厅，纽约，美国，2026年2月1 – 28日" },
   ],
   "residuals": [
+    { en: "RWS Open 2027 Longlist, Royal Watercolour Society, London, UK, 2026", zh: "RWS Open 2027 长名单，Royal Watercolour Society，伦敦，英国，2026年" },
     { en: "Forms Before Dissolving, Apsara Studio Gallery, London, UK, May 23 – 25, 2026", zh: "Forms Before Dissolving，Apsara Studio Gallery，伦敦，英国，2026年5月23 – 25日" },
     { en: "Global Horizons 2026, online, April 17 – May 17, 2026", zh: "《全球视野 2026》，线上，2026年4月17日 – 5月17日" },
+  ],
+  "road": [
+    { en: "RWS Open 2027 Longlist, Royal Watercolour Society, London, UK, 2026", zh: "RWS Open 2027 长名单，Royal Watercolour Society，伦敦，英国，2026年" },
   ],
   "shop": [
     { en: "POP UP GALLERY NEW YORK, Hotel Alameda High Line, New York, USA, July 11, 2026", zh: "POP UP GALLERY NEW YORK，Hotel Alameda High Line，纽约，美国，2026年7月11日" },
