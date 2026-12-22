@@ -157,12 +157,13 @@ const SERIES_ORDER = [
 ];
 
 // Removed from the desk only, at her word on 2026-12-21. The three
-// double-sided prints stay listed and on sale everywhere else; they
-// are simply not selectable here.
+// double-sided prints and Breakfast Residuals No. 3 stay listed and on
+// sale everywhere else; they are simply not selectable here.
 const POSTCARD_DESK_EXCLUDED_IDS = new Set([
   "spirit-1",
   "product-from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
   "product-bubbles-on-red-meanwhile-humans-print",
+  "watercolor-3",
 ]);
 
 export const postcardChoices: PostcardChoice[] = [
