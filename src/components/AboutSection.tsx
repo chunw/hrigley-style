@@ -49,7 +49,7 @@ const AboutSection = () => {
         {/* Shipping & delivery (her call, 2026-12-22): moved above the
             studio gallery. The tier data is shared with the cart's
             delivery table. */}
-        <div className="mx-auto mt-24 max-w-2xl border-t border-border pt-12 text-left">
+        <div className="mx-auto mt-24 max-w-2xl pt-12 text-left">
           <h2
             className="text-3xl font-normal text-foreground sm:text-4xl"
             style={{
