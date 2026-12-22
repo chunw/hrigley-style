@@ -229,7 +229,11 @@ const PostcardDesk = () => {
               })}
               <div>
                 <label htmlFor="pd-note" className={labelClass}>
-                  {pickLang(lang, "想写在卡上的话（选填）", "Note for the card (optional)")}
+                  {pickLang(
+                    lang,
+                    "关于这次寄送的其他备注（选填）",
+                    "Additional notes about this request (optional)",
+                  )}
                 </label>
                 <textarea
                   id="pd-note"
@@ -237,8 +241,8 @@ const PostcardDesk = () => {
                   rows={3}
                   placeholder={pickLang(
                     lang,
-                    "留空的话，我自己写一句。",
-                    "Leave it blank and I'll write something of my own.",
+                    "还有什么要告诉我的，写这里。",
+                    "Anything else I should know about this request.",
                   )}
                   className={`${inputClass} resize-none`}
                 />
