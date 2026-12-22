@@ -301,20 +301,6 @@ const PHOTOS: GalleryPhoto[] = [
       ],
     },
   },
-  {
-    // Her photo (2026-12-12): Chun holding the Breakfast Residuals No. 1
-    // framed original with its certificate of authenticity, moved to the
-    // end of the gallery on her call 2026-12-21. Invisible
-    // watermark SHOP P2YCQHD8. The duplicate copy of this same photo
-    // that stood at plate 22 was removed on her call 2026-12-21.
-    // The caption states the
-    // option shown, framed original with certificate, linking to its page.
-    src: "/about/gallery-holding-breakfast-no1-20261212-wm-20261219.jpg",
-    captionEn:
-      "Breakfast Residuals No. 1, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其一，装框原作和真品证书",
-    captionLink: "/watercolors/1",
-  },
 ];
 
 const LEAVES = Math.ceil(PHOTOS.length / 2);
