@@ -648,12 +648,6 @@ export default function WallPreview() {
       <Header />
       <main className="flex-1 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            to="/catalogs"
-            className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {pickLang(lang, "← 返回作品系列", "← Back to Catalogs")}
-          </Link>
           <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
             <div>
               <h1 className="shop-title gloria-title text-4xl leading-none">
