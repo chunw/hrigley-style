@@ -63,6 +63,8 @@ const STRINGS = {
     fullscreen: "Fullscreen",
     exitFullscreen: "Exit fullscreen",
     centreLabel: "Centre, Chun Wang. Drag to move.",
+    zoomHint:
+      "Scroll to zoom in and out, or use the + and − buttons. Drag the background to move around the map.",
   },
   zh: {
     pageTitle: "商店地图",
@@ -83,6 +85,7 @@ const STRINGS = {
     fullscreen: "全屏",
     exitFullscreen: "退出全屏",
     centreLabel: "中心：王淳。拖动可移动。",
+    zoomHint: "滚动鼠标放大缩小，也可以用 + 和 − 按钮。拖动空白处移动地图。",
   },
 } as const;
 
@@ -879,6 +882,7 @@ const MindMapView = ({ variant = "embedded" }: { variant?: "embedded" | "page" }
                 </div>
               )}
             </div>
+            <p className="mb-2 text-xs text-muted-foreground">{strings.zoomHint}</p>
 
             <div
               ref={setScrollRef}

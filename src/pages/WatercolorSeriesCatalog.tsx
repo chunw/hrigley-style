@@ -1,5 +1,5 @@
 import { pickLang } from "@/lib/bilingual";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import CatalogExhibitions from "@/components/CatalogExhibitions";
 import Footer from "@/components/Footer";
@@ -156,12 +156,6 @@ const WatercolorSeriesCatalog = () => {
       <Header />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-6 md:px-10 py-10 md:py-14">
-        <div className="relative z-10 mb-6">
-          <Link to="/watercolor-catalog" className="font-helvetica text-xs text-muted-foreground hover:text-foreground transition-colors">
-            ← {pickLang(lang, catalogMeta.zh, catalogMeta.en)}
-          </Link>
-        </div>
-
         <header>
           <p className="small-title mt-3 text-4xl">{pickLang(lang, series.chineseName, series.englishName)}</p>
           {isRoad && works[0] && (

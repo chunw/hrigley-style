@@ -156,19 +156,31 @@ const SERIES_ORDER = [
   remainsMeta.en,
 ];
 
+// Removed from the desk only, at her word on 2026-12-21. The three
+// double-sided prints and Breakfast Residuals No. 3 stay listed and on
+// sale everywhere else; they are simply not selectable here.
+const POSTCARD_DESK_EXCLUDED_IDS = new Set([
+  "spirit-1",
+  "product-from-covid-19-to-the-end-of-neoliberalism-double-sided-print",
+  "product-bubbles-on-red-meanwhile-humans-print",
+  "watercolor-3",
+]);
+
 export const postcardChoices: PostcardChoice[] = [
   ...fromWatercolors,
   ...fromPhotography,
   ...fromSpirit,
   ...fromRemains,
   ...fromProducts,
-].sort((a, b) => {
-  const rank = (s: string) => {
-    const i = SERIES_ORDER.indexOf(s);
-    return i === -1 ? SERIES_ORDER.length : i;
-  };
-  return rank(a.seriesEn) - rank(b.seriesEn);
-});
+]
+  .filter((c) => !POSTCARD_DESK_EXCLUDED_IDS.has(c.id))
+  .sort((a, b) => {
+    const rank = (s: string) => {
+      const i = SERIES_ORDER.indexOf(s);
+      return i === -1 ? SERIES_ORDER.length : i;
+    };
+    return rank(a.seriesEn) - rank(b.seriesEn);
+  });
 
 export const postcardSeries: { en: string; zh: string; count: number }[] = (() => {
   const seen = new Map<string, { en: string; zh: string; count: number }>();
