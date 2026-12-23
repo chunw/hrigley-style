@@ -96,6 +96,7 @@ const WatercolorSeriesCatalog = () => {
             year: "",
             highlight: isHighlightedGridItem(p.id),
             soldOut: !!(p as { soldOut?: boolean }).soldOut,
+            soldOriginal: !!(p as { soldOriginal?: boolean }).soldOriginal,
           })
         ),
       ].sort((a, b) => gridScore(a) - gridScore(b))

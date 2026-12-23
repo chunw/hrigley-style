@@ -237,6 +237,10 @@ export interface Watercolor {
   framedDimensions?: string;
   framedDimensionsZh?: string;
   soldOut?: boolean;
+  // Whole-listing sold unique original (her call, 2026-12-22): label
+  // reads SOLD / 已售, not SOLD OUT / 售罄. Option-level original sales
+  // derive the same label from soldOutOptions framed-original.
+  soldOriginal?: boolean;
   // Not for sale (her call, 2026-12-18, Lunch Residuals No. 5): the
   // listing stays visible in its series catalog with a NOT FOR SALE
   // badge, the detail page shows no purchase entry, same pattern as
@@ -1527,6 +1531,8 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     soldOut: true,
+    // Sold original (her confirmation, 2026-12-22): label SOLD / 已售.
+    soldOriginal: true,
   },
 
   {

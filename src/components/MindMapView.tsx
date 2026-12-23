@@ -39,6 +39,7 @@ type ShopItem = {
   collections?: string[];
   collections_zh?: string[];
   soldOut?: boolean;
+  soldOriginal?: boolean;
   notForSale?: boolean;
   showInStorefront?: boolean;
 };
@@ -1025,7 +1026,7 @@ const MindMapView = ({ variant = "embedded" }: { variant?: "embedded" | "page" }
                                   {showDetails && item.soldOut && (
                                     <span className="absolute left-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 p-1 text-center shadow-lg">
                                       <span className={`font-helvetica uppercase leading-tight text-white ${pickLang(lang, "text-[13px] tracking-[0.08em]", "text-[8px] tracking-[0.1em]")}`}>
-                                        {t.productDetails.soldOut}
+                                        {item.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}
                                       </span>
                                     </span>
                                   )}

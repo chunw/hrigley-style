@@ -353,7 +353,7 @@ const ProductDetails = () => {
             {product.soldOut && (
               <div className="pt-4">
                 <div className="w-full border border-foreground/30 px-8 py-4 text-center font-helvetica text-sm uppercase tracking-[0.15em] text-muted-foreground">
-                  {pickLang(lang, "售罄", "Sold Out")}
+                  {(product as { soldOriginal?: boolean }).soldOriginal ? pickLang(lang, "已售", "SOLD") : pickLang(lang, "售罄", "Sold Out")}
                 </div>
               </div>
             )}

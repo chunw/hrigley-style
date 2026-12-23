@@ -235,6 +235,7 @@ function buildCatalogProducts(showAll: boolean) {
         showInStorefront: w.showInStorefront !== false,
         notForSale: w.notForSale === true,
         soldOut: w.soldOut || allOptionsSoldOut,
+        soldOriginal: Boolean(w.soldOriginal || (w.soldOutOptions ?? []).includes("framed-original")),
         detailPath: `/watercolors/${w.id}`,
         optionSummary: w.notForSale ? undefined : watercolorOptionSummary(w, false),
         optionSummary_zh: w.notForSale ? undefined : watercolorOptionSummary(w, true),

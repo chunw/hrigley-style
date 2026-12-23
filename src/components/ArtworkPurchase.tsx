@@ -16,6 +16,8 @@ export interface ArtworkCartOption {
   noteEn?: string;
   noteZh?: string;
   soldOut?: boolean;
+  // Sold unique original option: label SOLD / 已售 (her call, 2026-12-22).
+  soldOriginal?: boolean;
 }
 
 // Her rule, 2026-12-09: every print of 9 x 12 inches or larger is
@@ -40,6 +42,7 @@ interface ArtworkPurchaseProps {
   // first option as the default.
   defaultOptionKey?: string;
   soldOut?: boolean;
+  soldOriginal?: boolean;
 }
 
 // Purchase block for artwork detail pages: option selector (when a work has
@@ -49,7 +52,7 @@ interface ArtworkPurchaseProps {
 // decimals ("$4.50"), never a bare "$4.5".
 const formatPrice = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, soldOut }: ArtworkPurchaseProps) => {
+const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, soldOut, soldOriginal }: ArtworkPurchaseProps) => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
   const defaultIndex = Math.max(0, options.findIndex((o) => o.key === defaultOptionKey));
@@ -99,7 +102,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
               } ${option.soldOut ? "opacity-60" : ""}`}
             >
               {optionLabel(option)} ${formatPrice(option.price)}
-              {option.soldOut ? ` ${t.productDetails.soldOut}` : ""}
+              {option.soldOut ? ` ${option.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}` : ""}
             </button>
           ))}
         </div>
@@ -120,7 +123,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
         disabled={soldOut || selected.soldOut}
         className={`shop-btn-primary w-full ${soldOut || selected.soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
       >
-        {soldOut || selected.soldOut ? t.productDetails.soldOut : pickLang(lang, "加入购物车", "Add to Cart")}
+        {soldOut || selected.soldOut ? (soldOriginal || selected.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut) : pickLang(lang, "加入购物车", "Add to Cart")}
       </button>
 
     </div>

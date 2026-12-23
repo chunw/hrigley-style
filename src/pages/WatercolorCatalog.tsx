@@ -112,7 +112,7 @@ export const WorkCard = ({ work, showCityTitle, linkTo, image, headerCode, optio
 
         {soldOutBadge && !work.notForSale && (
           <div className="absolute top-2 right-2 w-11 h-11 bg-red-600 rounded-full z-10 shadow-lg border-2 border-white/80 flex items-center justify-center p-1">
-            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{pickLang(lang, "售罄", "SOLD OUT")}</span>
+            <span className="text-white text-[11px] leading-tight text-center" style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{work.soldOriginal || (work.soldOutOptions ?? []).includes("framed-original") ? pickLang(lang, "已售", "SOLD") : pickLang(lang, "售罄", "SOLD OUT")}</span>
           </div>
         )}
         {work.notForSale && (

@@ -42,6 +42,7 @@ interface ProductCardProps {
    *  standard 10 × 15, carried from the catalog record. */
   postcardSize?: string;
   soldOut?: boolean;
+  soldOriginal?: boolean;
   notForSale?: boolean;
   is_active?: boolean;
   /** Quiet option line under the title (original or print, framed
@@ -51,7 +52,7 @@ interface ProductCardProps {
   optionSummary_zh?: string;
 }
 
-const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, artboxPrintCount, postcardSize, soldOut, notForSale, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
+const ProductCard = ({ id, name, title, title_zh, description, description_zh, price, priceLabel, currency, image_url, secondImageUrl, category, category_zh, categories, categories_zh, collections, collections_zh, paylink, detailPath, hideOrderButton, hideShippingLabel, highlightQuery, artboxPrintCount, postcardSize, soldOut, soldOriginal, notForSale, is_active, optionSummary, optionSummary_zh }: ProductCardProps) => {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
@@ -194,7 +195,7 @@ const ProductCard = ({ id, name, title, title_zh, description, description_zh, p
           />
           {soldOut && (
             <div className="absolute top-3 left-3 z-10 w-11 h-11 bg-red-600 rounded-full shadow-lg flex items-center justify-center p-1">
-              <span className={`text-white text-center leading-tight ${pickLang(lang, "text-[12px]", "text-[11px]")}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{pickLang(lang, "售罄", "SOLD OUT")}</span>
+              <span className={`text-white text-center leading-tight ${pickLang(lang, "text-[12px]", "text-[11px]")}`} style={{ fontFamily: "'Gloria Hallelujah', cursive" }}>{soldOriginal ? pickLang(lang, "已售", "SOLD") : pickLang(lang, "售罄", "SOLD OUT")}</span>
             </div>
           )}
           {!soldOut && notForSale && (
