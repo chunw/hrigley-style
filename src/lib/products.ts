@@ -1175,6 +1175,48 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
+    // Added 2026-12-22 at her word, price $20 set by her. Name is a
+    // descriptive draft awaiting her confirmation, Chinese copy is a
+    // Beignet draft (拟译) awaiting her review. The single photo is
+    // AI-cleaned from her own photo (plastic packaging and glare
+    // removed, studio background), captioned as such below; the QR
+    // code on the card was redrawn by the edit and may not scan.
+    // Invisible watermark SHOP V2GBBYRX, 1192 x 1600. Dimensions and
+    // stock are not confirmed yet, so those fields stay empty. No
+    // PayPal paylink, same as cursor-hair-clip and toaster-necklace.
+    id: "miniature-food-hair-clip-set",
+    imageFolder: "miniaturefoodclipset",
+    title: "Miniature Food Hair Clip Set",
+    name: "Miniature Food Hair Clip Set",
+    title_zh: "微缩食物发夹套装",
+    searchKeywords: "Miniature Food Hair Clip Set hot dog bacon egg cake hair clips polymer clay",
+    searchKeywordsZh: "微缩食物发夹套装 热狗 培根 煎蛋 蛋糕 发夹 黏土",
+    description_zh: "三只手工捏塑的微缩食物发夹：纽约热狗、蓝盘子里的培根煎蛋，还有一小块蛋糕。别在头发上，早餐就跟着你走。",
+    detailed_description_html_zh: `<p>三只手工捏塑的聚合物粘土发夹，装在金属夹子上：一根纽约热狗，一只蓝盘子，盘里是培根和太阳蛋，还有一小块蛋糕。</p><p>三件一组，夹在头发上，或者夹在包带和外套上。微缩食物，有点用。</p><p>聚合物粘土，金属夹子。手工制作，每件略有不同。不可食用。</p>`,
+    category_zh: "配件",
+    collections_zh: ["微用之物"],
+    edition_info_zh: "",
+    price: 20,
+    currency: "USD",
+    description: "Three hand-sculpted miniature food hair clips: a NYC hot dog, bacon and a fried egg on a blue plate, and a small slice of cake. Breakfast, worn in your hair.",
+    detailed_description_html: `<p>Three hand-sculpted polymer clay clips on metal hair clips: a NYC hot dog, a blue plate holding bacon and a sunny-side-up egg, and a small slice of cake.</p><p>Sold as a set of three. Wear them in your hair, or clip them to a bag strap or a jacket. Miniature food, slightly useful.</p><p>Polymer clay, metal clip. Handmade, each piece a little different. Not edible.</p>`,
+    dimensions: "",
+    dimensions_zh: "",
+    edition_info: null,
+    edition_size: null,
+    alt_text: "Miniature Food Hair Clip Set, three handmade polymer clay hair clips on a Slightly Useful Objects card",
+    image_url: new URL("../assets/products/miniaturefoodclipset/cover-wm-20261222.jpg", import.meta.url).href,
+    is_active: true,
+    printInCatalog: false,
+    hidden: false,
+    showInStorefront: true,
+    category: "Accessories",
+    collections: ["Slightly Useful Object"],
+    created_at: new Date().toISOString(),
+    paylink: ""
+  },
+
+  {
     id: "rock-necklace",
     imageFolder: "rocknecklace",
     title: "Candy Rocks Necklace",
@@ -1554,6 +1596,10 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
 // Per-image gallery captions, keyed by product id then image filename
 // (matched on the filename stem, so hashed build URLs still match).
 export const PRODUCT_IMAGE_CAPTIONS: Record<string, Record<string, { en: string; zh: string }>> = {
+  "miniature-food-hair-clip-set": {
+    // Chinese is a Beignet draft awaiting her review.
+    "cover-wm-20261222.jpg": { en: "AI-edited product photo, cleaned up from the artist's own photo.", zh: "AI 修图，由艺术家自己的照片清理而成。" },
+  },
   "toaster-necklace": {
     // Chinese is a Beignet draft awaiting her review.
     "closeup-white-wm-20261219.jpg": { en: "AI-edited product photo", zh: "AI 修图" },
