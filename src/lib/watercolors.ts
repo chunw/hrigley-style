@@ -901,6 +901,7 @@ to blow up my inhale.`,
   {
     id: "6",
     hidden: true,
+    hiddenGalleryImages: ["1.jpg"],
  title: "Residuals #6",
     titleZh: "残留 其六",
     series: "I",
@@ -1273,7 +1274,6 @@ to blow up my inhale.`,
     cardImage: "/watercolors/69/detail.webp",
     extraGalleryImages: [
       "/watercolors/69/framed-fabric.webp",
-      "/watercolors/69/main.webp",
       "/watercolors/69/framed-angle.webp",
       "/watercolors/69/framed-topdown.webp",
     ],
@@ -1314,7 +1314,6 @@ to blow up my inhale.`,
     // cover, then the previous cover, close crop, hand, leaning.
     cardImage: "/watercolors/70/red-dog.webp",
     extraGalleryImages: [
-      "/watercolors/70/main.webp",
       "/watercolors/70/detail.webp",
       "/watercolors/70/hand.webp",
       "/watercolors/70/leather.webp",

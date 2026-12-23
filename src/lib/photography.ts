@@ -385,7 +385,6 @@ export const photographyWorks: PhotographyWork[] = [
       "/photography/07/6.jpg",
       "/photography/07/7.jpg",
       "/photography/07/8.jpg",
-      "/photography/07/9.jpg",
       "/photography/07/11.jpg",
     ],
     description: "Sahara, 2021.",

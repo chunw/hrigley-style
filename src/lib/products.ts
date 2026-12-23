@@ -166,7 +166,7 @@ Dimension: 35 x 35 cm</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Remains Tote Bag",
-    image_url: new URL("../assets/products/remainstote/cover-20261208.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/remainstote/cover-20261208-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -267,7 +267,7 @@ One size.</p>
     edition_info: null,
     edition_size: null,
     alt_text: "Every flush is a new beginning Bath mat",
-    image_url: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/everyflushnathmat/Fresh Bath Mat photo-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
@@ -395,7 +395,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Statement Earrings, handmade",
-    image_url: new URL("../assets/products/earrings/earring 1.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/earrings/earring 1-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -541,7 +541,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Hand-Painted Watercolor Bookmark Set",
-    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b.webp", import.meta.url).href,
+    image_url: new URL("../assets/products/handpaintedwatercolorbookmarkset/cover-20261217b-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: true,
     showInStorefront: true,
@@ -602,7 +602,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Mixology Planter, Morning in the Nest",
-    image_url: new URL("../assets/products/mixologyplanter2/Morning_in_the_Nest_1.JPG", import.meta.url).href,
+    image_url: new URL("../assets/products/mixologyplanter2/Morning_in_the_Nest_1-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: false,
@@ -1023,7 +1023,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Postcard Set with Linen Flip-Top Storage Box",
-    image_url: new URL("../assets/products/notes-postcard-packet/cover-box-20261204.jpg", import.meta.url).href,
+    image_url: new URL("../assets/products/notes-postcard-packet/cover-box-20261204-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     showInStorefront: true,
@@ -1384,7 +1384,7 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     edition_info: null,
     edition_size: null,
     alt_text: "Notes from the Road Mini Fine Art Print Art Box (Set of 12)",
-    image_url: new URL("../assets/products/notes-mini-artbox/1.JPG", import.meta.url).href,
+    image_url: new URL("../assets/products/notes-mini-artbox/1-wm-20261219.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
     // Hidden at her word, 2026-12-18, the same way as the other
@@ -1471,7 +1471,7 @@ const HIDDEN_PRODUCT_IMAGES: Record<string, string[]> = {
   // Cover replaced 2026-12-20 by her watermarked front-and-back photo
   // (cover-wm-20261220.jpg); the unwatermarked same-content cover
   // leaves the gallery, file kept.
-  "studio-magnetic-bookmark": ["cover-20261214.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
+  "studio-magnetic-bookmark": ["cover-20261214.jpg", "cover-20261214-wm-20261219.jpg", "front-lit-20261206.jpg", "back-lit-20261206.jpg", "4.jpg", "5.jpg", "1.png", "2.png", "3.png", "doublesided-20261206.jpg"],
   "every-flush-bath-mat": ["Fresh Bath Mat 2.png"],
   // The webp cover failed to render on her phone (2026-12-08); the same
   // pixels now serve as cover-20261208.jpg, the webp stays hidden.
@@ -1547,13 +1547,13 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her order (2026-12-18): the two in-book photos (7.webp, 6.webp)
   // second and third; the copies she resent that day were the same
   // frames, so no duplicates were added. Then the rest.
-  "hand-painted-watercolor-bookmark-set": ["cover-20261217b.webp", "7.webp", "6.webp", "cover-20261217.webp", "1.webp", "2.webp", "4.webp", "5.webp"],
+  "hand-painted-watercolor-bookmark-set": ["cover-20261217b-wm-20261219.jpg", "7-wm-20261219.jpg", "6-wm-20261219.jpg", "cover-20261217-wm-20261219.jpg", "1-wm-20261219.jpg", "2-wm-20261219.jpg", "4.webp", "5-wm-20261219.jpg"],
   // Her order (2026-12-17): the framed-on-fur photo (main.webp) is the
   // cover, then the previous cover, then framed with plant.
   "residuals-25-original": ["main.webp", "cover-prev-20261217.webp", "framed-plant-20261217.webp"],
   // Her call, 2026-12-09: the second gallery photo (1.JPG) becomes the
   // cover; the old cover (renamed cover-prev-20261209.webp) follows it.
-  "notes-from-the-road-mini-artbox": ["1.JPG"],
+  "notes-from-the-road-mini-artbox": ["1-wm-20261219.jpg"],
   // Her order (2026-12-20): the acrylic stand first, the aligned
   // 18-card collage second, the box third. The spread-out photo
   // (2026-12-12) stays last in the gallery, as she set that night.
@@ -1568,7 +1568,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // Her two faces first after the cover: the approved front-and-back
   // composite, then the front and back photographs (2026-12-06).
   "studio-magnetic-bookmark": ["cover-wm-20261220.jpg", "front-20261206.jpg", "back-20261206.jpg", "in-book-collage-20261206.jpg"],
-  "every-flush-bath-mat": ["Fresh Bath Mat photo.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
+  "every-flush-bath-mat": ["Fresh Bath Mat photo-wm-20261219.jpg", "2.png", "1.png", "Fresh Bath Mat 2.png"],
   // Her pick (2026-12-19): the four-panel collage is the cover, the on-neck
   // close-up second in its watermarked copy (cover-wm-20261219.jpg, the
   // unwatermarked main-neck.webp is hidden), then the rest in their usual
@@ -1591,7 +1591,7 @@ const PRODUCT_IMAGE_ORDER: Record<string, string[]> = {
   // with the leaning pink candle becomes the cover; the Cali photo
   // moves to second, the rest keep their order.
   "spiked-cupcake-choker": ["cover-in-hand-20261203-wm-20261219.jpg", "wearing-clear-wm-20261221.jpg", "4.jpg", "poster-wm-20261219.jpg"],
-  "tote": ["cover-20261208.jpg", "cover-prev-2026-12-04.jpg"],
+  "tote": ["cover-20261208-wm-20261219.jpg", "cover-prev-2026-12-04-wm-20261219.jpg"],
   "egg-bacon-breakfast-magnet": ["cover-wm-20261219.jpg", "hands-20261205-wm-20261219.jpg", "fridge-grid-wm-20261221.jpg", "6.jpg"],
   "mixology-planter-4": ["cover-instagram-20261218.jpg", "cover-cali-20261207.webp", "cover-prev-20261207.webp", "top-down-close-up-20261218.webp", "01230691d80c99fd58e149bfd2ffce.jpeg", "22ea4cdbe138fdfbf249107e32f787.jpeg", "caa83540fbde5ee244c43835430f3a.jpeg", "previous-cover.png"],
 }
