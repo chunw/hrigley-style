@@ -1531,6 +1531,8 @@ to blow up my inhale.`,
     description: "",
     descriptionZh: "",
     soldOut: true,
+    // Sold original (her confirmation, 2026-12-22): label SOLD / 已售.
+    soldOriginal: true,
   },
 
   {
