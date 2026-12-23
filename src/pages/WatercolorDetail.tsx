@@ -276,7 +276,10 @@ const WatercolorDetail = () => {
   // .soldOutOptions): a sold-out option stays visible and selectable so
   // its note can be read, but it cannot be added to the cart.
   for (const o of purchaseOptions) {
-    if (work.soldOutOptions?.includes(o.key)) o.soldOut = true;
+    if (work.soldOutOptions?.includes(o.key)) {
+      o.soldOut = true;
+      if (o.key.startsWith("framed-original")) o.soldOriginal = true;
+    }
   }
 
   // Multi-option works (her design, approved 2026-12-06 after the
@@ -484,6 +487,7 @@ const WatercolorDetail = () => {
                 options={purchaseOptions}
                 defaultOptionKey={work.defaultPurchaseOptionKey}
                 soldOut={work.soldOut}
+                soldOriginal={work.soldOriginal}
               />
             )}
           </div>

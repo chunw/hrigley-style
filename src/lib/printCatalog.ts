@@ -459,8 +459,8 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     // cover image and option line all come from the record, so a
     // rename or new cover in the shop follows here on its own.
     ...watercolors.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => {
-      const metaLine = work.soldOutOptions?.length
-        ? (isZh ? "已售" : "Sold out")
+      const metaLine = (work.soldOutOptions ?? []).includes("framed-original") || work.soldOriginal
+        ? (isZh ? "已售" : "Sold")
         : undefined;
       return {
         title: watercolorShopTitle(work, isZh),

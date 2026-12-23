@@ -681,6 +681,9 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/XFL4C5U2KPP98",
     soldOut: true,
+    // Unique ceramic original, already sold (her call, 2026-12-22):
+    // label reads SOLD / 已售, not SOLD OUT / 售罄.
+    soldOriginal: true,
   },
 
   {

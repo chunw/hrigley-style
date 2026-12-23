@@ -33,6 +33,7 @@ interface ShopItem {
   priceLabel?: string;
   image_url: string;
   soldOut?: boolean;
+  soldOriginal?: boolean;
   notForSale?: boolean;
   showInStorefront?: boolean;
   detailPath?: string;
@@ -178,7 +179,7 @@ const IndexViews = ({ title, headerClassName, defaultView = "timeline", catalogB
                     />
                     {p.soldOut && (
                       <span className="absolute left-2 top-2 bg-background/90 px-2 py-0.5 text-[11px] uppercase tracking-[0.14em]">
-                        {t.productDetails.soldOut}
+                        {p.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}
                       </span>
                     )}
                   </div>
