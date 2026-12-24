@@ -418,9 +418,9 @@ const MIND_MAP_STYLE = `
   .mm-hud { display: none !important; }
   .mm-item { position: static !important; top: auto !important; left: auto !important; width: auto !important; height: auto !important; }
   .mm-centre { width: 220px !important; height: 220px !important; margin: 0 auto 14px; }
-  .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .mm-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
   .mm-card .mm-thumb { height: 132px !important; }
-  .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto; width: min(340px, 92vw) !important; }
+  .mm-branch .mm-node { grid-column: 1 / -1; margin: 0 auto 10px; width: min(340px, 92vw) !important; }
   .mm-card.mm-isolated { display: none !important; }
 }
 @media (min-width: 768px) {
