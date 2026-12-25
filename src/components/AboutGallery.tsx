@@ -272,17 +272,6 @@ const PHOTOS: GalleryPhoto[] = [
     captionLink: "/watercolors/1",
   },
   {
-    // Her photo (2026-12-19), added at the end of the studio gallery on
-    // her call: hotdog clip, white hand cursor clip, cake clip and the
-    // toaster necklace on the Slightly Useful Object certificate card,
-    // pink ground. Invisible watermark SHOP UOVFL6X6, 720x760 (original
-    // size, not upscaled). The Chinese caption is a draft pending her
-    // review.
-    src: "/about/gallery-suo-certificate-pink-20261219-wm.jpg",
-    captionEn: "Slightly Useful Objects, hotdog clip, cursor clip, cake clip and toaster necklace on the certificate card.",
-    captionZh: "微用之物，热狗发夹、光标发夹、蛋糕发夹和面包机项链在证书卡上。",
-  },
-  {
     // Her call (2026-12-20): the last photo in the Cursor Hair Clip
     // listing gallery, added at the end of the studio gallery. Same
     // invisible-watermark SHOP file as the listing (5UX4DRTR,
