@@ -164,8 +164,8 @@ const PHOTOS: GalleryPhoto[] = [
     // before the linked name (her spelling "pandent" landed as "pendant").
     // The Chinese lead-in is Beignet's rendering, pending her review.
     src: "/about/gallery-6.webp",
-    captionEn: "Spiked Strawberry Shortcake Choker",
-    captionZh: "尖钉草莓奶油蛋糕挂坠项圈",
+    captionEn: "Spiked Strawberry Shortcake Choker, handmade ceramic piece",
+    captionZh: "尖钉草莓奶油蛋糕挂坠项圈，陶艺手工件",
     captionPrefixEn: "Hand sculpted clay pendant of the",
     captionPrefixZh: "手工捏塑的黏土吊坠：",
     captionLink: "/product/spiked-strawberry-shortcake-choker",
