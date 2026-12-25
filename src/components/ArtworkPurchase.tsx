@@ -108,6 +108,15 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
         </div>
       )}
 
+      {/* A single framed option has no selector button, so its label
+          (which carries frame included / 含框) would otherwise only
+          reach the cart variant and never show on the page. */}
+      {options.length === 1 &&
+        (selected.labelEn.includes("(frame included)") ||
+          selected.labelZh.includes("（含框）")) && (
+          <p className="text-sm text-muted-foreground">{optionLabel(selected)}</p>
+        )}
+
       {(selected.noteEn || selected.noteZh) && (
         <p className="text-sm text-muted-foreground">
           {pickLang(lang, selected.noteZh ?? selected.noteEn, selected.noteEn)}
