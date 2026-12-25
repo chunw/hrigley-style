@@ -198,8 +198,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption states the option shown, original ceramic object, sold,
     // linking to its page; the Chinese is a draft pending her review.
     src: "/about/gallery-after-hours-altar-20261214.webp",
-    captionEn: "Leaky Boundaries: After Hours Altar, original ceramic object, sold. Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.",
-    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作物件，已售出。手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。",
+    captionEn: "Leaky Boundaries: After Hours Altar, ceramic original, sold",
+    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作，已售",
     captionLink: "/product/mixology-planter-4",
   },
   {
