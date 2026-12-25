@@ -45,8 +45,10 @@ interface ArtworkPurchaseProps {
   soldOriginal?: boolean;
 }
 
-// Purchase block for artwork detail pages: option selector (when a work has
-// more than one purchasable option), Add to Cart for the selected option,
+// Purchase block for artwork detail pages: option selector (always shown,
+// even for a single option, so the option name itself - frame included /
+// 含框 included - is stated on the button; her call, 2026-12-24), Add to
+// Cart for the selected option,
 // Checkout is cart-only (owner decision, Oct 2026): no single-item Buy Now links.
 // Whole dollars stay whole ("$65"); a price with cents shows both
 // decimals ("$4.50"), never a bare "$4.5".
@@ -88,34 +90,23 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
 
   return (
     <div className="border-t border-border pt-8 space-y-4">
-      {options.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {options.map((option, i) => (
-            <button
-              key={option.key}
-              type="button"
-              onClick={() => setSelectedIndex(i)}
-              className={`sans-label px-4 py-2 text-sm border transition-colors ${
-                i === selectedIndex
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-transparent text-foreground border-border hover:border-primary"
-              } ${option.soldOut ? "opacity-60" : ""}`}
-            >
-              {optionLabel(option)} ${formatPrice(option.price)}
-              {option.soldOut ? ` ${option.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}` : ""}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* A single framed option has no selector button, so its label
-          (which carries frame included / 含框) would otherwise only
-          reach the cart variant and never show on the page. */}
-      {options.length === 1 &&
-        (selected.labelEn.includes("(frame included)") ||
-          selected.labelZh.includes("（含框）")) && (
-          <p className="text-sm text-muted-foreground">{optionLabel(selected)}</p>
-        )}
+      <div className="flex flex-wrap gap-2">
+        {options.map((option, i) => (
+          <button
+            key={option.key}
+            type="button"
+            onClick={() => setSelectedIndex(i)}
+            className={`sans-label px-4 py-2 text-sm border transition-colors ${
+              i === selectedIndex
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-transparent text-foreground border-border hover:border-primary"
+            } ${option.soldOut ? "opacity-60" : ""}`}
+          >
+            {optionLabel(option)} ${formatPrice(option.price)}
+            {option.soldOut ? ` ${option.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}` : ""}
+          </button>
+        ))}
+      </div>
 
       {(selected.noteEn || selected.noteZh) && (
         <p className="text-sm text-muted-foreground">
