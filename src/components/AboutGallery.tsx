@@ -74,8 +74,8 @@ const PHOTOS: GalleryPhoto[] = [
     // opening spread until 2026-12-07, when the framed original took
     // the first slot and this photo moved to third.
     src: "/about/gallery-2026-12-04.webp",
-    captionEn: "9x12 fine art prints and framed prints from the studio",
-    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
+    captionEn: "9x12 fine art prints and framed prints from the studio (frame included)",
+    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷（含框）",
   },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
@@ -99,8 +99,8 @@ const PHOTOS: GalleryPhoto[] = [
     // option shown, framed original with certificate, linking to its page.
     src: "/about/gallery-holding-breakfast-no2-20261212.webp",
     captionEn:
-      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书",
+      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity (frame included)",
+    captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书（含框）",
     captionLink: "/watercolors/7",
   },
   {
@@ -111,8 +111,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption is the work's title, linking to its page, same as the
     // framed No. 2 photo further down.
     src: "/about/gallery-framed-original-20261207.webp",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
+    captionEn: "Breakfast Residuals No. 1, framed original (frame included)",
+    captionZh: "早餐残留 其一，装框原作（含框）",
     captionLink: "/watercolors/1",
   },
   {
@@ -122,8 +122,8 @@ const PHOTOS: GalleryPhoto[] = [
     // same scene everywhere it appeared; caption per her
     // correction the same day, framed giclee print.
     src: "/about/gallery-framed-residuals-20261218.webp",
-    captionEn: "Breakfast Residuals No. 3, framed giclée print",
-    captionZh: "早餐残留 其三，装框微喷",
+    captionEn: "Breakfast Residuals No. 3, framed giclée print (frame included)",
+    captionZh: "早餐残留 其三，装框微喷（含框）",
     captionLink: "/watercolors/3",
   },
   {
@@ -219,15 +219,15 @@ const PHOTOS: GalleryPhoto[] = [
     // the caption is about the framed originals and links to both
     // listings; the Chinese is a draft pending her review.
     src: "/about/gallery-framed-originals-20261218.webp",
-    captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1.",
-    captionZh: "装框原作：静物 其八与午餐残留 其一。",
+    captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1 (frame included).",
+    captionZh: "装框原作：静物 其八与午餐残留 其一（含框）。",
     captionLinks: {
       prefixEn: "Framed originals: ",
       prefixZh: "装框原作：",
       joinerEn: " and ",
       joinerZh: "与",
-      suffixEn: ".",
-      suffixZh: "。",
+      suffixEn: " (frame included).",
+      suffixZh: "（含框）。",
       links: [
         { path: "/watercolors/14", nameEn: "Still Things #8", nameZh: "静物 其八" },
         { path: "/watercolors/54", nameEn: "Lunch Residuals No. 1", nameZh: "午餐残留 其一" },
@@ -272,8 +272,8 @@ const PHOTOS: GalleryPhoto[] = [
     // 2026-12-22); the Chinese is a draft pending her review.
     src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
     captionEn:
-      "Breakfast Residuals No. 1, framed original, installed at Forms Before Dissolving, Apsara Studio Gallery, London, 2026.",
-    captionZh: "《早餐残留其一》，装框原作，展于 Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026 年。",
+      "Breakfast Residuals No. 1, framed original, installed at Forms Before Dissolving, Apsara Studio Gallery, London, 2026 (frame included).",
+    captionZh: "《早餐残留其一》，装框原作，展于 Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026 年（含框）。",
     captionLink: "/watercolors/1",
   },
   {

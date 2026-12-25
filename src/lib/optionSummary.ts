@@ -17,18 +17,20 @@ export interface OptionFact {
 }
 
 const factLabel = (fact: OptionFact, zh: boolean): string => {
-  if (fact.floating) return zh ? "悬浮框原作" : "Floating-frame original";
+  // Her rule (2026-12-24): a framed option says frame included at the
+  // end of its name, in both languages.
+  if (fact.floating) return zh ? "悬浮框原作（含框）" : "Floating-frame original (frame included)";
   if (zh) {
     // Her wording (2026-12-12): a print is 艺术微喷, framed or not.
-    if (fact.kind === "print") return fact.framed ? "装框艺术微喷" : "艺术微喷";
+    if (fact.kind === "print") return fact.framed ? "装框艺术微喷（含框）" : "艺术微喷";
     if (fact.framed === undefined) return "原作";
-    return fact.framed ? "装框原作" : "未装框原作";
+    return fact.framed ? "装框原作（含框）" : "未装框原作";
   }
   // Her wording (2026-12-12): a print is a giclée print, framed or not,
   // matching 艺术微喷 on the Chinese card.
-  if (fact.kind === "print") return fact.framed ? "Framed giclée print" : "Giclée print";
+  if (fact.kind === "print") return fact.framed ? "Framed giclée print (frame included)" : "Giclée print";
   if (fact.framed === undefined) return "Original";
-  return fact.framed ? "Framed original" : "Unframed original";
+  return fact.framed ? "Framed original (frame included)" : "Unframed original";
 };
 
 /** One quiet line naming every distinct option, in option order. */
