@@ -140,15 +140,20 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "戴着原创黏土耳环",
   },
   {
+    // Wearing photo: the book page renders the wearing caption with
+    // the product link; captionEn/Zh carry the same words as plain
+    // text for the overview grid, which reads only the caption fields
+    // (they were empty, so the grid showed the number alone, her
+    // catch 2026-12-24).
     src: "/about/gallery-4.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "Chun Wang wearing the NYC Hotdog Clip",
+    captionZh: "Chun Wang 戴着纽约热狗小夹子",
     wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
   },
   {
     src: "/about/gallery-5.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "Chun Wang wearing the Spiked Strawberry Shortcake Choker",
+    captionZh: "Chun Wang 戴着尖钉草莓奶油蛋糕挂坠项圈",
     wearing: { path: "/product/spiked-strawberry-shortcake-choker", nameEn: "Spiked Strawberry Shortcake Choker", nameZh: "尖钉草莓奶油蛋糕挂坠项圈" },
   },
   {
