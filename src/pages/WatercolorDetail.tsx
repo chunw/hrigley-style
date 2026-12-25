@@ -272,6 +272,15 @@ const WatercolorDetail = () => {
     o.labelZh = withInches(o.labelZh, "zh");
   });
 
+  // Her rule (2026-12-24): every framed option says so at the end of
+  // its name, frame included, in both languages.
+  purchaseOptions.forEach((o) => {
+    const framed = o.key.startsWith("framed") || o.labelEn === "Framed print";
+    if (!framed) return;
+    if (!o.labelEn.includes("(frame included)")) o.labelEn = `${o.labelEn} (frame included)`;
+    if (!o.labelZh.includes("（含框）")) o.labelZh = `${o.labelZh}（含框）`;
+  });
+
   // Per-option sold-out state, from real sales data only (watercolors
   // .soldOutOptions): a sold-out option stays visible and selectable so
   // its note can be read, but it cannot be added to the cart.

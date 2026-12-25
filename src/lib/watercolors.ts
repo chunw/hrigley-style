@@ -951,6 +951,8 @@ to blow up my inhale.`,
     contextHtml: `<p>Longlisted for <a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>, Royal Watercolour Society, London, UK.</p><p>Exhibited in <a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>, Apsara Studio Gallery, London, UK, May 2026.</p><blockquote style="font-style:italic"><p>Chun Wang’s <em>Breakfast Residuals</em> focuses on the minutest remnants of daily life: stains left after breakfast, and marks on tableware and tabletops. These ostensibly insignificant leftovers are transformed by the artist into physical evidence of the passage of time. Through an intensely quiet act of observation, the work allows ‘what remains after disappearance’ to reveal itself step by step.</p></blockquote><p>Excerpted from: <a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill, ‘Forms Before Dissolving: An Exhibition on Perceptual Structures,’ Artist Weekly, May 29, 2026</a>.</p>`,
     contextHtmlZh: `<p>入选英国伦敦 Royal Watercolour Society《<a href="https://www.royalwatercoloursociety.co.uk/competition/" target="_blank" rel="noreferrer">RWS Open 2027</a>》长名单。</p><p>曾在英国伦敦 Apsara Studio Gallery 的《<a href="https://apsarastudio.co.uk/project-space/programme/forms-before-dissolving/" target="_blank" rel="noreferrer">Forms Before Dissolving</a>》展览中展出（2026 年 5 月）。</p><blockquote style="font-style:italic"><p>《早餐残留》关注的是日常生活中最细小的残留：早餐过后留下的污渍，餐具和桌面上的痕迹。这些看似微不足道的残余，被艺术家转化成了时间流逝的实物证据。凭借一种极为安静的观察，这件作品让「消失之后还剩下的东西」一步步显现出来。</p></blockquote><p>节选自：<a href="https://artistweekly.com/forms-before-dissolving-an-exhibition-on-perceptual-structures/" target="_blank" rel="noreferrer">Maria Hill《Forms Before Dissolving: An Exhibition on Perceptual Structures》，Artist Weekly，2026年5月29日</a>。</p>`,
     soldOutOptions: ["framed-original"], // Framed original sold to Chen Gong (PayPal $185 order, 2026-12-05).
+    // Her call (2026-12-24, overriding the same-day restore): SOLD
+    // stays, price $100 -> $300.
     // Her call (2026-12-07): the print splits off into its own listing
     // (product breakfast-residuals-no-1-print, same 23 x 30 cm print at
     // $10 on the same paylink). This page keeps only the framed original
@@ -958,7 +960,7 @@ to blow up my inhale.`,
     // replaced by the single explicit option; noPrintChip drops the
     // Fine Art Prints chip.
     purchaseOptions: [
-      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 100 },
+      { key: "framed-original", labelEn: "Framed original 20 × 28 cm", labelZh: "原作（已装裱）20 × 28 厘米", price: 300 },
     ],
     originalArt: true,
     noPrintChip: true,
@@ -1046,7 +1048,7 @@ to blow up my inhale.`,
     extraGalleryImages: ["/watercolors/03/cover-20261212b-wm-20261219.jpg"],
     hiddenGalleryImages: ["main.jpg", "3.jpg", "cover-20261212.webp"],
     imageCaptions: {
-      "cover-vertical-wm-20261220.jpg": { en: "Framed giclée print", zh: "装框微喷" },
+      "cover-vertical-wm-20261220.jpg": { en: "Framed giclée print (frame included)", zh: "装框微喷（含框）" },
     },
     year: "2025",
     medium: "Watercolor on paper",
@@ -1491,8 +1493,8 @@ to blow up my inhale.`,
     ],
     imageCaptions: {
       "main.jpg": { en: "The original watercolor", zh: "水彩原作" },
-      "1.jpg": { en: "Framed original, white frame", zh: "原作（已装裱），白框" },
-      "2.jpg": { en: "Framed original, floating frame", zh: "原作（已装裱），悬浮框" },
+      "1.jpg": { en: "Framed original, white frame (frame included)", zh: "原作（已装裱），白框（含框）" },
+      "2.jpg": { en: "Framed original, floating frame (frame included)", zh: "原作（已装裱），悬浮框（含框）" },
     },
   },
   // Added 2026-12-04 on her call: a Still Things collage piece sold as a

@@ -74,8 +74,8 @@ const PHOTOS: GalleryPhoto[] = [
     // opening spread until 2026-12-07, when the framed original took
     // the first slot and this photo moved to third.
     src: "/about/gallery-2026-12-04.webp",
-    captionEn: "9x12 fine art prints and framed prints from the studio",
-    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷",
+    captionEn: "9x12 fine art prints and framed prints from the studio (frame included)",
+    captionZh: "来自工作室的 9×12 艺术微喷和装框艺术微喷（含框）",
   },
   {
     // Her July 2026 market collage (a phone screenshot she sent 2026-12-04,
@@ -99,8 +99,8 @@ const PHOTOS: GalleryPhoto[] = [
     // option shown, framed original with certificate, linking to its page.
     src: "/about/gallery-holding-breakfast-no2-20261212.webp",
     captionEn:
-      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity",
-    captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书",
+      "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu, framed original with certificate of authenticity (frame included)",
+    captionZh: "早餐残留 其二：三块腐乳，装框原作和真品证书（含框）",
     captionLink: "/watercolors/7",
   },
   {
@@ -111,8 +111,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption is the work's title, linking to its page, same as the
     // framed No. 2 photo further down.
     src: "/about/gallery-framed-original-20261207.webp",
-    captionEn: "Breakfast Residuals No. 1, framed original",
-    captionZh: "早餐残留 其一，装框原作",
+    captionEn: "Breakfast Residuals No. 1, framed original (frame included)",
+    captionZh: "早餐残留 其一，装框原作（含框）",
     captionLink: "/watercolors/1",
   },
   {
@@ -122,8 +122,8 @@ const PHOTOS: GalleryPhoto[] = [
     // same scene everywhere it appeared; caption per her
     // correction the same day, framed giclee print.
     src: "/about/gallery-framed-residuals-20261218.webp",
-    captionEn: "Breakfast Residuals No. 3, framed giclée print",
-    captionZh: "早餐残留 其三，装框微喷",
+    captionEn: "Breakfast Residuals No. 3, framed giclée print (frame included)",
+    captionZh: "早餐残留 其三，装框微喷（含框）",
     captionLink: "/watercolors/3",
   },
   {
@@ -140,15 +140,20 @@ const PHOTOS: GalleryPhoto[] = [
     captionZh: "戴着原创黏土耳环",
   },
   {
+    // Wearing photo: the book page renders the wearing caption with
+    // the product link; captionEn/Zh carry the same words as plain
+    // text for the overview grid, which reads only the caption fields
+    // (they were empty, so the grid showed the number alone, her
+    // catch 2026-12-24).
     src: "/about/gallery-4.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "Chun Wang wearing the NYC Hotdog Clip",
+    captionZh: "Chun Wang 戴着纽约热狗小夹子",
     wearing: { path: "/product/nyc-hotdog-clip", nameEn: "NYC Hotdog Clip", nameZh: "纽约热狗小夹子" },
   },
   {
     src: "/about/gallery-5.webp",
-    captionEn: "",
-    captionZh: "",
+    captionEn: "Chun Wang wearing the Spiked Strawberry Shortcake Choker",
+    captionZh: "Chun Wang 戴着尖钉草莓奶油蛋糕挂坠项圈",
     wearing: { path: "/product/spiked-strawberry-shortcake-choker", nameEn: "Spiked Strawberry Shortcake Choker", nameZh: "尖钉草莓奶油蛋糕挂坠项圈" },
   },
   {
@@ -159,8 +164,8 @@ const PHOTOS: GalleryPhoto[] = [
     // before the linked name (her spelling "pandent" landed as "pendant").
     // The Chinese lead-in is Beignet's rendering, pending her review.
     src: "/about/gallery-6.webp",
-    captionEn: "Spiked Strawberry Shortcake Choker",
-    captionZh: "尖钉草莓奶油蛋糕挂坠项圈",
+    captionEn: "Spiked Strawberry Shortcake Choker, handmade ceramic piece",
+    captionZh: "尖钉草莓奶油蛋糕挂坠项圈，陶艺手工件",
     captionPrefixEn: "Hand sculpted clay pendant of the",
     captionPrefixZh: "手工捏塑的黏土吊坠：",
     captionLink: "/product/spiked-strawberry-shortcake-choker",
@@ -193,8 +198,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption states the option shown, original ceramic object, sold,
     // linking to its page; the Chinese is a draft pending her review.
     src: "/about/gallery-after-hours-altar-20261214.webp",
-    captionEn: "Leaky Boundaries: After Hours Altar, original ceramic object, sold. Handbuilt and glazed - I kept it intentionally structural and uneven, so you can still see the pinched coils where the dark blue glaze pools thick.",
-    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作物件，已售出。手工成型、上釉，我有意保留了它的结构感和不规整，所以你还能看到手工捏制的盘条痕迹，深蓝色的釉在那里厚厚地堆积。",
+    captionEn: "Leaky Boundaries: After Hours Altar, ceramic original, sold",
+    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作，已售",
     captionLink: "/product/mixology-planter-4",
   },
   {
@@ -214,15 +219,15 @@ const PHOTOS: GalleryPhoto[] = [
     // the caption is about the framed originals and links to both
     // listings; the Chinese is a draft pending her review.
     src: "/about/gallery-framed-originals-20261218.webp",
-    captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1.",
-    captionZh: "装框原作：静物 其八与午餐残留 其一。",
+    captionEn: "Framed originals: Still Things #8 and Lunch Residuals No. 1 (frame included).",
+    captionZh: "装框原作：静物 其八与午餐残留 其一（含框）。",
     captionLinks: {
       prefixEn: "Framed originals: ",
       prefixZh: "装框原作：",
       joinerEn: " and ",
       joinerZh: "与",
-      suffixEn: ".",
-      suffixZh: "。",
+      suffixEn: " (frame included).",
+      suffixZh: "（含框）。",
       links: [
         { path: "/watercolors/14", nameEn: "Still Things #8", nameZh: "静物 其八" },
         { path: "/watercolors/54", nameEn: "Lunch Residuals No. 1", nameZh: "午餐残留 其一" },
@@ -235,15 +240,15 @@ const PHOTOS: GalleryPhoto[] = [
     // Palo Alto. Caption links to the set listing; the Chinese is a
     // draft pending her review.
     src: "/about/gallery-black-mirrors-easels-20261218.webp",
-    captionEn: "Black Mirrors oil paintings, made in Palo Alto, on easels.",
-    captionZh: "黑镜油画，作于帕洛阿尔托，置于画架。",
+    captionEn: "Black Mirrors oil paintings, on easels.",
+    captionZh: "黑镜油画，置于画架。",
     captionLinks: {
       prefixEn: "",
       prefixZh: "",
       joinerEn: "",
       joinerZh: "",
-      suffixEn: " oil paintings, made in Palo Alto, on easels.",
-      suffixZh: "油画，作于帕洛阿尔托，置于画架。",
+      suffixEn: " oil paintings, on easels.",
+      suffixZh: "油画，置于画架。",
       links: [{ path: "/product/black-mirrors", nameEn: "Black Mirrors", nameZh: "黑镜" }],
     },
   },
@@ -267,20 +272,9 @@ const PHOTOS: GalleryPhoto[] = [
     // 2026-12-22); the Chinese is a draft pending her review.
     src: "/about/gallery-breakfast-residuals-wall-20261212-wm-20261219.jpg",
     captionEn:
-      "Breakfast Residuals No. 1, framed original, installed at Forms Before Dissolving, Apsara Studio Gallery, London, 2026.",
-    captionZh: "《早餐残留其一》，装框原作，展于 Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026 年。",
+      "Breakfast Residuals No. 1, framed original, installed at Forms Before Dissolving, Apsara Studio Gallery, London, 2026 (frame included).",
+    captionZh: "《早餐残留其一》，装框原作，展于 Forms Before Dissolving，Apsara Studio Gallery，伦敦，2026 年（含框）。",
     captionLink: "/watercolors/1",
-  },
-  {
-    // Her photo (2026-12-19), added at the end of the studio gallery on
-    // her call: hotdog clip, white hand cursor clip, cake clip and the
-    // toaster necklace on the Slightly Useful Object certificate card,
-    // pink ground. Invisible watermark SHOP UOVFL6X6, 720x760 (original
-    // size, not upscaled). The Chinese caption is a draft pending her
-    // review.
-    src: "/about/gallery-suo-certificate-pink-20261219-wm.jpg",
-    captionEn: "Slightly Useful Objects, hotdog clip, cursor clip, cake clip and toaster necklace on the certificate card.",
-    captionZh: "微用之物，热狗发夹、光标发夹、蛋糕发夹和面包机项链在证书卡上。",
   },
   {
     // Her call (2026-12-20): the last photo in the Cursor Hair Clip
