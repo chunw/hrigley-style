@@ -442,6 +442,29 @@ border:1px solid rgb(255 255 255/.7);background:#0d0d0d;padding:.75rem 18px;text
 .mm-card.mm-isolated{display:none}
 }
 @media(min-width:768px){.mm-branch{display:contents}.mm-scroll{cursor:grab}.mm-scroll:active{cursor:grabbing}}
+
+/* Exhibitions Map inside Index view: moved from timeline.html, theme tokens */
+.exh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.exh-title{font-size:20px;margin:0}
+.exh-btns button{width:30px;height:30px;font-size:15px;line-height:1;background:none;
+border:1px solid hsl(var(--foreground)/.35);border-radius:8px;color:hsl(var(--foreground));margin-left:4px}
+.exh-btns button.exh-reset{width:auto;padding:0 10px;font-size:12.5px}
+.exh-btns button:hover{background:hsl(var(--foreground));color:hsl(var(--background))}
+.exh-wrap{position:relative;width:100%}
+#exh-map{display:block;width:100%;cursor:grab;touch-action:none}
+#exh-map:active{cursor:grabbing}
+.exh-note{color:hsl(var(--muted-foreground));font-size:12px;margin-top:10px}
+.exh-block{padding-top:36px}
+.exh-sech{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:12px}
+.exh-detail{font-size:15.5px;line-height:1.5;max-width:860px}
+.exh-dtitle{font-size:19px;margin-bottom:2px}
+.exh-meta{color:hsl(var(--muted-foreground));font-size:13.5px}
+.exh-dh{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:14px 0 6px}
+.exh-detail ul,.exh-online{list-style:none;margin:0;padding:0}
+.exh-detail li{margin-bottom:10px}
+.exh-online li{margin-bottom:10px;font-size:13.5px;line-height:1.5}
+.exh-wk{color:hsl(var(--primary))}
+.exh-wk a:hover,.exh-online a:hover{text-decoration:underline}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}

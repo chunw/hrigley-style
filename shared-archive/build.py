@@ -245,6 +245,29 @@ border:1px solid rgb(255 255 255/.7);background:#0d0d0d;padding:.75rem 18px;text
 .mm-card.mm-isolated{display:none}
 }
 @media(min-width:768px){.mm-branch{display:contents}.mm-scroll{cursor:grab}.mm-scroll:active{cursor:grabbing}}
+
+/* Exhibitions Map inside Index view: moved from timeline.html, theme tokens */
+.exh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.exh-title{font-size:20px;margin:0}
+.exh-btns button{width:30px;height:30px;font-size:15px;line-height:1;background:none;
+border:1px solid hsl(var(--foreground)/.35);border-radius:8px;color:hsl(var(--foreground));margin-left:4px}
+.exh-btns button.exh-reset{width:auto;padding:0 10px;font-size:12.5px}
+.exh-btns button:hover{background:hsl(var(--foreground));color:hsl(var(--background))}
+.exh-wrap{position:relative;width:100%}
+#exh-map{display:block;width:100%;cursor:grab;touch-action:none}
+#exh-map:active{cursor:grabbing}
+.exh-note{color:hsl(var(--muted-foreground));font-size:12px;margin-top:10px}
+.exh-block{padding-top:36px}
+.exh-sech{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:12px}
+.exh-detail{font-size:15.5px;line-height:1.5;max-width:860px}
+.exh-dtitle{font-size:19px;margin-bottom:2px}
+.exh-meta{color:hsl(var(--muted-foreground));font-size:13.5px}
+.exh-dh{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:14px 0 6px}
+.exh-detail ul,.exh-online{list-style:none;margin:0;padding:0}
+.exh-detail li{margin-bottom:10px}
+.exh-online li{margin-bottom:10px;font-size:13.5px;line-height:1.5}
+.exh-wk{color:hsl(var(--primary))}
+.exh-wk a:hover,.exh-online a:hover{text-decoration:underline}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
@@ -265,7 +288,7 @@ function applyTheme(t){root.classList.toggle('theme-dark',t==='dark');
 applyTheme(theme());
 document.querySelectorAll('.theme-toggle').forEach(function(b){b.addEventListener('click',function(){
  var next=root.classList.contains('theme-dark')?'light':'dark';
- try{localStorage.setItem('cw-theme',next);}catch(e){}applyTheme(next);});});
+ try{localStorage.setItem('cw-theme',next);}catch(e){}applyTheme(next);if(window.__exhDraw)window.__exhDraw();});});
 function lang(){var q=new URLSearchParams(location.search).get('lang');
  if(q==='en'||q==='zh'||q==='bi')return q;
  try{var s=localStorage.getItem('cw-lang');if(s==='zh'||s==='bi')return s;}catch(e){}return 'en';}
@@ -275,7 +298,7 @@ function labels(){document.querySelectorAll('.lang-switch button').forEach(funct
  if(l==='zh')b.textContent=cur==='zh'?'\\u4E2D\\u6587':'Chinese';
  if(l==='bi')b.textContent=cur==='en'?'Bilingual':'\\u53CC\\u8BED Bilingual';});}
 function applyLang(){root.setAttribute('data-lang',cur);root.lang=cur==='zh'?'zh':'en';labels();
- if(window.__lbRefresh)window.__lbRefresh();}
+ if(window.__lbRefresh)window.__lbRefresh();if(window.__exhRefresh)window.__exhRefresh();}
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){
  cur=b.getAttribute('data-lang');try{localStorage.setItem('cw-lang',cur);}catch(e){}
  var q=new URLSearchParams(location.search);q.set('lang',cur);
@@ -284,8 +307,9 @@ applyLang();
 var vbtns=document.querySelectorAll('.view-switch button[data-view]');
 if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
  function setView(v,push){if(v==='index')v='motifs';
-  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs')v='grid';
+  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs'&&v!=='exhibitions')v='grid';
   if(v==='map'&&window.__mmFit)window.__mmFit();
+  if(v==='exhibitions'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
   panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
   vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   if(push){var q=new URLSearchParams(location.search);q.set('view',v);
@@ -384,6 +408,180 @@ if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb
  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
  window.__lbRefresh=function(){if(current)cap.innerHTML=caption(current);};}
+
+/* Exhibitions Map: moved from timeline.html into the Index view
+   (her call 2026-12-27). Same data/content; archive rule: no shop links,
+   series names link only to their own site when one exists. */
+var exhCanvas=document.getElementById('exh-map');
+if(exhCanvas){
+var EXH_LANES=[{"id": "remains", "en": "Remains", "zh": "遗迹", "color": "#ef476f"}, {"id": "residuals", "en": "Residuals", "zh": "残留", "color": "#06d6a0"}, {"id": "stillthings", "en": "Still Things", "zh": "静物", "color": "#118ab2"}, {"id": "road", "en": "Notes from the Road", "zh": "行旅拾记", "color": "#73d2de"}, {"id": "spirit", "en": "In the Spirit of the 21st Century", "zh": "21世纪精神", "color": "#b565d8"}, {"id": "innerwilderness", "en": "Inner Wilderness", "zh": "内在荒原", "color": "#e8b04b"}, {"id": "deathvalley", "en": "Reflections in the Death Valley", "zh": "死亡谷倒影", "color": "#d9c27a"}, {"id": "sahara", "en": "Sahara from 6 to 10: An Archive", "zh": "撒哈拉晚六时至早十时", "color": "#e0a458"}, {"id": "highlands", "en": "Scottish Highlands: Heroism of the Vista", "zh": "苏格兰高地：视域的英雄主义", "color": "#7fb069"}, {"id": "theater", "en": "Theater", "zh": "剧院", "color": "#c97b4a"}, {"id": "unfinished", "en": "Unfinished Archive", "zh": "未完成的档案", "color": "#ffd166"}, {"id": "google", "en": "Google Searches", "zh": "谷歌搜索", "color": "#84a98c"}, {"id": "feedscanner", "en": "Feed Scanner", "zh": "信息流扫描仪", "color": "#f4845f", "site": "https://chunw.github.io/feedscanner"}, {"id": "artempath", "en": "Art.empath.io", "zh": "Art.empath.io", "color": "#f07167", "site": "https://chunweb.wordpress.com/2018/12/10/art-empath-io/"}, {"id": "immemory", "en": "IMMEMORY", "zh": "IMMEMORY", "color": "#4cc9f0", "site": "https://covid-immemory.com"}, {"id": "cavedance", "en": "Cave Dance", "zh": "窟舞", "color": "#90e0a8", "site": "https://cavedance.art"}, {"id": "negotiated", "en": "Negotiated Intelligence", "zh": "协商智能", "color": "#ff5d8f", "site": "https://negotiated-intelligence.org"}, {"id": "suo", "en": "Slightly Useful Objects", "zh": "微用之物", "color": "#ffa62b"}];
+var EXH=[{"n": "Forms Before Dissolving", "v": "Apsara Studio Gallery", "c": "London", "y0": 2026, "y1": 2026, "lane": "residuals"}, {"n": "Leaky Boundaries, LIC Arts Open 13th Edition", "v": "Metropolitan Building", "c": "New York", "y0": 2026, "y1": 2026, "lane": "suo"}, {"n": "Fun In Progress", "v": "HMVC Gallery, publicly screened in Times Square", "c": "New York", "y0": 2026, "y1": 2026, "lane": "remains"}, {"n": "Significant Colour", "v": "PH21 Gallery", "c": "Budapest", "y0": 2025, "y1": 2025, "lane": "photography"}, {"n": "Personality: Contemporary Portraiture", "v": "PH21 Gallery", "c": "Budapest", "y0": 2024, "y1": 2024, "lane": "photography", "work": "Hours, Minutes", "workZh": "时，分"}, {"n": "Creating Beyond Words: Generative AI As An Artist Tool", "v": ":iidrr Gallery", "c": "New York", "y0": 2023, "y1": 2023, "lane": "unfinished", "work": "Unfinished Archive", "workZh": "未完成的档案"}, {"n": "Cave Dance", "v": "CAMLab Cave at Harvard University", "c": "Cambridge", "y0": 2022, "y1": 2022, "lane": "cavedance", "note": "& Online", "work": "Cave Dance", "workZh": "窟舞"}, {"n": "İz Dünyası: The Waste Land", "v": "Akbank Sanat and Open Dialogue İstanbul", "c": "Istanbul", "y0": 2022, "y1": 2022, "lane": "google", "work": "The Waste Land", "workZh": "荒原"}, {"n": "We Are Sorry to Inform That", "v": "LAPSUS", "c": "Timisoara", "y0": 2022, "y1": 2022, "lane": "spirit"}, {"n": "Monochrome", "v": "PH21 Gallery", "c": "Budapest", "y0": 2022, "y1": 2022, "lane": "photography"}, {"n": "Personality: Contemporary Portraiture", "v": "PH21 Gallery", "c": "Budapest", "y0": 2022, "y1": 2022, "lane": "photography"}, {"n": "LIC-A@Atlantic 2020", "v": "Atlantic Gallery", "c": "New York", "y0": 2020, "y1": 2020, "lane": "spirit"}, {"n": "Drawings In A Time of Social Distancing", "v": "Culture Lab LIC at The Plaxall Gallery", "c": "New York", "y0": 2020, "y1": 2020, "lane": "spirit"}, {"n": "art.empath.io", "v": "SFMOMA (San Francisco Museum of Modern Art)", "c": "San Francisco", "y0": 2018, "y1": 2018, "lane": "artempath", "work": "Art.empath.io"}, {"n": "art.empath.io", "v": "Anderson Collection at Stanford University", "c": "Stanford", "y0": 2018, "y1": 2018, "lane": "artempath", "work": "Art.empath.io"}, {"n": "Stanford Arts Departmental Show", "v": "Stanford Art Gallery", "c": "Stanford", "y0": 2018, "y1": 2018, "lane": "feedscanner", "work": "Feed Scanner", "workZh": "信息流扫描仪"}, {"n": "Kaimu Theater: Form, Shadow, Mind", "v": "Cheng's Ancestral Hall, Panlong Tiandi", "c": "Shanghai", "y0": 2023, "y1": 2024, "lane": "cavedance", "work": "Cave Dance", "workZh": "窟舞"}, {"n": "Civilizations in Fusion: The Sound of Camel Bells, Silk Road Art Exhibition", "v": "Beijing Minsheng Art Museum", "c": "Beijing", "y0": 2024, "y1": 2024, "lane": "cavedance", "work": "Cave Dance", "workZh": "窟舞"},{"n":"Submission Friday (7-time Featured Artist)","v":"SFMOMA (San Francisco Museum of Modern Art)","c":"San Francisco","y0":2016,"y1":2019,"lane":"photography"},{"n":"Feminist Narratives (Featured Artist)","v":"Stanford Women's Community Center","c":"Stanford","y0":2017,"y1":2018,"lane":"photography"},{"n":"Stanford Arts Open Studios","v":"Stanford Art Gallery","c":"Stanford","y0":2017,"y1":2017,"lane":"photography"},{"n":"Stanford Arts Experimental Media Lab Winter Exhibition","v":"Stanford Art Gallery","c":"Stanford","y0":2019,"y1":2019,"lane":"photography"},{"n":"Stories From The Room","v":"Center for Contemporary Art Kitakyushu","c":"Kitakyushu","y0":2020,"y1":2020,"lane":"photography"},{"n":"Stories From The Room","v":"Rockbund Art Museum","c":"Shanghai","y0":2020,"y1":2020,"lane":"photography"},{"n":"Stories From The Room","v":"TarraWarra Museum of Art","c":"Healesville","y0":2020,"y1":2020,"lane":"photography"},{"n":"COVIDEO-19 NOTES","v":"Undercurrent","c":"New York","y0":2020,"y1":2020,"lane":"photography"},{"n":"Global Auspicious Zodiac Design Competition Exhibition","v":"United Nations Headquarters","c":"New York","y0":2026,"y1":2026,"lane":"suo"}];
+var EXH_ONLINE=[{"n": "Negotiated Intelligence Pavilion, The Wrong Biennale 7th Edition", "v": "The Wrong Biennale", "y0": 2025, "y1": 2026, "lane": "negotiated", "curated": true, "work": "Negotiated Intelligence", "workZh": "协商智能"}, {"n": "We Are Sorry to Inform That, Net Art died but is doing well Pavilion, The Wrong Biennale 6th Edition", "v": "The Wrong Biennale", "y0": 2023, "y1": 2024, "lane": "negotiated", "curated": false}, {"n": "Light of Day: Rejects Reconsidered", "v": "Lodger Gallery, Kansas City, USA (Online)", "y0": 2022, "y1": 2022, "lane": "spirit", "curated": false}, {"n": "Online Flat File", "v": "Deanna Evans Projects (Online)", "y0": 2021, "y1": 2021, "lane": "spirit", "curated": false}, {"n": "Imprints: Past & Present", "v": "Vacant Museum (Online)", "y0": 2020, "y1": 2020, "lane": "spirit", "curated": false}, {"n": "Infected Instructions", "v": "(Online)", "y0": 2020, "y1": 2020, "lane": "google", "curated": false}, {"n": "Global Horizons 2026", "v": "online", "y0": 2026, "y1": 2026, "lane": "residuals", "curated": false}, {"n": "IMMEMORY: On COVID-19", "v": "online", "y0": 2021, "y1": 2026, "lane": "immemory", "curated": true, "work": "IMMEMORY"},{"n":"Solo Exhibition: Chun Wang — Visions in Watercolor","v":"Yatou Green Art (Online)","y0":2026,"y1":2026},{"n":"Artist Residency Exhibition Vol.9","v":"World of Co, Sofia (Online)","y0":2021,"y1":2021},{"n":"Artist-in-Residence Exhibition","v":"Dear Artists (Online)","y0":2021,"y1":2021}];
+var EXH_ARTLOC=[{"c": "Wuhan", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Rotterdam", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "New York", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Berlin", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Durban", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Bali", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Kerala", "project": "immemory", "y0": 2020, "y1": 2022}, {"c": "Santiago", "project": "immemory", "y0": 2020, "y1": 2022}];
+var EXH_CITIES={"London": {"en": "London", "zh": "伦敦", "country": {"en": "UK", "zh": "英国"}, "lat": 51.507, "lon": -0.128}, "New York": {"en": "New York", "zh": "纽约", "country": {"en": "USA", "zh": "美国"}, "lat": 40.713, "lon": -74.006}, "Budapest": {"en": "Budapest", "zh": "布达佩斯", "country": {"en": "Hungary", "zh": "匈牙利"}, "lat": 47.498, "lon": 19.04}, "Cambridge": {"en": "Cambridge", "zh": "剑桥", "country": {"en": "USA", "zh": "美国"}, "lat": 42.373, "lon": -71.11}, "Istanbul": {"en": "Istanbul", "zh": "伊斯坦布尔", "country": {"en": "Turkey", "zh": "土耳其"}, "lat": 41.008, "lon": 28.978}, "Timisoara": {"en": "Timișoara", "zh": "蒂米什瓦拉", "country": {"en": "Romania", "zh": "罗马尼亚"}, "lat": 45.748, "lon": 21.209}, "Kitakyushu": {"en": "Kitakyushu", "zh": "Kitakyushu", "country": {"en": "Japan", "zh": "日本"}, "lat": 33.883, "lon": 130.873}, "Shanghai": {"en": "Shanghai", "zh": "上海", "country": {"en": "China", "zh": "中国"}, "lat": 31.23, "lon": 121.474}, "Healesville": {"en": "Healesville", "zh": "Healesville", "country": {"en": "Australia", "zh": "澳大利亚"}, "lat": -37.656, "lon": 145.513}, "Stanford": {"en": "Stanford", "zh": "斯坦福", "country": {"en": "USA", "zh": "美国"}, "lat": 37.424, "lon": -122.166}, "San Francisco": {"en": "San Francisco", "zh": "旧金山", "country": {"en": "USA", "zh": "美国"}, "lat": 37.775, "lon": -122.419}, "Beijing": {"en": "Beijing", "zh": "北京", "country": {"en": "China", "zh": "中国"}, "lat": 39.904, "lon": 116.407}, "Wuhan": {"en": "Wuhan", "zh": "武汉", "lat": 30.59, "lon": 114.31}, "Rotterdam": {"en": "Rotterdam", "zh": "鹿特丹", "lat": 51.92, "lon": 4.48}, "Berlin": {"en": "Berlin", "zh": "柏林", "lat": 52.52, "lon": 13.4}, "Durban": {"en": "Durban", "zh": "德班", "lat": -29.86, "lon": 31.02}, "Bali": {"en": "Bali", "zh": "巴厘岛", "lat": -8.34, "lon": 115.09}, "Kerala": {"en": "Kerala", "zh": "喀拉拉", "lat": 10.85, "lon": 76.27}, "Santiago": {"en": "Santiago", "zh": "圣地亚哥", "lat": -33.45, "lon": -70.67}};
+var EXH_LAND=["........................................................................", "........................XXXXXXX.........................................", "........................XXXXXXX..........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", ".XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", ".XXXXXXXXXXXXXXXXXXXXXXXXXXXXX...XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", ".XXXXXXXXXXXXXXXXXXXXXXXXXXXXX...XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", ".........XXXXXXXXXXXXXXX.........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", ".........XXXXXXXXXXXXXXX.........XXXXXXXXX.XXXXXXXXXXXXXXXXXXXXX........", "..........XXXXXXXXXXXXX..........XXXXXXXXX.XXXXXXXXXXXXXXXXXXXXX........", "..........XXXXXXXXXXXXX..........XXXXXXXXX..XXXXXXXXXXXXXXXXXXXX........", "...........XXXXXXXXXX...........XXXXXXXXXX..XXXXXXXXXXXXXXXXXXXX........", "...........XXXXXXXXXX...........XXXXXXXXXXXXXXXX.XXXXXXXXXXX.XXX........", "............XXXXXXX.............XXXXXXXXXXXXXXXX.XXXXXXXXXXX............", "............XXXXXXXX............XXXXXXXXXXXXXXXX.XXXXXXXXX..............", "..............XXXXXX............XXXXXXXXXXXXXXXX.XXXXXXXXX..............", "..............XXXXXXXXXXXX......XXXXXXXXXXXXXX...XXXX...................", "....................XXXXXX......XXXXXXXXXXXXXX........XXXXXX............", "....................XXXXXXXXX........XXXXXXX..........XXXXXXXXXX........", ".....................XXXXXXXX........XXXXXXX..........XXXXXXXXXX........", ".....................XXXXXXXX........XXXXXXX..............XXXXXXXX......", ".....................XXXXXXX.........XXXXXXX..............XXXXXXXX......", ".....................XXXXXXX.........XXXXXXX..............XXXXXXXX......", ".....................XXXXX............XXXXX...............XXXXXXXX......", ".....................XXXXX............XXXXX...............XXXXXXXX......", "....................XXXXXX.............XXX................XXXXXXXX......", "....................XXXX.............................................XX.", "....................XXXX.............................................XX.", "........................................................................", "........................................................................", "........................................................................", "........................................................................", "........................................................................", "........................................................................", "........................................................................", "........................................................................", "........................................................................"];
+
+var exhT={
+ en:{title:'Exhibitions Map',reset:'Reset',online:'Online exhibitions',details:'Details',
+  work:'Work',seriesL:'Series',exhibitions:'Exhibitions',
+  note:'\u25CF numbered circles \u2014 exhibitions in each city \u00B7 \u25C6 = one IMMEMORY artist',
+  detailDefault:'Click a city on the map.'},
+ zh:{title:'\u5C55\u89C8\u5730\u56FE',reset:'\u91CD\u7F6E',online:'\u7EBF\u4E0A\u5C55\u89C8',details:'\u8BE6\u60C5',
+  work:'\u4F5C\u54C1',seriesL:'\u7CFB\u5217',exhibitions:'\u5C55\u89C8',
+  note:'\u25CF \u6570\u5B57\u5706\u5708 \u2014 \u6BCF\u5EA7\u57CE\u5E02\u7684\u5C55\u89C8\u6570 \u00B7 \u25C6 \u6BCF\u4E2A\u83F1\u5F62 = \u4E00\u4F4D IMMEMORY \u827A\u672F\u5BB6',
+  detailDefault:'\u70B9\u5730\u56FE\u4E0A\u7684\u57CE\u5E02\u3002'},
+ bi:{title:'Exhibitions Map \u00B7 \u5C55\u89C8\u5730\u56FE',reset:'Reset \u00B7 \u91CD\u7F6E',
+  online:'Online exhibitions \u00B7 \u7EBF\u4E0A\u5C55\u89C8',details:'Details \u00B7 \u8BE6\u60C5',
+  work:'Work \u00B7 \u4F5C\u54C1',seriesL:'Series \u00B7 \u7CFB\u5217',exhibitions:'Exhibitions \u00B7 \u5C55\u89C8',
+  note:'\u25CF numbered circles \u00B7 \u6570\u5B57\u5706\u5708 \u2014 exhibitions per city \u00B7 \u6BCF\u57CE\u5C55\u89C8\u6570 \u00B7 \u25C6 = one IMMEMORY artist \u00B7 \u6BCF\u4E2A\u83F1\u5F62\u4E00\u4F4D\u827A\u672F\u5BB6',
+  detailDefault:'Click a city on the map.<br>\u70B9\u5730\u56FE\u4E0A\u7684\u57CE\u5E02\u3002'}};
+var exhSel=null,exhView={z:1,ox:0,oy:0},exhMarkers=[];
+var exhCtx=exhCanvas.getContext('2d');
+function exhDark(){return root.classList.contains('theme-dark');}
+function exhL(o){if(!o)return'';if(cur==='zh')return o.zh||o.en||'';
+ if(cur==='bi')return (o.en||'')+(o.zh?' \u00B7 '+o.zh:'');return o.en||'';}
+function exhLane(id){for(var i=0;i<EXH_LANES.length;i++)if(EXH_LANES[i].id===id)return EXH_LANES[i];return null;}
+function exhEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function exhYears(a,b){return a===b?String(a):a+'\u2013'+b;}
+function exhWorkLine(e){if(!e.work)return'';var w=e.work;
+ if(cur==='zh'&&e.workZh)w=e.workZh;
+ if(cur==='bi')w=e.work+(e.workZh?' \u00B7 '+e.workZh:'');
+ return '<br><span class="exh-wk">'+exhEsc(exhT[cur].work)+': '+exhEsc(w)+'</span>';}
+function exhItem(e,showCity){var l=exhLane(e.lane);
+ var meta=exhEsc(e.v)+(showCity&&e.c?' \u00B7 '+exhEsc(exhL(EXH_CITIES[e.c]||{en:e.c}))
+  +((EXH_CITIES[e.c]||{}).country?', '+exhEsc(exhL(EXH_CITIES[e.c].country)):''):'')
+  +' \u00B7 '+exhYears(e.y0,e.y1)+(e.note?' '+exhEsc(e.note):'');
+ var link='';
+ if(l){var nm=exhEsc(exhL(l));
+  if(l.site)nm='<a href="'+l.site+'" target="_blank" rel="noreferrer">'+nm+'</a>';
+  link='<br><span class="exh-wk">'+exhEsc(exhT[cur].seriesL)+': '+nm+'</span>';}
+ return '<li><b>'+exhEsc(e.n)+'</b><br>'+meta+exhWorkLine(e)+link+'</li>';}
+function exhBuildOnline(){var ol=document.getElementById('exh-online-list');
+ ol.innerHTML=EXH_ONLINE.map(function(e){var l=exhLane(e.lane),lanePart='';
+  if(l)lanePart=' \u00B7 '+(l.site?'<a href="'+l.site+'" target="_blank" rel="noreferrer">'+exhEsc(exhL(l))+'</a>':exhEsc(exhL(l)));
+  return '<li>'+exhEsc(e.n)+'<br><span class="exh-meta">'+exhEsc(e.v)+' \u00B7 '+exhYears(e.y0,e.y1)+lanePart+'</span></li>';}).join('');}
+function exhShowDetail(city){var body=document.getElementById('exh-detail-body');
+ if(!city){body.innerHTML=exhT[cur].detailDefault;return;}
+ var exhs=EXH.filter(function(e){return e.c===city;});
+ var arts=EXH_ARTLOC.filter(function(a){return a.c===city;});
+ var h='<div class="exh-dtitle">'+exhEsc(exhL(EXH_CITIES[city]||{en:city}))+'</div>';
+ if(arts.length)h+='<div class="exh-meta">\u25C6 IMMEMORY \u00B7 '+exhYears(arts[0].y0,arts[0].y1)+'</div>';
+ if(exhs.length)h+='<div class="exh-dh">'+exhEsc(exhT[cur].exhibitions)+'</div><ul>'
+  +exhs.map(function(e){return exhItem(e,false);}).join('')+'</ul>';
+ body.innerHTML=h;}
+function exhSelect(city){exhSel=city;exhShowDetail(city);exhDraw();}
+function exhSize(){var w=exhCanvas.parentElement.clientWidth;if(!w)return null;
+ var h=Math.round(w/2),dpr=window.devicePixelRatio||1;
+ exhCanvas.width=w*dpr;exhCanvas.height=h*dpr;exhCanvas.style.height=h+'px';
+ exhCtx.setTransform(dpr,0,0,dpr,0,0);return{w:w,h:h};}
+function exhW2s(wx,wy,w,h){var s=(w/360)*exhView.z;
+ return[wx*s+exhView.ox+(w-360*s)/2,wy*s+exhView.oy+(h-180*s)/2];}
+function exhDraw(){var sz=exhSize();if(!sz)return;var w=sz.w,h=sz.h,dark=exhDark();
+ var mx=w*(exhView.z-1)/2,my=h*(exhView.z-1)/2;
+ exhView.ox=Math.max(-mx,Math.min(mx,exhView.ox));
+ exhView.oy=Math.max(-my,Math.min(my,exhView.oy));
+ exhCtx.clearRect(0,0,w,h);
+ exhCtx.fillStyle=dark?'#0a0a0a':'#efe9da';exhCtx.fillRect(0,0,w,h);
+ var s=(w/360)*exhView.z,cell=5;
+ exhCtx.fillStyle=dark?'#262626':'#d9d0ba';
+ for(var r=0;r<EXH_LAND.length;r++)for(var c=0;c<EXH_LAND[r].length;c++){
+  if(EXH_LAND[r][c]!=='X')continue;var p=exhW2s(c*cell,r*cell,w,h);
+  exhCtx.fillRect(p[0],p[1],cell*s+0.6,cell*s+0.6);}
+ exhCtx.strokeStyle=dark?'rgba(245,242,234,0.10)':'rgba(20,20,20,0.10)';exhCtx.lineWidth=1;
+ for(var gx=0;gx<=360;gx+=30){var a=exhW2s(gx,0,w,h),b=exhW2s(gx,180,w,h);
+  exhCtx.beginPath();exhCtx.moveTo(a[0],a[1]);exhCtx.lineTo(b[0],b[1]);exhCtx.stroke();}
+ for(var gy=0;gy<=180;gy+=30){var a2=exhW2s(0,gy,w,h),b2=exhW2s(360,gy,w,h);
+  exhCtx.beginPath();exhCtx.moveTo(a2[0],a2[1]);exhCtx.lineTo(b2[0],b2[1]);exhCtx.stroke();}
+ exhMarkers=[];
+ var artBy={};EXH_ARTLOC.forEach(function(x){(artBy[x.c]=artBy[x.c]||[]).push(x);});
+ Object.keys(artBy).forEach(function(city){var co=EXH_CITIES[city];if(!co)return;
+  var p=exhW2s(co.lon+180,90-co.lat,w,h);
+  if(p[0]<-10||p[0]>w+10||p[1]<-10||p[1]>h+10)return;
+  var dim=exhSel&&exhSel!==city;
+  exhCtx.save();exhCtx.globalAlpha=dim?0.2:0.85;
+  exhCtx.translate(p[0],p[1]);exhCtx.rotate(Math.PI/4);
+  exhCtx.fillStyle='#8a8a8a';exhCtx.fillRect(-3.4,-3.4,6.8,6.8);exhCtx.restore();
+  exhMarkers.push({city:city,x:p[0],y:p[1]});});
+ var byCity={};EXH.forEach(function(e){if(e.c)(byCity[e.c]=byCity[e.c]||[]).push(e);});
+ Object.keys(byCity).forEach(function(city){
+  var visible=byCity[city].filter(function(e){return exhLane(e.lane);});
+  var co=EXH_CITIES[city];if(!co)return;
+  var p=exhW2s(co.lon+180,90-co.lat,w,h);
+  if(p[0]<-12||p[0]>w+12||p[1]<-12||p[1]>h+12)return;
+  var dim=exhSel&&exhSel!==city;
+  exhCtx.save();exhCtx.globalAlpha=dim?0.18:1;
+  exhCtx.beginPath();exhCtx.arc(p[0],p[1],9.5,0,Math.PI*2);
+  exhCtx.fillStyle=visible.length?exhLane(visible[0].lane).color:'#b49b6a';exhCtx.fill();
+  exhCtx.lineWidth=exhSel===city?2.4:1.5;
+  exhCtx.strokeStyle=exhSel===city?'hsl(328,85%,72%)':(dark?'#0a0a0a':'#f7f4ec');exhCtx.stroke();
+  exhCtx.font='bold 9.5px Helvetica, Arial, sans-serif';exhCtx.textAlign='center';
+  exhCtx.fillStyle='#ffffff';exhCtx.fillText(String(byCity[city].length),p[0],p[1]+3.5);
+  exhCtx.restore();
+  exhMarkers.push({city:city,x:p[0],y:p[1]});
+  if(exhView.z>=1.35||exhSel===city){
+   exhCtx.save();exhCtx.globalAlpha=dim?0.25:1;
+   exhCtx.font='11px Helvetica, Arial, sans-serif';exhCtx.lineWidth=3;
+   exhCtx.strokeStyle=dark?'rgba(10,10,10,0.85)':'rgba(247,244,236,0.9)';
+   var label=exhL(EXH_CITIES[city]);
+   exhCtx.strokeText(label,p[0]+13,p[1]+4);
+   exhCtx.fillStyle=dark?'#f5f2ea':'#1a1a1a';exhCtx.fillText(label,p[0]+13,p[1]+4);
+   exhCtx.restore();}});}
+function exhZoomAt(cx,cy,factor){var w=exhCanvas.parentElement.clientWidth,h=Math.round(w/2);
+ var s0=w/360,z=exhView.z,nz=Math.max(1,Math.min(8,z*factor));
+ if(nz===z){exhDraw();return;}
+ var wx=(cx-(w/2)*(1-z)-exhView.ox)/(s0*z),wy=(cy-(h/2)*(1-z)-exhView.oy)/(s0*z);
+ exhView.ox=cx-wx*s0*nz-(w/2)*(1-nz);exhView.oy=cy-wy*s0*nz-(h/2)*(1-nz);exhView.z=nz;
+ if(exhView.z===1){exhView.ox=0;exhView.oy=0;}exhDraw();}
+var exhPtr={},exhPinch=0,exhDrag=null,exhMoved=false;
+exhCanvas.addEventListener('pointerdown',function(ev){
+ exhCanvas.setPointerCapture(ev.pointerId);
+ exhPtr[ev.pointerId]={x:ev.offsetX,y:ev.offsetY};
+ var ks=Object.keys(exhPtr);
+ if(ks.length===2){var a=exhPtr[ks[0]],b=exhPtr[ks[1]];exhPinch=Math.hypot(a.x-b.x,a.y-b.y);}
+ exhDrag={x:ev.offsetX,y:ev.offsetY};exhMoved=false;});
+exhCanvas.addEventListener('pointermove',function(ev){
+ if(!exhPtr[ev.pointerId])return;var prev=exhPtr[ev.pointerId];
+ var dx=ev.offsetX-prev.x,dy=ev.offsetY-prev.y;
+ exhPtr[ev.pointerId]={x:ev.offsetX,y:ev.offsetY};
+ var ks=Object.keys(exhPtr);
+ if(ks.length===2){var a=exhPtr[ks[0]],b=exhPtr[ks[1]];
+  var d=Math.hypot(a.x-b.x,a.y-b.y);
+  if(exhPinch>0)exhZoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/exhPinch);
+  exhPinch=d;exhMoved=true;}
+ else if(ks.length===1){
+  if(Math.abs(ev.offsetX-exhDrag.x)+Math.abs(ev.offsetY-exhDrag.y)>4)exhMoved=true;
+  if(exhMoved&&exhView.z>1){exhView.ox+=dx;exhView.oy+=dy;exhDraw();}}});
+function exhEndPtr(ev){delete exhPtr[ev.pointerId];
+ if(Object.keys(exhPtr).length===0&&!exhMoved&&exhDrag){
+  var best=null,bd=14;
+  exhMarkers.forEach(function(m){var d=Math.hypot(m.x-ev.offsetX,m.y-ev.offsetY);
+   if(d<bd){bd=d;best=m;}});
+  if(best)exhSelect(exhSel===best.city?null:best.city);
+  else if(exhSel)exhSelect(null);}
+ if(Object.keys(exhPtr).length<2)exhPinch=0;}
+exhCanvas.addEventListener('pointerup',exhEndPtr);
+exhCanvas.addEventListener('pointercancel',function(ev){delete exhPtr[ev.pointerId];});
+exhCanvas.addEventListener('wheel',function(ev){ev.preventDefault();
+ exhZoomAt(ev.offsetX,ev.offsetY,ev.deltaY<0?1.18:1/1.18);},{passive:false});
+exhCanvas.addEventListener('dblclick',function(ev){exhZoomAt(ev.offsetX,ev.offsetY,1.6);});
+document.getElementById('exh-zoom-in').addEventListener('click',function(){
+ var w=exhCanvas.parentElement.clientWidth;exhZoomAt(w/2,w/4,1.5);});
+document.getElementById('exh-zoom-out').addEventListener('click',function(){
+ var w=exhCanvas.parentElement.clientWidth;exhZoomAt(w/2,w/4,1/1.5);});
+document.getElementById('exh-zoom-reset').addEventListener('click',function(){
+ exhView={z:1,ox:0,oy:0};exhDraw();});
+function exhRefresh(){var d=exhT[cur];
+ document.getElementById('exh-title').textContent=d.title;
+ document.getElementById('exh-zoom-reset').textContent=d.reset;
+ document.getElementById('exh-online-h').textContent=d.online;
+ document.getElementById('exh-details-h').textContent=d.details;
+ document.getElementById('exh-note').textContent=d.note;
+ exhBuildOnline();exhShowDetail(exhSel);exhDraw();}
+window.__exhDraw=exhDraw;window.__exhRefresh=exhRefresh;
+var exhRsz;window.addEventListener('resize',function(){
+ clearTimeout(exhRsz);exhRsz=setTimeout(exhDraw,120);});
+exhRefresh();
+}
 })();
 """
 
@@ -402,6 +600,8 @@ official archive (chunwang.art/portfolio, no prices).
 - Rerun: `python3 ~/workspace/shared-archive/build.py`, then push the
   regenerated `shared-archive/` copies to both repos and the generated
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
+- Exhibitions Map lives in the Index view (Exhibitions tab); its data
+  is embedded in the generator (moved from timeline.html 2026-12-27).
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
 """
@@ -444,6 +644,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fontsapi.zeoseven.com/7/main/result.css" rel="stylesheet" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/shared-archive/archive.css">
+<link rel="stylesheet" href="assets/site-nav.css">
 </head><body>
 """
 
@@ -459,7 +660,7 @@ aria-label="{esc(w['en'])}"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" load
 <p class="card-meta">{bi(w['metaEn'], w['metaZh'])}</p></article>"""
 
 # ---- portfolio.html: Browse by series tiles, then Index (shop home structure:
-# section head + Switch view toggle + Grid/Map/Timeline/Motifs panels).
+# section head + Switch view toggle + Grid/Map/Timeline/Motifs/Exhibitions panels).
 # Tile click opens the series catalog page, never scrolls. ----
 tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-media" style="display:block">
@@ -605,6 +806,22 @@ style="width:{canw:.0f}px;height:{canh:.0f}px">
 {''.join(branch_html)}
 </div></div></div></section>"""
 
+
+# Exhibitions panel: Exhibitions Map moved from timeline.html into Index.
+def exhibitions_panel_html():
+    return """<section class="exh-shell">
+<div class="exh-head"><h3 class="exh-title" id="exh-title">Exhibitions Map</h3>
+<div class="exh-btns">
+<button type="button" id="exh-zoom-out" aria-label="Zoom out">\u2212</button><button type="button" id="exh-zoom-in" aria-label="Zoom in">+</button><button type="button" id="exh-zoom-reset" class="exh-reset">Reset</button>
+</div></div>
+<div class="exh-wrap"><canvas id="exh-map"></canvas></div>
+<div class="exh-note" id="exh-note"></div>
+<section class="exh-block"><div class="exh-sech" id="exh-details-h">Details</div>
+<div class="exh-detail" id="exh-detail-body"></div></section>
+<section class="exh-block"><div class="exh-sech" id="exh-online-h">Online exhibitions</div>
+<ul class="exh-online" id="exh-online-list"></ul></section>
+</section>"""
+
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
     desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, and Inner Wilderness.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
@@ -627,6 +844,7 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <button type="button" data-view="map">{bi('Map','地图')}</button>
 <button type="button" data-view="timeline">{bi('Timeline','时间线')}</button>
 <button type="button" data-view="motifs">{bi('Motifs','母题')}</button>
+<button type="button" data-view="exhibitions">{bi('Exhibitions','展览')}</button>
 </div>
 </div>
 <div class="home-container index-panel">
@@ -634,6 +852,7 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <div class="view-panel" data-panel="map" hidden>{map_panel_html()}</div>
 <div class="view-panel" data-panel="timeline" hidden>{tl_panel}</div>
 <div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
+<div class="view-panel" data-panel="exhibitions" hidden>{exhibitions_panel_html()}</div>
 </div></section>
 """ + FOOTER
 
