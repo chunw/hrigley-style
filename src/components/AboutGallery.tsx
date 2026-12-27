@@ -198,8 +198,8 @@ const PHOTOS: GalleryPhoto[] = [
     // caption states the option shown, original ceramic object, sold,
     // linking to its page; the Chinese is a draft pending her review.
     src: "/about/gallery-after-hours-altar-20261214.webp",
-    captionEn: "Leaky Boundaries: After Hours Altar, ceramic original, sold",
-    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作，已售",
+    captionEn: "Leaky Boundaries: After Hours Altar, ceramic original, sold out",
+    captionZh: "渗漏的边界：下班后的祭坛，陶瓷原作，售罄",
     captionLink: "/product/mixology-planter-4",
   },
   {

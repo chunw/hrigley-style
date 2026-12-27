@@ -681,8 +681,8 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     created_at: new Date().toISOString(),
     paylink: "https://www.paypal.com/ncp/payment/XFL4C5U2KPP98",
     soldOut: true,
-    // Unique ceramic original, already sold (her call, 2026-12-22):
-    // label reads SOLD / 已售, not SOLD OUT / 售罄.
+    // Unique ceramic original, already sold (her call, 2026-12-22).
+    // Label unified to SOLD OUT / 售罄 (her call, 2026-12-27).
     soldOriginal: true,
   },
 
@@ -1178,9 +1178,11 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
   },
 
   {
-    // Added 2026-12-22 at her word, price $20 set by her. Name is a
-    // descriptive draft awaiting her confirmation, Chinese copy is a
-    // Beignet draft (拟译) awaiting her review. The single photo is
+    // Added 2026-12-22 at her word, price $20 set by her. Renamed
+    // 2026-12-27 at her word: it is a gift box, not a hair clip set.
+    // Chinese name and copy are a Beignet draft (拟译) awaiting her
+    // review. Slug kept as miniature-food-hair-clip-set so existing
+    // links, motif index and sitemap stay valid. The single photo is
     // AI-cleaned from her own photo (plastic packaging and glare
     // removed, studio background), captioned as such below; the QR
     // code on the card was redrawn by the edit and may not scan.
@@ -1189,25 +1191,25 @@ Large: 31 × 91 cm &nbsp;|&nbsp; Small: 23 × 31 cm</p><p>Light of Day (Black Mi
     // PayPal paylink, same as cursor-hair-clip and toaster-necklace.
     id: "miniature-food-hair-clip-set",
     imageFolder: "miniaturefoodclipset",
-    title: "Miniature Food Hair Clip Set",
-    name: "Miniature Food Hair Clip Set",
-    title_zh: "微缩食物发夹套装",
-    searchKeywords: "Miniature Food Hair Clip Set hot dog bacon egg cake hair clips polymer clay",
-    searchKeywordsZh: "微缩食物发夹套装 热狗 培根 煎蛋 蛋糕 发夹 黏土",
-    description_zh: "三只手工捏塑的微缩食物发夹：纽约热狗、蓝盘子里的培根煎蛋，还有一小块蛋糕。别在头发上，早餐就跟着你走。",
-    detailed_description_html_zh: `<p>三只手工捏塑的聚合物粘土发夹，装在金属夹子上：一根纽约热狗，一只蓝盘子，盘里是培根和太阳蛋，还有一小块蛋糕。</p><p>三件一组，夹在头发上，或者夹在包带和外套上。微缩食物，有点用。</p><p>聚合物粘土，金属夹子。手工制作，每件略有不同。不可食用。</p>`,
+    title: "Slightly Useful Objects Gift Box",
+    name: "Slightly Useful Objects Gift Box",
+    title_zh: "微用之物礼盒",
+    searchKeywords: "Slightly Useful Objects Gift Box gift box hot dog bacon egg cake hair clips polymer clay",
+    searchKeywordsZh: "微用之物礼盒 礼盒 热狗 培根 煎蛋 蛋糕 发夹 黏土",
+    description_zh: "一盒三件手工微缩食物：纽约热狗、蓝盘子上的培根煎蛋、一小块蛋糕。早餐，装盒。零卡路里。",
+    detailed_description_html_zh: `<p>一盒三件手工捏塑的聚合物粘土微缩食物，装在金属夹子上：一根纽约热狗，一只蓝盘子，盘里是培根和太阳蛋，还有一小块蛋糕。</p><p>夹在头发上，或者夹在包带和外套上。微缩食物，有点用。零卡路里。</p><p>聚合物粘土，金属夹子。手工制作，每件略有不同。不可食用。</p>`,
     category_zh: "配件",
     collections_zh: ["微用之物"],
     edition_info_zh: "",
     price: 20,
     currency: "USD",
-    description: "Three hand-sculpted miniature food hair clips: a NYC hot dog, bacon and a fried egg on a blue plate, and a small slice of cake. Breakfast, worn in your hair.",
-    detailed_description_html: `<p>Three hand-sculpted polymer clay clips on metal hair clips: a NYC hot dog, a blue plate holding bacon and a sunny-side-up egg, and a small slice of cake.</p><p>Sold as a set of three. Wear them in your hair, or clip them to a bag strap or a jacket. Miniature food, slightly useful.</p><p>Polymer clay, metal clip. Handmade, each piece a little different. Not edible.</p>`,
+    description: "A gift box of three hand-sculpted miniature foods: a NYC hot dog, bacon and a fried egg on a blue plate, and a small slice of cake. Breakfast, boxed. Zero calories.",
+    detailed_description_html: `<p>A gift box of three hand-sculpted polymer clay miniature foods on metal hair clips: a NYC hot dog, a blue plate holding bacon and a sunny-side-up egg, and a small slice of cake.</p><p>Wear them in your hair, or clip them to a bag strap or a jacket. Miniature food, slightly useful. Zero calories.</p><p>Polymer clay, metal clip. Handmade, each piece a little different. Not edible.</p>`,
     dimensions: "",
     dimensions_zh: "",
     edition_info: null,
     edition_size: null,
-    alt_text: "Miniature Food Hair Clip Set, three handmade polymer clay hair clips on a Slightly Useful Objects card",
+    alt_text: "Slightly Useful Objects Gift Box, three handmade polymer clay miniature foods on a Slightly Useful Objects card",
     image_url: new URL("../assets/products/miniaturefoodclipset/cover-wm-20261222.jpg", import.meta.url).href,
     is_active: true,
     printInCatalog: false,
