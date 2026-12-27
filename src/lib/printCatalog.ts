@@ -460,7 +460,7 @@ export function buildVendorCatalogHTML(origin: string, lang: "en" | "zh" | "bi",
     // rename or new cover in the shop follows here on its own.
     ...watercolors.filter((work) => work.showInStorefront !== false && !work.hidden).map((work) => {
       const metaLine = (work.soldOutOptions ?? []).includes("framed-original") || work.soldOriginal
-        ? (isZh ? "已售" : "Sold")
+        ? (isZh ? "售罄" : "Sold out")
         : undefined;
       return {
         title: watercolorShopTitle(work, isZh),

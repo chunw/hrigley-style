@@ -16,7 +16,8 @@ export interface ArtworkCartOption {
   noteEn?: string;
   noteZh?: string;
   soldOut?: boolean;
-  // Sold unique original option: label SOLD / 已售 (her call, 2026-12-22).
+  // Sold unique original option. Label unified to SOLD OUT / 售罄
+  // for everything (her call, 2026-12-27, overriding 2026-12-22).
   soldOriginal?: boolean;
 }
 
@@ -103,7 +104,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
             } ${option.soldOut ? "opacity-60" : ""}`}
           >
             {optionLabel(option)} ${formatPrice(option.price)}
-            {option.soldOut ? ` ${option.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut}` : ""}
+            {option.soldOut ? ` ${t.productDetails.soldOut}` : ""}
           </button>
         ))}
       </div>
@@ -123,7 +124,7 @@ const ArtworkPurchase = ({ baseId, title, imageUrl, options, defaultOptionKey, s
         disabled={soldOut || selected.soldOut}
         className={`shop-btn-primary w-full ${soldOut || selected.soldOut ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
       >
-        {soldOut || selected.soldOut ? (soldOriginal || selected.soldOriginal ? t.productDetails.sold : t.productDetails.soldOut) : pickLang(lang, "加入购物车", "Add to Cart")}
+        {soldOut || selected.soldOut ? t.productDetails.soldOut : pickLang(lang, "加入购物车", "Add to Cart")}
       </button>
 
     </div>
