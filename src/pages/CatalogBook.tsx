@@ -8177,7 +8177,7 @@ const CatalogBook = () => {
                 [
                   ["en", "EN"],
                   ["zh", "中文"],
-                  ["both", "双语 Bilingual"],
+                  ["both", "Bilingual"],
                 ] as const
               ).map(([k, label], i) => (
                 <span key={k} className="inline-flex items-center gap-2">
