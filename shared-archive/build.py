@@ -14,7 +14,7 @@ Outputs (identical copies pushed to both repos):
 Archive rules: no prices, no sold labels, no purchase buttons, no shop links.
 Shop keeps prices; it renders the same data/CSS through React.
 """
-import html, json, os, re, shutil
+import html, json, math, os, re, shutil
 
 HOME = os.path.expanduser("~")
 SHOP_LIB = f"{HOME}/workspace/shop-build/src/lib"
@@ -195,6 +195,56 @@ padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:upperca
 @media(min-width:768px){.index-group-title{font-size:1.875rem}}
 .index-group-count{font-size:.875rem;color:hsl(var(--muted-foreground));margin:0}
 .index-group .catalog-grid{margin-top:1.5rem}
+
+/* Map view: shop MindMapView, minus price/sold. Black canvas in both themes. */
+.mm-shell{padding:1rem 0 0}
+.mm-toolbar{display:flex;flex-wrap:wrap;gap:.375rem;margin-bottom:.5rem}
+.mm-toolbar button{border:1px solid hsl(var(--border));background:none;color:hsl(var(--foreground));
+padding:.25rem .625rem;font-size:11px;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+.mm-toolbar button:hover,.mm-toolbar button.on{background:hsl(var(--foreground));color:hsl(var(--background))}
+.mm-hint{margin:0 0 .5rem;font-size:.75rem;color:hsl(var(--muted-foreground))}
+.mm-scroll{position:relative;overflow:hidden;border:1px solid hsl(var(--border));background:#000;color:#fff;
+height:min(calc(100dvh - 310px),900px);min-height:500px;touch-action:pan-y}
+.mm-zoom{position:relative;transform-origin:0 0}
+.mm-canvas{position:relative}
+.mm-canvas-svg{position:absolute;inset:0;pointer-events:none}
+.mm-item{position:absolute;user-select:none}
+.mm-centre-inner{display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;
+border-radius:9999px;border:2px dashed rgb(255 255 255/.8);background:#111;padding:1.25rem;text-align:center}
+.mm-centre img{width:92px;height:92px;border-radius:9999px;border:1px solid rgb(255 255 255/.5);object-fit:cover}
+.mm-centre-name{margin:.5rem 0 0;font-size:22px;line-height:1}
+.mm-centre-sub{margin:.25rem 0 0;font-size:11px;letter-spacing:.18em;color:rgb(255 255 255/.8)}
+.mm-node{background:none;border:none;padding:0;color:#fff}
+.mm-node-inner{display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;
+border:1px solid rgb(255 255 255/.7);background:#0d0d0d;padding:.75rem 18px;text-align:center}
+.mm-node.on{outline:2px solid hsl(var(--primary))}
+.mm-node.on .mm-node-inner{border-color:hsl(var(--primary));background:#220014}
+.mm-node-title{font-size:16px;line-height:1.2;color:#fff}
+.mm-node-title span{display:block;white-space:nowrap}
+.mm-node-count{margin-top:.25rem;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgb(255 255 255/.7)}
+.mm-card{background:none;border:none;padding:0;text-align:left;color:#fff}
+.mm-card-inner{display:flex;height:100%;width:100%;flex-direction:column;border:1px solid rgb(255 255 255/.2);background:#000;padding:.5rem}
+.mm-thumb{position:relative;display:flex;height:124px;flex-shrink:0;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.mm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-card-title{padding:.5rem .375rem .25rem;font-size:12px;line-height:1.15;color:#fff}
+.mm-hide-details .mm-card-title{visibility:hidden}
+.mm-isolated{opacity:.16;pointer-events:none}
+.mm-node.mm-isolated{opacity:.45;pointer-events:auto}
+.mm-shell:fullscreen{background:#000;padding:16px;overflow:hidden}
+.mm-shell:fullscreen .mm-scroll{height:calc(100dvh - 64px);min-height:0}
+@media(max-width:767px){
+.mm-scroll{height:auto;min-height:0;overflow:visible}
+.mm-zoom{transform:none!important;width:auto!important;height:auto!important}
+.mm-canvas{width:100%!important;height:auto!important}
+.mm-canvas-svg{display:none}.mm-hud{display:none!important}
+.mm-item{position:static;width:auto!important;height:auto!important}
+.mm-centre{width:220px!important;height:220px!important;margin:0 auto 14px}
+.mm-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
+.mm-branch .mm-node{grid-column:1/-1;margin:0 auto 10px;width:min(340px,92vw)!important}
+.mm-thumb{height:132px}
+.mm-card.mm-isolated{display:none}
+}
+@media(min-width:768px){.mm-branch{display:contents}.mm-scroll{cursor:grab}.mm-scroll:active{cursor:grabbing}}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
@@ -234,7 +284,8 @@ applyLang();
 var vbtns=document.querySelectorAll('.view-switch button[data-view]');
 if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
  function setView(v,push){if(v==='index')v='motifs';
-  if(v!=='grid'&&v!=='timeline'&&v!=='motifs')v='grid';
+  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs')v='grid';
+  if(v==='map'&&window.__mmFit)window.__mmFit();
   panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
   vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   if(push){var q=new URLSearchParams(location.search);q.set('view',v);
@@ -242,6 +293,77 @@ if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
  vbtns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
  window.addEventListener('popstate',function(){setView(new URLSearchParams(location.search).get('view'),false);});
  setView(new URLSearchParams(location.search).get('view'),false);}
+
+var mm=document.querySelector('.mm-scroll');
+if(mm){var zoomEl=mm.querySelector('.mm-zoom'),shell=mm.closest('.mm-shell'),
+ cam={scale:.5,dx:0,dy:0},active=null;
+ var CW=parseFloat(zoomEl.getAttribute('data-canvas-w')),CH=parseFloat(zoomEl.getAttribute('data-canvas-h'));
+ function apply(){zoomEl.style.transform='translate('+cam.dx+'px,'+cam.dy+'px) scale('+cam.scale+')';}
+ function fitRect(x,y,w,h,pad,maxScale){if(window.innerWidth<768)return;
+  var box=mm.getBoundingClientRect();if(!box.width||!box.height)return;
+  var sc=Math.min((box.width-pad*2)/w,(box.height-pad*2)/h);if(maxScale)sc=Math.min(maxScale,sc);
+  cam={scale:sc,dx:(box.width-sc*w)/2-sc*x,dy:(box.height-sc*h)/2-sc*y};apply();}
+ function fitWhole(){fitRect(0,0,CW,CH,8);}
+ window.__mmFit=function(){requestAnimationFrame(fitWhole);};
+ function fitBranch(key){var els=[].slice.call(mm.querySelectorAll('[data-branch="'+key+'"] .mm-item'));
+  var xs=els.map(function(e){return parseFloat(e.style.left);}),ys=els.map(function(e){return parseFloat(e.style.top);});
+  var xe=els.map(function(e,i){return xs[i]+parseFloat(e.style.width);}),ye=els.map(function(e,i){return ys[i]+parseFloat(e.style.height);});
+  var x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);
+  fitRect(x,y,Math.max.apply(null,xe)-x,Math.max.apply(null,ye)-y,24,1.05);}
+ function setActive(key){active=key;
+  mm.querySelectorAll('.mm-node').forEach(function(n){var k=n.getAttribute('data-node');
+   n.classList.toggle('on',k===key);n.classList.toggle('mm-isolated',!!key&&k!==key);
+   n.setAttribute('aria-pressed',k===key?'true':'false');});
+  mm.querySelectorAll('.mm-card').forEach(function(c){
+   c.classList.toggle('mm-isolated',!!key&&c.getAttribute('data-branch')!==key);});
+  mm.querySelectorAll('.mm-lines').forEach(function(g){
+   g.setAttribute('opacity',key&&g.getAttribute('data-branch')!==key?'0.12':'1');});
+  var fitBtn=shell.querySelector('[data-mm="fit"]');
+  if(fitBtn){fitBtn.classList.toggle('on',!key);
+   fitBtn.querySelector('.le').textContent=key?'Show the whole map':'Fit whole map';
+   fitBtn.querySelector('.lz').textContent=key?'\\u56DE\\u5230\\u6574\\u56FE':'\\u5168\\u56FE';}
+  if(key)fitBranch(key);else fitWhole();}
+ mm.querySelectorAll('.mm-node').forEach(function(n){n.addEventListener('click',function(){
+  var k=n.getAttribute('data-node');setActive(active===k?null:k);});});
+ shell.querySelector('[data-mm="fit"]').addEventListener('click',function(){setActive(null);});
+ function zoomCentre(f){var box=mm.getBoundingClientRect();
+  var sc=Math.max(.2,Math.min(2.5,cam.scale*f));
+  var wx=(box.width/2-cam.dx)/cam.scale,wy=(box.height/2-cam.dy)/cam.scale;
+  cam={scale:sc,dx:box.width/2-wx*sc,dy:box.height/2-wy*sc};apply();}
+ shell.querySelector('[data-mm="zoom-in"]').addEventListener('click',function(){zoomCentre(1.3);});
+ shell.querySelector('[data-mm="zoom-out"]').addEventListener('click',function(){zoomCentre(1/1.3);});
+ var detBtn=shell.querySelector('[data-mm="details"]');
+ detBtn.addEventListener('click',function(){var off=mm.classList.toggle('mm-hide-details');
+  detBtn.classList.toggle('on',off);detBtn.setAttribute('aria-pressed',off?'true':'false');});
+ var fsBtn=shell.querySelector('[data-mm="fullscreen"]');
+ fsBtn.addEventListener('click',function(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(shell.requestFullscreen)shell.requestFullscreen();});
+ document.addEventListener('fullscreenchange',function(){
+  var on=!!document.fullscreenElement;fsBtn.classList.toggle('on',on);
+  fsBtn.querySelector('.le').textContent=on?'Exit fullscreen':'Fullscreen';
+  fsBtn.querySelector('.lz').textContent=on?'\\u9000\\u51FA\\u5168\\u5C4F':'\\u5168\\u5C4F';
+  setTimeout(function(){if(active)fitBranch(active);else fitWhole();},50);});
+ shell.querySelector('[data-mm="reset"]').addEventListener('click',function(){setActive(null);});
+ var pan=null;
+ mm.addEventListener('pointerdown',function(e){if(window.innerWidth<768)return;
+  if(e.target.closest('a,button'))return;
+  pan={x:e.clientX,y:e.clientY,dx:cam.dx,dy:cam.dy};
+  try{mm.setPointerCapture(e.pointerId);}catch(err){}});
+ mm.addEventListener('pointermove',function(e){if(!pan)return;
+  cam.dx=pan.dx+(e.clientX-pan.x);cam.dy=pan.dy+(e.clientY-pan.y);apply();});
+ mm.addEventListener('pointerup',function(){pan=null;});
+ mm.addEventListener('pointercancel',function(){pan=null;});
+ mm.addEventListener('wheel',function(e){if(window.innerWidth<768)return;e.preventDefault();
+  var box=mm.getBoundingClientRect(),px=e.clientX-box.left,py=e.clientY-box.top;
+  var sc=Math.max(.2,Math.min(2.5,cam.scale*Math.exp(-e.deltaY*.0012)));
+  var wx=(px-cam.dx)/cam.scale,wy=(py-cam.dy)/cam.scale;
+  cam={scale:sc,dx:px-wx*sc,dy:py-wy*sc};apply();},{passive:false});
+ var lastW=0,lastH=0;
+ if(window.ResizeObserver)new ResizeObserver(function(){var b=mm.getBoundingClientRect();
+  if(Math.abs(b.width-lastW)<1&&Math.abs(b.height-lastH)<1)return;lastW=b.width;lastH=b.height;
+  if(!mm.closest('.view-panel').hidden){if(active)fitBranch(active);else fitWhole();}}).observe(mm);
+}
 var lb=document.getElementById('lightbox');
 if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb-caption'),current=null;
  function stages(){var p=document.querySelector('.view-panel:not([hidden])')||document;
@@ -337,7 +459,7 @@ aria-label="{esc(w['en'])}"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" load
 <p class="card-meta">{bi(w['metaEn'], w['metaZh'])}</p></article>"""
 
 # ---- portfolio.html: Browse by series tiles, then Index (shop home structure:
-# section head + Switch view toggle + Grid/Timeline/Motifs panels).
+# section head + Switch view toggle + Grid/Map/Timeline/Motifs panels).
 # Tile click opens the series catalog page, never scrolls. ----
 tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-media" style="display:block">
@@ -375,6 +497,114 @@ motif_panel = "\n".join(group_section(en, zh, [w for w in works if w["series"] i
                                        f' id="motif-{mid}"')
                           for mid,en,zh,sers in MOTIFS)
 
+
+# Map panel: shop MindMapView layout (centre, series nodes on an ellipse,
+# work clusters on a larger ellipse, dashed centre lines), archive data,
+# no price/sold. Six archive branches at 60-degree steps.
+def _label_w(t):
+    return sum(17 if '\u3400' <= c <= '\u9fff' else 6 if c == ' ' else
+               11 if c.isupper() or c.isdigit() else 9 if c.islower() else 7
+               for c in t.upper())
+def _wrap_label(t):
+    units = t.split() if ' ' in t else list(t)
+    if len(units) <= 1: return [t]
+    joiner = ' ' if ' ' in t else ''
+    n = max(1, math.ceil(_label_w(t) / 150))
+    if n == 1: return [t]
+    best = [None, float('inf')]
+    def walk(start, left, acc):
+        if left == 1:
+            lines = acc + [joiner.join(units[start:])]
+            ws = [_label_w(x) for x in lines]
+            score = max(ws) * 10000 + sum((w - sum(ws)/len(ws))**2 for w in ws)
+            if score < best[1]: best[0], best[1] = lines, score
+            return
+        for end in range(start + 1, len(units) - left + 2):
+            walk(end, left - 1, acc + [joiner.join(units[start:end])])
+    walk(0, n, [])
+    return best[0] or [t]
+
+def map_panel_html():
+    CW_, CH_, GAP, CENTRE = 152, 192, 11, 220
+    rects = [(-CENTRE/2, -CENTRE/2, CENTRE, CENTRE, "centre")]
+    branches = []
+    for idx, (slug, en, zh) in enumerate(SERIES):
+        ws = [w for w in works if w["series"] == slug]
+        th = math.radians(-90 + idx * 60); ux, uy = math.cos(th), math.sin(th)
+        lines_en, lines_zh = _wrap_label(en), _wrap_label(zh)
+        nw = max(184, math.ceil(max(_label_w(x) for x in lines_en + lines_zh)) + 36)
+        nh = max(76, math.ceil(max(len(lines_en), len(lines_zh)) * 19.2) + 16 + 24)
+        nx, ny = 575 * ux, 390 * uy
+        node = (nx - nw/2, ny - nh/2, nw, nh, f"node-{slug}")
+        rects.append(node)
+        cols = max(1, min(len(ws), min(4, math.ceil(math.sqrt(len(ws) * (CH_/CW_) * 1.35)))))
+        rows = math.ceil(len(ws) / cols)
+        clw, clh = cols*CW_ + (cols-1)*GAP, rows*CH_ + (rows-1)*GAP
+        cx, cy = 1240 * ux, 840 * uy
+        cards = []
+        for i, w in enumerate(ws):
+            r, c = divmod(i, cols)
+            rect = (cx - clw/2 + c*(CW_+GAP), cy - clh/2 + r*(CH_+GAP), CW_, CH_, f"{slug}-{i}")
+            rects.append(rect); cards.append((rect, w))
+        branches.append(dict(slug=slug, en=en, zh=zh, ws=ws, node=node,
+                             node_c=(nx, ny), lines_en=lines_en, lines_zh=lines_zh, cards=cards))
+    for i, a in enumerate(rects):
+        for b in rects[i+1:]:
+            assert not (a[0] < b[0]+b[2] and b[0] < a[0]+a[2] and
+                        a[1] < b[1]+b[3] and b[1] < a[1]+a[3]), (a[4], b[4])
+    minx = min(r[0] for r in rects) - 24; miny = min(r[1] for r in rects) - 24
+    canw = max(r[0]+r[2] for r in rects) + 24 - minx
+    canh = max(r[1]+r[3] for r in rects) + 24 - miny
+    def st(r): return (f"left:{r[0]-minx:.1f}px;top:{r[1]-miny:.1f}px;"
+                       f"width:{r[2]:.0f}px;height:{r[3]:.0f}px")
+    centre_c = (-minx, -miny)
+    lines = []
+    for b in branches:
+        nx, ny = b["node_c"][0]-minx, b["node_c"][1]-miny
+        seg = [f'<line x1="{centre_c[0]:.1f}" y1="{centre_c[1]:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" '
+               f'stroke="rgba(255,255,255,0.7)" stroke-width="1" stroke-dasharray="7 6"/>']
+        for rect, w in b["cards"]:
+            seg.append(f'<line x1="{nx:.1f}" y1="{ny:.1f}" x2="{rect[0]-minx+rect[2]/2:.1f}" '
+                       f'y2="{rect[1]-miny+rect[3]/2:.1f}" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/>')
+        lines.append(f'<g class="mm-lines" data-branch="{b["slug"]}">' + "".join(seg) + "</g>")
+    branch_html = []
+    for b in branches:
+        title_lines = ('<span class="le">' + "".join(f"<span>{esc(x)}</span>" for x in b["lines_en"]) + "</span>"
+                       '<span class="lz">' + "".join(f"<span>{esc(x)}</span>" for x in b["lines_zh"]) + "</span>")
+        cards = []
+        for rect, w in b["cards"]:
+            cards.append(f"""<button type="button" class="mm-item mm-card" data-branch="{b['slug']}" data-lb
+data-img="{esc(w['img'])}" data-cap-en="{esc(w['en'])}|{esc(w['metaEn'])}"
+data-cap-zh="{esc(w['zh'])}|{esc(w['metaZh'])}" aria-label="{esc(w['en'])}" style="{st(rect)}">
+<span class="mm-card-inner"><span class="mm-thumb"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" loading="lazy" draggable="false"></span>
+<span class="mm-card-title product-title">{bi(w['en'], w['zh'])}</span></span></button>""")
+        branch_html.append(f"""<div class="mm-branch" data-branch="{b['slug']}">
+<button type="button" class="mm-item mm-node" data-node="{b['slug']}" aria-pressed="false" style="{st(b['node'])}">
+<span class="mm-node-inner"><span class="mm-node-title shop-title">{title_lines}</span>
+<span class="mm-node-count">{len(b['ws'])} <span class="le">works</span><span class="lz">件作品</span></span></span></button>
+{''.join(cards)}</div>""")
+    centre_rect = (-CENTRE/2, -CENTRE/2, CENTRE, CENTRE, "centre")
+    return f"""<section class="mm-shell">
+<div class="mm-toolbar">
+<button type="button" class="mm-hud on" data-mm="fit">{bi('Fit whole map','全图')}</button>
+<button type="button" class="mm-hud" data-mm="zoom-in" aria-label="Zoom in">+</button>
+<button type="button" class="mm-hud" data-mm="zoom-out" aria-label="Zoom out">−</button>
+<button type="button" data-mm="details" aria-pressed="false">{bi('Hide details','隐藏细节')}</button>
+<button type="button" class="mm-hud" data-mm="fullscreen" aria-pressed="false">{bi('Fullscreen','全屏')}</button>
+<button type="button" class="mm-hud" data-mm="reset">{bi('Reset layout','重置布局')}</button>
+</div>
+<p class="mm-hint">{bi('Scroll to zoom in and out, or use the + and − buttons. Drag the background to move around the map. Click a series to focus it, a card to open the work.','滚动鼠标放大缩小，也可以用 + 和 − 按钮。拖动空白处移动地图。点系列名聚焦，点卡片打开作品。')}</p>
+<div class="mm-scroll"><div class="mm-zoom" data-canvas-w="{canw:.0f}" data-canvas-h="{canh:.0f}"
+style="width:{canw:.0f}px;height:{canh:.0f}px">
+<div class="mm-canvas" style="width:{canw:.0f}px;height:{canh:.0f}px">
+<svg class="mm-canvas-svg" width="{canw:.0f}" height="{canh:.0f}" aria-hidden="true">{''.join(lines)}</svg>
+<div class="mm-item mm-centre" style="{st(centre_rect)}"><div class="mm-centre-inner">
+<img src="assets/chun.jpg" alt="" aria-hidden="true" draggable="false">
+<p class="mm-centre-name shop-title">Chun Wang</p>
+<p class="mm-centre-sub font-helvetica">chunwang.art</p></div></div>
+{''.join(branch_html)}
+</div></div></div></section>"""
+
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
     desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, and Inner Wilderness.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
@@ -394,12 +624,14 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <div class="view-switch" role="group" aria-label="view">
 <span class="vs-label">{bi('Switch view','切换视图')}</span>
 <button type="button" data-view="grid" class="on">{bi('Grid','网格')}</button>
+<button type="button" data-view="map">{bi('Map','地图')}</button>
 <button type="button" data-view="timeline">{bi('Timeline','时间线')}</button>
 <button type="button" data-view="motifs">{bi('Motifs','母题')}</button>
 </div>
 </div>
 <div class="home-container index-panel">
 <div class="view-panel" data-panel="grid">{grid_panel}</div>
+<div class="view-panel" data-panel="map" hidden>{map_panel_html()}</div>
 <div class="view-panel" data-panel="timeline" hidden>{tl_panel}</div>
 <div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
 </div></section>

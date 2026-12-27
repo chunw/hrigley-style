@@ -392,6 +392,56 @@ padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:upperca
 @media(min-width:768px){.index-group-title{font-size:1.875rem}}
 .index-group-count{font-size:.875rem;color:hsl(var(--muted-foreground));margin:0}
 .index-group .catalog-grid{margin-top:1.5rem}
+
+/* Map view: shop MindMapView, minus price/sold. Black canvas in both themes. */
+.mm-shell{padding:1rem 0 0}
+.mm-toolbar{display:flex;flex-wrap:wrap;gap:.375rem;margin-bottom:.5rem}
+.mm-toolbar button{border:1px solid hsl(var(--border));background:none;color:hsl(var(--foreground));
+padding:.25rem .625rem;font-size:11px;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+.mm-toolbar button:hover,.mm-toolbar button.on{background:hsl(var(--foreground));color:hsl(var(--background))}
+.mm-hint{margin:0 0 .5rem;font-size:.75rem;color:hsl(var(--muted-foreground))}
+.mm-scroll{position:relative;overflow:hidden;border:1px solid hsl(var(--border));background:#000;color:#fff;
+height:min(calc(100dvh - 310px),900px);min-height:500px;touch-action:pan-y}
+.mm-zoom{position:relative;transform-origin:0 0}
+.mm-canvas{position:relative}
+.mm-canvas-svg{position:absolute;inset:0;pointer-events:none}
+.mm-item{position:absolute;user-select:none}
+.mm-centre-inner{display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;
+border-radius:9999px;border:2px dashed rgb(255 255 255/.8);background:#111;padding:1.25rem;text-align:center}
+.mm-centre img{width:92px;height:92px;border-radius:9999px;border:1px solid rgb(255 255 255/.5);object-fit:cover}
+.mm-centre-name{margin:.5rem 0 0;font-size:22px;line-height:1}
+.mm-centre-sub{margin:.25rem 0 0;font-size:11px;letter-spacing:.18em;color:rgb(255 255 255/.8)}
+.mm-node{background:none;border:none;padding:0;color:#fff}
+.mm-node-inner{display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;
+border:1px solid rgb(255 255 255/.7);background:#0d0d0d;padding:.75rem 18px;text-align:center}
+.mm-node.on{outline:2px solid hsl(var(--primary))}
+.mm-node.on .mm-node-inner{border-color:hsl(var(--primary));background:#220014}
+.mm-node-title{font-size:16px;line-height:1.2;color:#fff}
+.mm-node-title span{display:block;white-space:nowrap}
+.mm-node-count{margin-top:.25rem;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgb(255 255 255/.7)}
+.mm-card{background:none;border:none;padding:0;text-align:left;color:#fff}
+.mm-card-inner{display:flex;height:100%;width:100%;flex-direction:column;border:1px solid rgb(255 255 255/.2);background:#000;padding:.5rem}
+.mm-thumb{position:relative;display:flex;height:124px;flex-shrink:0;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.mm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-card-title{padding:.5rem .375rem .25rem;font-size:12px;line-height:1.15;color:#fff}
+.mm-hide-details .mm-card-title{visibility:hidden}
+.mm-isolated{opacity:.16;pointer-events:none}
+.mm-node.mm-isolated{opacity:.45;pointer-events:auto}
+.mm-shell:fullscreen{background:#000;padding:16px;overflow:hidden}
+.mm-shell:fullscreen .mm-scroll{height:calc(100dvh - 64px);min-height:0}
+@media(max-width:767px){
+.mm-scroll{height:auto;min-height:0;overflow:visible}
+.mm-zoom{transform:none!important;width:auto!important;height:auto!important}
+.mm-canvas{width:100%!important;height:auto!important}
+.mm-canvas-svg{display:none}.mm-hud{display:none!important}
+.mm-item{position:static;width:auto!important;height:auto!important}
+.mm-centre{width:220px!important;height:220px!important;margin:0 auto 14px}
+.mm-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
+.mm-branch .mm-node{grid-column:1/-1;margin:0 auto 10px;width:min(340px,92vw)!important}
+.mm-thumb{height:132px}
+.mm-card.mm-isolated{display:none}
+}
+@media(min-width:768px){.mm-branch{display:contents}.mm-scroll{cursor:grab}.mm-scroll:active{cursor:grabbing}}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
