@@ -1,0 +1,585 @@
+{
+ "series": [
+  {
+   "slug": "remains",
+   "en": "Remains",
+   "zh": "遗迹",
+   "count": 6,
+   "cover": "assets/portfolio/remains-01.jpg",
+   "hover": "assets/portfolio/remains-04.jpg"
+  },
+  {
+   "slug": "residuals",
+   "en": "Residuals",
+   "zh": "残留",
+   "count": 10,
+   "cover": "assets/watercolor-portfolio/residuals-breakfast-no1.jpg",
+   "hover": "assets/watercolor-portfolio/residuals-breakfast-no1.jpg"
+  },
+  {
+   "slug": "notes-from-the-road",
+   "en": "Notes from the Road",
+   "zh": "行旅拾记",
+   "count": 17,
+   "cover": "assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
+   "hover": "assets/watercolor-portfolio/notes-chiang-mai-50.jpg"
+  },
+  {
+   "slug": "still-things",
+   "en": "Still Things",
+   "zh": "静物",
+   "count": 4,
+   "cover": "assets/watercolor-portfolio/still-things-7.jpg",
+   "hover": "assets/watercolor-portfolio/still-things-7.jpg"
+  },
+  {
+   "slug": "spirit-21",
+   "en": "In the Spirit of the 21st Century",
+   "zh": "21世纪精神",
+   "count": 8,
+   "cover": "assets/portfolio/spirit-02.jpg",
+   "hover": "assets/portfolio/spirit-02.jpg"
+  },
+  {
+   "slug": "inner-wilderness",
+   "en": "Inner Wilderness",
+   "zh": "内在荒原",
+   "count": 14,
+   "cover": "assets/portfolio/photography-15.jpg",
+   "hover": "assets/portfolio/photography-03.jpg"
+  }
+ ],
+ "works": [
+  {
+   "series": "remains",
+   "en": "Remains No. 1",
+   "zh": "遗迹 其一",
+   "metaEn": "2024, Drawing and digital collage on paper",
+   "metaZh": "2024, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-01.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "remains",
+   "en": "Remains No. 2",
+   "zh": "遗迹 其二",
+   "metaEn": "2024, Drawing and digital collage on paper",
+   "metaZh": "2024, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-02.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "remains",
+   "en": "Remains No. 3",
+   "zh": "遗迹 其三",
+   "metaEn": "2024, Drawing and digital collage on paper",
+   "metaZh": "2024, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-03.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "remains",
+   "en": "Remains No. 4",
+   "zh": "遗迹 其四",
+   "metaEn": "2024, Drawing and digital collage on paper",
+   "metaZh": "2024, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-04.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "remains",
+   "en": "Remains No. 5",
+   "zh": "遗迹 其五",
+   "metaEn": "2025, Drawing and digital collage on paper",
+   "metaZh": "2025, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-05.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "remains",
+   "en": "Remains No. 6",
+   "zh": "遗迹 其六",
+   "metaEn": "2024, Drawing and digital collage on paper",
+   "metaZh": "2024, 纸上绘画与数字绘图拼贴",
+   "img": "assets/portfolio/remains-06.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "residuals",
+   "en": "Breakfast Residuals No. 1",
+   "zh": "早餐残留 其一",
+   "metaEn": "2026, Watercolor on paper, 23 × 31 cm",
+   "metaZh": "2026，纸本水彩，23 × 31 厘米",
+   "img": "assets/watercolor-portfolio/residuals-breakfast-no1.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "residuals",
+   "en": "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu",
+   "zh": "早餐残留 其二：三块腐乳",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/residuals-breakfast-no2.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "residuals",
+   "en": "Breakfast Residuals No. 3",
+   "zh": "早餐残留 其三",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/residuals-breakfast-no3.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 1",
+   "zh": "午餐残留 其一",
+   "metaEn": "2026, Watercolor on paper, 9 × 16 cm",
+   "metaZh": "2026，纸本水彩，9 × 16 厘米",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no1.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
+   "zh": "午餐残留 其三：兰州拉面",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no3.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 4: Half a Birthday Cake",
+   "zh": "午餐残留 其四：半块生日蛋糕",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no4.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 5: Thousand-Year Egg",
+   "zh": "午餐残留 其五：皮蛋",
+   "metaEn": "2026, Watercolor on paper, 23 × 31 cm",
+   "metaZh": "2026，纸本水彩，23 × 31 厘米",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no5.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 6: Three Oils",
+   "zh": "午餐残留 其六：三种油",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no6.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 7: Lingering Hot Pot",
+   "zh": "午餐残留 其七：火锅余韵",
+   "metaEn": "2026, Watercolor on paper, 13 × 18 cm",
+   "metaZh": "2026，纸本水彩，13 × 18 厘米",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no7.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "residuals",
+   "en": "Lunch Residuals No. 8: A Measuring Cup of Sun-Dried Tomatoes",
+   "zh": "午餐残留 其八：一量杯晒干番茄",
+   "metaEn": "2026, Watercolor on paper, 13 × 18 cm",
+   "metaZh": "2026，纸本水彩，13 × 18 厘米",
+   "img": "assets/watercolor-portfolio/residuals-lunch-no8.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "San Cristóbal de las Casas, Mexico",
+   "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
+   "metaEn": "2026, Watercolor on paper, 23 × 15 cm",
+   "metaZh": "2026，纸本水彩，23 × 15 厘米",
+   "img": "assets/watercolor-portfolio/notes-san-cristobal-47.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "San Cristóbal de las Casas, Mexico",
+   "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-san-cristobal-45.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "San Cristóbal de las Casas, Mexico",
+   "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-san-cristobal-46.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Medellín, Colombia",
+   "zh": "麦德林，哥伦比亚",
+   "metaEn": "2026, Watercolor on paper, 10 × 18 cm",
+   "metaZh": "2026，纸本水彩，10 × 18 厘米",
+   "img": "assets/watercolor-portfolio/notes-medellin-52.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Medellín, Colombia",
+   "zh": "麦德林，哥伦比亚",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-medellin-49.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Chiang Mai, Thailand",
+   "zh": "清迈，泰国",
+   "metaEn": "2024, Watercolor on paper, 8 × 12 cm",
+   "metaZh": "2024，纸本水彩，8 × 12 厘米",
+   "img": "assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Chiang Mai, Thailand",
+   "zh": "清迈，泰国",
+   "metaEn": "2024, Watercolor on paper, 9 × 20 cm",
+   "metaZh": "2024，纸本水彩，9 × 20 厘米",
+   "img": "assets/watercolor-portfolio/notes-chiang-mai-51.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Chiang Mai, Thailand",
+   "zh": "清迈，泰国",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-chiang-mai-57.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Oaxaca, Mexico",
+   "zh": "瓦哈卡，墨西哥",
+   "metaEn": "2023, Watercolor on paper",
+   "metaZh": "2023，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-oaxaca.jpg",
+   "year": "2023"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Mexico City, Mexico",
+   "zh": "墨西哥城，墨西哥",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-mexico-city.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Quepos, Costa Rica",
+   "zh": "克波斯，哥斯达黎加",
+   "metaEn": "2024, Watercolor on paper",
+   "metaZh": "2024，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-quepos.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Beijing, China",
+   "zh": "北京，中国",
+   "metaEn": "2025, Watercolor on paper, 9 × 15 cm",
+   "metaZh": "2025，纸本水彩，9 × 15 厘米",
+   "img": "assets/watercolor-portfolio/notes-beijing.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "New York City, United States",
+   "zh": "纽约市，美国",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-new-york.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Hawaii, United States",
+   "zh": "夏威夷，美国",
+   "metaEn": "2026, Watercolor on paper, 15 × 18 cm",
+   "metaZh": "2026，纸本水彩，15 × 18 厘米",
+   "img": "assets/watercolor-portfolio/notes-hawaii.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Lofoten Islands, Norway",
+   "zh": "罗弗敦群岛，挪威",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-lofoten.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Rest Stop, Tokyo, Japan",
+   "zh": "休憩所，东京，日本",
+   "metaEn": "Watercolor on paper",
+   "metaZh": "纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-tokyo.jpg",
+   "year": ""
+  },
+  {
+   "series": "notes-from-the-road",
+   "en": "Nagano, Japan",
+   "zh": "长野，日本",
+   "metaEn": "Watercolor on paper",
+   "metaZh": "纸本水彩",
+   "img": "assets/watercolor-portfolio/notes-nagano.jpg",
+   "year": ""
+  },
+  {
+   "series": "still-things",
+   "en": "Still Things #7",
+   "zh": "静物 其七",
+   "metaEn": "2025, Watercolor on paper",
+   "metaZh": "2025，纸本水彩",
+   "img": "assets/watercolor-portfolio/still-things-7.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "still-things",
+   "en": "Still Things #14",
+   "zh": "静物 其十四",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/still-things-14.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "still-things",
+   "en": "Still Things #8",
+   "zh": "静物 其八",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/still-things-8.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "still-things",
+   "en": "Still Things #18",
+   "zh": "静物 其十八",
+   "metaEn": "2026, Watercolor on paper",
+   "metaZh": "2026，纸本水彩",
+   "img": "assets/watercolor-portfolio/still-things-18.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Alone Together",
+   "zh": "我们之间的距离",
+   "metaEn": "2021, Mixed Media, 4 × 6 in",
+   "metaZh": "2021, 综合媒材, 4 × 6 英寸",
+   "img": "assets/portfolio/spirit-01.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Climate Collapse & The War Against Powered Interest",
+   "zh": "最后的交易",
+   "metaEn": "2021, Mixed Media",
+   "metaZh": "2021, 综合媒材",
+   "img": "assets/portfolio/spirit-02.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Information Overload & Surveillance Capitalism",
+   "zh": "数字画像",
+   "metaEn": "2021, Mixed Media",
+   "metaZh": "2021, 综合媒材",
+   "img": "assets/portfolio/spirit-03.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "spirit-21",
+   "en": "The Attention Economy",
+   "zh": "被俘",
+   "metaEn": "2021, Mixed Media",
+   "metaZh": "2021, 综合媒材",
+   "img": "assets/portfolio/spirit-04.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Consumerism",
+   "zh": "消费主义",
+   "metaEn": "2019, Mixed Media",
+   "metaZh": "2019, 综合媒材",
+   "img": "assets/portfolio/spirit-05.jpg",
+   "year": "2019"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Black Mirror",
+   "zh": "黑镜",
+   "metaEn": "Mixed Media",
+   "metaZh": "综合媒材",
+   "img": "assets/portfolio/spirit-06.jpg",
+   "year": ""
+  },
+  {
+   "series": "spirit-21",
+   "en": "Air Strike",
+   "zh": "空袭",
+   "metaEn": "2017, 4 × 6 in",
+   "metaZh": "2017, 4 × 6 英寸",
+   "img": "assets/portfolio/spirit-09.jpg",
+   "year": "2017"
+  },
+  {
+   "series": "spirit-21",
+   "en": "Nothing really matters",
+   "zh": "Nothing really matters",
+   "metaEn": "2026",
+   "metaZh": "2026",
+   "img": "assets/portfolio/spirit-12.jpg",
+   "year": "2026"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Scottish Highlands: Heroism of the Vista #1",
+   "zh": "苏格兰高地：视域的英雄主义 其一",
+   "metaEn": "2024, Photography",
+   "metaZh": "2024, 摄影作品",
+   "img": "assets/portfolio/photography-01.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Scottish Highlands: Heroism of the Vista #2",
+   "zh": "苏格兰高地：视域的英雄主义 其二",
+   "metaEn": "2024, Photography",
+   "metaZh": "2024, 摄影作品",
+   "img": "assets/portfolio/photography-14.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Scottish Highlands: Heroism of the Vista #3",
+   "zh": "苏格兰高地：视域的英雄主义 其三",
+   "metaEn": "2024, Photography",
+   "metaZh": "2024, 摄影作品",
+   "img": "assets/portfolio/photography-15.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Scottish Highlands: Heroism of the Vista #4",
+   "zh": "苏格兰高地：视域的英雄主义 其四",
+   "metaEn": "2024, Photography",
+   "metaZh": "2024, 摄影作品",
+   "img": "assets/portfolio/photography-16.jpg",
+   "year": "2024"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "In the lonely hours",
+   "zh": "孤独时刻",
+   "metaEn": "2022, Photography",
+   "metaZh": "2022, 摄影作品",
+   "img": "assets/portfolio/photography-02.jpg",
+   "year": "2022"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Rebirth",
+   "zh": "重生",
+   "metaEn": "2022, Photography",
+   "metaZh": "2022, 摄影作品",
+   "img": "assets/portfolio/photography-03.jpg",
+   "year": "2022"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Hours, Minutes",
+   "zh": "小时，分钟",
+   "metaEn": "2025, Photography",
+   "metaZh": "2025, 摄影作品",
+   "img": "assets/portfolio/photography-04.jpg",
+   "year": "2025"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "A Gaze",
+   "zh": "凝视",
+   "metaEn": "2022, Photography",
+   "metaZh": "2022, 摄影作品",
+   "img": "assets/portfolio/photography-05.jpg",
+   "year": "2022"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Puppetry",
+   "zh": "傀儡戏",
+   "metaEn": "2022, Photography",
+   "metaZh": "2022, 摄影作品",
+   "img": "assets/portfolio/photography-12.jpg",
+   "year": "2022"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Reflections in the Death Valley",
+   "zh": "死亡谷的倒影",
+   "metaEn": "2017, Photography",
+   "metaZh": "2017, 摄影作品",
+   "img": "assets/portfolio/photography-06.jpg",
+   "year": "2017"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Sahara, from 6 to 10: An Archive",
+   "zh": "Sahara, from 6 to 10: An Archive",
+   "metaEn": "2021, Photography",
+   "metaZh": "2021, 摄影作品",
+   "img": "assets/portfolio/photography-07.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Theater No. 1",
+   "zh": "剧院 其一",
+   "metaEn": "2023, Photography",
+   "metaZh": "2023, 摄影作品",
+   "img": "assets/portfolio/photography-09.jpg",
+   "year": "2023"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Theater No. 2",
+   "zh": "剧院 其二",
+   "metaEn": "2021, Photography",
+   "metaZh": "2021, 摄影作品",
+   "img": "assets/portfolio/photography-11.jpg",
+   "year": "2021"
+  },
+  {
+   "series": "inner-wilderness",
+   "en": "Pre-iPhone Era",
+   "zh": "前 iPhone 时代",
+   "metaEn": "2018, Photography",
+   "metaZh": "2018, 摄影作品",
+   "img": "assets/portfolio/photography-13.jpg",
+   "year": "2018"
+  }
+ ]
+}
