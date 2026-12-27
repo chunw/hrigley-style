@@ -293,6 +293,23 @@ function lang(){var q=new URLSearchParams(location.search).get('lang');
 var cur=lang();
 function labels(){document.querySelectorAll('.lang-switch button').forEach(function(b){
  var l=b.getAttribute('data-lang');b.classList.toggle('on',l===cur);});}
+function applyLang(){root.setAttribute('data-lang',cur);root.lang=cur==='zh'?'zh':'en';labels();
+ if(window.__lbRefresh)window.__lbRefresh();if(window.__exhRefresh)window.__exhRefresh();}
+document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){
+ cur=b.getAttribute('data-lang');try{localStorage.setItem('cw-lang',cur);}catch(e){}
+ var q=new URLSearchParams(location.search);q.set('lang',cur);
+ history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);applyLang();});});
+applyLang();
+var vbtns=document.querySelectorAll('.view-switch button[data-view]');
+if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
+ function setView(v,push){if(v==='index')v='motifs';
+  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs'&&v!=='exhibitions')v='grid';
+  if(v==='map'&&window.__mmFit)window.__mmFit();
+  if(v==='exhibitions'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
+  panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
+  vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
+  if(push){var q=new URLSearchParams(location.search);q.set('view',v);
+   history.pushState(null,'',location.pathname+'?'+q.toString()+location.hash);}}
  vbtns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
  window.addEventListener('popstate',function(){setView(new URLSearchParams(location.search).get('view'),false);});
  setView(new URLSearchParams(location.search).get('view'),false);}
