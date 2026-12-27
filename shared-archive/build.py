@@ -206,13 +206,15 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 @media(min-width:640px){#series{padding-top:2rem}}
 /* Index below Browse by series: shop home section + IndexViews toggle/panels */
 .index-section{border-top:1px solid hsl(var(--border))}
-.view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem}
+.index-section .home-section-head{margin-bottom:3.5rem}
+@media(min-width:1024px){.index-section .home-section-head{margin-bottom:4.5rem}}
+.view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1rem}
 .view-switch .vs-label{margin-right:.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
 .view-switch button{border:1px solid hsl(var(--foreground)/.6);background:none;color:hsl(var(--foreground));
-padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+padding:.875rem 1.625rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
 .view-switch button:hover,.view-switch button.on{background:hsl(var(--foreground));color:hsl(var(--background))}
 .view-panel[hidden]{display:none}
-.index-panel{padding-top:2.5rem;padding-bottom:5rem}
+.index-panel{padding-top:4rem;padding-bottom:7rem}
 .index-group{border-top:1px solid hsl(var(--border));padding:2.5rem 0}
 .index-group:first-child{border-top:none;padding-top:0}
 .index-group-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.25rem}
@@ -349,7 +351,7 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
    assets/timeline-data.js + assets/timeline-sheet.js. */
 .sheetScroll{overflow-x:auto;padding-bottom:0}
 .sheet{--nameW:264px;background:#ffffff;color:#111111;min-width:780px;
-padding:48px 60px;overflow:hidden;
+padding:64px 72px;overflow:hidden;
 font-family:Helvetica,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45}
 .sheet a{color:inherit;text-decoration:none}
 .tl-kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#767066;margin-bottom:16px}
@@ -363,7 +365,7 @@ font-family:Helvetica,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-heig
 background-image:linear-gradient(to bottom,#b49b6a 55%,transparent 45%);
 background-size:1px 7px;background-repeat:repeat-y;opacity:.45}
 .tl-cluster{position:relative}
-.tl-cluster+.tl-cluster{margin-top:36px}
+.tl-cluster+.tl-cluster{margin-top:52px}
 .tl-head{display:flex;align-items:center;gap:18px;margin-bottom:4px}
 .tl-num{font-size:40px;line-height:1;color:#8A3C00}
 .tl-ptitles{display:block}
@@ -371,7 +373,7 @@ background-size:1px 7px;background-repeat:repeat-y;opacity:.45}
 .tl-pzh{display:block;font-size:16px;line-height:1.25}
 .tl-route{flex:1;height:2px;background-image:linear-gradient(to right,#b49b6a 55%,transparent 45%);
 background-size:7px 2px;background-repeat:repeat-x;opacity:.7}
-.tl-row{display:flex;padding:10px 0}
+.tl-row{display:flex;padding:16px 0}
 .tl-name{width:var(--nameW);flex:none;padding-right:20px;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
 .tl-en{display:block;font-size:14px;line-height:1.18}
 .tl-zh{display:block;font-size:12.5px;line-height:1.25;color:#767066}
@@ -387,7 +389,7 @@ background-size:7px 3px;background-repeat:repeat-x}
 .tl-dot-a{left:-5px}.tl-dot-b{right:-5px}
 .tl-shop{display:block;color:inherit;text-decoration:none}
 .tl-shop:hover .tl-en,.tl-shop:hover .tl-zh-main,.tl-shop:hover .tl-zh{color:#8A3C00;text-decoration:underline}
-.map-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
+.map-exhibitions{margin-top:6rem;border-top:1px solid hsl(var(--border));padding-top:4rem}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
