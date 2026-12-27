@@ -51,6 +51,7 @@
  ],
  "works": [
   {
+   "key": "remains-1",
    "series": "remains",
    "en": "Remains No. 1",
    "zh": "遗迹 其一",
@@ -60,6 +61,7 @@
    "year": "2024"
   },
   {
+   "key": "remains-2",
    "series": "remains",
    "en": "Remains No. 2",
    "zh": "遗迹 其二",
@@ -69,6 +71,7 @@
    "year": "2024"
   },
   {
+   "key": "remains-3",
    "series": "remains",
    "en": "Remains No. 3",
    "zh": "遗迹 其三",
@@ -78,6 +81,7 @@
    "year": "2024"
   },
   {
+   "key": "remains-4",
    "series": "remains",
    "en": "Remains No. 4",
    "zh": "遗迹 其四",
@@ -87,6 +91,7 @@
    "year": "2024"
   },
   {
+   "key": "remains-5",
    "series": "remains",
    "en": "Remains No. 5",
    "zh": "遗迹 其五",
@@ -96,6 +101,7 @@
    "year": "2025"
   },
   {
+   "key": "remains-6",
    "series": "remains",
    "en": "Remains No. 6",
    "zh": "遗迹 其六",
@@ -105,6 +111,7 @@
    "year": "2024"
   },
   {
+   "key": "watercolor-1",
    "series": "residuals",
    "en": "Breakfast Residuals No. 1",
    "zh": "早餐残留 其一",
@@ -114,6 +121,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-7",
    "series": "residuals",
    "en": "Breakfast Residuals No. 2: Three Pieces of Fermented Tofu",
    "zh": "早餐残留 其二：三块腐乳",
@@ -123,6 +131,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-3",
    "series": "residuals",
    "en": "Breakfast Residuals No. 3",
    "zh": "早餐残留 其三",
@@ -132,6 +141,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-54",
    "series": "residuals",
    "en": "Lunch Residuals No. 1",
    "zh": "午餐残留 其一",
@@ -141,6 +151,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-8",
    "series": "residuals",
    "en": "Lunch Residuals No. 3: Lanzhou Pulled Noodles",
    "zh": "午餐残留 其三：兰州拉面",
@@ -150,6 +161,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-24",
    "series": "residuals",
    "en": "Lunch Residuals No. 4: Half a Birthday Cake",
    "zh": "午餐残留 其四：半块生日蛋糕",
@@ -159,6 +171,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-26",
    "series": "residuals",
    "en": "Lunch Residuals No. 5: Thousand-Year Egg",
    "zh": "午餐残留 其五：皮蛋",
@@ -168,6 +181,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-13",
    "series": "residuals",
    "en": "Lunch Residuals No. 6: Three Oils",
    "zh": "午餐残留 其六：三种油",
@@ -177,6 +191,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-69",
    "series": "residuals",
    "en": "Lunch Residuals No. 7: Lingering Hot Pot",
    "zh": "午餐残留 其七：火锅余韵",
@@ -186,6 +201,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-70",
    "series": "residuals",
    "en": "Lunch Residuals No. 8: A Measuring Cup of Sun-Dried Tomatoes",
    "zh": "午餐残留 其八：一量杯晒干番茄",
@@ -195,6 +211,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-47",
    "series": "notes-from-the-road",
    "en": "San Cristóbal de las Casas, Mexico",
    "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
@@ -204,6 +221,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-45",
    "series": "notes-from-the-road",
    "en": "San Cristóbal de las Casas, Mexico",
    "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
@@ -213,6 +231,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-46",
    "series": "notes-from-the-road",
    "en": "San Cristóbal de las Casas, Mexico",
    "zh": "圣克里斯托瓦尔-德拉斯卡萨斯，墨西哥",
@@ -222,6 +241,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-52",
    "series": "notes-from-the-road",
    "en": "Medellín, Colombia",
    "zh": "麦德林，哥伦比亚",
@@ -231,6 +251,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-49",
    "series": "notes-from-the-road",
    "en": "Medellín, Colombia",
    "zh": "麦德林，哥伦比亚",
@@ -240,6 +261,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-50",
    "series": "notes-from-the-road",
    "en": "Chiang Mai, Thailand",
    "zh": "清迈，泰国",
@@ -249,6 +271,7 @@
    "year": "2024"
   },
   {
+   "key": "watercolor-51",
    "series": "notes-from-the-road",
    "en": "Chiang Mai, Thailand",
    "zh": "清迈，泰国",
@@ -258,6 +281,7 @@
    "year": "2024"
   },
   {
+   "key": "watercolor-57",
    "series": "notes-from-the-road",
    "en": "Chiang Mai, Thailand",
    "zh": "清迈，泰国",
@@ -267,6 +291,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-53",
    "series": "notes-from-the-road",
    "en": "Oaxaca, Mexico",
    "zh": "瓦哈卡，墨西哥",
@@ -276,6 +301,7 @@
    "year": "2023"
   },
   {
+   "key": "watercolor-59",
    "series": "notes-from-the-road",
    "en": "Mexico City, Mexico",
    "zh": "墨西哥城，墨西哥",
@@ -285,6 +311,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-58",
    "series": "notes-from-the-road",
    "en": "Quepos, Costa Rica",
    "zh": "克波斯，哥斯达黎加",
@@ -294,6 +321,7 @@
    "year": "2024"
   },
   {
+   "key": "watercolor-60",
    "series": "notes-from-the-road",
    "en": "Beijing, China",
    "zh": "北京，中国",
@@ -303,6 +331,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-55",
    "series": "notes-from-the-road",
    "en": "New York City, United States",
    "zh": "纽约市，美国",
@@ -312,6 +341,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-66",
    "series": "notes-from-the-road",
    "en": "Hawaii, United States",
    "zh": "夏威夷，美国",
@@ -321,6 +351,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-56",
    "series": "notes-from-the-road",
    "en": "Lofoten Islands, Norway",
    "zh": "罗弗敦群岛，挪威",
@@ -330,6 +361,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-67",
    "series": "notes-from-the-road",
    "en": "Rest Stop, Tokyo, Japan",
    "zh": "休憩所，东京，日本",
@@ -339,6 +371,7 @@
    "year": ""
   },
   {
+   "key": "watercolor-68",
    "series": "notes-from-the-road",
    "en": "Nagano, Japan",
    "zh": "长野，日本",
@@ -348,6 +381,7 @@
    "year": ""
   },
   {
+   "key": "watercolor-12",
    "series": "still-things",
    "en": "Still Things #7",
    "zh": "静物 其七",
@@ -357,6 +391,7 @@
    "year": "2025"
   },
   {
+   "key": "watercolor-43",
    "series": "still-things",
    "en": "Still Things #14",
    "zh": "静物 其十四",
@@ -366,6 +401,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-14",
    "series": "still-things",
    "en": "Still Things #8",
    "zh": "静物 其八",
@@ -375,6 +411,7 @@
    "year": "2026"
   },
   {
+   "key": "watercolor-65",
    "series": "still-things",
    "en": "Still Things #18",
    "zh": "静物 其十八",
@@ -384,6 +421,7 @@
    "year": "2026"
   },
   {
+   "key": "spirit-1",
    "series": "spirit-21",
    "en": "Alone Together",
    "zh": "我们之间的距离",
@@ -393,6 +431,7 @@
    "year": "2021"
   },
   {
+   "key": "spirit-2",
    "series": "spirit-21",
    "en": "Climate Collapse & The War Against Powered Interest",
    "zh": "最后的交易",
@@ -402,6 +441,7 @@
    "year": "2021"
   },
   {
+   "key": "spirit-3",
    "series": "spirit-21",
    "en": "Information Overload & Surveillance Capitalism",
    "zh": "数字画像",
@@ -411,6 +451,7 @@
    "year": "2021"
   },
   {
+   "key": "spirit-4",
    "series": "spirit-21",
    "en": "The Attention Economy",
    "zh": "被俘",
@@ -420,6 +461,7 @@
    "year": "2021"
   },
   {
+   "key": "spirit-5",
    "series": "spirit-21",
    "en": "Consumerism",
    "zh": "消费主义",
@@ -429,6 +471,7 @@
    "year": "2019"
   },
   {
+   "key": "spirit-6",
    "series": "spirit-21",
    "en": "Black Mirror",
    "zh": "黑镜",
@@ -438,6 +481,7 @@
    "year": ""
   },
   {
+   "key": "spirit-9",
    "series": "spirit-21",
    "en": "Air Strike",
    "zh": "空袭",
@@ -447,6 +491,7 @@
    "year": "2017"
   },
   {
+   "key": "spirit-12",
    "series": "spirit-21",
    "en": "Nothing really matters",
    "zh": "Nothing really matters",
@@ -456,6 +501,7 @@
    "year": "2026"
   },
   {
+   "key": "photography-1",
    "series": "inner-wilderness",
    "en": "Scottish Highlands: Heroism of the Vista #1",
    "zh": "苏格兰高地：视域的英雄主义 其一",
@@ -465,6 +511,7 @@
    "year": "2024"
   },
   {
+   "key": "photography-14",
    "series": "inner-wilderness",
    "en": "Scottish Highlands: Heroism of the Vista #2",
    "zh": "苏格兰高地：视域的英雄主义 其二",
@@ -474,6 +521,7 @@
    "year": "2024"
   },
   {
+   "key": "photography-15",
    "series": "inner-wilderness",
    "en": "Scottish Highlands: Heroism of the Vista #3",
    "zh": "苏格兰高地：视域的英雄主义 其三",
@@ -483,6 +531,7 @@
    "year": "2024"
   },
   {
+   "key": "photography-16",
    "series": "inner-wilderness",
    "en": "Scottish Highlands: Heroism of the Vista #4",
    "zh": "苏格兰高地：视域的英雄主义 其四",
@@ -492,6 +541,7 @@
    "year": "2024"
   },
   {
+   "key": "photography-2",
    "series": "inner-wilderness",
    "en": "In the lonely hours",
    "zh": "孤独时刻",
@@ -501,6 +551,7 @@
    "year": "2022"
   },
   {
+   "key": "photography-3",
    "series": "inner-wilderness",
    "en": "Rebirth",
    "zh": "重生",
@@ -510,6 +561,7 @@
    "year": "2022"
   },
   {
+   "key": "photography-4",
    "series": "inner-wilderness",
    "en": "Hours, Minutes",
    "zh": "小时，分钟",
@@ -519,6 +571,7 @@
    "year": "2025"
   },
   {
+   "key": "photography-5",
    "series": "inner-wilderness",
    "en": "A Gaze",
    "zh": "凝视",
@@ -528,6 +581,7 @@
    "year": "2022"
   },
   {
+   "key": "photography-12",
    "series": "inner-wilderness",
    "en": "Puppetry",
    "zh": "傀儡戏",
@@ -537,6 +591,7 @@
    "year": "2022"
   },
   {
+   "key": "photography-6",
    "series": "inner-wilderness",
    "en": "Reflections in the Death Valley",
    "zh": "死亡谷的倒影",
@@ -546,6 +601,7 @@
    "year": "2017"
   },
   {
+   "key": "photography-7",
    "series": "inner-wilderness",
    "en": "Sahara, from 6 to 10: An Archive",
    "zh": "Sahara, from 6 to 10: An Archive",
@@ -555,6 +611,7 @@
    "year": "2021"
   },
   {
+   "key": "photography-9",
    "series": "inner-wilderness",
    "en": "Theater No. 1",
    "zh": "剧院 其一",
@@ -564,6 +621,7 @@
    "year": "2023"
   },
   {
+   "key": "photography-11",
    "series": "inner-wilderness",
    "en": "Theater No. 2",
    "zh": "剧院 其二",
@@ -573,6 +631,7 @@
    "year": "2021"
   },
   {
+   "key": "photography-13",
    "series": "inner-wilderness",
    "en": "Pre-iPhone Era",
    "zh": "前 iPhone 时代",

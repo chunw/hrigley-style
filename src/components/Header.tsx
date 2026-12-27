@@ -35,13 +35,11 @@ const Header = () => {
   // since its background now tracks the same toggle.
   const headerIsLight = isSlightlyUsefulObjectPage ? theme === "light" : (theme === "light" || useGloriaTitle);
   const controlColor = headerIsLight ? "text-foreground" : "text-white";
-  // Language toggle labels follow the current mode (her call,
-  // 2026-12-17; third label 2026-12-19): Chinese mode
-  // EN / 中文 / 双语 Bilingual, bilingual mode
-  // EN / Chinese / 双语 Bilingual, English mode
-  // EN / Chinese / Bilingual. Shared by desktop and mobile.
-  const zhToggleLabel = lang === "zh" ? "中文" : "Chinese";
-  const biToggleLabel = lang === "en" ? "Bilingual" : "双语 Bilingual";
+  // Language toggle labels fixed EN / 中文 / Bilingual in every
+  // mode (her call 2026-12-27: Chinese written in Chinese,
+  // bilingual in English). Shared by desktop and mobile.
+  const zhToggleLabel = "中文";
+  const biToggleLabel = "Bilingual";
 
   return (
     <header className={`${headerIsLight ? "bg-background" : "bg-black"} ${isHomePage ? "home-header-adaptive" : ""}`}>
@@ -102,7 +100,7 @@ const Header = () => {
               <button
                 type="button"
                 onClick={() => setLang("bi")}
-                aria-label="双语 Bilingual"
+                aria-label="Bilingual"
                 aria-pressed={lang === "bi"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "bi" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
@@ -273,7 +271,7 @@ const Header = () => {
                     <button
                       type="button"
                       onClick={() => setLang("bi")}
-                      aria-label="双语 Bilingual"
+                      aria-label="Bilingual"
                       aria-pressed={lang === "bi"}
                       className={`transition-opacity text-foreground ${lang === "bi" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
