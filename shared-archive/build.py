@@ -49,27 +49,48 @@ def meta(y, m, d): return ", ".join(x for x in [y, m, d] if x)
 works = []
 for w in parse_ts("remains.ts", "remainsWorks"):
     if w["hidden"]: continue
-    works.append(dict(series="remains", en=w["title"], zh=w["titleZh"] or w["title"],
+    works.append(dict(key=f"remains-{w['id']}", series="remains", en=w["title"], zh=w["titleZh"] or w["title"],
                       metaEn=meta(w["year"], w["medium"], w["dim"]),
                       metaZh=meta(w["year"], w["mediumZh"], w["dimZh"]),
                       img=f"assets/portfolio/remains-{int(w['id']):02d}.jpg", year=w["year"]))
 wc = open(WC_PAGE).read()
 caps = re.findall(r'data-cap-en="([^"]+)" data-cap-zh="([^"]+)"[^>]*><img src="([^"]+)"', wc)
 assert len(caps) == 31, len(caps)
+# Watercolor shop ids (motifIndex keys works as watercolor-<id>): match
+# caption title + series in watercolors.ts, image filename number breaks
+# same-title ties (three San Cristobal, etc.), hidden duplicates lose.
+_wc_src = open(os.path.join(SHOP_LIB, "watercolors.ts")).read()
+_wc_src = _wc_src[_wc_src.index("export const watercolors"):]
+_wc_entries = []
+for _part in re.split(r'\{\s+(?://[^\n]*\n\s+)*id: "', _wc_src)[1:]:
+    def _f(n, _p=_part):
+        m = re.search(r'\n\s+' + n + r': "([^"]*)"', _p); return m.group(1) if m else ""
+    _wc_entries.append(dict(id=_part.split('"', 1)[0], title=_f("title"),
+                            series=_f("series"),
+                            hidden=bool(re.search(r'\n\s+hidden: true', _part[:600]))))
+_WC_SERIES = {"residuals": "I", "notes-from-the-road": "IV", "still-things": "II"}
+def wc_key(title, series, img):
+    cands = [e for e in _wc_entries if e["title"] == title and e["series"] == _WC_SERIES[series]]
+    num = re.search(r'-(\d+)\.jpg$', img)
+    if num and any(e["id"] == num.group(1) for e in cands):
+        cands = [e for e in cands if e["id"] == num.group(1)]
+    live = [e for e in cands if not e["hidden"]]
+    assert len(live) == 1, (title, series, img, cands)
+    return f"watercolor-{live[0]['id']}"
 for (en, zh, img), s in zip(caps, ["residuals"]*10 + ["notes-from-the-road"]*17 + ["still-things"]*4):
     t_en, m_en = en.split("|", 1); t_zh, m_zh = zh.split("|", 1)
     yr = re.match(r"(\d{4})", m_en)
-    works.append(dict(series=s, en=t_en, zh=t_zh, metaEn=m_en, metaZh=m_zh,
+    works.append(dict(key=wc_key(t_en, s, img), series=s, en=t_en, zh=t_zh, metaEn=m_en, metaZh=m_zh,
                       img=img, year=yr.group(1) if yr else ""))
 for w in parse_ts("21spirit.ts", "spiritWorks"):
     if w["hidden"] or w["id"] == "11": continue
-    works.append(dict(series="spirit-21", en=w["title"], zh=w["titleZh"] or w["title"],
+    works.append(dict(key=f"spirit-{w['id']}", series="spirit-21", en=w["title"], zh=w["titleZh"] or w["title"],
                       metaEn=meta(w["year"], w["medium"], w["dim"]),
                       metaZh=meta(w["year"], w["mediumZh"], w["dimZh"]),
                       img=f"assets/portfolio/spirit-{int(w['id']):02d}.jpg", year=w["year"]))
 for w in parse_ts("photography.ts", "photographyWorks"):
     if w["hidden"]: continue
-    works.append(dict(series="inner-wilderness", en=w["title"], zh=w["titleZh"] or w["title"],
+    works.append(dict(key=f"photography-{w['id']}", series="inner-wilderness", en=w["title"], zh=w["titleZh"] or w["title"],
                       metaEn=meta(w["year"], w["medium"], w["dim"]),
                       metaZh=meta(w["year"], w["mediumZh"], w["dimZh"]),
                       img=f"assets/portfolio/photography-{int(w['id']):02d}.jpg", year=w["year"]))
@@ -179,6 +200,10 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card-title{margin:.75rem 0 0;font-size:.875rem;line-height:1.35}
 .card-meta{margin:.25rem 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:hsl(var(--muted-foreground))}
+/* Browse by series is the first section here (shop has hero above it),
+   so its top padding is small, not the shop home-section 4.5-7rem. */
+#series{padding-top:1.5rem}
+@media(min-width:640px){#series{padding-top:2rem}}
 /* Index below Browse by series: shop home section + IndexViews toggle/panels */
 .index-section{border-top:1px solid hsl(var(--border))}
 .view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem}
@@ -187,7 +212,7 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
 .view-switch button:hover,.view-switch button.on{background:hsl(var(--foreground));color:hsl(var(--background))}
 .view-panel[hidden]{display:none}
-.index-panel{padding-bottom:5rem}
+.index-panel{padding-top:2.5rem;padding-bottom:5rem}
 .index-group{border-top:1px solid hsl(var(--border));padding:2.5rem 0}
 .index-group:first-child{border-top:none;padding-top:0}
 .index-group-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.25rem}
@@ -268,6 +293,96 @@ border:1px solid hsl(var(--foreground)/.35);border-radius:8px;color:hsl(var(--fo
 .exh-online li{margin-bottom:10px;font-size:13.5px;line-height:1.5}
 .exh-wk{color:hsl(var(--primary))}
 .exh-wk a:hover,.exh-online a:hover{text-decoration:underline}
+/* Grid view: shop ProductGrid, minus price/sold/order. Search + series
+   filter sidebar + flat square-card grid. */
+.grid-search-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:1rem 2rem;margin-top:1.25rem}
+.grid-search{width:100%;max-width:24rem;margin-left:auto}
+.grid-search input{width:100%;background:transparent;border:none;border-bottom:1px solid hsl(var(--border));
+padding:.5rem .25rem .5rem 1.5rem;font-size:.875rem;color:hsl(var(--foreground));outline:none}
+.grid-search input:focus{border-bottom-color:hsl(var(--foreground))}
+.grid-matched{margin:.5rem 0 0;font-size:.75rem;color:hsl(var(--muted-foreground));text-align:right}
+.grid-layout{display:flex;flex-direction:column;gap:1.5rem;padding-bottom:5rem}
+@media(min-width:1024px){.grid-layout{flex-direction:row;gap:3.5rem}}
+.grid-filters{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+@media(min-width:1024px){.grid-filters{width:14rem;flex-shrink:0;position:sticky;top:6rem;align-self:flex-start}}
+.grid-filters .gf-head{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:hsl(var(--muted-foreground));margin:0}
+.grid-filters button{background:none;border:none;padding:0;font-size:.875rem;color:hsl(var(--muted-foreground));text-align:left}
+.grid-filters button:hover{color:hsl(var(--foreground))}
+.grid-filters button.on{color:hsl(var(--foreground));font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.shop-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 1rem}
+@media(min-width:640px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:4rem 2.5rem}}
+@media(min-width:1280px){.shop-grid{grid-template-columns:repeat(3,1fr);gap:5rem 3rem}}
+.sg-card[hidden]{display:none}
+.sg-media{display:block;position:relative;aspect-ratio:1;overflow:hidden;background:hsl(var(--background));
+padding:.75rem;margin-bottom:1rem;width:100%;border:none}
+@media(min-width:640px){.sg-media{padding:1.5rem;margin-bottom:1.5rem}}
+.sg-media img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
+.sg-card:hover .sg-media img{transform:scale(1.03)}
+.sg-cat{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:hsl(var(--muted-foreground));margin:0}
+.sg-title{font-size:1rem;line-height:1.25;margin:.375rem 0 0}
+.sg-meta{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:hsl(var(--muted-foreground));margin:.375rem 0 0}
+.grid-empty{border:1px solid hsl(var(--border));padding:2.5rem 1.5rem;text-align:center;color:hsl(var(--muted-foreground))}
+/* Motifs view: shop IndexViews renderMotif, minus price/sale facts.
+   Square cover cards, See also chips jump + highlight. */
+.motif-section{border-top:1px solid hsl(var(--border));padding:2.5rem 0;scroll-margin-top:7rem;transition:background .7s}
+.motif-section.highlight{background:hsl(var(--foreground)/.05)}
+.motif-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.25rem}
+.motif-title{font-size:1.5rem;line-height:1;margin:0}
+@media(min-width:768px){.motif-title{font-size:1.875rem}}
+.motif-facts{font-size:.875rem;color:hsl(var(--muted-foreground));margin:0}
+.motif-seealso{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.motif-seealso .ms-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:hsl(var(--muted-foreground))}
+.motif-seealso button{border:1px solid hsl(var(--border));background:none;color:hsl(var(--foreground));
+padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+.motif-seealso button:hover{background:hsl(var(--foreground));color:hsl(var(--background))}
+.motif-grid{margin-top:1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
+@media(min-width:640px){.motif-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.motif-grid{grid-template-columns:repeat(5,1fr)}}
+.motif-card{display:block;text-align:left;background:none;border:none;padding:0;color:inherit;width:100%}
+.motif-thumb{position:relative;aspect-ratio:1;overflow:hidden;background:hsl(var(--muted));display:block}
+.motif-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.motif-card:hover .motif-thumb img{transform:scale(1.03)}
+.motif-card-title{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
+.motif-card-meta{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
+/* Timeline view: shop StreamView two columns (stream graph left with
+   works timeline below it, selected-year details right), minus prices,
+   plus Exhibitions Map below. */
+.tl-layout{display:flex;flex-direction:column;gap:2.5rem}
+@media(min-width:1024px){.tl-layout{flex-direction:row}}
+.tl-main{flex:1;min-width:0}
+.tl-aside{width:100%;flex-shrink:0}
+@media(min-width:1024px){.tl-aside{width:20rem}}
+.stream-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-bottom:1rem}
+.stream-filter .sf-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:hsl(var(--muted-foreground))}
+.stream-filter label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;cursor:pointer}
+.stream-wrap{position:relative}
+.stream-wrap svg{width:100%;height:auto;display:block;user-select:none;touch-action:none;cursor:crosshair}
+.stream-tip{pointer-events:none;position:absolute;z-index:10;border:1px solid #d4d4d4;background:#fff;padding:.375rem .625rem}
+.stream-tip p{margin:0;font-size:.75rem;white-space:nowrap;color:#171717}
+.stream-tip .st-name{font-weight:600}
+.stream-tip .st-sub{color:#6b6b6b}
+.stream-year{fill:hsl(var(--muted-foreground))}
+.stream-year-on{fill:hsl(var(--foreground));font-weight:700}
+.stream-legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.75rem}
+.stream-legend span{display:flex;align-items:center;gap:.375rem;font-size:.75rem;color:hsl(var(--muted-foreground))}
+.stream-legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px}
+.tl-below{margin-top:1rem;background:#0a0a0a;color:#fff;padding:.5rem 1rem}
+@media(min-width:640px){.tl-below{padding:.5rem 2rem}}
+.tl-aside .ta-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:hsl(var(--muted-foreground));margin:0}
+.tl-aside .ta-year{font-size:3.75rem;line-height:1;margin:.25rem 0 0}
+.tl-aside .ta-new{font-size:.875rem;margin:.75rem 0 0}
+.tl-aside .ta-new b{font-size:1.5rem}
+.tl-aside .ta-cum{font-size:.75rem;color:hsl(var(--muted-foreground));margin:.25rem 0 0}
+.ta-list{margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.ta-item{display:flex;gap:.75rem;align-items:flex-start}
+.ta-item:hover .ta-item-title{text-decoration:underline}
+.ta-thumb{display:block;width:3.5rem;height:3.5rem;flex-shrink:0;overflow:hidden;border:1px solid hsl(var(--border));background:hsl(var(--muted))}
+.ta-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ta-item-title{display:block;font-size:.875rem;line-height:1.35}
+.ta-item-sub{display:block;font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:.125rem}
+.tl-below .index-group{border-top-color:rgb(255 255 255/.2)}
+.tl-below .index-group-count,.tl-below .card-meta,.tl-below .card-series{color:rgb(255 255 255/.6)}
+.tl-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
@@ -294,7 +409,8 @@ var cur=lang();
 function labels(){document.querySelectorAll('.lang-switch button').forEach(function(b){
  var l=b.getAttribute('data-lang');b.classList.toggle('on',l===cur);});}
 function applyLang(){root.setAttribute('data-lang',cur);root.lang=cur==='zh'?'zh':'en';labels();
- if(window.__lbRefresh)window.__lbRefresh();if(window.__exhRefresh)window.__exhRefresh();}
+ if(window.__lbRefresh)window.__lbRefresh();if(window.__exhRefresh)window.__exhRefresh();
+ if(window.__streamRefresh)window.__streamRefresh();if(window.__gridRefresh)window.__gridRefresh();}
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){
  cur=b.getAttribute('data-lang');try{localStorage.setItem('cw-lang',cur);}catch(e){}
  var q=new URLSearchParams(location.search);q.set('lang',cur);
@@ -303,9 +419,10 @@ applyLang();
 var vbtns=document.querySelectorAll('.view-switch button[data-view]');
 if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
  function setView(v,push){if(v==='index')v='motifs';
-  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs'&&v!=='exhibitions')v='grid';
+  if(v==='stream'||v==='exhibitions')v='timeline';
+  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs')v='timeline';
   if(v==='map'&&window.__mmFit)window.__mmFit();
-  if(v==='exhibitions'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
+  if(v==='timeline'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
   panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
   vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   if(push){var q=new URLSearchParams(location.search);q.set('view',v);
@@ -384,6 +501,212 @@ if(mm){var zoomEl=mm.querySelector('.mm-zoom'),shell=mm.closest('.mm-shell'),
   if(Math.abs(b.width-lastW)<1&&Math.abs(b.height-lastH)<1)return;lastW=b.width;lastH=b.height;
   if(!mm.closest('.view-panel').hidden){if(active)fitBranch(active);else fitWhole();}}).observe(mm);
 }
+/* Grid view: search + series filter, shop ProductGrid behaviour minus
+   price/sold/order. */
+var gridSearch=document.getElementById('grid-search');
+if(gridSearch){var gridCards=[].slice.call(document.querySelectorAll('.sg-card')),
+ gridBtns=[].slice.call(document.querySelectorAll('.grid-filters button[data-series]')),
+ gridEmpty=document.getElementById('grid-empty'),
+ gridMatched=document.getElementById('grid-matched'),gridSeries='all';
+ function gridApply(){var q=gridSearch.value.trim().toLowerCase(),shown=0;
+  gridCards.forEach(function(c){
+   var ok=(gridSeries==='all'||c.getAttribute('data-series')===gridSeries)
+    &&(!q||c.getAttribute('data-search').indexOf(q)>=0);
+   c.hidden=!ok;if(ok)shown++;});
+  gridEmpty.hidden=shown>0;
+  gridMatched.textContent=q?shown+' '+(cur==='zh'?'件符合':'matched'):'';}
+ gridSearch.addEventListener('input',gridApply);
+ gridBtns.forEach(function(b){b.addEventListener('click',function(){
+  gridSeries=b.getAttribute('data-series');
+  gridBtns.forEach(function(x){x.classList.toggle('on',x===b);});gridApply();});});
+ window.__gridRefresh=gridApply;}
+
+/* Motifs view: See also chips jump + highlight, shop IndexViews. */
+document.querySelectorAll('[data-motif-jump]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var el=document.getElementById('motif-'+b.getAttribute('data-motif-jump'));
+  if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});
+  el.classList.add('highlight');
+  setTimeout(function(){el.classList.remove('highlight');},2600);});});
+
+/* Stream view: shop StreamView ported. One stream per series, thickness
+   = cumulative works up to each year; monotone cubic bands, in/out
+   labels, medium filter, drag/click year, hover tip, selected-year
+   aside. Prices and shop links dropped (archive rule); aside items
+   link to the series catalog page. */
+var streamDataEl=document.getElementById('stream-data');
+if(streamDataEl){
+var STREAM=JSON.parse(streamDataEl.textContent);
+var SW=1000,SH=470,SPAD=14,STOP=26,SBOT=40,SLFS=14;
+var SBODY="'Aileron','Zhuque Fangsong (technical preview)','Helvetica','Arial',sans-serif";
+var sFilter='all',sYear=2026,sHover=null,sDrag=false,sGeom=[],sSamples=[],sVbExtra=0,sYears=[],sSeries=[];
+var sWrap=document.getElementById('stream-wrap'),sSvg=document.getElementById('stream-svg'),
+ sTip=document.getElementById('stream-tip'),sLegend=document.getElementById('stream-legend');
+function sName(s){return cur==='zh'?s.zh:(cur==='bi'?s.zh+' / '+s.en:s.en);}
+function sTitle(w){return cur==='zh'?w.zh:(cur==='bi'?w.zh+' / '+w.en:w.en);}
+function sInterp(xs,ys){var n=xs.length,d=[],m=new Array(n).fill(0),i;
+ for(i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
+ m[0]=d[0];m[n-1]=d[n-2];
+ for(i=1;i<n-1;i++)m[i]=(d[i-1]+d[i])/2;
+ for(i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0;}
+  else{var a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;
+   if(s>9){var tau=3/Math.sqrt(s);m[i]=tau*a*d[i];m[i+1]=tau*b*d[i];}}}
+ return function(x){if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];
+  var i=0;while(x>xs[i+1])i++;
+  var h=xs[i+1]-xs[i],t=(x-xs[i])/h,t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1];};}
+function sTextW(text,fs){var em=0;
+ for(var i=0;i<text.length;i++){var ch=text[i];
+  if(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(ch))em+=1.0;
+  else if(ch===' ')em+=0.28;else if(/[A-Z]/.test(ch))em+=0.62;
+  else if(/[0-9]/.test(ch))em+=0.56;else if(':,.'.indexOf(ch)>=0)em+=0.3;else em+=0.5;}
+ return em*fs;}
+function sWrapLabel(text,fs){if(cur==='zh'||sTextW(text,fs)<=200)return[text];
+ var colon=text.indexOf(': ');
+ if(colon>0)return[text.slice(0,colon+1),text.slice(colon+2)];
+ var best=-1;
+ for(var i=0;i<text.length;i++)
+  if(text[i]===' '&&(best<0||Math.abs(i-text.length/2)<Math.abs(best-text.length/2)))best=i;
+ if(best>0)return[text.slice(0,best),text.slice(best+1)];
+ return[text];}
+function sEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function sX(yr){return SPAD+((yr-sYears[0])/(sYears[sYears.length-1]-sYears[0]))*(SW-2*SPAD);}
+function streamRender(){
+ sSeries=STREAM.filter(function(s){return sFilter==='all'||s.group===sFilter;});
+ var ys=[];sSeries.forEach(function(s){s.works.forEach(function(w){ys.push(w.year);});});
+ var mn=Math.min.apply(null,ys),mx=Math.max.apply(null,ys);sYears=[];
+ for(var y=mn;y<=mx;y++)sYears.push(y);
+ if(sYear<mn)sYear=mn;if(sYear>mx)sYear=mx;
+ var cum=sSeries.map(function(s){var run=0;
+  return sYears.map(function(y){run+=s.works.filter(function(w){return w.year===y;}).length;return run;});});
+ var totals=sYears.map(function(_,i){return cum.reduce(function(a,c){return a+c[i];},0);});
+ var scale=(SH-STOP-SBOT)/Math.max.apply(null,totals.concat([1]));
+ var interps=cum.map(function(c){return sInterp(sYears,c);});
+ var totalInterp=sInterp(sYears,totals);
+ sSamples=[];for(var t=sYears[0];t<=sYears[sYears.length-1];t+=0.05)sSamples.push(t);
+ sSamples.push(sYears[sYears.length-1]);
+ var paths=sSeries.map(function(s,si){var top=[],bot=[];
+  sSamples.forEach(function(t){var below=0;
+   for(var j=0;j<si;j++)below+=Math.max(0,interps[j](t));
+   var v=Math.max(0,interps[si](t)),total=Math.max(0,totalInterp(t));
+   var yTop=SH/2-(total/2)*scale+below*scale;
+   top.push(sX(t).toFixed(1)+','+yTop.toFixed(1));
+   bot.push(sX(t).toFixed(1)+','+(yTop+v*scale).toFixed(1));});
+  return 'M'+top.join(' L')+' L'+bot.reverse().join(' L')+' Z';});
+ sGeom=sSeries.map(function(_,si){return sSamples.map(function(t){var below=0;
+   for(var j=0;j<si;j++)below+=Math.max(0,interps[j](t));
+   var total=Math.max(0,totalInterp(t)),v=Math.max(0,interps[si](t));
+   var top=SH/2-(total/2)*scale+below*scale;
+   return{thick:v*scale,mid:top+(v*scale)/2,top:top};});});
+ var pxPerYear=(SW-2*SPAD)/(sYears[sYears.length-1]-sYears[0]);
+ var inL=[],outL=[];
+ sSeries.forEach(function(s,si){var text=sName(s),g=sGeom[si];
+  var peak=Math.max.apply(null,g.map(function(p){return p.thick;}));
+  var peakIdx=g.findIndex(function(p){return p.thick>=peak-1e-9;});
+  var w=sTextW(text,SLFS),k2=Math.max(1,Math.round(w/2/pxPerYear/0.05)),best=null;
+  for(var ci=k2;ci+k2<g.length;ci++){var maxTop=-Infinity,minBot=Infinity;
+   for(var j=ci-k2;j<=ci+k2;j++){
+    if(g[j].top>maxTop)maxTop=g[j].top;
+    if(g[j].top+g[j].thick<minBot)minBot=g[j].top+g[j].thick;}
+   var room=minBot-maxTop;if(room<SLFS*1.2+5)continue;
+   var score=room-Math.abs(ci-peakIdx)*0.01;
+   if(!best||score>best.score)best={score:score,ci:ci,y:(maxTop+minBot)/2};}
+  if(best){var cx=Math.min(Math.max(sX(sSamples[best.ci]),SPAD+16+w/2),SW-SPAD-16-w/2);
+   inL.push({kind:'in',text:text,lines:[text],x:cx,y:best.y});}
+  else{var end=g[g.length-1],lines=sWrapLabel(text,SLFS);
+   var lw=Math.max.apply(null,lines.map(function(ln){return sTextW(ln,SLFS);}));
+   outL.push({kind:'out',text:text,lines:lines,x:SW+14,y:end.mid,w:lw,
+    leaderFrom:{x:SW-SPAD+2,y:end.mid}});}});
+ function blockHalf(l){return(l.lines.length*SLFS*1.18)/2;}
+ outL.sort(function(a,b){return a.y-b.y;});
+ for(var i=1;i<outL.length;i++){var minY=outL[i-1].y+blockHalf(outL[i-1])+blockHalf(outL[i])+8;
+  if(outL[i].y<minY)outL[i].y=minY;}
+ if(outL.length){var lastL=outL[outL.length-1];
+  var overflow=lastL.y+blockHalf(lastL)-(SH-SBOT);
+  if(overflow>0)outL.forEach(function(l){l.y-=overflow;});
+  var firstL=outL[0],underflow=STOP-(firstL.y-blockHalf(firstL));
+  if(underflow>0)outL.forEach(function(l){l.y+=underflow;});}
+ sVbExtra=outL.length?Math.max.apply(null,outL.map(function(l){return l.x+(l.w||0);}))-SW+10:0;
+ var h='';
+ paths.forEach(function(d,i){h+='<path d="'+d+'" fill="'+sSeries[i].color+'" opacity="0.88"/>';});
+ inL.concat(outL).forEach(function(lb){
+  if(lb.kind==='in'){h+='<text x="'+lb.x+'" y="'+lb.y+'" text-anchor="middle" dominant-baseline="middle"'
+   +' style="font-size:'+SLFS+'px;font-family:'+SBODY+';fill:#ffffff;pointer-events:none">'+sEsc(lb.text)+'</text>';}
+  else{h+='<g style="pointer-events:none"><line x1="'+lb.leaderFrom.x+'" y1="'+lb.leaderFrom.y
+   +'" x2="'+(lb.x-7)+'" y2="'+lb.y+'" stroke="#6b6b6b" stroke-width="1" opacity="0.7"/>'
+   +'<text x="'+lb.x+'" y="'+(lb.y-((lb.lines.length-1)*SLFS*1.18)/2)+'" text-anchor="start" dominant-baseline="middle"'
+   +' style="font-size:'+SLFS+'px;font-family:'+SBODY+';fill:#ffffff">'
+   +lb.lines.map(function(ln,i){return '<tspan x="'+lb.x+'" dy="'+(i===0?0:SLFS*1.18)+'">'+sEsc(ln)+'</tspan>';}).join('')
+   +'</text></g>';}});
+ h+='<line x1="'+sX(sYear)+'" x2="'+sX(sYear)+'" y1="8" y2="'+(SH-SBOT+12)
+  +'" stroke="currentColor" stroke-width="1.6"/>';
+ sYears.forEach(function(y){h+='<text x="'+sX(y)+'" y="'+(SH-12)+'" text-anchor="middle"'
+  +' style="font-size:13px;pointer-events:none" class="'+(y===sYear?'stream-year-on':'stream-year')+'">'+y+'</text>';});
+ sSvg.setAttribute('viewBox','0 0 '+(SW+sVbExtra)+' '+SH);
+ sSvg.innerHTML=h;
+ sLegend.innerHTML=sSeries.map(function(s){
+  return '<span><i style="background:'+s.color+'"></i>'+sEsc(sName(s))
+   +(cur==='zh'?'（'+s.works.length+' 件）':' ('+s.works.length+' works)')+'</span>';}).join('');
+ streamAside();}
+function streamAside(){
+ var newWorks=[];sSeries.forEach(function(s){s.works.forEach(function(w){
+  if(w.year===sYear)newWorks.push({w:w,s:s});});});
+ newWorks.sort(function(a,b){return a.w.key<b.w.key?-1:1;});
+ var cumTotal=0;sSeries.forEach(function(s){s.works.forEach(function(w){
+  if(w.year<=sYear)cumTotal++;});});
+ document.getElementById('ta-year').textContent=sYear;
+ document.getElementById('ta-count').textContent=newWorks.length;
+ document.getElementById('ta-cum').textContent=cur==='zh'
+  ?'到这一年，河里共有 '+cumTotal+' 件作品'
+  :cumTotal+' works in the river by this year';
+ document.getElementById('ta-list').innerHTML=newWorks.length?newWorks.map(function(x){
+  return '<a class="ta-item" href="portfolio-'+x.s.slug+'.html">'
+   +'<span class="ta-thumb"><img src="'+sEsc(x.w.img)+'" alt="" loading="lazy"></span>'
+   +'<span><span class="ta-item-title product-title">'+sEsc(sTitle(x.w))+'</span>'
+   +'<span class="ta-item-sub">'+sEsc(sName(x.s))+'</span></span></a>';}).join('')
+  :'<p class="ta-item-sub">'+(cur==='zh'?'这一年没有新作。':'No new works this year.')+'</p>';}
+function sYearFromEvent(e){var rect=sSvg.getBoundingClientRect();
+ var px=((e.clientX-rect.left)/rect.width)*(SW+sVbExtra);
+ var ratio=(px-SPAD)/(SW-2*SPAD);
+ var yr=sYears[0]+ratio*(sYears[sYears.length-1]-sYears[0]);
+ return Math.min(sYears[sYears.length-1],Math.max(sYears[0],Math.round(yr)));}
+function sHoverFromEvent(e){var rect=sSvg.getBoundingClientRect();
+ var vx=((e.clientX-rect.left)/rect.width)*(SW+sVbExtra);
+ var vy=((e.clientY-rect.top)/rect.height)*SH;
+ var span=sYears[sYears.length-1]-sYears[0];
+ var t=sYears[0]+((vx-SPAD)/(SW-2*SPAD))*span;
+ var idx=Math.max(0,Math.min(sSamples.length-1,Math.round((t-sYears[0])/0.05)));
+ var si=-1;
+ for(var i=0;i<sSeries.length;i++){var g=sGeom[i]&&sGeom[i][idx];
+  if(g&&g.thick>0.6&&vy>=g.top-1&&vy<=g.top+g.thick+1){si=i;break;}}
+ if(si<0){sHover=null;sTip.hidden=true;return;}
+ var year=Math.min(sYears[sYears.length-1],Math.max(sYears[0],Math.round(t)));
+ var s=sSeries[si];
+ var nw=s.works.filter(function(w){return w.year===year;}).length;
+ var cw=s.works.filter(function(w){return w.year<=year;}).length;
+ var wrect=sWrap.getBoundingClientRect();
+ var hx=e.clientX-wrect.left,hy=e.clientY-wrect.top,TW=210,TH=58;
+ var left=hx+14;if(left+TW>wrect.width)left=hx-TW-10;
+ var top=hy+14;if(top+TH>wrect.height)top=hy-TH-10;
+ sTip.style.left=Math.max(2,left)+'px';sTip.style.top=Math.max(2,top)+'px';
+ sTip.innerHTML='<p class="st-name">'+sEsc(sName(s))+'</p><p class="st-sub">'
+  +(cur==='zh'?year+' 年 · 新增 '+nw+' 件 · 累计 '+cw+' 件'
+             :year+' · '+nw+' new · '+cw+' cumulative')+'</p>';
+ sTip.hidden=false;}
+sSvg.addEventListener('pointerdown',function(e){sDrag=true;
+ try{sSvg.setPointerCapture(e.pointerId);}catch(err){}
+ sYear=sYearFromEvent(e);streamRender();sHoverFromEvent(e);});
+sSvg.addEventListener('pointermove',function(e){
+ if(sDrag){var y=sYearFromEvent(e);if(y!==sYear){sYear=y;streamRender();}}
+ sHoverFromEvent(e);});
+sSvg.addEventListener('pointerup',function(){sDrag=false;});
+sSvg.addEventListener('pointerleave',function(){sDrag=false;sTip.hidden=true;});
+document.querySelectorAll('input[name="stream-medium"]').forEach(function(r){
+ r.addEventListener('change',function(){sFilter=r.value;streamRender();});});
+window.__streamRefresh=streamRender;
+streamRender();
+}
+
 var lb=document.getElementById('lightbox');
 if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb-caption'),current=null;
  function stages(){var p=document.querySelector('.view-panel:not([hidden])')||document;
@@ -596,8 +919,12 @@ official archive (chunwang.art/portfolio, no prices).
 - Rerun: `python3 ~/workspace/shared-archive/build.py`, then push the
   regenerated `shared-archive/` copies to both repos and the generated
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
-- Exhibitions Map lives in the Index view (Exhibitions tab); its data
-  is embedded in the generator (moved from timeline.html 2026-12-27).
+- Index views follow the shop IndexViews: Grid / Map / Timeline
+  (default) / Motifs. Timeline is the shop stream graph + works by
+  year + selected-year aside, plus the Exhibitions Map below it
+  (data embedded in the generator, moved from timeline.html
+  2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
+  minus shop-only products; the residue motif reads Residuals.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
 """
@@ -664,24 +991,118 @@ def group_section(title_en, title_zh, ws, gid=""):
 <p class="index-group-count">{len(ws)} <span class="le">works</span><span class="lz">件</span></p></div>
 <div class="catalog-grid">{cards}</div></section>"""
 
-# Grid: all works grouped by series (archive order)
-grid_panel = "\n".join(group_section(en, zh, [w for w in works if w["series"] == s])
-                         for s,en,zh in SERIES)
-# Timeline: grouped by year desc, undated last
+# Grid: shop ProductGrid flat grid + search + series filter, archive
+# works, no price/sold/order. Card: square contain image, series
+# eyebrow, product-title, meta line where the shop shows price.
+def sg_card(w):
+    s_en = next(en for s,en,zh in SERIES if s == w["series"])
+    s_zh = next(zh for s,en,zh in SERIES if s == w["series"])
+    search = esc((w["en"] + " " + w["zh"] + " " + s_en + " " + s_zh + " " + w["metaEn"]).lower())
+    return f"""<article class="sg-card" data-series="{w['series']}" data-search="{search}">
+<button type="button" class="sg-media" data-lb data-img="{esc(w['img'])}"
+data-cap-en="{esc(w['en'])}|{esc(w['metaEn'])}" data-cap-zh="{esc(w['zh'])}|{esc(w['metaZh'])}"
+aria-label="{esc(w['en'])}"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" loading="lazy"></button>
+<p class="sg-cat font-helvetica">{bi(s_en, s_zh)}</p>
+<h3 class="sg-title product-title">{bi(w['en'], w['zh'])}</h3>
+<p class="sg-meta font-helvetica">{bi(w['metaEn'], w['metaZh'])}</p></article>"""
+
+grid_filters = "\n".join(
+    [f'<button type="button" data-series="all" class="on">{bi("All series","全部系列")} ({len(works)})</button>'] +
+    [f'<button type="button" data-series="{s}">{bi(en, zh)} ({counts[s]})</button>' for s,en,zh in SERIES])
+grid_panel = f"""<div class="grid-search-row"><div class="grid-search">
+<input type="search" id="grid-search" aria-label="Search works" placeholder="Search">
+<p class="grid-matched" id="grid-matched"></p></div></div>
+<div class="grid-layout">
+<aside class="grid-filters font-helvetica"><p class="gf-head">{bi('Series','系列')}</p>
+{grid_filters}</aside>
+<div class="shop-grid">{''.join(sg_card(w) for w in works)}
+<p class="grid-empty" id="grid-empty" hidden>{bi('No works match.','没有符合的作品。')}</p>
+</div></div>"""
+
+# Timeline works list: grouped by year desc, undated last (below stream)
 years = sorted({w["year"] for w in works if w["year"]}, reverse=True)
 tl_panel = "\n".join(group_section(y or "Undated", y or "未标注年份",
                                    [w for w in works if w["year"] == y])
                        for y in years + [""] if any(w["year"] == y for w in works))
-# Motifs: archive motif names, membership by series
-MOTIFS = [("residue","Residue","残留",["residuals"]),
-          ("the-road","The road","在路上",["notes-from-the-road"]),
-          ("landscape","Landscape","地景",["inner-wilderness","notes-from-the-road"]),
-          ("the-era","The era","时代",["spirit-21"]),
-          ("figures","Figures","人像",["remains"]),
-          ("still-life","Still life","静物",["still-things"])]
-motif_panel = "\n".join(group_section(en, zh, [w for w in works if w["series"] in sers],
-                                       f' id="motif-{mid}"')
-                          for mid,en,zh,sers in MOTIFS)
+
+# Motifs: shop motifIndex.ts data verbatim (order, names, seeAlso, item
+# ids), rendered like shop renderMotif minus price/sale facts. Items
+# that are shop products, not archive works, drop out; a motif with no
+# archive works is not rendered and seeAlso only joins rendered motifs.
+# Her call 2026-12-27: the residue motif reads Residuals, not Residue.
+_motif_src = open(os.path.join(SHOP_LIB, "motifIndex.ts")).read()
+_motifs = []
+for _m in re.finditer(r'\{\s+id: "([^"]+)",\s+nameEn: "([^"]+)",\s+nameZh: "([^"]+)",\s+seeAlso: \[([^\]]*)\],\s+items: \[([^\]]*)\]', _motif_src, re.S):
+    _motifs.append(dict(id=_m.group(1), en=_m.group(2), zh=_m.group(3),
+                        see=re.findall(r'"([^"]+)"', _m.group(4)),
+                        items=re.findall(r'"([^"]+)"', _m.group(5))))
+assert len(_motifs) == 16, len(_motifs)
+_by_key = {w["key"]: w for w in works}
+assert len(_by_key) == len(works), "duplicate work keys"
+for _mo in _motifs:
+    if _mo["id"] == "residue": _mo["en"] = "Residuals"
+    _mo["works"] = [_by_key[i] for i in _mo["items"] if i in _by_key]
+_rendered = [mo for mo in _motifs if mo["works"]]
+_rendered_ids = {mo["id"] for mo in _rendered}
+def motif_card(w):
+    return f"""<button type="button" class="motif-card" data-lb data-img="{esc(w['img'])}"
+data-cap-en="{esc(w['en'])}|{esc(w['metaEn'])}" data-cap-zh="{esc(w['zh'])}|{esc(w['metaZh'])}"
+aria-label="{esc(w['en'])}"><span class="motif-thumb"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" loading="lazy"></span>
+<span class="motif-card-title product-title" style="display:block">{bi(w['en'], w['zh'])}</span>
+<span class="motif-card-meta" style="display:block">{bi(w['metaEn'], w['metaZh'])}</span></button>"""
+def motif_section(mo):
+    see = [o for o in _rendered if o["id"] in mo["see"]]
+    see_html = ""
+    if see:
+        chips = "".join(f'<button type="button" data-motif-jump="{o["id"]}">{bi(o["en"], o["zh"])}</button>' for o in see)
+        see_html = f'<div class="motif-seealso"><span class="ms-label">{bi("See also","参见")}</span>{chips}</div>'
+    cards = "".join(motif_card(w) for w in mo["works"])
+    return f"""<section class="motif-section" id="motif-{mo['id']}">
+<div class="motif-head"><h3 class="motif-title shop-title">{bi(mo['en'], mo['zh'])}</h3>
+<p class="motif-facts">{len(mo['works'])} <span class="le">works</span><span class="lz">件</span></p></div>
+{see_html}
+<div class="motif-grid">{cards}</div></section>"""
+motif_panel = "\n".join(motif_section(mo) for mo in _rendered)
+
+# Stream: shop StreamView data. Shop order and colours; archive six
+# series (no Slightly Useful Objects stream, it is not in the archive).
+STREAM_SERIES = [("notes-from-the-road","watercolor","#6baed6"),
+                 ("residuals","watercolor","#e07a5f"),
+                 ("still-things","watercolor","#81b29a"),
+                 ("inner-wilderness","photography","#9b7ec8"),
+                 ("remains","mixed","#bc6c25"),
+                 ("spirit-21","mixed","#e9c46a")]
+stream_data = []
+for slug, group, color in STREAM_SERIES:
+    en = next(e for s,e,z in SERIES if s == slug)
+    zh = next(z for s,e,z in SERIES if s == slug)
+    ws = [dict(key=w["key"], en=w["en"], zh=w["zh"], year=int(w["year"]), img=w["img"])
+          for w in works if w["series"] == slug and w["year"]]
+    stream_data.append(dict(slug=slug, en=en, zh=zh, group=group, color=color, works=ws))
+def stream_panel_html():
+    filters = [("all","All","全部"),("watercolor","Watercolor","水彩"),
+               ("photography","Photography","摄影"),("mixed","Mixed media","综合媒材")]
+    radios = "".join(
+        f'<label><input type="radio" name="stream-medium" value="{v}"{" checked" if v=="all" else ""}> {bi(en, zh)}</label>'
+        for v,en,zh in filters)
+    data_json = json.dumps(stream_data, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<div class="tl-layout"><div class="tl-main">
+<div class="stream-filter font-helvetica" role="radiogroup" aria-label="Filter by medium">
+<span class="sf-label">{bi('Filter by medium','按媒介筛选')}</span>{radios}</div>
+<div class="stream-wrap" id="stream-wrap">
+<svg id="stream-svg" role="img" aria-label="Stream graph of works by series and year"></svg>
+<div class="stream-tip font-helvetica" id="stream-tip" hidden></div></div>
+<div class="stream-legend font-helvetica" id="stream-legend"></div>
+<div class="tl-below">{tl_panel}</div>
+</div>
+<aside class="tl-aside font-helvetica">
+<p class="ta-label">{bi('Selected year','选中的年份')}</p>
+<p class="ta-year small-title" id="ta-year">2026</p>
+<p class="ta-new"><b id="ta-count">0</b> {bi('new works','件新作')}</p>
+<p class="ta-cum" id="ta-cum"></p>
+<div class="ta-list" id="ta-list"></div>
+</aside></div>
+<script type="application/json" id="stream-data">{data_json}</script>"""
 
 
 # Map panel: shop MindMapView layout (centre, series nodes on an ellipse,
@@ -779,7 +1200,7 @@ data-cap-zh="{esc(w['zh'])}|{esc(w['metaZh'])}" aria-label="{esc(w['en'])}" styl
 <button type="button" class="mm-hud" data-mm="fullscreen" aria-pressed="false">{bi('Fullscreen','全屏')}</button>
 <button type="button" class="mm-hud" data-mm="reset">{bi('Reset layout','重置布局')}</button>
 </div>
-<p class="mm-hint">{bi('Scroll to zoom in and out, or use the + and − buttons. Drag the background to move around the map. Click a series to focus it, a card to open the work.','滚动鼠标放大缩小，也可以用 + 和 − 按钮。拖动空白处移动地图。点系列名聚焦，点卡片打开作品。')}</p>
+<p class="mm-hint">{bi('Scroll to zoom in and out, or use the + and − buttons. Drag the background to move around the map.','滚动鼠标放大缩小，也可以用 + 和 − 按钮。拖动空白处移动地图。')}</p>
 <div class="mm-scroll"><div class="mm-zoom" data-canvas-w="{canw:.0f}" data-canvas-h="{canh:.0f}"
 style="width:{canw:.0f}px;height:{canh:.0f}px">
 <div class="mm-canvas" style="width:{canw:.0f}px;height:{canh:.0f}px">
@@ -825,19 +1246,18 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 </div></div>
 <div class="view-switch" role="group" aria-label="view">
 <span class="vs-label">{bi('Switch view','切换视图')}</span>
-<button type="button" data-view="grid" class="on">{bi('Grid','网格')}</button>
+<button type="button" data-view="grid">{bi('Grid','网格')}</button>
 <button type="button" data-view="map">{bi('Map','地图')}</button>
-<button type="button" data-view="timeline">{bi('Timeline','时间线')}</button>
+<button type="button" data-view="timeline" class="on">{bi('Timeline','时间线')}</button>
 <button type="button" data-view="motifs">{bi('Motifs','母题')}</button>
-<button type="button" data-view="exhibitions">{bi('Exhibitions','展览')}</button>
 </div>
 </div>
 <div class="home-container index-panel">
-<div class="view-panel" data-panel="grid">{grid_panel}</div>
+<div class="view-panel" data-panel="grid" hidden>{grid_panel}</div>
 <div class="view-panel" data-panel="map" hidden>{map_panel_html()}</div>
-<div class="view-panel" data-panel="timeline" hidden>{tl_panel}</div>
+<div class="view-panel" data-panel="timeline">{stream_panel_html()}
+<div class="tl-exhibitions">{exhibitions_panel_html()}</div></div>
 <div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
-<div class="view-panel" data-panel="exhibitions" hidden>{exhibitions_panel_html()}</div>
 </div></section>
 """ + FOOTER
 

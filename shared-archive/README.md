@@ -13,7 +13,11 @@ official archive (chunwang.art/portfolio, no prices).
 - Rerun: `python3 ~/workspace/shared-archive/build.py`, then push the
   regenerated `shared-archive/` copies to both repos and the generated
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
-- Exhibitions Map lives in the Index view (Exhibitions tab); its data
-  is embedded in the generator (moved from timeline.html 2026-12-27).
+- Index views follow the shop IndexViews: Grid / Map / Timeline
+  (default) / Motifs. Timeline is the shop stream graph + works by
+  year + selected-year aside, plus the Exhibitions Map below it
+  (data embedded in the generator, moved from timeline.html
+  2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
+  minus shop-only products; the residue motif reads Residuals.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
