@@ -1,8 +1,9 @@
 {
   "git": {
     "deploymentEnabled": {
-      "**": false,
-      "main": true
+      "main": true,
+      "preview/shop-all-fixes-20261227": true,
+      "**": false
     }
   },
   "redirects": [
