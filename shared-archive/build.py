@@ -290,6 +290,8 @@ HEAD = """<!DOCTYPE html>
 <title>{title} | Chun Wang</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://www.chunwang.art{path}">
+<link href="https://freight.cargo.site/t/original/i/cd01efcd573557daf61540aa7d220e35d40b984f4b587c15585d434148b5ba78/favicon2.ico" rel="shortcut icon">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fontsapi.zeoseven.com/7/main/result.css" rel="stylesheet" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/shared-archive/archive.css">
