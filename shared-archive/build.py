@@ -286,34 +286,13 @@ function theme(){try{var s=localStorage.getItem('cw-theme');if(s==='light'||s===
 function applyTheme(t){root.classList.toggle('theme-dark',t==='dark');
  document.querySelectorAll('.theme-toggle').forEach(function(b){b.textContent=t==='dark'?'\\u2600':'\\u263E';b.setAttribute('aria-label',t==='dark'?'Light mode':'Dark mode');});}
 applyTheme(theme());
-document.querySelectorAll('.theme-toggle').forEach(function(b){b.addEventListener('click',function(){
- var next=root.classList.contains('theme-dark')?'light':'dark';
- try{localStorage.setItem('cw-theme',next);}catch(e){}applyTheme(next);if(window.__exhDraw)window.__exhDraw();});});
+/* theme-toggle click is owned by the shared site nav (portfolio-nav.js) */
 function lang(){var q=new URLSearchParams(location.search).get('lang');
  if(q==='en'||q==='zh'||q==='bi')return q;
  try{var s=localStorage.getItem('cw-lang');if(s==='zh'||s==='bi')return s;}catch(e){}return 'en';}
 var cur=lang();
 function labels(){document.querySelectorAll('.lang-switch button').forEach(function(b){
- var l=b.getAttribute('data-lang');b.classList.toggle('on',l===cur);
- if(l==='zh')b.textContent=cur==='zh'?'\\u4E2D\\u6587':'Chinese';
- if(l==='bi')b.textContent=cur==='en'?'Bilingual':'\\u53CC\\u8BED Bilingual';});}
-function applyLang(){root.setAttribute('data-lang',cur);root.lang=cur==='zh'?'zh':'en';labels();
- if(window.__lbRefresh)window.__lbRefresh();if(window.__exhRefresh)window.__exhRefresh();}
-document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){
- cur=b.getAttribute('data-lang');try{localStorage.setItem('cw-lang',cur);}catch(e){}
- var q=new URLSearchParams(location.search);q.set('lang',cur);
- history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);applyLang();});});
-applyLang();
-var vbtns=document.querySelectorAll('.view-switch button[data-view]');
-if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
- function setView(v,push){if(v==='index')v='motifs';
-  if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs'&&v!=='exhibitions')v='grid';
-  if(v==='map'&&window.__mmFit)window.__mmFit();
-  if(v==='exhibitions'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
-  panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
-  vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
-  if(push){var q=new URLSearchParams(location.search);q.set('view',v);
-   history.pushState(null,'',location.pathname+'?'+q.toString()+location.hash);}}
+ var l=b.getAttribute('data-lang');b.classList.toggle('on',l===cur);});}
  vbtns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
  window.addEventListener('popstate',function(){setView(new URLSearchParams(location.search).get('view'),false);});
  setView(new URLSearchParams(location.search).get('view'),false);}
@@ -611,19 +590,8 @@ def ital(s):  # shop contract: *...* in plain intro text renders <em>, stars dro
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc(s))
 def bi(en, zh): return f'<span class="le">{esc(en)}</span><span class="lz">{esc(zh)}</span>'
 
-HEADER = """<header class="arch-header">
-<a class="arch-brand" href="portfolio.html">Chun Wang</a>
-<nav class="arch-nav" aria-label="site">
-<a href="portfolio.html">Portfolio</a>
-<a href="about.html"><span class="le">About</span><span class="lz">关于</span></a>
-<a href="portfolio-slides.html">Slides</a>
-<a href="timeline.html"><span class="le">Timeline</span><span class="lz">时间线</span></a>
-<span class="lang-switch" role="group" aria-label="language">
-<button type="button" data-lang="en">EN</button>
-<button type="button" data-lang="zh">Chinese</button>
-<button type="button" data-lang="bi">Bilingual</button></span>
-<button type="button" class="theme-toggle" aria-label="Dark mode"></button>
-</nav></header>"""
+HEADER = """<header class="site-header cw-site-header" data-site-nav data-current="portfolio" data-archive></header>
+<script src="assets/portfolio-nav.js"></script>"""
 FOOTER = """<footer class="arch-footer"><span>© Chun Wang</span>
 <a href="about.html">About / CV</a><a href="watercolor-portfolio.html">Watercolors</a>
 <a href="timeline.html">Timeline</a></footer>
