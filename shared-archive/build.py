@@ -345,8 +345,7 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .motif-card-title{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
 .motif-card-meta{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
 /* Timeline view: shop StreamView two columns (stream graph left with
-   works timeline below it, selected-year details right), minus prices,
-   plus Exhibitions Map below. */
+   works timeline below it, selected-year details right), minus prices. */
 .tl-layout{display:flex;flex-direction:column;gap:2.5rem}
 @media(min-width:1024px){.tl-layout{flex-direction:row}}
 .tl-main{flex:1;min-width:0}
@@ -382,7 +381,7 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .ta-item-sub{display:block;font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:.125rem}
 .tl-below .index-group{border-top-color:rgb(255 255 255/.2)}
 .tl-below .index-group-count,.tl-below .card-meta,.tl-below .card-series{color:rgb(255 255 255/.6)}
-.tl-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
+.map-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
@@ -419,10 +418,11 @@ applyLang();
 var vbtns=document.querySelectorAll('.view-switch button[data-view]');
 if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
  function setView(v,push){if(v==='index')v='motifs';
-  if(v==='stream'||v==='exhibitions')v='timeline';
+  if(v==='stream')v='timeline';
+  if(v==='exhibitions')v='map';
   if(v!=='grid'&&v!=='map'&&v!=='timeline'&&v!=='motifs')v='timeline';
   if(v==='map'&&window.__mmFit)window.__mmFit();
-  if(v==='timeline'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
+  if(v==='map'&&window.__exhDraw)requestAnimationFrame(window.__exhDraw);
   panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
   vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   if(push){var q=new URLSearchParams(location.search);q.set('view',v);
@@ -921,9 +921,9 @@ official archive (chunwang.art/portfolio, no prices).
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
 - Index views follow the shop IndexViews: Grid / Map / Timeline
   (default) / Motifs. Timeline is the shop stream graph + works by
-  year + selected-year aside, plus the Exhibitions Map below it
-  (data embedded in the generator, moved from timeline.html
-  2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
+  year + selected-year aside. Map is the shop mind map plus the
+  Exhibitions Map below it (data embedded in the generator, moved
+  from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
   minus shop-only products; the residue motif reads Residuals.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
@@ -1254,9 +1254,9 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 </div>
 <div class="home-container index-panel">
 <div class="view-panel" data-panel="grid" hidden>{grid_panel}</div>
-<div class="view-panel" data-panel="map" hidden>{map_panel_html()}</div>
-<div class="view-panel" data-panel="timeline">{stream_panel_html()}
-<div class="tl-exhibitions">{exhibitions_panel_html()}</div></div>
+<div class="view-panel" data-panel="map" hidden>{map_panel_html()}
+<div class="map-exhibitions">{exhibitions_panel_html()}</div></div>
+<div class="view-panel" data-panel="timeline">{stream_panel_html()}</div>
 <div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
 </div></section>
 """ + FOOTER
