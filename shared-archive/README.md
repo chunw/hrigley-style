@@ -14,7 +14,8 @@ official archive (chunwang.art/portfolio, no prices).
   regenerated `shared-archive/` copies to both repos and the generated
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
 - Index views follow the shop IndexViews: Grid / Map / Timeline
-  (default) / Motifs. Timeline is the timeline.html sheet (data and
+  (default) / Motifs. Timeline is the shop stream graph plus the timeline.html
+  sheet below it (data and
   renderer + styles reused from assets/timeline-data.js +
   timeline-sheet.js + timeline-sheet.css (same as about page),
   shop links dropped). Map is the shop mind map plus the
