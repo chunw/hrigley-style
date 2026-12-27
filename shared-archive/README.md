@@ -15,7 +15,8 @@ official archive (chunwang.art/portfolio, no prices).
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
 - Index views follow the shop IndexViews: Grid / Map / Timeline
   (default) / Motifs. Timeline is the timeline.html sheet (data and
-  renderer reused from assets/timeline-data.js + timeline-sheet.js,
+  renderer + styles reused from assets/timeline-data.js +
+  timeline-sheet.js + timeline-sheet.css (same as about page),
   shop links dropped). Map is the shop mind map plus the
   Exhibitions Map below it (data embedded in the generator, moved
   from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
