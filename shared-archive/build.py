@@ -179,6 +179,22 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card-title{margin:.75rem 0 0;font-size:.875rem;line-height:1.35}
 .card-meta{margin:.25rem 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:hsl(var(--muted-foreground))}
+/* Index below Browse by series: shop home section + IndexViews toggle/panels */
+.index-section{border-top:1px solid hsl(var(--border))}
+.view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem}
+.view-switch .vs-label{margin-right:.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
+.view-switch button{border:1px solid hsl(var(--foreground)/.6);background:none;color:hsl(var(--foreground));
+padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+.view-switch button:hover,.view-switch button.on{background:hsl(var(--foreground));color:hsl(var(--background))}
+.view-panel[hidden]{display:none}
+.index-panel{padding-bottom:5rem}
+.index-group{border-top:1px solid hsl(var(--border));padding:2.5rem 0}
+.index-group:first-child{border-top:none;padding-top:0}
+.index-group-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.25rem}
+.index-group-title{font-size:1.5rem;line-height:1;margin:0}
+@media(min-width:768px){.index-group-title{font-size:1.875rem}}
+.index-group-count{font-size:.875rem;color:hsl(var(--muted-foreground));margin:0}
+.index-group .catalog-grid{margin-top:1.5rem}
 .arch-footer{max-width:80rem;margin:0 auto;padding:3rem 1.5rem;font-size:.8125rem;color:hsl(var(--muted-foreground));display:flex;gap:2rem;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:hsl(var(--background));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 5rem 2rem}
 .lightbox.open{display:flex}
@@ -215,6 +231,17 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventL
  var q=new URLSearchParams(location.search);q.set('lang',cur);
  history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);applyLang();});});
 applyLang();
+var vbtns=document.querySelectorAll('.view-switch button[data-view]');
+if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
+ function setView(v,push){if(v==='index')v='motifs';
+  if(v!=='grid'&&v!=='timeline'&&v!=='motifs')v='grid';
+  panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
+  vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
+  if(push){var q=new URLSearchParams(location.search);q.set('view',v);
+   history.pushState(null,'',location.pathname+'?'+q.toString()+location.hash);}}
+ vbtns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
+ window.addEventListener('popstate',function(){setView(new URLSearchParams(location.search).get('view'),false);});
+ setView(new URLSearchParams(location.search).get('view'),false);}
 var lb=document.getElementById('lightbox');
 if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb-caption'),current=null;
  function stages(){var p=document.querySelector('.view-panel:not([hidden])')||document;
@@ -309,7 +336,9 @@ aria-label="{esc(w['en'])}"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" load
 <h3 class="card-title product-title">{bi(w['en'], w['zh'])}</h3>
 <p class="card-meta">{bi(w['metaEn'], w['metaZh'])}</p></article>"""
 
-# ---- portfolio.html: Browse by series only; tile opens series catalog ----
+# ---- portfolio.html: Browse by series tiles, then Index (shop home structure:
+# section head + Switch view toggle + Grid/Timeline/Motifs panels).
+# Tile click opens the series catalog page, never scrolls. ----
 tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-media" style="display:block">
 <img src="{esc(covers[s])}" alt="" aria-hidden="true" loading="lazy" class="home-tile-img home-tile-img-base">
@@ -320,6 +349,32 @@ tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-action">{bi('View series','查看系列')} ↗</span></span></span></a>"""
     for s,en,zh in SERIES)
 
+def group_section(title_en, title_zh, ws, gid=""):
+    cards = "\n".join(card(w) for w in ws)
+    return f"""<section class="index-group"{gid}><div class="index-group-head">
+<h3 class="index-group-title shop-title">{bi(title_en, title_zh)}</h3>
+<p class="index-group-count">{len(ws)} <span class="le">works</span><span class="lz">件</span></p></div>
+<div class="catalog-grid">{cards}</div></section>"""
+
+# Grid: all works grouped by series (archive order)
+grid_panel = "\n".join(group_section(en, zh, [w for w in works if w["series"] == s])
+                         for s,en,zh in SERIES)
+# Timeline: grouped by year desc, undated last
+years = sorted({w["year"] for w in works if w["year"]}, reverse=True)
+tl_panel = "\n".join(group_section(y or "Undated", y or "未标注年份",
+                                   [w for w in works if w["year"] == y])
+                       for y in years + [""] if any(w["year"] == y for w in works))
+# Motifs: archive motif names, membership by series
+MOTIFS = [("residue","Residue","残留",["residuals"]),
+          ("the-road","The road","在路上",["notes-from-the-road"]),
+          ("landscape","Landscape","地景",["inner-wilderness","notes-from-the-road"]),
+          ("the-era","The era","时代",["spirit-21"]),
+          ("figures","Figures","人像",["remains"]),
+          ("still-life","Still life","静物",["still-things"])]
+motif_panel = "\n".join(group_section(en, zh, [w for w in works if w["series"] in sers],
+                                       f' id="motif-{mid}"')
+                          for mid,en,zh,sers in MOTIFS)
+
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
     desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, and Inner Wilderness.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
@@ -328,6 +383,25 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <h2 class="home-section-title">{bi('Browse by series','按系列浏览')}</h2></div>
 </div>
 <div class="home-tile-grid">{tiles}</div>
+</div></section>
+<section class="index-section" id="index">
+<div class="home-container home-section-top">
+<div class="home-section-head"><div>
+<p class="home-eyebrow">{bi('Index','索引')}</p>
+<h2 class="home-section-title">{bi('All works','全部作品')}</h2>
+<p class="home-section-intro">{len(works)} <span class="le">works in six series.</span><span class="lz">件，六个系列。</span></p>
+</div></div>
+<div class="view-switch" role="group" aria-label="view">
+<span class="vs-label">{bi('Switch view','切换视图')}</span>
+<button type="button" data-view="grid" class="on">{bi('Grid','网格')}</button>
+<button type="button" data-view="timeline">{bi('Timeline','时间线')}</button>
+<button type="button" data-view="motifs">{bi('Motifs','母题')}</button>
+</div>
+</div>
+<div class="home-container index-panel">
+<div class="view-panel" data-panel="grid">{grid_panel}</div>
+<div class="view-panel" data-panel="timeline" hidden>{tl_panel}</div>
+<div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
 </div></section>
 """ + FOOTER
 

@@ -24,6 +24,17 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventL
  var q=new URLSearchParams(location.search);q.set('lang',cur);
  history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);applyLang();});});
 applyLang();
+var vbtns=document.querySelectorAll('.view-switch button[data-view]');
+if(vbtns.length){var panels=document.querySelectorAll('.view-panel');
+ function setView(v,push){if(v==='index')v='motifs';
+  if(v!=='grid'&&v!=='timeline'&&v!=='motifs')v='grid';
+  panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
+  vbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
+  if(push){var q=new URLSearchParams(location.search);q.set('view',v);
+   history.pushState(null,'',location.pathname+'?'+q.toString()+location.hash);}}
+ vbtns.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'),true);});});
+ window.addEventListener('popstate',function(){setView(new URLSearchParams(location.search).get('view'),false);});
+ setView(new URLSearchParams(location.search).get('view'),false);}
 var lb=document.getElementById('lightbox');
 if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb-caption'),current=null;
  function stages(){var p=document.querySelector('.view-panel:not([hidden])')||document;
