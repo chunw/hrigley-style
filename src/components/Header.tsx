@@ -100,7 +100,7 @@ const Header = () => {
               <button
                 type="button"
                 onClick={() => setLang("bi")}
-                aria-label="双语 Bilingual"
+                aria-label="Bilingual"
                 aria-pressed={lang === "bi"}
                 className={`fangsong-nav transition-opacity ${controlColor} ${lang === "bi" ? "underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
               >
@@ -271,7 +271,7 @@ const Header = () => {
                     <button
                       type="button"
                       onClick={() => setLang("bi")}
-                      aria-label="双语 Bilingual"
+                      aria-label="Bilingual"
                       aria-pressed={lang === "bi"}
                       className={`transition-opacity text-foreground ${lang === "bi" ? "font-semibold underline underline-offset-4 decoration-2" : "opacity-60 hover:opacity-100"}`}
                     >
