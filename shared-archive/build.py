@@ -157,29 +157,6 @@ max-width:80rem;margin:0 auto;padding:1.25rem 1.5rem}
 .lang-switch button.on{color:hsl(var(--foreground));text-decoration:underline;text-underline-offset:4px}
 .theme-toggle{background:none;border:none;padding:.25rem;color:hsl(var(--foreground));font-size:1rem;line-height:1}
 """ + home_css + tile_css + """
-/* Index toggle row: shop IndexViews toggleButton, verbatim values */
-.view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem}
-.view-switch .vs-label{margin-right:.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
-.view-switch button{border:1px solid hsl(var(--foreground)/.6);background:none;color:hsl(var(--foreground));
-padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .2s,color .2s}
-.view-switch button.on,.view-switch button:hover{background:hsl(var(--foreground));color:hsl(var(--background))}
-.view-panel[hidden]{display:none}
-/* Motif / series sections: shop IndexViews renderMotif + catalog grid */
-.arch-section{border-top:1px solid hsl(var(--border));padding:2.5rem 1rem}
-@media(min-width:640px){.arch-section{padding-inline:1.5rem}}
-@media(min-width:1024px){.arch-section{padding-inline:2rem}}
-.arch-section-inner{max-width:80rem;margin:0 auto}
-.arch-section h2{font-size:1.5rem;line-height:1;margin:0}
-@media(min-width:768px){.arch-section h2{font-size:1.875rem}}
-.facts{font-size:.875rem;color:hsl(var(--muted-foreground));margin:.25rem 0 0}
-.motif-grid{margin-top:1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
-@media(min-width:640px){.motif-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1024px){.motif-grid{grid-template-columns:repeat(5,1fr)}}
-.motif-card .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:hsl(var(--muted))}
-.motif-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.motif-card:hover img{transform:scale(1.03)}
-.motif-card .t{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
-.motif-card .m{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
 /* Catalog page: shop WatercolorSeriesCatalog + WorkCard, minus price/sold */
 .catalog-main{flex:1;max-width:80rem;margin:0 auto;width:100%;padding:2.5rem 1.5rem}
 @media(min-width:768px){.catalog-main{padding:3.5rem 2.5rem}}
@@ -238,14 +215,6 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventL
  var q=new URLSearchParams(location.search);q.set('lang',cur);
  history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);applyLang();});});
 applyLang();
-var vb=document.querySelectorAll('.view-switch button'),panels=document.querySelectorAll('.view-panel');
-function setView(v){vb.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
- panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v;});
- var q=new URLSearchParams(location.search);q.set('view',v);
- history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);}
-vb.forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'));});});
-var iv=new URLSearchParams(location.search).get('view');
-if(iv==='timeline'||iv==='motifs'||iv==='grid')setView(iv);
 var lb=document.getElementById('lightbox');
 if(lb){var img=document.getElementById('lb-img'),cap=document.getElementById('lb-caption'),current=null;
  function stages(){var p=document.querySelector('.view-panel:not([hidden])')||document;
@@ -336,15 +305,7 @@ aria-label="{esc(w['en'])}"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" load
 <h3 class="card-title product-title">{bi(w['en'], w['zh'])}</h3>
 <p class="card-meta">{bi(w['metaEn'], w['metaZh'])}</p></article>"""
 
-def motif_card(w):
-    return f"""<button type="button" class="motif-card" data-lb data-img="{esc(w['img'])}"
-data-cap-en="{esc(w['en'])}|{esc(w['metaEn'])}" data-cap-zh="{esc(w['zh'])}|{esc(w['metaZh'])}"
-aria-label="{esc(w['en'])}" style="background:none;border:none;padding:0;text-align:left;color:inherit">
-<span class="media" style="display:block"><img src="{esc(w['img'])}" alt="{esc(w['en'])}" loading="lazy"></span>
-<span class="t product-title" style="display:block">{bi(w['en'], w['zh'])}</span>
-<span class="m" style="display:block">{bi(w['metaEn'], w['metaZh'])}</span></button>"""
-
-# ---- portfolio.html: Browse by series (shop tiles) + Index ----
+# ---- portfolio.html: Browse by series only; tile opens series catalog ----
 tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-media" style="display:block">
 <img src="{esc(covers[s])}" alt="" aria-hidden="true" loading="lazy" class="home-tile-img home-tile-img-base">
@@ -355,47 +316,15 @@ tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-action">{bi('View series','查看系列')} ↗</span></span></span></a>"""
     for s,en,zh in SERIES)
 
-def section(slug, en, zh, ws):
-    return f"""<section class="arch-section" id="series-{slug}"><div class="arch-section-inner">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem">
-<h2 class="shop-title">{bi(en, zh)}</h2>
-<p class="facts">{len(ws)} <span class="le">works</span><span class="lz">件</span></p></div>
-<div class="motif-grid">{chr(10).join(motif_card(w) for w in ws)}</div>
-</div></section>"""
-
-grid = "\n".join(section(s,en,zh,[w for w in works if w["series"]==s]) for s,en,zh in SERIES)
-years = sorted({w["year"] for w in works if w["year"]}, reverse=True)
-timeline = "\n".join(section("y"+y,y,y,[w for w in works if w["year"]==y]) for y in years)
-MOTIFS = [("residue","Residue","残留",["residuals"]),("the-road","The road","在路上",["notes-from-the-road"]),
-          ("landscape","Landscape","地景",["inner-wilderness","notes-from-the-road"]),
-          ("the-era","The era","时代",["spirit-21"]),("figures","Figures","人像",["remains"]),
-          ("still-life","Still life","静物",["still-things"])]
-motifs = "\n".join(section(m,en,zh,[w for w in works if w["series"] in ss]) for m,en,zh,ss in MOTIFS)
-
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
     desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, and Inner Wilderness.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
 <div class="home-section-head"><div>
 <p class="home-eyebrow">{bi('Collections','作品系列')}</p>
 <h2 class="home-section-title">{bi('Browse by series','按系列浏览')}</h2></div>
-<div class="home-section-action"><a class="home-inline-link" href="#index">{bi('Index','索引')} ↗</a></div></div>
+</div>
 <div class="home-tile-grid">{tiles}</div>
 </div></section>
-<section class="home-section" id="index" style="border-top:1px solid hsl(var(--border))"><div class="home-container">
-<div class="home-section-head"><div>
-<p class="home-eyebrow">{bi('Index','索引')}</p>
-<h2 class="home-section-title">{bi('All works','全部作品')}</h2>
-<p class="home-section-intro">{len(works)} <span class="le">works in six series.</span><span class="lz">六个系列，共 {len(works)} 件。</span></p></div></div>
-<div class="view-switch" role="group" aria-label="view">
-<span class="vs-label">{bi('Switch view','切换视图')}</span>
-<button type="button" data-view="grid" class="on">{bi('Grid','网格')}</button>
-<button type="button" data-view="timeline">{bi('Timeline','时间线')}</button>
-<button type="button" data-view="motifs">{bi('Motifs','母题')}</button>
-</div></div>
-<div class="view-panel" data-panel="grid">{grid}</div>
-<div class="view-panel" data-panel="timeline" hidden>{timeline}</div>
-<div class="view-panel" data-panel="motifs" hidden>{motifs}</div>
-</section>
 """ + FOOTER
 
 # ---- catalog pages, shop WatercolorSeriesCatalog layout ----

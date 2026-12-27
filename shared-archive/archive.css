@@ -354,29 +354,6 @@ max-width:80rem;margin:0 auto;padding:1.25rem 1.5rem}
 }
 
 
-/* Index toggle row: shop IndexViews toggleButton, verbatim values */
-.view-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem}
-.view-switch .vs-label{margin-right:.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
-.view-switch button{border:1px solid hsl(var(--foreground)/.6);background:none;color:hsl(var(--foreground));
-padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;transition:background .2s,color .2s}
-.view-switch button.on,.view-switch button:hover{background:hsl(var(--foreground));color:hsl(var(--background))}
-.view-panel[hidden]{display:none}
-/* Motif / series sections: shop IndexViews renderMotif + catalog grid */
-.arch-section{border-top:1px solid hsl(var(--border));padding:2.5rem 1rem}
-@media(min-width:640px){.arch-section{padding-inline:1.5rem}}
-@media(min-width:1024px){.arch-section{padding-inline:2rem}}
-.arch-section-inner{max-width:80rem;margin:0 auto}
-.arch-section h2{font-size:1.5rem;line-height:1;margin:0}
-@media(min-width:768px){.arch-section h2{font-size:1.875rem}}
-.facts{font-size:.875rem;color:hsl(var(--muted-foreground));margin:.25rem 0 0}
-.motif-grid{margin-top:1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
-@media(min-width:640px){.motif-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1024px){.motif-grid{grid-template-columns:repeat(5,1fr)}}
-.motif-card .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:hsl(var(--muted))}
-.motif-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.motif-card:hover img{transform:scale(1.03)}
-.motif-card .t{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
-.motif-card .m{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
 /* Catalog page: shop WatercolorSeriesCatalog + WorkCard, minus price/sold */
 .catalog-main{flex:1;max-width:80rem;margin:0 auto;width:100%;padding:2.5rem 1.5rem}
 @media(min-width:768px){.catalog-main{padding:3.5rem 2.5rem}}
