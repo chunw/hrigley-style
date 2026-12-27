@@ -258,6 +258,8 @@ official archive (chunwang.art/portfolio, no prices).
 """
 
 def esc(s): return html.escape(s, quote=True)
+def ital(s):  # shop contract: *...* in plain intro text renders <em>, stars dropped
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc(s))
 def bi(en, zh): return f'<span class="le">{esc(en)}</span><span class="lz">{esc(zh)}</span>'
 
 HEADER = """<header class="arch-header">
@@ -331,7 +333,7 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 def intro_block(slug):
     d = intros.get(slug)
     if not d or not (d["en"] or d["zh"]): return ""
-    def paras(t): return "".join(f"<p>{esc(p)}</p>" for p in t.split("\n\n") if p.strip())
+    def paras(t): return "".join(f"<p>{ital(p)}</p>" for p in t.split("\n\n") if p.strip())
     if slug == "notes-from-the-road":
         body = paras(d["zh"]) + paras(d["en"])  # bilingual zh-first, shop rule
         return f'<div class="intro-block font-helvetica">{body}</div>'
@@ -362,6 +364,7 @@ for name, content in [("portfolio.html", portfolio)] + \
         [(f"portfolio-{s}.html", catalogs[s]) for s,_,_ in SERIES]:
     for bad in ["$", "SOLD", "售罄", "已售", "Add to cart", "chunwangshop.com", "paypal"]:
         assert bad.lower() not in content.lower(), (name, bad)
+    assert not re.search(r"\*[^*]+\*", content), (name, "unrendered *...* italics")
 
 # ---- write outputs ----
 for base in [OUT_P, OUT_S]:
