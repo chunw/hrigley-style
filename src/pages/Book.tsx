@@ -78,7 +78,7 @@ function PlateCaption({ plate, lang, compact = false }: { plate: Plate; lang: La
   return (
     <div className={compact ? "mt-[3%]" : "mt-[4%]"}>
       <div className="flex items-baseline gap-[3%]">
-        <span className="book-eyebrow" style={{ color: "hsl(328 85% 62%)" }}>{plate.n}/</span>
+        <span className="book-eyebrow" style={{ color: "hsl(328 85% 72%)" }}>{plate.n}/</span>
         <h3 className="book-plate-title">{zh ? plate.titleZh : plate.titleEn}</h3>
       </div>
       <p className="book-caption mt-[1%]">
@@ -208,7 +208,7 @@ function frontPages(lang: Lang2): ReactNode[] {
           <Eyebrow>{zh ? "纽约" : "New York"}</Eyebrow>
         </div>
         <div className="mt-auto">
-          <p className="book-eyebrow mb-[4%]" style={{ color: "hsl(328 85% 62%)" }}>{BOOK.dateRange} {zh ? BOOK.editionZh : BOOK.editionEn}</p>
+          <p className="book-eyebrow mb-[4%]" style={{ color: "hsl(328 85% 72%)" }}>{BOOK.dateRange} {zh ? BOOK.editionZh : BOOK.editionEn}</p>
           <h2 className="shop-title leading-none" style={{ fontSize: "calc(var(--book-page-w) * 0.108)" }}>
             {zh ? <>王淳<br />绘画集</> : <>Chun Wang<br />Paintings</>}
           </h2>
@@ -251,7 +251,7 @@ function frontPages(lang: Lang2): ReactNode[] {
           {CONTENTS.map((row) => (
             <button key={row.id} type="button" data-noprint-jump onClick={() => scrollToId(row.id)} className="book-toc-row group">
               <span className="book-eyebrow w-[9%] shrink-0">{row.n}</span>
-              <span className="book-plate-title group-hover:text-[hsl(328_85%_62%)]">{zh ? row.zh : row.en}</span>
+              <span className="book-plate-title group-hover:text-[hsl(328_85%_72%)]">{zh ? row.zh : row.en}</span>
               <span className="book-toc-leader" /><span className="book-caption shrink-0">{pad2(row.page)}</span>
             </button>
           ))}
@@ -302,7 +302,7 @@ function frontPages(lang: Lang2): ReactNode[] {
             : [["01", "Plates first", "Each chapter opens with a short text, then lets the plates run uninterrupted. Captions give title, year, medium, and size; the checklist holds the full record."], ["02", "Mind the edges", "Watercolours keep their paper edges and unfinished passages; mixed-media works keep their seams. Reproductions preserve those edges rather than cropping to tidy rectangles."], ["03", "Two languages", "Body text follows your chosen language, with titles in the other language set small alongside, so readers in either language can cross-check."]]
           ).map(([n, t, d]) => (
             <div key={n} className="flex gap-[5%]">
-              <span className="book-eyebrow shrink-0 pt-1" style={{ color: "hsl(328 85% 62%)" }}>{n}/</span>
+              <span className="book-eyebrow shrink-0 pt-1" style={{ color: "hsl(328 85% 72%)" }}>{n}/</span>
               <div><p className="book-plate-title">{t}</p><p className="book-body-serif mt-[1%]">{d}</p></div>
             </div>
           ))}
@@ -565,7 +565,7 @@ function backPages(lang: Lang2): ReactNode[] {
             [zh ? "微用之物" : "Slightly Useful Object", "/slightlyusefulobject"],
           ] as [string, string][]).map(([label, href]) => (
             <Link key={href} to={href} className="group flex items-center gap-2 border-t py-[2.1%]" style={{ borderColor: "var(--book-rule)" }}>
-              <span className="book-plate-title group-hover:text-[hsl(328_85%_62%)]" style={{ fontSize: "calc(var(--book-page-w) * 0.026)" }}>{label}</span>
+              <span className="book-plate-title group-hover:text-[hsl(328_85%_72%)]" style={{ fontSize: "calc(var(--book-page-w) * 0.026)" }}>{label}</span>
               <span className="book-toc-leader" />
               <span className="book-caption shrink-0">{href}</span>
               <ArrowUpRight className="h-3 w-3 shrink-0 opacity-50" />
