@@ -7,6 +7,7 @@ import ArtistPortrait from "@/components/ArtistPortrait";
 import AboutWorksTimeline from "@/components/AboutWorksTimeline";
 import ShippingTaxList from "@/components/ShippingTaxList";
 import EmailDialog from "@/components/EmailDialog";
+import { sharedLedProject } from "@/lib/sharedAbout";
 
 const AboutSection = () => {
   const { t, lang } = useLanguage();
@@ -35,6 +36,22 @@ const AboutSection = () => {
               className="about-bio-text whitespace-pre-line"
               dangerouslySetInnerHTML={{ __html: t.about.bio }}
             />
+            {/* Led project line, from the shared About source
+                (~/workspace/shared-about), same line as chunwang.art. */}
+            <p className="about-bio-text mt-4">
+              {(lang === "zh" || lang === "bi") && (
+                <span
+                  className="block"
+                  dangerouslySetInnerHTML={{ __html: sharedLedProject.zhHtml }}
+                />
+              )}
+              {(lang === "en" || lang === "bi") && (
+                <span
+                  className="block"
+                  dangerouslySetInnerHTML={{ __html: sharedLedProject.enHtml }}
+                />
+              )}
+            </p>
           </aside>
 
           {/* The Works Timeline stands as a side-by-side column with
