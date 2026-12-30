@@ -522,9 +522,9 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .motif-card:hover .motif-thumb img{transform:scale(1.03)}
 .motif-card-title{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
 .motif-card-meta{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
-/* Timeline view: shop StreamView two columns (stream graph left with
-   works timeline below it, selected-year details right), minus prices,
-   Works Timeline sheet below it. */
+/* Timeline view: Works Timeline sheet first (her call 2026-12-27),
+   shop StreamView below it (stream graph left, selected-year details
+   right), minus prices. Background follows dark/light mode. */
 .tl-layout{display:flex;flex-direction:column;gap:2.5rem}
 @media(min-width:1024px){.tl-layout{flex-direction:row}}
 .tl-main{flex:1;min-width:0}
@@ -535,10 +535,10 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .stream-filter label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;cursor:pointer}
 .stream-wrap{position:relative}
 .stream-wrap svg{width:100%;height:auto;display:block;user-select:none;touch-action:none;cursor:crosshair}
-.stream-tip{pointer-events:none;position:absolute;z-index:10;border:1px solid #d4d4d4;background:#fff;padding:.375rem .625rem}
+.stream-tip{pointer-events:none;position:absolute;z-index:10;border:1px solid hsl(var(--border));background:hsl(var(--background));color:hsl(var(--foreground));padding:.375rem .625rem}
 .stream-tip p{margin:0;font-size:.75rem;white-space:nowrap;color:#171717}
 .stream-tip .st-name{font-weight:600}
-.stream-tip .st-sub{color:#6b6b6b}
+.stream-tip .st-sub{color:hsl(var(--muted-foreground))}
 .stream-year{fill:hsl(var(--muted-foreground))}
 .stream-year-on{fill:hsl(var(--foreground));font-weight:700}
 .stream-legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.75rem}
@@ -560,7 +560,21 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .ta-item-sub{display:block;font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:.125rem}
 .tl-below .index-group{border-top-color:rgb(255 255 255/.2)}
 .tl-below .index-group-count,.tl-below .card-meta,.tl-below .card-series{color:rgb(255 255 255/.6)}
-.tl-sheet-wrap{margin-top:5rem;border-top:1px solid hsl(var(--border));padding-top:4rem}
+.tl-stream-wrap{margin-top:5rem;border-top:1px solid hsl(var(--border));padding-top:4rem}
+/* Works Timeline sheet in the Timeline tab follows dark/light mode
+   (her call 2026-12-27). Scoped to #arch-sheet: about.html keeps its
+   always-white sheet from assets/timeline-sheet.css. */
+#arch-sheet{background:transparent}
+.theme-dark #arch-sheet{color:hsl(var(--foreground))}
+.theme-dark #arch-sheet .tl-kicker,.theme-dark #arch-sheet .tl-axis-years span,
+.theme-dark #arch-sheet .tl-zh,.theme-dark #arch-sheet .tl-legend,
+.theme-dark #arch-sheet .tl-credit{color:#a8a094}
+.theme-dark #arch-sheet .tl-zh-main{color:hsl(var(--foreground))}
+.theme-dark #arch-sheet .tl-num,.theme-dark #arch-sheet .tl-years{color:#d98a4b}
+.theme-dark #arch-sheet .tl-dot{background:#d98a4b}
+.theme-dark #arch-sheet .tl-bar{background-image:linear-gradient(to right,#d98a4b 62%,transparent 38%)}
+.theme-dark #arch-sheet .tl-shop:hover .tl-en,.theme-dark #arch-sheet .tl-shop:hover .tl-zh-main,
+.theme-dark #arch-sheet .tl-shop:hover .tl-zh{color:#d98a4b}
 /* Timeline sheet styles live in assets/timeline-sheet.css (shared
    with about.html + timeline.html, one definition). */
 .map-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
