@@ -44,7 +44,7 @@ def parse_ts(path, array_name):
                           hidden=bool(re.search(r'\bhidden: true', part))))
     return works
 
-def meta(y, m, d): return ", ".join(x for x in [y, m, d] if x)
+def meta(y, m, d=""): return ", ".join(x for x in [y, m, d] if x)
 
 works = []
 for w in parse_ts("remains.ts", "remainsWorks"):
@@ -95,19 +95,81 @@ for w in parse_ts("photography.ts", "photographyWorks"):
                       metaZh=meta(w["year"], w["mediumZh"], w["dimZh"]),
                       img=f"assets/portfolio/photography-{int(w['id']):02d}.jpg", year=w["year"]))
 
+# Slightly Useful Objects + artwork-level products: shop products.ts.
+# Her call 2026-12-30: SUO is a series in the archive like the others.
+# Whole collection at 2026 (her word 2026-12-09, shop StreamView);
+# hidden products stay out. Her call 2026-12-30: only on-shelf works
+# (showInStorefront not false) enter the archive series; notForSale
+# works that are on the shelf stay in.
+def parse_products():
+    src = open(os.path.join(SHOP_LIB, "products.ts")).read()
+    src = src[src.index("const rawProducts"):]
+    starts = [m.start() for m in re.finditer(r'\n  \{\n(?:    //.*\n)*    id: "', src)]
+    out = []
+    for a, b in zip(starts, starts[1:] + [len(src)]):
+        seg = src[a:b]
+        def f(n, seg=seg):
+            m = re.search(r'\n    ' + n + r': "([^"]*)"', seg)
+            return m.group(1) if m else ""
+        img = re.search(r'image_url: new URL\("([^"]+)"', seg)
+        out.append(dict(id=f("id"), title=f("title"), titleZh=f("title_zh"),
+                        folder=f("imageFolder"), cat=f("category"), catZh=f("category_zh"),
+                        dim=f("dimensions"), dimZh=f("dimensions_zh"),
+                        desc=f("description"), descZh=f("description_zh"),
+                        image=img.group(1) if img else f("image_url"),
+                        hidden=bool(re.search(r'\n    hidden: true', seg)),
+                        on_shelf=not re.search(r'\n    showInStorefront: false', seg),
+                        collections=re.findall(r'"([^"]+)"',
+                            (re.search(r'collections: \[([^\]]*)\]', seg) or [None, ""])[1])))
+    return out
+_products = {p["id"]: p for p in parse_products()}
+for p in _products.values():
+    if "Slightly Useful Object" not in p["collections"] or p["hidden"] or not p["on_shelf"]: continue
+    works.append(dict(key=p["id"], series="slightly-useful-objects",
+                      en=p["title"], zh=p["titleZh"] or p["title"],
+                      metaEn=meta("2026", p["dim"] or p["cat"]),
+                      metaZh=meta("2026", p["dimZh"] or p["catZh"]),
+                      img=f"assets/portfolio/suo-{p['id']}.jpg", year="2026"))
+# Archive-only supplement: artwork-level pieces whose shop record is a
+# product, so motifs can show them. Not in works: Grid/Timeline/series
+# counts unchanged. Titles/years/mediums from shop records verbatim;
+# Decay/Boxes drop the shop "Postcard" suffix (the work, not the card).
+SUPPLEMENT = [
+    dict(key="self-portrait-card", series="", en="Decay (Self Portrait)", zh="自画像",
+         metaEn="2017, Watercolor on paper", metaZh="2017, 纸本水彩",
+         img="assets/decay-self-portrait-2017.webp", year="2017"),
+    dict(key="residuals-25-original", series="residuals",
+         en=_products["residuals-25-original"]["title"],
+         zh=_products["residuals-25-original"]["titleZh"],
+         metaEn=meta("2026", "Watercolor on paper", _products["residuals-25-original"]["dim"]),
+         metaZh=meta("2026", "纸本水彩", _products["residuals-25-original"]["dimZh"]),
+         img="assets/portfolio/residuals-25.jpg", year="2026"),
+    dict(key="black-mirrors", series="spirit-21",
+         en=_products["black-mirrors"]["title"], zh=_products["black-mirrors"]["titleZh"],
+         metaEn="Oil and used smartphone on canvas", metaZh="油彩与智能手机，布面",
+         img="assets/portfolio/black-mirrors.jpg", year=""),
+    dict(key="boxes-for-meaningless-work-postcard", series="still-things",
+         en="Boxes for Meaningless Work", zh="无意义工作之盒",
+         metaEn="Watercolor on paper", metaZh="水彩",
+         img="assets/portfolio/boxes-for-meaningless-work.jpg", year=""),
+]
+
 SERIES = [("remains","Remains","遗迹"),("residuals","Residuals","残留"),
           ("notes-from-the-road","Notes from the Road","行旅拾记"),
           ("still-things","Still Things","静物"),
           ("spirit-21","In the Spirit of the 21st Century","21世纪精神"),
-          ("inner-wilderness","Inner Wilderness","内在荒原")]
+          ("inner-wilderness","Inner Wilderness","内在荒原"),
+          ("slightly-useful-objects","Slightly Useful Objects","微用之物")]
 counts = {s: sum(1 for w in works if w["series"] == s) for s,_,_ in SERIES}
 covers = {s: next(w["img"] for w in works if w["series"] == s) for s,_,_ in SERIES}
 covers.update(residuals="assets/watercolor-portfolio/residuals-breakfast-no1.jpg",
               **{"still-things":"assets/watercolor-portfolio/still-things-7.jpg",
                  "notes-from-the-road":"assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
                  "spirit-21":"assets/portfolio/spirit-02.jpg",
-                 "inner-wilderness":"assets/portfolio/photography-15.jpg"})
+                 "inner-wilderness":"assets/portfolio/photography-15.jpg",
+                 "slightly-useful-objects":"assets/portfolio/suo-miniature-food-hair-clip-set.jpg"})
 hovers = {"remains":"assets/portfolio/remains-04.jpg",
+          "slightly-useful-objects":"assets/portfolio/suo-toaster-necklace.jpg",
           "spirit-21":"assets/portfolio/spirit-11.jpg" if os.path.exists(f"{HOME}/workspace/portfolio-route-20261227/repo-files/assets/portfolio/spirit-11.jpg") else covers["spirit-21"],
           "inner-wilderness":"assets/portfolio/photography-03.jpg"}
 for s,_,_ in SERIES: hovers.setdefault(s, covers[s])
@@ -126,7 +188,7 @@ intros = {s: series_intro(s) for s in ["notes-from-the-road", "residuals"]}
 
 data = dict(series=[dict(slug=s, en=en, zh=zh, count=counts[s], cover=covers[s], hover=hovers[s]) for s,en,zh in SERIES],
             works=works)
-assert len(works) == 59, len(works)
+assert len(works) == 67, len(works)
 for w in works: assert "$" not in w["en"] + w["metaEn"]
 
 # ---------- CSS: extract shop blocks verbatim ----------
@@ -346,9 +408,9 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .motif-card:hover .motif-thumb img{transform:scale(1.03)}
 .motif-card-title{margin:.5rem 0 0;font-size:.875rem;line-height:1.35}
 .motif-card-meta{margin:.125rem 0 0;font-size:.875rem;color:hsl(var(--muted-foreground))}
-/* Timeline view: shop StreamView two columns (stream graph left with
-   works timeline below it, selected-year details right), minus prices,
-   Works Timeline sheet below it. */
+/* Timeline view: Works Timeline sheet first (her call 2026-12-27),
+   shop StreamView below it (stream graph left, selected-year details
+   right), minus prices. Background follows dark/light mode. */
 .tl-layout{display:flex;flex-direction:column;gap:2.5rem}
 @media(min-width:1024px){.tl-layout{flex-direction:row}}
 .tl-main{flex:1;min-width:0}
@@ -359,10 +421,10 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .stream-filter label{display:flex;align-items:center;gap:.5rem;font-size:.875rem;cursor:pointer}
 .stream-wrap{position:relative}
 .stream-wrap svg{width:100%;height:auto;display:block;user-select:none;touch-action:none;cursor:crosshair}
-.stream-tip{pointer-events:none;position:absolute;z-index:10;border:1px solid #d4d4d4;background:#fff;padding:.375rem .625rem}
+.stream-tip{pointer-events:none;position:absolute;z-index:10;border:1px solid hsl(var(--border));background:hsl(var(--background));color:hsl(var(--foreground));padding:.375rem .625rem}
 .stream-tip p{margin:0;font-size:.75rem;white-space:nowrap;color:#171717}
 .stream-tip .st-name{font-weight:600}
-.stream-tip .st-sub{color:#6b6b6b}
+.stream-tip .st-sub{color:hsl(var(--muted-foreground))}
 .stream-year{fill:hsl(var(--muted-foreground))}
 .stream-year-on{fill:hsl(var(--foreground));font-weight:700}
 .stream-legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.75rem}
@@ -384,7 +446,21 @@ padding:.25rem .625rem;font-size:.75rem;text-transform:uppercase;letter-spacing:
 .ta-item-sub{display:block;font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:.125rem}
 .tl-below .index-group{border-top-color:rgb(255 255 255/.2)}
 .tl-below .index-group-count,.tl-below .card-meta,.tl-below .card-series{color:rgb(255 255 255/.6)}
-.tl-sheet-wrap{margin-top:5rem;border-top:1px solid hsl(var(--border));padding-top:4rem}
+.tl-stream-wrap{margin-top:5rem;border-top:1px solid hsl(var(--border));padding-top:4rem}
+/* Works Timeline sheet in the Timeline tab follows dark/light mode
+   (her call 2026-12-27). Scoped to #arch-sheet: about.html keeps its
+   always-white sheet from assets/timeline-sheet.css. */
+#arch-sheet{background:transparent}
+.theme-dark #arch-sheet{color:hsl(var(--foreground))}
+.theme-dark #arch-sheet .tl-kicker,.theme-dark #arch-sheet .tl-axis-years span,
+.theme-dark #arch-sheet .tl-zh,.theme-dark #arch-sheet .tl-legend,
+.theme-dark #arch-sheet .tl-credit{color:#a8a094}
+.theme-dark #arch-sheet .tl-zh-main{color:hsl(var(--foreground))}
+.theme-dark #arch-sheet .tl-num,.theme-dark #arch-sheet .tl-years{color:#d98a4b}
+.theme-dark #arch-sheet .tl-dot{background:#d98a4b}
+.theme-dark #arch-sheet .tl-bar{background-image:linear-gradient(to right,#d98a4b 62%,transparent 38%)}
+.theme-dark #arch-sheet .tl-shop:hover .tl-en,.theme-dark #arch-sheet .tl-shop:hover .tl-zh-main,
+.theme-dark #arch-sheet .tl-shop:hover .tl-zh{color:#d98a4b}
 /* Timeline sheet styles live in assets/timeline-sheet.css (shared
    with about.html + timeline.html, one definition). */
 .map-exhibitions{margin-top:4rem;border-top:1px solid hsl(var(--border));padding-top:2.5rem}
@@ -918,8 +994,10 @@ official archive (chunwang.art/portfolio, no prices).
 
 - Canonical generator: `~/workspace/shared-archive/build.py` locally;
   mirrored at `shared-archive/build.py` in the shop repo.
-- Data source: shop `src/lib/{remains,21spirit,photography}.ts` plus the
-  personal-site watercolor captions. Add or rename a work in the shop
+- Data source: shop `src/lib/{remains,21spirit,photography}.ts`, the
+  Slightly Useful Objects collection + artwork-level products in shop
+  `src/lib/products.ts`, plus the personal-site watercolor captions.
+  Add or rename a work in the shop
   data first, then rerun the generator.
 - Style source: shop `src/index.css` (tokens, .theme-dark, home-section,
   home-tile blocks are extracted verbatim into archive.css).
@@ -927,14 +1005,16 @@ official archive (chunwang.art/portfolio, no prices).
   regenerated `shared-archive/` copies to both repos and the generated
   personal pages (portfolio.html, portfolio-<series>.html) to chunwangart.
 - Index views follow the shop IndexViews: Grid / Map / Timeline
-  (default) / Motifs. Timeline is the shop stream graph plus the timeline.html
-  sheet below it (data and
+  (default) / Motifs. Timeline is the timeline.html sheet first, shop
+  stream graph below it, background following dark/light mode (data and
   renderer + styles reused from assets/timeline-data.js +
   timeline-sheet.js + timeline-sheet.css (same as about page),
   shop links dropped). Map is the shop mind map plus the
   Exhibitions Map below it (data embedded in the generator, moved
-  from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim,
-  minus shop-only products; the residue motif reads Residuals.
+  from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim;
+  archive works + SUO + the artwork supplement render, pure shop
+  products (packets, tote, bookmarks) drop out; the residue motif
+  reads Residuals.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
 """
@@ -1035,8 +1115,8 @@ for _m in re.finditer(r'\{\s+id: "([^"]+)",\s+nameEn: "([^"]+)",\s+nameZh: "([^"
                         see=re.findall(r'"([^"]+)"', _m.group(4)),
                         items=re.findall(r'"([^"]+)"', _m.group(5))))
 assert len(_motifs) == 16, len(_motifs)
-_by_key = {w["key"]: w for w in works}
-assert len(_by_key) == len(works), "duplicate work keys"
+_by_key = {w["key"]: w for w in works + SUPPLEMENT}
+assert len(_by_key) == len(works) + len(SUPPLEMENT), "duplicate work keys"
 for _mo in _motifs:
     if _mo["id"] == "residue": _mo["en"] = "Residuals"
     _mo["works"] = [_by_key[i] for i in _mo["items"] if i in _by_key]
@@ -1062,14 +1142,14 @@ def motif_section(mo):
 <div class="motif-grid">{cards}</div></section>"""
 motif_panel = "\n".join(motif_section(mo) for mo in _rendered)
 
-# Stream: shop StreamView data. Shop order and colours; archive six
-# series (no Slightly Useful Objects stream, it is not in the archive).
+# Stream: shop StreamView data. Shop order and colours, seven series.
 STREAM_SERIES = [("notes-from-the-road","watercolor","#6baed6"),
                  ("residuals","watercolor","#e07a5f"),
                  ("still-things","watercolor","#81b29a"),
                  ("inner-wilderness","photography","#9b7ec8"),
                  ("remains","mixed","#bc6c25"),
-                 ("spirit-21","mixed","#e9c46a")]
+                 ("spirit-21","mixed","#e9c46a"),
+                 ("slightly-useful-objects","objects","#ef8354")]
 stream_data = []
 for slug, group, color in STREAM_SERIES:
     en = next(e for s,e,z in SERIES if s == slug)
@@ -1079,7 +1159,8 @@ for slug, group, color in STREAM_SERIES:
     stream_data.append(dict(slug=slug, en=en, zh=zh, group=group, color=color, works=ws))
 def stream_panel_html():
     filters = [("all","All","全部"),("watercolor","Watercolor","水彩"),
-               ("photography","Photography","摄影"),("mixed","Mixed media","综合媒材")]
+               ("photography","Photography","摄影"),("mixed","Mixed media","综合媒材"),
+               ("objects","Objects","物件")]
     radios = "".join(
         f'<label><input type="radio" name="stream-medium" value="{v}"{" checked" if v=="all" else ""}> {bi(en, zh)}</label>'
         for v,en,zh in filters)
@@ -1102,8 +1183,8 @@ def stream_panel_html():
 <script type="application/json" id="stream-data">{data_json}</script>"""
 
 
-# Timeline: stream graph plus the timeline.html sheet view (her call 2026-12-27),
-# below it (her call 2026-12-27: both). Reuses that page's
+# Timeline: timeline.html sheet view first, stream graph below it
+# (her calls 2026-12-27: both, sheet before stream). Reuses that page's
 # data + renderer; shop links stripped (archive rule), site links kept.
 def timeline_panel_html():
     return """<div class="sheetScroll"><div class="sheet" id="arch-sheet"></div></div>
@@ -1125,7 +1206,7 @@ window.__tlRefresh=draw;draw();
 
 # Map panel: shop MindMapView layout (centre, series nodes on an ellipse,
 # work clusters on a larger ellipse, dashed centre lines), archive data,
-# no price/sold. Six archive branches at 60-degree steps.
+# no price/sold. One branch per archive series, evenly spaced.
 def _label_w(t):
     return sum(17 if '\u3400' <= c <= '\u9fff' else 6 if c == ' ' else
                11 if c.isupper() or c.isdigit() else 9 if c.islower() else 7
@@ -1155,17 +1236,17 @@ def map_panel_html():
     branches = []
     for idx, (slug, en, zh) in enumerate(SERIES):
         ws = [w for w in works if w["series"] == slug]
-        th = math.radians(-90 + idx * 60); ux, uy = math.cos(th), math.sin(th)
+        th = math.radians(-90 + idx * 360 / len(SERIES)); ux, uy = math.cos(th), math.sin(th)
         lines_en, lines_zh = _wrap_label(en), _wrap_label(zh)
         nw = max(184, math.ceil(max(_label_w(x) for x in lines_en + lines_zh)) + 36)
         nh = max(76, math.ceil(max(len(lines_en), len(lines_zh)) * 19.2) + 16 + 24)
-        nx, ny = 575 * ux, 390 * uy
+        nx, ny = 660 * ux, 460 * uy
         node = (nx - nw/2, ny - nh/2, nw, nh, f"node-{slug}")
         rects.append(node)
         cols = max(1, min(len(ws), min(4, math.ceil(math.sqrt(len(ws) * (CH_/CW_) * 1.35)))))
         rows = math.ceil(len(ws) / cols)
         clw, clh = cols*CW_ + (cols-1)*GAP, rows*CH_ + (rows-1)*GAP
-        cx, cy = 1240 * ux, 840 * uy
+        cx, cy = 1520 * ux, 1060 * uy
         cards = []
         for i, w in enumerate(ws):
             r, c = divmod(i, cols)
@@ -1247,7 +1328,7 @@ def exhibitions_panel_html():
 </section>"""
 
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
-    desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, and Inner Wilderness.") + HEADER + f"""
+    desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, Inner Wilderness, and Slightly Useful Objects.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
 <div class="home-section-head"><div>
 <p class="home-eyebrow">{bi('Collections','作品系列')}</p>
@@ -1260,7 +1341,7 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <div class="home-section-head"><div>
 <p class="home-eyebrow">{bi('Index','索引')}</p>
 <h2 class="home-section-title">{bi('All works','全部作品')}</h2>
-<p class="home-section-intro">{len(works)} <span class="le">works in six series.</span><span class="lz">件，六个系列。</span></p>
+<p class="home-section-intro">{len(works)} <span class="le">works in {len(SERIES)} series.</span><span class="lz">件，{len(SERIES)} 个系列。</span></p>
 </div></div>
 <div class="view-switch" role="group" aria-label="view">
 <span class="vs-label">{bi('Switch view','切换视图')}</span>
@@ -1274,8 +1355,8 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <div class="view-panel" data-panel="grid" hidden>{grid_panel}</div>
 <div class="view-panel" data-panel="map" hidden>{map_panel_html()}
 <div class="map-exhibitions">{exhibitions_panel_html()}</div></div>
-<div class="view-panel" data-panel="timeline">{stream_panel_html()}
-<div class="tl-sheet-wrap">{timeline_panel_html()}</div></div>
+<div class="view-panel" data-panel="timeline"><div class="tl-sheet-wrap">{timeline_panel_html()}</div>
+<div class="tl-stream-wrap">{stream_panel_html()}</div></div>
 <div class="view-panel" data-panel="motifs" hidden>{motif_panel}</div>
 </div></section>
 """ + FOOTER
