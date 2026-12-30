@@ -52,7 +52,7 @@
    "slug": "slightly-useful-objects",
    "en": "Slightly Useful Objects",
    "zh": "微用之物",
-   "count": 13,
+   "count": 8,
    "cover": "assets/portfolio/suo-miniature-food-hair-clip-set.jpg",
    "hover": "assets/portfolio/suo-toaster-necklace.jpg"
   }
@@ -649,26 +649,6 @@
    "year": "2018"
   },
   {
-   "key": "mixology-planter-1",
-   "series": "slightly-useful-objects",
-   "en": "Leaky Boundaries Planter #1",
-   "zh": "《渗漏的边界》种植盆 #1",
-   "metaEn": "2026, Home Decor",
-   "metaZh": "2026, 家居",
-   "img": "assets/portfolio/suo-mixology-planter-1.jpg",
-   "year": "2026"
-  },
-  {
-   "key": "mixology-planter-2",
-   "series": "slightly-useful-objects",
-   "en": "Leaky Boundaries: Morning in the Nest",
-   "zh": "渗漏的边界：巢中清晨",
-   "metaEn": "2026, Hand-built white stoneware nest-bowl on four legs, glaze, dried twigs, miniature toaster with toast, figure Approx. 15 × 25 × 46 cm.",
-   "metaZh": "2026, 手建白炻器巢碗，四腿，釉料，枯枝，微型烤面包机与吐司，小人偶 约 15 × 25 × 46 厘米。",
-   "img": "assets/portfolio/suo-mixology-planter-2.jpg",
-   "year": "2026"
-  },
-  {
    "key": "mixology-planter-4",
    "series": "slightly-useful-objects",
    "en": "Leaky Boundaries: After Hours Altar",
@@ -676,16 +656,6 @@
    "metaEn": "2026, Hand-built stoneware, glaze, candle, dried grass, miniature computer and figure Approx. 13 × 20 × 46 cm.",
    "metaZh": "2026, 手建炻器，釉料，蜡烛，干草，微型电脑及人偶 约 13 × 20 × 46 厘米。",
    "img": "assets/portfolio/suo-mixology-planter-4.jpg",
-   "year": "2026"
-  },
-  {
-   "key": "mixology-planter-5",
-   "series": "slightly-useful-objects",
-   "en": "Leaky Boundaries Candle Holder #2",
-   "zh": "《渗漏的边界》烛台 2号",
-   "metaEn": "2026, Home Decor",
-   "metaZh": "2026, 家居",
-   "img": "assets/portfolio/suo-mixology-planter-5.jpg",
    "year": "2026"
   },
   {
@@ -739,16 +709,6 @@
    "year": "2026"
   },
   {
-   "key": "rock-necklace",
-   "series": "slightly-useful-objects",
-   "en": "Candy Rocks Necklace",
-   "zh": "糖果碎石项链",
-   "metaEn": "2026, Accessories",
-   "metaZh": "2026, 配件",
-   "img": "assets/portfolio/suo-rock-necklace.jpg",
-   "year": "2026"
-  },
-  {
    "key": "toaster-necklace",
    "series": "slightly-useful-objects",
    "en": "Toaster Necklace",
@@ -766,16 +726,6 @@
    "metaEn": "2026, Home Decor",
    "metaZh": "2026, 家居",
    "img": "assets/portfolio/suo-egg-bacon-breakfast-magnet.jpg",
-   "year": "2026"
-  },
-  {
-   "key": "cake-magnet-set",
-   "series": "slightly-useful-objects",
-   "en": "Sliced Cake Magnet, Set of 3",
-   "zh": "蛋糕磁贴三件套",
-   "metaEn": "2026, Home Decor",
-   "metaZh": "2026, 家居",
-   "img": "assets/portfolio/suo-cake-magnet-set.jpg",
    "year": "2026"
   }
  ]

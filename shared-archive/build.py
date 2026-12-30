@@ -98,8 +98,9 @@ for w in parse_ts("photography.ts", "photographyWorks"):
 # Slightly Useful Objects + artwork-level products: shop products.ts.
 # Her call 2026-12-30: SUO is a series in the archive like the others.
 # Whole collection at 2026 (her word 2026-12-09, shop StreamView);
-# hidden products stay out, showInStorefront:false works stay in
-# (archive is the official record, shop grid visibility is shop-only).
+# hidden products stay out. Her call 2026-12-30: only on-shelf works
+# (showInStorefront not false) enter the archive series; notForSale
+# works that are on the shelf stay in.
 def parse_products():
     src = open(os.path.join(SHOP_LIB, "products.ts")).read()
     src = src[src.index("const rawProducts"):]
@@ -117,12 +118,13 @@ def parse_products():
                         desc=f("description"), descZh=f("description_zh"),
                         image=img.group(1) if img else f("image_url"),
                         hidden=bool(re.search(r'\n    hidden: true', seg)),
+                        on_shelf=not re.search(r'\n    showInStorefront: false', seg),
                         collections=re.findall(r'"([^"]+)"',
                             (re.search(r'collections: \[([^\]]*)\]', seg) or [None, ""])[1])))
     return out
 _products = {p["id"]: p for p in parse_products()}
 for p in _products.values():
-    if "Slightly Useful Object" not in p["collections"] or p["hidden"]: continue
+    if "Slightly Useful Object" not in p["collections"] or p["hidden"] or not p["on_shelf"]: continue
     works.append(dict(key=p["id"], series="slightly-useful-objects",
                       en=p["title"], zh=p["titleZh"] or p["title"],
                       metaEn=meta("2026", p["dim"] or p["cat"]),
@@ -186,7 +188,7 @@ intros = {s: series_intro(s) for s in ["notes-from-the-road", "residuals"]}
 
 data = dict(series=[dict(slug=s, en=en, zh=zh, count=counts[s], cover=covers[s], hover=hovers[s]) for s,en,zh in SERIES],
             works=works)
-assert len(works) == 72, len(works)
+assert len(works) == 67, len(works)
 for w in works: assert "$" not in w["en"] + w["metaEn"]
 
 # ---------- CSS: extract shop blocks verbatim ----------
