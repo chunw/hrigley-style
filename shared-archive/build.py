@@ -166,10 +166,21 @@ covers.update(residuals="assets/watercolor-portfolio/residuals-breakfast-no1.jpg
               **{"still-things":"assets/watercolor-portfolio/still-things-7.jpg",
                  "notes-from-the-road":"assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
                  "spirit-21":"assets/portfolio/spirit-02.jpg",
-                 "inner-wilderness":"assets/portfolio/photography-15.jpg",
-                 "slightly-useful-objects":"assets/portfolio/suo-miniature-food-hair-clip-set.jpg"})
+                 "inner-wilderness":"assets/portfolio/photography-15.jpg"})
+# SUO tile cover/hover: her call 2026-12-31, archive tile must match the
+# shop homepage tile. Read the shop tile setting (homeFeatured.ts) instead
+# of hardcoding a product image here; the image files themselves are
+# copied into the personal repo assets/portfolio/ under the same basename.
+_hf = open(os.path.join(SHOP_LIB, "homeFeatured.ts")).read()
+_suo_tile = _hf[_hf.index('to: "/slightlyusefulobject"'):]
+_suo_tile = _suo_tile[:_suo_tile.index("},")]
+def _tile_img(field):
+    m = re.search(field + r': new URL\("\.\./assets/homepage/([^"]+)"', _suo_tile)
+    assert m, field
+    return f"assets/portfolio/{m.group(1)}"
+covers["slightly-useful-objects"] = _tile_img("image")
 hovers = {"remains":"assets/portfolio/remains-04.jpg",
-          "slightly-useful-objects":"assets/portfolio/suo-toaster-necklace.jpg",
+          "slightly-useful-objects":_tile_img("hoverImage"),
           "spirit-21":"assets/portfolio/spirit-11.jpg" if os.path.exists(f"{HOME}/workspace/portfolio-route-20261227/repo-files/assets/portfolio/spirit-11.jpg") else covers["spirit-21"],
           "inner-wilderness":"assets/portfolio/photography-03.jpg"}
 for s,_,_ in SERIES: hovers.setdefault(s, covers[s])
@@ -1047,6 +1058,7 @@ HEAD = """<!DOCTYPE html>
 <link href="https://fontsapi.zeoseven.com/7/main/result.css" rel="stylesheet" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/shared-archive/archive.css">
 <link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/timeline-sheet.css">
 </head><body>
 """
