@@ -134,14 +134,14 @@ export const sharedCvSections = [
       {
         "yearEn": "",
         "yearZh": "",
-        "enHtml": "<em>Artist Residency Exhibition Vol.9</em>, World of Co, Sofia, Bulgaria (Online)",
-        "zhHtml": "<em>《艺术家驻留展 第九期》</em>, Co 的世界, 索非亚，保加利亚（线上）"
+        "enHtml": "<em>Artist Residency Exhibition Vol.9</em>, World of Co (artist residency program), Sofia, Bulgaria (Online)",
+        "zhHtml": "<em>《艺术家驻留展 第九期》</em>, Co 的世界（艺术家驻地项目）, 索非亚，保加利亚（线上）"
       },
       {
         "yearEn": "",
         "yearZh": "",
-        "enHtml": "<em>Artist-in-Residence Exhibition</em>, Dear Artists (Online)",
-        "zhHtml": "<em>《艺术家驻留展》</em>, 亲爱的艺术家们, 线上"
+        "enHtml": "<em>Artist-in-Residence Exhibition</em>, Dear Artists (artist residency program) (Online)",
+        "zhHtml": "<em>《艺术家驻留展》</em>, 亲爱的艺术家们（艺术家驻地项目）, 线上"
       },
       {
         "yearEn": "",
