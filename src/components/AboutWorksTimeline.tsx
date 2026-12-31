@@ -51,34 +51,35 @@ const SeriesRow = ({ s, lang }: { s: TimelineSeries; lang: Lang }) => {
   const from = yearCentre(s.start);
   const to = s.ongoing ? 100 : yearCentre(s.end);
   return (
-    <div className="flex items-stretch">
-      <div className="min-w-0 flex-1 py-3 pr-5 sm:pr-8">
+    <div className="relative flex items-stretch pl-7 sm:pl-0">
+      <span aria-hidden="true" className="absolute left-[3px] top-[22px] h-2 w-2 rounded-full sm:hidden" style={{ backgroundColor: BROWN }} />
+      <div className="min-w-0 flex-1 border-b border-white/10 py-3.5 sm:border-b-0 sm:py-3 sm:pr-8">
         {link ? (
           <a
             href={link}
-            className="group inline-flex items-center gap-2 text-[15px] font-semibold text-white"
+            className="group inline-flex items-center gap-2 text-base font-semibold text-white sm:text-[15px]"
           >
             <span className="shrink-0 text-[15px] leading-none" aria-hidden="true">🛍️</span>
             <span className="group-hover:underline group-hover:underline-offset-4">{name}</span>
           </a>
         ) : (
-          <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-white">
+          <span className="inline-flex items-center gap-2 text-base font-semibold text-white sm:text-[15px]">
             <span className="inline-block w-4 shrink-0" aria-hidden="true" />
             {name}
           </span>
         )}
-        <div className="mt-1 pl-6 text-[13px]" style={{ color: BROWN }}>
-          {span}
+        <div className="mt-1.5 pl-6 text-[13px]" style={{ color: BROWN }}>
+          <span className="max-sm:rounded-full max-sm:bg-[#cf9250]/15 max-sm:px-2.5 max-sm:py-0.5 max-sm:font-semibold">{span}</span>
         </div>
         {s.credits && (
-          <div className="mt-1.5 space-y-0.5 pl-6 text-[12px] leading-snug text-white/50">
+          <div className="mt-2 space-y-1 pl-6 text-[12.5px] leading-[1.55] text-white/50 sm:mt-1.5 sm:space-y-0.5 sm:text-[12px] sm:leading-snug">
             {(pickLang(lang, s.credits.zh, s.credits.en)).map((line) => (
               <div key={line}>{line}</div>
             ))}
           </div>
         )}
       </div>
-      <div className={`relative ${AXIS_W}`}>
+      <div className={`relative hidden sm:block ${AXIS_W}`}>
         <div
           className="absolute top-1/2 -translate-y-1/2 border-t-[2px] border-dotted"
           style={{
@@ -120,7 +121,7 @@ const AboutWorksTimeline = () => {
       <div className="mt-6">
         <div className="relative">
           {/* Year axis */}
-          <div className="flex">
+          <div className="hidden sm:flex">
             <div className="min-w-0 flex-1" />
             <div className={`grid ${AXIS_W}`} style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
               {years.map((y, i) => (
@@ -131,7 +132,7 @@ const AboutWorksTimeline = () => {
             </div>
           </div>
           {/* Dashed gridlines under everything */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-6 flex">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-6 hidden sm:flex">
             <div className="min-w-0 flex-1" />
             <div className={`grid h-full ${AXIS_W}`} style={{ gridTemplateColumns: `repeat(${YEAR_COUNT}, 1fr)` }}>
               {years.map((y) => (
@@ -143,12 +144,13 @@ const AboutWorksTimeline = () => {
           {/* Parts and their series */}
           <div className="relative">
             {TIMELINE_PARTS.map((p) => (
-              <div key={p.part} className="mt-8 first:mt-5">
+              <div key={p.part} className="relative mt-10 first:mt-5 sm:mt-8">
+                <span aria-hidden="true" className="absolute bottom-2 left-[6px] top-14 border-l-2 border-dotted border-[#cf9250]/40 sm:hidden" />
                 <div className="flex items-center gap-4">
-                  <span className="gloria-title text-5xl leading-none" style={{ color: BROWN }}>
+                  <span className="gloria-title text-4xl leading-none sm:text-5xl" style={{ color: BROWN }}>
                     {p.part}
                   </span>
-                  <span className="text-lg font-bold uppercase tracking-wide text-white">
+                  <span className="text-base font-bold uppercase tracking-wide text-white sm:text-lg">
                     {pickLang(lang, p.zh, p.en)}
                   </span>
                   <span
