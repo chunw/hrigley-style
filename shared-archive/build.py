@@ -66,7 +66,7 @@ for _part in re.split(r'\{\s+(?://[^\n]*\n\s+)*id: "', _wc_src)[1:]:
     def _f(n, _p=_part):
         m = re.search(r'\n\s+' + n + r': "([^"]*)"', _p); return m.group(1) if m else ""
     _wc_entries.append(dict(id=_part.split('"', 1)[0], title=_f("title"),
-                            series=_f("series"),
+                            series=_f("series"), card=_f("cardImage"),
                             hidden=bool(re.search(r'\n\s+hidden: true', _part[:600]))))
 _WC_SERIES = {"residuals": "I", "notes-from-the-road": "IV", "still-things": "II"}
 def wc_key(title, series, img):
@@ -160,30 +160,92 @@ SERIES = [("remains","Remains","遗迹"),("residuals","Residuals","残留"),
           ("spirit-21","In the Spirit of the 21st Century","21世纪精神"),
           ("inner-wilderness","Inner Wilderness","内在荒原"),
           ("slightly-useful-objects","Slightly Useful Objects","微用之物")]
+# Featured by SFMOMA: a selection series, like the shop homepage tile
+# and /featured-by-sfmoma catalog (her calls 2026-12-08/09 there, and
+# 2026-12-31: portfolio.html was missing it). Works and names come from
+# the shop motifIndex entry, the same list the shop catalog and the
+# Motifs view show, so the three surfaces cannot drift. Its works also
+# belong to their own series (Decay is supplement-only), so it joins
+# the tiles, catalogs and Map, not the Grid filter or stream counts.
+_motif_src0 = open(os.path.join(SHOP_LIB, "motifIndex.ts")).read()
+_sfm = re.search(r'\{\s+id: "featured-by-sfmoma",\s+nameEn: "([^"]+)",\s+nameZh: "([^"]+)",\s+seeAlso: \[[^\]]*\],\s+items: \[([^\]]*)\]', _motif_src0, re.S)
+assert _sfm, "featured-by-sfmoma motif entry"
+SFMOMA = ("featured-by-sfmoma", _sfm.group(1), _sfm.group(2))
+_by_key0 = {w["key"]: w for w in works + SUPPLEMENT}
+SFMOMA_WORKS = [_by_key0[i] for i in re.findall(r'"([^"]+)"', _sfm.group(3))]
+assert len(SFMOMA_WORKS) == 3, SFMOMA_WORKS
+TILE_SERIES = SERIES + [SFMOMA]
 counts = {s: sum(1 for w in works if w["series"] == s) for s,_,_ in SERIES}
-covers = {s: next(w["img"] for w in works if w["series"] == s) for s,_,_ in SERIES}
-covers.update(residuals="assets/watercolor-portfolio/residuals-breakfast-no1.jpg",
-              **{"still-things":"assets/watercolor-portfolio/still-things-7.jpg",
-                 "notes-from-the-road":"assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
-                 "spirit-21":"assets/portfolio/spirit-02.jpg",
-                 "inner-wilderness":"assets/portfolio/photography-15.jpg"})
-# SUO tile cover/hover: her call 2026-12-31, archive tile must match the
-# shop homepage tile. Read the shop tile setting (homeFeatured.ts) instead
-# of hardcoding a product image here; the image files themselves are
-# copied into the personal repo assets/portfolio/ under the same basename.
+counts[SFMOMA[0]] = len(SFMOMA_WORKS)
+# Tile covers/hovers: read the shop homepage tile settings
+# (homeFeatured.ts seriesTiles) for every series, never hardcode a
+# cover here. Her catch 2026-12-31: the archive covers had drifted
+# from the shop (Residuals fronted Breakfast No. 1, Notes and Still
+# Things had no hover swap). A shop work main image resolves to that
+# work's archive image; any other shop tile file (SUO and SFMOMA
+# covers, the Notes car, the Residuals wall shot, spirit-11) is
+# copied into the personal repo assets/portfolio/ under the name
+# this resolver returns.
 _hf = open(os.path.join(SHOP_LIB, "homeFeatured.ts")).read()
-_suo_tile = _hf[_hf.index('to: "/slightlyusefulobject"'):]
-_suo_tile = _suo_tile[:_suo_tile.index("},")]
-def _tile_img(field):
-    m = re.search(field + r': new URL\("\.\./assets/homepage/([^"]+)"', _suo_tile)
+def _shop_tile(to):
+    seg = _hf[_hf.index(f'to: "{to}"'):]
+    return seg[:seg.index("},")]
+def _tile_field(seg, field):
+    m = re.search(field + r': (?:new URL\("([^"]+)"|"([^"]+)")', seg)
     assert m, field
-    return f"assets/portfolio/{m.group(1)}"
-covers["slightly-useful-objects"] = _tile_img("image")
-hovers = {"remains":"assets/portfolio/remains-04.jpg",
-          "slightly-useful-objects":_tile_img("hoverImage"),
-          "spirit-21":"assets/portfolio/spirit-11.jpg" if os.path.exists(f"{HOME}/workspace/portfolio-route-20261227/repo-files/assets/portfolio/spirit-11.jpg") else covers["spirit-21"],
-          "inner-wilderness":"assets/portfolio/photography-03.jpg"}
-for s,_,_ in SERIES: hovers.setdefault(s, covers[s])
+    return m.group(1) or m.group(2)
+def _resolve_tile(slug, shop_path):
+    m = re.match(r'/(remains|21spirit|photography)/(\d+)/main', shop_path)
+    if m:
+        prefix = {"remains": "remains", "21spirit": "spirit",
+                  "photography": "photography"}[m.group(1)]
+        return f"assets/portfolio/{prefix}-{int(m.group(2)):02d}.jpg"
+    m = re.match(r'/watercolors/(\d+)/main', shop_path)
+    if m:
+        return _by_key0[f"watercolor-{int(m.group(1))}"]["img"]
+    base = os.path.basename(shop_path)
+    if slug == "slightly-useful-objects" or base.startswith("notes-"):
+        return f"assets/portfolio/{base}"
+    alias = {"featured-by-sfmoma": "sfmoma"}.get(slug, slug)
+    return f"assets/portfolio/{alias}-{base}"
+covers, hovers = {}, {}
+for slug, to in [("remains", "/remains-catalog"),
+                 ("spirit-21", "/21spirit-catalog"),
+                 ("inner-wilderness", "/photography-catalog"),
+                 ("slightly-useful-objects", "/slightlyusefulobject"),
+                 (SFMOMA[0], "/featured-by-sfmoma")]:
+    seg = _shop_tile(to)
+    covers[slug] = _resolve_tile(slug, _tile_field(seg, "image"))
+    hovers[slug] = _resolve_tile(slug, _tile_field(seg, "hoverImage"))
+# Watercolour tiles: replicate the shop derivation in homeFeatured.ts
+# (cover/hover overrides, swapped set, first/second visible work,
+# watercolorMainImage = cardImage or main.jpg).
+def _override_dict(name):
+    seg = _hf[_hf.index(name):]
+    seg = seg[seg.index("{"):seg.index("};")]
+    return dict(re.findall(r'"([^"]+)":\s*(?:new URL\("([^"]+)"|"([^"]+)")', seg)
+                and [(k, v1 or v2) for k, v1, v2 in
+                     re.findall(r'"([^"]+)":\s*(?:new URL\("([^"]+)"|"([^"]+)")', seg)])
+_cover_ov = _override_dict("WATERCOLOR_TILE_COVER_OVERRIDES")
+_hover_ov = _override_dict("WATERCOLOR_TILE_HOVER_OVERRIDES")
+_swapped = set(re.findall(r'"([^"]+)"', _hf[_hf.index("WATERCOLOR_TILE_SWAPPED"):
+                                            _hf.index("]);", _hf.index("WATERCOLOR_TILE_SWAPPED"))]))
+_wc_series_id = {slug: sid for sid, slug in
+                 re.findall(r'id: "([IV]+)",\s+slug: "([^"]+)"',
+                            open(os.path.join(SHOP_LIB, "watercolors.ts")).read())}
+def _wc_main(e):
+    return e["card"] or f"/watercolors/{int(e['id']):02d}/main.jpg"
+for slug in ["notes-from-the-road", "residuals", "still-things"]:
+    vis = [e for e in _wc_entries
+           if e["series"] == _wc_series_id[slug] and not e["hidden"]]
+    cover = _cover_ov.get(slug) or _wc_main(vis[0])
+    hover_e = next((e for e in _wc_entries if e["id"] == _hover_ov[slug]), None) \
+        if slug in _hover_ov else (vis[1] if len(vis) > 1 else vis[0])
+    hover = _wc_main(hover_e)
+    if slug in _swapped: cover, hover = hover, cover
+    covers[slug] = _resolve_tile(slug, cover)
+    hovers[slug] = _resolve_tile(slug, hover)
+assert set(covers) == set(hovers) == {s for s, _, _ in TILE_SERIES}, (covers, hovers)
 
 # Series intros from shop watercolors.ts (notes bilingual zh-first, residuals quote)
 wsrc = open(os.path.join(SHOP_LIB, "watercolors.ts")).read()
@@ -197,7 +259,7 @@ def series_intro(slug):
                 attrZh=q("introAttributionZh"), attrUrl=q("introAttributionUrl"))
 intros = {s: series_intro(s) for s in ["notes-from-the-road", "residuals"]}
 
-data = dict(series=[dict(slug=s, en=en, zh=zh, count=counts[s], cover=covers[s], hover=hovers[s]) for s,en,zh in SERIES],
+data = dict(series=[dict(slug=s, en=en, zh=zh, count=counts[s], cover=covers[s], hover=hovers[s]) for s,en,zh in TILE_SERIES],
             works=works)
 assert len(works) == 67, len(works)
 for w in works: assert "$" not in w["en"] + w["metaEn"]
@@ -1025,7 +1087,11 @@ official archive (chunwang.art/portfolio, no prices).
   from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim;
   archive works + SUO + the artwork supplement render, pure shop
   products (packets, tote, bookmarks) drop out; the residue motif
-  reads Residuals.
+  reads Residuals. Featured by SFMOMA is a selection series (tile,
+  catalog and Map branch, last like the shop): its works and names
+  come from the motifIndex featured-by-sfmoma entry. Every series
+  tile cover and hover is read from the shop homeFeatured tile
+  settings, never hardcoded in the generator.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
 """
@@ -1063,9 +1129,9 @@ HEAD = """<!DOCTYPE html>
 </head><body>
 """
 
-def card(w, code=""):
-    s_en = next(en for s,en,zh in SERIES if s == w["series"])
-    s_zh = next(zh for s,en,zh in SERIES if s == w["series"])
+def card(w, code="", label=None):
+    s_en, s_zh = label or (next(en for s,en,zh in SERIES if s == w["series"]),
+                           next(zh for s,en,zh in SERIES if s == w["series"]))
     return f"""<article><div class="card-head"><span class="card-code">{esc(code)}</span>
 <span class="card-series">{bi(s_en, s_zh)}</span></div>
 <button type="button" class="card-media" data-lb data-img="{esc(w['img'])}"
@@ -1085,7 +1151,7 @@ tiles = "\n".join(f"""<a class="home-tile group" href="portfolio-{s}.html">
 <span class="home-tile-body"><span class="home-tile-title">{bi(en, zh)}</span>
 <span class="home-tile-count">{counts[s]} <span class="le">works</span><span class="lz">件</span></span>
 <span class="home-tile-action">{bi('View series','查看系列')} ↗</span></span></span></a>"""
-    for s,en,zh in SERIES)
+    for s,en,zh in TILE_SERIES)
 
 # Grid: shop ProductGrid flat grid + search + series filter, archive
 # works, no price/sold/order. Card: square contain image, series
@@ -1246,9 +1312,9 @@ def map_panel_html():
     CW_, CH_, GAP, CENTRE = 152, 192, 11, 220
     rects = [(-CENTRE/2, -CENTRE/2, CENTRE, CENTRE, "centre")]
     branches = []
-    for idx, (slug, en, zh) in enumerate(SERIES):
-        ws = [w for w in works if w["series"] == slug]
-        th = math.radians(-90 + idx * 360 / len(SERIES)); ux, uy = math.cos(th), math.sin(th)
+    for idx, (slug, en, zh) in enumerate(TILE_SERIES):
+        ws = SFMOMA_WORKS if slug == SFMOMA[0] else [w for w in works if w["series"] == slug]
+        th = math.radians(-90 + idx * 360 / len(TILE_SERIES)); ux, uy = math.cos(th), math.sin(th)
         lines_en, lines_zh = _wrap_label(en), _wrap_label(zh)
         nw = max(184, math.ceil(max(_label_w(x) for x in lines_en + lines_zh)) + 36)
         nh = max(76, math.ceil(max(len(lines_en), len(lines_zh)) * 19.2) + 16 + 24)
@@ -1340,7 +1406,7 @@ def exhibitions_panel_html():
 </section>"""
 
 portfolio = HEAD.format(title="Portfolio", path="/portfolio",
-    desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, Inner Wilderness, and Slightly Useful Objects.") + HEADER + f"""
+    desc="Official archive of Chun Wang. Remains, Residuals, Notes from the Road, Still Things, In the Spirit of the 21st Century, Inner Wilderness, Slightly Useful Objects, and Featured by San Francisco Museum of Modern Art.") + HEADER + f"""
 <section class="home-section" id="series"><div class="home-container">
 <div class="home-section-head"><div>
 <p class="home-eyebrow">{bi('Collections','作品系列')}</p>
@@ -1353,7 +1419,7 @@ portfolio = HEAD.format(title="Portfolio", path="/portfolio",
 <div class="home-section-head"><div>
 <p class="home-eyebrow">{bi('Index','索引')}</p>
 <h2 class="home-section-title">{bi('All works','全部作品')}</h2>
-<p class="home-section-intro">{len(works)} <span class="le">works in {len(SERIES)} series.</span><span class="lz">件，{len(SERIES)} 个系列。</span></p>
+<p class="home-section-intro">{len(works)} <span class="le">works in {len(TILE_SERIES)} series.</span><span class="lz">件，{len(TILE_SERIES)} 个系列。</span></p>
 </div></div>
 <div class="view-switch" role="group" aria-label="view">
 <span class="vs-label">{bi('Switch view','切换视图')}</span>
@@ -1390,9 +1456,10 @@ def intro_block(slug):
             f'<span class="lz">{paras(d["zh"])}</span>{attr}</div>')
 
 catalogs = {}
-for s,en,zh in SERIES:
-    ws = [w for w in works if w["series"] == s]
-    cards = "\n".join(card(w, f"{i+1:02d}") for i,w in enumerate(ws))
+for s,en,zh in TILE_SERIES:
+    ws = SFMOMA_WORKS if s == SFMOMA[0] else [w for w in works if w["series"] == s]
+    cards = "\n".join(card(w, f"{i+1:02d}", label=(en, zh) if s == SFMOMA[0] else None)
+                      for i,w in enumerate(ws))
     catalogs[s] = HEAD.format(title=en, path=f"/portfolio/{s}",
         desc=f"{en} by Chun Wang. {len(ws)} works.") + HEADER + f"""
 <main class="catalog-main"><header>
@@ -1405,7 +1472,7 @@ for s,en,zh in SERIES:
 """ + FOOTER
 
 for name, content in [("portfolio.html", portfolio)] + \
-        [(f"portfolio-{s}.html", catalogs[s]) for s,_,_ in SERIES]:
+        [(f"portfolio-{s}.html", catalogs[s]) for s,_,_ in TILE_SERIES]:
     for bad in ["$", "SOLD", "售罄", "已售", "Add to cart", "chunwangshop.com", "paypal"]:
         assert bad.lower() not in content.lower(), (name, bad)
     assert not re.search(r"\*[^*]+\*", content), (name, "unrendered *...* italics")
@@ -1421,7 +1488,7 @@ for fn, content in shared.items():
     open(f"{OUT_S}/shared-archive/{fn}", "w").write(content)
 shutil.copyfile(os.path.abspath(__file__), f"{OUT_S}/shared-archive/build.py")
 open(f"{OUT_P}/portfolio.html", "w").write(portfolio)
-for s,_,_ in SERIES:
+for s,_,_ in TILE_SERIES:
     open(f"{OUT_P}/portfolio-{s}.html", "w").write(catalogs[s])
 print("works", len(works), counts)
 print("personal:", sorted(os.listdir(OUT_P)))

@@ -13,16 +13,16 @@
    "en": "Residuals",
    "zh": "残留",
    "count": 10,
-   "cover": "assets/watercolor-portfolio/residuals-breakfast-no1.jpg",
-   "hover": "assets/watercolor-portfolio/residuals-breakfast-no1.jpg"
+   "cover": "assets/watercolor-portfolio/residuals-lunch-no1.jpg",
+   "hover": "assets/portfolio/residuals-cover-wall-20261208.webp"
   },
   {
    "slug": "notes-from-the-road",
    "en": "Notes from the Road",
    "zh": "行旅拾记",
    "count": 17,
-   "cover": "assets/watercolor-portfolio/notes-chiang-mai-50.jpg",
-   "hover": "assets/watercolor-portfolio/notes-chiang-mai-50.jpg"
+   "cover": "assets/portfolio/notes-from-the-road-card-front-wm-20261219.jpg",
+   "hover": "assets/portfolio/notes-road-car-cover-20261204-wm-20261219.jpg"
   },
   {
    "slug": "still-things",
@@ -30,7 +30,7 @@
    "zh": "静物",
    "count": 4,
    "cover": "assets/watercolor-portfolio/still-things-7.jpg",
-   "hover": "assets/watercolor-portfolio/still-things-7.jpg"
+   "hover": "assets/watercolor-portfolio/still-things-14.jpg"
   },
   {
    "slug": "spirit-21",
@@ -38,7 +38,7 @@
    "zh": "21世纪精神",
    "count": 8,
    "cover": "assets/portfolio/spirit-02.jpg",
-   "hover": "assets/portfolio/spirit-02.jpg"
+   "hover": "assets/portfolio/spirit-11.jpg"
   },
   {
    "slug": "inner-wilderness",
@@ -55,6 +55,14 @@
    "count": 8,
    "cover": "assets/portfolio/suo-tile-cover-20261206-wm-20261219.jpg",
    "hover": "assets/portfolio/suo-tile-hover-cake-necklace-20261218-wm-20261219.jpg"
+  },
+  {
+   "slug": "featured-by-sfmoma",
+   "en": "Featured by San Francisco Museum of Modern Art",
+   "zh": "旧金山现代艺术博物馆精选",
+   "count": 3,
+   "cover": "assets/portfolio/sfmoma-cover-wm-20261219.jpg",
+   "hover": "assets/portfolio/sfmoma-packet-cover-wm-20261219.jpg"
   }
  ],
  "works": [
