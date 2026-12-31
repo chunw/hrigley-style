@@ -25,6 +25,11 @@ official archive (chunwang.art/portfolio, no prices).
   from timeline.html 2026-12-27). Motifs data is shop src/lib/motifIndex.ts verbatim;
   archive works + SUO + the artwork supplement render, pure shop
   products (packets, tote, bookmarks) drop out; the residue motif
-  reads Residuals.
+  reads Residuals. Featured by SFMOMA is a selection series (tile,
+  catalog and Map branch, last like the shop): its works and names
+  come from the motifIndex featured-by-sfmoma entry. Every series
+  tile cover and hover is read from the shop homeFeatured tile
+  settings, never hardcoded in the generator. Tile order is read
+  from the shop homeFeatured seriesTiles order too.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
