@@ -29,6 +29,7 @@ official archive (chunwang.art/portfolio, no prices).
   catalog and Map branch, last like the shop): its works and names
   come from the motifIndex featured-by-sfmoma entry. Every series
   tile cover and hover is read from the shop homeFeatured tile
-  settings, never hardcoded in the generator.
+  settings, never hardcoded in the generator. Tile order is read
+  from the shop homeFeatured seriesTiles order too.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.

@@ -9,20 +9,20 @@
    "hover": "assets/portfolio/remains-04.jpg"
   },
   {
-   "slug": "residuals",
-   "en": "Residuals",
-   "zh": "残留",
-   "count": 10,
-   "cover": "assets/watercolor-portfolio/residuals-lunch-no1.jpg",
-   "hover": "assets/portfolio/residuals-cover-wall-20261208.webp"
-  },
-  {
    "slug": "notes-from-the-road",
    "en": "Notes from the Road",
    "zh": "行旅拾记",
    "count": 17,
    "cover": "assets/portfolio/notes-from-the-road-card-front-wm-20261219.jpg",
    "hover": "assets/portfolio/notes-road-car-cover-20261204-wm-20261219.jpg"
+  },
+  {
+   "slug": "residuals",
+   "en": "Residuals",
+   "zh": "残留",
+   "count": 10,
+   "cover": "assets/watercolor-portfolio/residuals-lunch-no1.jpg",
+   "hover": "assets/portfolio/residuals-cover-wall-20261208.webp"
   },
   {
    "slug": "still-things",

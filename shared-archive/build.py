@@ -174,7 +174,32 @@ SFMOMA = ("featured-by-sfmoma", _sfm.group(1), _sfm.group(2))
 _by_key0 = {w["key"]: w for w in works + SUPPLEMENT}
 SFMOMA_WORKS = [_by_key0[i] for i in re.findall(r'"([^"]+)"', _sfm.group(3))]
 assert len(SFMOMA_WORKS) == 3, SFMOMA_WORKS
-TILE_SERIES = SERIES + [SFMOMA]
+# Tile order: read the shop homepage seriesTiles order (her call
+# 2026-12-31: tile order consistent too), never hardcode it here.
+# Remains, then the watercolour series in seriesList order, then
+# spirit, photography, SUO, SFMOMA, exactly as homeFeatured.ts
+# assembles seriesTiles.
+_hf0 = open(os.path.join(SHOP_LIB, "homeFeatured.ts")).read()
+_tiles_src = _hf0[_hf0.index("export const seriesTiles"):]
+_to_slug = {"/remains-catalog": "remains",
+            "/21spirit-catalog": "spirit-21",
+            "/photography-catalog": "inner-wilderness",
+            "/slightlyusefulobject": "slightly-useful-objects",
+            "/featured-by-sfmoma": "featured-by-sfmoma"}
+_wc_full = open(os.path.join(SHOP_LIB, "watercolors.ts")).read()
+_wc_list_src = _wc_full[_wc_full.index("export const seriesList"):_wc_full.index("export interface Watercolor {")]
+_wc_order = [slug for slug, hidden in re.findall(
+    r'slug: "([^"]+)",(\s+hidden: true,)?\s+englishName:', _wc_list_src)
+    if not hidden]
+_tile_order = []
+for _tok in re.findall(r'to: "([^"]+)"|\.\.\.watercolorSeriesTiles', _tiles_src):
+    if _tok:
+        _tile_order.append(_to_slug[_tok])
+    else:
+        _tile_order.extend(_wc_order)
+_names = {s: (s, en, zh) for s, en, zh in SERIES + [SFMOMA]}
+assert sorted(_tile_order) == sorted(_names), _tile_order
+TILE_SERIES = [_names[s] for s in _tile_order]
 counts = {s: sum(1 for w in works if w["series"] == s) for s,_,_ in SERIES}
 counts[SFMOMA[0]] = len(SFMOMA_WORKS)
 # Tile covers/hovers: read the shop homepage tile settings
@@ -1091,7 +1116,8 @@ official archive (chunwang.art/portfolio, no prices).
   catalog and Map branch, last like the shop): its works and names
   come from the motifIndex featured-by-sfmoma entry. Every series
   tile cover and hover is read from the shop homeFeatured tile
-  settings, never hardcoded in the generator.
+  settings, never hardcoded in the generator. Tile order is read
+  from the shop homeFeatured seriesTiles order too.
 - Theme/language contract shared with the shop: localStorage `cw-theme`
   (default dark, `.theme-dark` on <html>), `cw-lang` en/zh/bi, `?lang=`.
 """
