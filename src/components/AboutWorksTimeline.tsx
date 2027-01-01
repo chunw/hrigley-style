@@ -114,8 +114,15 @@ const AboutWorksTimeline = () => {
           {pickLang(lang, "作品时间线", "Works Timeline")}
         </h2>
         <p className="ml-auto text-right text-[13px] text-white/60">
-          <span aria-hidden="true">🛍️</span>{" "}
-          {pickLang(lang, "可在商店购买", "Available in the shop")}
+          <a
+            href="https://www.chunwangshop.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4 hover:text-white"
+          >
+            <span aria-hidden="true">🛍️</span>{" "}
+            {pickLang(lang, "在 chunwangshop.com 有售", "Available at chunwangshop.com")}
+          </a>
         </p>
       </div>
       <div className="mt-6">
