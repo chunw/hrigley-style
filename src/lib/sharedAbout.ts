@@ -30,6 +30,12 @@ export const sharedCvSections = [
     "headingZh": "精选展览",
     "entries": [
       {
+        "yearEn": "2027",
+        "yearZh": "2027",
+        "enHtml": "<em>Everyday / Memory / Emotion / Relationship / Imagination</em>, <a href=\"https://www.aspacegallery.net/\" target=\"_blank\" rel=\"noreferrer\">A Space Gallery</a>, Brooklyn, USA",
+        "zhHtml": "<em>Everyday / Memory / Emotion / Relationship / Imagination</em>，<a href=\"https://www.aspacegallery.net/\" target=\"_blank\" rel=\"noreferrer\">A Space Gallery</a>，布鲁克林，USA"
+      },
+      {
         "yearEn": "2026",
         "yearZh": "2026",
         "enHtml": "<em>Forms Before Dissolving</em>, Apsara Studio Gallery, London, UK",
@@ -38,8 +44,8 @@ export const sharedCvSections = [
       {
         "yearEn": "",
         "yearZh": "",
-        "enHtml": "<em>Leaky Boundaries</em>, LIC Arts Open 13th Edition, New York, USA",
-        "zhHtml": "<em>《泄漏的边界》</em>, 长岛市艺术开放展第十三届, 大都会大厦, 长岛市，纽约，美国"
+        "enHtml": "<em>Leaky Boundaries</em>, LIC Arts Open 13th Edition, Long Island City, USA",
+        "zhHtml": "<em>《泄漏的边界》</em>, 长岛市艺术开放展第十三届, 大都会大厦, 长岛城，USA"
       },
       {
         "yearEn": "",
