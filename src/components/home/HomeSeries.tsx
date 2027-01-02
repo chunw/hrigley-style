@@ -8,7 +8,9 @@ import { seriesTiles } from "@/lib/homeFeatured";
 /**
  * The series, as image tiles. This is the homepage's answer to "shop a
  * series": one tile per body of work, the three watercolour series
- * included; /catalogs stays linked from the section head.
+ * included. No link beside the section head (her call
+ * 2027-01-02): the shop catalog lives in the footer as
+ * "View catalog".
  */
 const HomeSeries = () => {
   const { t, lang } = useLanguage();
@@ -19,12 +21,6 @@ const HomeSeries = () => {
       bordered
       eyebrow={t.home.seriesEyebrow}
       title={t.home.seriesTitle}
-      action={
-        <Link to="/catalogs" className="home-inline-link">
-          {t.footer.navCatalogs}
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      }
     >
       <div className="home-tile-grid">
         {seriesTiles.map((tile) => (
