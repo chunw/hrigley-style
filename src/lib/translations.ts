@@ -49,7 +49,7 @@ export const translations = {
     home: {
       heroEyebrow: "New York studio ships worldwide",
       heroStatement:
-        "Everything starts from small, weird, everyday observations. I can't help noticing them, and thinking about them, until I turn them into objects you can hold in your hand. You can use them, gift them, or just stare at them with existential curiosity.",
+        "Everything starts from small, weird, everyday things I can't help but notice and overthink, then turned into whimsical, handmade pieces you can use, gift, or just stare at in existential curiosity.",
       heroShopCta: "Shop all work",
       heroSeriesCta: "Browse by series",
       statPieces: "works for sale",
