@@ -6,6 +6,7 @@ import { spiritWorks, catalogMeta as spiritMeta } from "./21spirit";
 import { photographyWorks, catalogMeta as photographyMeta } from "./photography";
 import { products, productImages } from "./products";
 import { translations } from "./translations";
+import { STUDIO_NAME } from "./constants";
 
 export type PrintTheme = "light" | "dark";
 
@@ -100,7 +101,7 @@ interface CatalogBrand {
 }
 
 function vcBrand(isZh: boolean, kind: "vendor" | "combined"): CatalogBrand {
-  const studio = isZh ? "王淳工作室" : "CHUN WANG STUDIO";
+  const studio = isZh ? "王淳工作室" : `<span class="vc-studio-name">${STUDIO_NAME}</span>`;
   if (kind === "vendor") {
     return {
       eyebrow1: studio,
@@ -287,6 +288,7 @@ function getCatalogCSS(isDark: boolean): string {
     color: ${muted};
     line-height: 1.7;
   }
+  .vc-studio-name { text-transform: none; }
   .vc-tag-top {
     position: absolute;
     top: 40px; right: 40px;

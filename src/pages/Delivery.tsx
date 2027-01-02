@@ -406,7 +406,7 @@ const deliveryHtml = `<!DOCTYPE html>
           <a target="_blank" href="https://www.chunwangshop.com/">Visit Shop</a>
            <a target="_blank" href="https://www.instagram.com/chunwang.art">Follow Us</a>
             </div>
-       <div class="footer-brand">chun wang studio</div>
+       <div class="footer-brand">Chun Wang Studio</div>
       </div>
 
     </div>
