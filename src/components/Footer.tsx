@@ -2,7 +2,7 @@ import { pickLang } from "@/lib/bilingual";
 import { useState } from "react";
 import { Instagram, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { INSTAGRAM_URL } from "@/lib/constants";
+import { INSTAGRAM_URL, STUDIO_NAME } from "@/lib/constants";
 import EmailDialog from "@/components/EmailDialog";
 import { openPrintCatalog } from "@/lib/openPrintCatalog";
 
@@ -11,7 +11,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 // Footer styled after doublestandard.nyc (her call, 2026-11-24): always a
 // pure-black block with white type, big italic serif lowercase group
 // headings, small uppercase wide-tracked links, social icons top-right, a
-// centered copyright line, and a giant lowercase wordmark filling the full
+// centered copyright line, and a giant wordmark filling the full
 // width at the very bottom. Explore carries "View catalog" opening
 // the shop print catalog (Print Shop Catalog) in a new tab (her call
 // 2027-01-02, moved there from beside Browse by series).
@@ -104,8 +104,8 @@ const Footer = () => {
       </div>
 
       <div className="overflow-hidden px-2.5" aria-hidden="true">
-        <div className="whitespace-nowrap pb-[0.07em] text-center font-extrabold lowercase leading-[1.05] tracking-[-0.04em] text-[10.5vw]">
-          chun wang studio
+        <div className="whitespace-nowrap pb-[0.07em] text-center font-extrabold leading-[1.05] tracking-[-0.04em] text-[10.5vw]">
+          {STUDIO_NAME}
         </div>
       </div>
 
@@ -125,7 +125,7 @@ const Footer = () => {
       </div>
 
       <div className="f-faint px-5 pb-20 pt-8 text-center text-[14px] uppercase tracking-[0.18em] lg:text-[14px]">
-        © Chun Wang Studio 2026 {t.footer.copyright}
+        © <span className="normal-case">{STUDIO_NAME}</span> 2026 {t.footer.copyright}
       </div>
 
       {showEmail && <EmailDialog onClose={() => setShowEmail(false)} />}

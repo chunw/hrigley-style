@@ -31,8 +31,8 @@ export const translations = {
       galleryLabel: "From the Studio",
     },
     shopTitle: {
-      line1: "chun wang",
-      line2: "studio",
+      line1: "Chun Wang",
+      line2: "Studio",
       line3: "SHOP",
     },
     index: {

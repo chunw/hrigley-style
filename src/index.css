@@ -185,7 +185,7 @@ All colors MUST be HSL.
     font-family: 'Gloria Hallelujah', 'Zhuque Fangsong (technical preview)', 'Comic Sans MS', cursive;
   }
 
-  /* Brand wordmark keeps its own casing: chun wang studio SHOP.
+  /* Brand wordmark casing: Chun Wang Studio SHOP.
      .shop-title uppercases product titles, so brand contexts opt out. */
   .header-shop-scale,
   .menu-drawer .shop-title,
