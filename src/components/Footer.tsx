@@ -4,6 +4,7 @@ import { Instagram, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { INSTAGRAM_URL } from "@/lib/constants";
 import EmailDialog from "@/components/EmailDialog";
+import { openPrintCatalog } from "@/lib/openPrintCatalog";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 
@@ -11,7 +12,9 @@ const LINKEDIN_URL = "https://www.linkedin.com/company/107686784/";
 // pure-black block with white type, big italic serif lowercase group
 // headings, small uppercase wide-tracked links, social icons top-right, a
 // centered copyright line, and a giant lowercase wordmark filling the full
-// width at the very bottom. Content is unchanged from the previous footer.
+// width at the very bottom. Explore carries "View catalog" opening
+// the shop print catalog (Print Shop Catalog) in a new tab (her call
+// 2027-01-02, moved there from beside Browse by series).
 const Footer = () => {
   const { t, lang } = useLanguage();
   const [showEmail, setShowEmail] = useState(false);
@@ -45,6 +48,15 @@ const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openPrintCatalog("vendor", lang)}
+                  className={`${linkClass} text-left`}
+                >
+                  {t.footer.viewCatalog}
+                </button>
+              </li>
             </ul>
           </nav>
 

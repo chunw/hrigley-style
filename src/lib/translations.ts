@@ -111,6 +111,7 @@ export const translations = {
       navAbout: "About",
       navCart: "shopping cart",
       navPreviewRoom: "Preview Room",
+      viewCatalog: "View catalog",
       emailLabel: "Email",
       emailPopupLines: [
         "Questions, or say hi?",
@@ -401,6 +402,7 @@ export const translations = {
       navAbout: "关于",
       navCart: "购物车",
       navPreviewRoom: "房间预览",
+      viewCatalog: "查看目录",
       emailLabel: "邮件",
       emailPopupLines: [
         "有问题，或者打个招呼？",

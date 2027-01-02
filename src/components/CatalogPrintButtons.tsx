@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { BookOpen, Store } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { buildCombinedPrintHTML, buildVendorCatalogHTML, type PrintTheme } from "@/lib/printCatalog";
+import type { PrintTheme } from "@/lib/printCatalog";
+import { openPrintCatalog } from "@/lib/openPrintCatalog";
 
 /**
  * One of the two print menus (shop catalog / full catalog): a button
@@ -70,12 +71,7 @@ const CatalogPrintButtons = () => {
   const [openMenu, setOpenMenu] = useState<"art" | "shop" | null>(null);
 
   const handlePrint = (theme: PrintTheme, mode: "combined" | "vendor") => {
-    const html = mode === "vendor"
-      ? buildVendorCatalogHTML(window.location.origin, lang, theme)
-      : buildCombinedPrintHTML(window.location.origin, lang, theme);
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    window.open(url, "_blank");
+    openPrintCatalog(mode, lang, theme);
     setOpenMenu(null);
   };
 
