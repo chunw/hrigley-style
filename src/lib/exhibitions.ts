@@ -25,7 +25,7 @@ export const EXHIBITIONS: Record<string, { en: string; zh: string }[]> = {
   ],
   "shop": [
     { en: "POP UP GALLERY NEW YORK, Hotel Alameda High Line, New York, USA, July 11, 2026", zh: "POP UP GALLERY NEW YORK，Hotel Alameda High Line，纽约，美国，2026年7月11日" },
-    { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, USA, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛市，美国，2026年5月13 – 17日" },
+    { en: "Leaky Boundaries, Visions in Ceramics, LIC Arts Open, Metropolitan Building, Long Island City, USA, May 13 – 17, 2026", zh: "《泄漏的边界》，「陶之视界」，LIC Arts Open，Metropolitan Building，长岛城，USA，2026年5月13 – 17日" },
   ],
   "photography": [
     { en: "Personality: Contemporary Portrait, PH21 Gallery, Budapest, Hungary, March 10 – April 2, 2022", zh: "《个性：当代肖像》，PH21 Gallery，布达佩斯，匈牙利，2022年3月10日 – 4月2日" },

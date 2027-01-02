@@ -40,8 +40,9 @@ export const CV_SECTIONS: { heading: string; entries: { year: string; head: stri
     { year: "2021", head: "25th Webby Awards Official Nominee in Category Websites and Mobile Sites: Cultural Blog/Website by the International Academy of Digital Arts & Sciences (IADAS)", body: "Awarded work: ​​IMMEMORY: ON COVID-19 (website)" },
   ] },
   { heading: "Selected Exhibitions", entries: [
+    { year: "2027", head: "Everyday / Memory / Emotion / Relationship / Imagination, A Space Gallery, Brooklyn, USA" },
     { year: "2026", head: "Forms Before Dissolving, Apsara Studio Gallery, London, UK" },
-    { year: "2026", head: "Leaky Boundaries, LIC Arts Open 13th Edition, Metropolitan Building, New York, USA" },
+    { year: "2026", head: "Leaky Boundaries, LIC Arts Open 13th Edition, Metropolitan Building, Long Island City, USA" },
     { year: "2026", head: "Solo Exhibition, Chun Wang: Visions in Watercolor, Yatou Green Art (Online)" },
     { year: "2026", head: "Fun In Progress, HMVC Gallery, publicly screened in Times Square, New York, USA" },
     { year: "2026", head: "Global Auspicious Zodiac Design Competition Exhibition, United Nations Headquarters, New York, USA. Organized by the Permanent Mission of the PRC to the UN, Central Academy of Fine Arts (China), Beijing Municipal Bureau of Culture and Tourism, Beijing Contemporary Art Foundation, and Beijing Overseas Cultural Exchange Center." },
